@@ -1,0 +1,5 @@
+- name: layer.thickness
+  value: 15
+  unit: nm
+  provenance: [layer.does.not.exist]
+  status: draft

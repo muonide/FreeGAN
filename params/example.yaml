@@ -1,0 +1,9 @@
+# Example parameter only. Phase 1 replaces it.
+- name: epi.algan.thickness
+  value: 15
+  unit: nm
+  provenance:
+    - epi.algan.thickness.chen2017
+    - epi.algan.thickness.example_derived
+  status: draft
+  notes: "Example only. Replace in Phase 1."

@@ -1,0 +1,33 @@
+# Tool container
+
+This directory defines the container with every EDA tool that FreeGaN needs. Phase 0 fills it. [ADR 0002](../docs/decisions/0002-container-base.md) explains the choice of the base images.
+
+- `Dockerfile` defines the image.
+- `write_tool_versions.sh` prints `TOOL_VERSIONS.md`. The build runs it.
+- `image_tag.sh` prints the image tag. The tag is a hash of the files that define the image.
+
+The image is for x86-64 computers only.
+
+## Build the image
+
+The first build downloads about 4.3 GB and needs about 20 GB of disk space.
+
+```bash
+docker build -f docker/Dockerfile -t "ghcr.io/muonide/freegan-tools:$(docker/image_tag.sh)" .
+```
+
+## Change a tool version
+
+1. Change the upstream image tag and its digest in `Dockerfile`.
+2. Build the image.
+3. Update the version list:
+
+   ```bash
+   docker run --rm "ghcr.io/muonide/freegan-tools:$(docker/image_tag.sh)" \
+     cat /foss/TOOL_VERSIONS.md > TOOL_VERSIONS.md
+   ```
+
+4. Run the smoke tests in the container.
+5. Commit the changes and push them.
+
+The `Container` workflow builds the new image, tests it and publishes it. The `smoke` job in CI waits for it.
