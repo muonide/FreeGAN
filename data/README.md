@@ -39,6 +39,10 @@ Each row is one point. `device_id` points to `devices.csv`. Points with the same
 | Source | Problem | What the data do |
 |---|---|---|
 | `zhai2025lowvoltage` | The text gives a threshold voltage of 1.6 V. That is the voltage at about 10 µA/mm. A line through the steep part of the curve gives 3.2 V. | `benchmark.csv` uses 3.2 V, because most of the other sources use a line. |
+| `yuan2022thesis`, Fig. 2-4 | The text gives threshold voltages of 1.4 V and −1 V. A line through the steep part of the curves gives 1.8 V and −0.8 V. If you subtract half the drain voltage, it gives 1.5 V and −1.0 V. | `benchmark.csv` uses the values from the text. |
+| `yuan2022thesis`, Fig. 2-4(a) | The text gives a subthreshold swing of 75 mV/dec. The curve gives 122 mV/dec. The curve in Fig. 2-5 gives 78 mV/dec. | All the curves are kept. |
+| `yuan2022thesis`, Fig. 2-5 | The device is not the one in Fig. 2-4. Its current is about 20 % lower. | It has its own `device_id`. |
+| `yuan2022thesis`, Fig. 4-3 | Two panels give different ring oscillator delays for the same supply and temperature: 0.21 ns and 0.31 ns. | `benchmark.csv` uses 0.21 ns, with an uncertainty of 0.1 ns. |
 | `jia2021inverter`, Fig. 3(a) | The right panel has its own current ticks, without numbers. They differ from the left panel by about 12 %. | The tool uses the ticks of the right panel. They agree with the output curves. |
 | `jia2021inverter`, Fig. 3(b) | The transconductance axis does not agree with the current. | The curve is left out. |
 | `jia2021inverter`, Fig. 3(b) | The transfer and output curves of the d-mode device differ by about 2 V near pinch-off. | Both are kept. Do not fit both with one threshold voltage. |

@@ -9,7 +9,8 @@ The tool reads these types of figure:
 - raster: the PDF holds the curve as an image. The tool follows the curve by its color.
   A guide (a few rough points on the curve) tells it which curve to follow.
 
-The tool downloads the papers from the PMC Open Access dataset and from MIT. It does not store figures.
+The tool downloads the papers from the PMC Open Access dataset and from MIT.
+It does not store figures.
 """
 
 import argparse

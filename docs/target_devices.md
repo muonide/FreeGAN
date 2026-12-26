@@ -40,27 +40,28 @@ The devices have different lengths and gate voltages, so the spread is not a pro
 | AlGaN barrier | nm | 12.2 | 15 | 20 | 15 |
 | Al fraction of the barrier | none | 0.13 | 0.23 | 0.25 | open |
 | GaN channel | nm | 150 | 325 | 400 | open |
-| Buffer | µm | 2.65 | 3.5 | 5 | open |
+| Buffer | µm | 2.65 | 3.65 | 5 | open |
 | AlN nucleation | nm | 200 | 200 | 200 | 200 |
 
 ## Sources for the model fit
 
-No public source found has every curve for both devices from one wafer.
+No public source found has every curve for both devices from one wafer. `yuan2022thesis` is the closest, so it is the main source.
 
 | Need | Source | Why |
 |---|---|---|
-| E-mode DC, gate current, and C-V | `zhai2025lowvoltage` | Clean curves at 25 °C, with subthreshold, pulsed, and C-V data |
-| E-mode temperature trend | `jia2021inverter` | Curves at 25 °C and 200 °C |
-| D-mode DC and temperature trend | `huang2018vth` | Curves at six temperatures from 25 °C to 150 °C |
-| E-mode and d-mode from one wafer | `jia2021inverter`, `yuan2022thesis` | The first has curves in `data/curves/`. The second has only values from the text so far. |
-| Self-heating | `wang2022thermal`, `gonzalez2022rth` | Two methods on Si give 11 and 13.7 K·mm/W |
-| Check of the finished circuit | `yuan2022ring` | Ring oscillators at 5 V, with the sizes of the transistors |
+| DC and gate current of both devices | `yuan2022thesis` | Both devices come from one wafer, with the same geometry, contact resistance, and sheet resistance. Transfer curves are at a drain voltage of 0.5 V. |
+| E-mode temperature trend | `yuan2022thesis`, `jia2021inverter` | Transfer curves at 25 °C, 150 °C, and 300 °C, and output curves at 25 °C and 200 °C |
+| D-mode temperature trend | `huang2018vth` | Curves at six temperatures from 25 °C to 150 °C |
+| C-V | `zhai2025lowvoltage` | The only C-V data. The layers differ, so scale it with care. |
+| Self-heating | `wang2022thermal`, `gonzalez2022rth` | Two methods on Si give 11 and 13.7 K·mm/W. |
+| Comparison with another process | `zhai2025lowvoltage`, `jia2021inverter` | A second e-mode device, and a second pair from one wafer |
+| Check of the finished circuit | `yuan2022thesis`, `yuan2022ring` | Ring oscillators from the same process at 5 V, with the sizes of the transistors |
 
 ## Open choice: the d-mode device
 
 | Threshold voltage | Source | For | Against |
 |---|---|---|---|
-| −1 V | `yuan2022thesis` | It comes from the same wafer as an e-mode device at 1.4 V. The same process made ring oscillators at 5 V. | The curves are not in this repository yet. |
+| −1 V (proposed) | `yuan2022thesis` | It comes from the same wafer as an e-mode device at 1.4 V. The same process made ring oscillators at 5 V. | It has curves only at 25 °C. The gate has no insulator, so gate current starts at about 1 V. A load with its gate tied to its source stays below that. |
 | −4 V | `huang2018vth` | The curves cover 25 °C to 150 °C. | It comes from a different wafer than any e-mode device here. At 5 V, the load saturates over only a small part of the output swing. |
 | −14.5 V | `jia2021inverter` | It comes from the same wafer as an e-mode device at 1.2 V. | At 5 V, the load acts as a resistor. |
 
@@ -70,5 +71,7 @@ A d-mode load with its gate tied to its source saturates when its drain voltage 
 
 - No curve is below 25 °C. The model at −40 °C is an extrapolation.
 - No source gives the gate capacitance of the d-mode device.
+- No source gives d-mode curves above room temperature for a threshold voltage near −1 V.
+- The gate current of the e-mode device at 5 V ranges from 0.0002 mA/mm to 1.5 mA/mm between processes. A high value loads the stage before it.
 - No source gives the gate-to-drain and drain-to-source capacitance of a small logic device. The EPC2040 data sheet gives them for a large part. FreeGaN does not scale them, because the gate width of that part is not public.
 - `zhai2025lowvoltage` does not state the gate length of its DC curves. The 0.8 µm in `data/devices.csv` is inferred from the other figures.
