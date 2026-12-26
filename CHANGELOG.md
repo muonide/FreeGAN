@@ -10,3 +10,4 @@ This file lists the changes that matter to users of the kit.
 - Add the tool container, the smoke tests, and CI.
 - Add the templates for the process specification, the gate records, and the decision records.
 - Choose MVSG as the transistor model. Add its source, a build script, and a test in ngspice and Xyce.
+- Add a repeatable model fit, and draft model cards for two e-mode logic HEMTs.

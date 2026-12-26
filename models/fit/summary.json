@@ -1,0 +1,175 @@
+{
+  "jia2021_e": {
+    "at_limit": [
+      "delta1",
+      "vx0",
+      "ijs",
+      "vgsats",
+      "fracs",
+      "irecs"
+    ],
+    "curves": {
+      "jia2021_e_ig_200C_fwd": 0.4949,
+      "jia2021_e_ig_25C_fwd": 0.3416,
+      "jia2021_e_ig_25C_rev": 0.1097,
+      "jia2021_e_out_200C_vg2": 0.0372,
+      "jia2021_e_out_200C_vg3": 0.04993,
+      "jia2021_e_out_200C_vg4": 0.0457,
+      "jia2021_e_out_200C_vg5": 0.02664,
+      "jia2021_e_out_200C_vg6": 0.08639,
+      "jia2021_e_out_25C_vg2": 0.08688,
+      "jia2021_e_out_25C_vg3": 0.05604,
+      "jia2021_e_out_25C_vg4": 0.05525,
+      "jia2021_e_out_25C_vg5": 0.05757,
+      "jia2021_e_out_25C_vg6": 0.07045,
+      "jia2021_e_tr_200C_vd10": 0.1342,
+      "jia2021_e_tr_25C_vd10": 0.165
+    },
+    "cv_rms_percent": null,
+    "free": {
+      "beta": 2.342,
+      "delta1": 1.846e-07,
+      "epsilon": 2.558,
+      "fracs": 0.2,
+      "ijs": 1.0,
+      "irecs": 1e-12,
+      "mtheta": 0.1973,
+      "mu0": 0.0887,
+      "pg_params": 0.2214,
+      "pgsrecs": 0.1408,
+      "rct1": 0.008666,
+      "rsh": 472.8,
+      "ss": 0.1732,
+      "vgsats": 6.0,
+      "vjg": 0.945,
+      "vtheta": 0.0004964,
+      "vto": 0.754,
+      "vtzeta": -0.001903,
+      "vx0": 250000.0,
+      "vzeta": 42.68
+    },
+    "gate_rms_decades": 0.4052,
+    "on_rms_percent": 6.464,
+    "subthreshold_rms_decades": 0.1452,
+    "threshold_V": {
+      "jia2021_e_tr_200C_vd10": [
+        1.167,
+        1.176
+      ],
+      "jia2021_e_tr_25C_vd10": [
+        1.376,
+        1.333
+      ]
+    }
+  },
+  "zhai2025_e": {
+    "at_limit": [
+      "vx0",
+      "beta",
+      "irecs"
+    ],
+    "curves": {
+      "zhai2025_e_cv_100k": 0.1158,
+      "zhai2025_e_ig_dev1": 0.2353,
+      "zhai2025_e_ig_dev2": 0.278,
+      "zhai2025_e_ig_dev3": 0.2844,
+      "zhai2025_e_ig_dev4": 0.294,
+      "zhai2025_e_out_pulsed_vg6": 0.05062,
+      "zhai2025_e_tr_pulsed_vd1": 0.7758
+    },
+    "cv_rms_percent": 11.58,
+    "free": {
+      "beta": 1.044,
+      "cg": 0.002431,
+      "fracs": 0.2662,
+      "ijs": 94380000000.0,
+      "irecs": 1e-12,
+      "mtheta": 0.0004021,
+      "mu0": 0.1323,
+      "pg_params": 0.171,
+      "pgsrecs": 0.1435,
+      "rcs": 0.0004812,
+      "ss": 0.2343,
+      "vgsats": 2.213,
+      "vtheta": 0.1484,
+      "vto": 2.006,
+      "vx0": 250000.0
+    },
+    "gate_rms_decades": 0.2738,
+    "on_rms_percent": 6.98,
+    "subthreshold_rms_decades": 0.7758,
+    "threshold_V": {
+      "zhai2025_e_tr_pulsed_vd1": [
+        2.157,
+        2.252
+      ]
+    }
+  },
+  "zhai2025_e_dc": {
+    "at_limit": [
+      "ss",
+      "mtheta",
+      "vtheta",
+      "rcs",
+      "irecs"
+    ],
+    "curves": {
+      "zhai2025_e_cv_100k": 0.2199,
+      "zhai2025_e_ig_dev1": 0.2353,
+      "zhai2025_e_ig_dev2": 0.2781,
+      "zhai2025_e_ig_dev3": 0.2843,
+      "zhai2025_e_ig_dev4": 0.2941,
+      "zhai2025_e_out_vg3": 0.2483,
+      "zhai2025_e_out_vg4": 0.1175,
+      "zhai2025_e_out_vg5": 0.1212,
+      "zhai2025_e_out_vg6": 0.1131,
+      "zhai2025_e_tr_vd1_dev1_lin": 0.1823,
+      "zhai2025_e_tr_vd1_dev1_log": 0.4854,
+      "zhai2025_e_tr_vd1_dev2_lin": 0.1503,
+      "zhai2025_e_tr_vd1_dev2_log": 0.4646,
+      "zhai2025_e_tr_vd1_dev3_lin": 0.2712,
+      "zhai2025_e_tr_vd1_dev3_log": 0.3772,
+      "zhai2025_e_tr_vd1_dev4_lin": 0.1549,
+      "zhai2025_e_tr_vd1_dev4_log": 0.3753
+    },
+    "cv_rms_percent": 21.99,
+    "free": {
+      "beta": 3.486,
+      "cg": 0.002727,
+      "fracs": 0.2698,
+      "ijs": 96540000000.0,
+      "irecs": 1e-12,
+      "mtheta": 0.0001,
+      "mu0": 0.03545,
+      "pg_params": 0.1684,
+      "pgsrecs": 0.1435,
+      "rcs": 0.0002,
+      "ss": 0.35,
+      "vgsats": 2.275,
+      "vtheta": 0.0001,
+      "vto": 2.363,
+      "vx0": 71310.0
+    },
+    "gate_rms_decades": 0.2738,
+    "on_rms_percent": 17.21,
+    "subthreshold_rms_decades": 0.4261,
+    "threshold_V": {
+      "zhai2025_e_tr_vd1_dev1_lin": [
+        3.264,
+        2.82
+      ],
+      "zhai2025_e_tr_vd1_dev2_lin": [
+        3.131,
+        2.82
+      ],
+      "zhai2025_e_tr_vd1_dev3_lin": [
+        3.312,
+        2.82
+      ],
+      "zhai2025_e_tr_vd1_dev4_lin": [
+        3.14,
+        2.82
+      ]
+    }
+  }
+}
