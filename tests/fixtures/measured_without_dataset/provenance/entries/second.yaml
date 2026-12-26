@@ -1,0 +1,13 @@
+- id: layer.other
+  quantity: Layer thickness
+  value: 15
+  unit: nm
+  uncertainty: null
+  conditions: {T: 300 K}
+  source: paper2020
+  location: "Table 1"
+  method: measured
+  derivation: null
+  added_by: tester
+  added_on: 2026-01-31
+  notes: ""

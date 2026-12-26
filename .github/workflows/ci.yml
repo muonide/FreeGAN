@@ -1,0 +1,105 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
+        with:
+          node-version: "24"
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check
+      - run: ruff format --check
+      - run: yamllint --strict .
+      - run: npx --yes markdownlint-cli2@0.25.0
+
+  provenance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python tools/check_provenance.py
+
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: pytest tests/
+
+  # One job pulls the image and runs the tests in it. If a separate job did the pull and failed,
+  # GitHub would skip this job, and GitHub counts a skipped required check as a pass.
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550  # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - name: Pull the tool container
+        # After a change to the image, container.yml needs some minutes to publish it.
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/freegan-tools:$(docker/image_tag.sh)"
+          echo "IMAGE=$image" >> "$GITHUB_ENV"
+          for _ in $(seq 60); do
+            if docker manifest inspect "$image" > /dev/null 2>&1; then
+              docker pull --quiet "$image"
+              exit
+            fi
+            echo "$image is not published yet"
+            sleep 30
+          done
+          echo "::error::$image does not exist. Look at the container workflow."
+          exit 1
+      - name: Run the smoke tests in the container
+        run: docker run --rm -v "$PWD:/work:ro" "$IMAGE" tests/smoke/run_smoke.sh
+
+  dco:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Check that every new commit has a sign-off
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          # A new branch or a rewritten branch has no usable base. Then check all commits.
+          range="$BASE..$HEAD"
+          git cat-file -e "$BASE^{commit}" 2> /dev/null || range="$HEAD"
+          missing=0
+          for commit in $(git rev-list --no-merges "$range"); do
+            if [ -z "$(git log -1 --format='%(trailers:key=Signed-off-by)' "$commit")" ]; then
+              echo "::error::No Signed-off-by line: $(git log -1 --format='%h %s' "$commit")"
+              missing=1
+            fi
+          done
+          exit "$missing"

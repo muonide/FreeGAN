@@ -1,0 +1,5 @@
+- name: layer.thickness
+  value: 15
+  unit: um
+  provenance: [layer.thickness.paper2020]
+  status: draft

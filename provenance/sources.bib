@@ -1,0 +1,433 @@
+% =====================================================================
+% FreeGaN -- starter literature survey
+% Compiled December 2026. Every entry has a DOI or ISBN. Metadata was
+% checked against Crossref or publisher/repository records, except where
+% a NOTE says otherwise.
+% =====================================================================
+
+% ---------------------------------------------------------------------
+% 1. Predictive / open PDKs and open EDA flows (the models to emulate)
+% ---------------------------------------------------------------------
+
+@article{clark2016asap7,
+  author  = {Clark, Lawrence T. and Vashishtha, Vinay and Shifren, Lucian and
+             Gujja, Aditya and Sinha, Saurabh and Cline, Brian and
+             Ramamurthy, Chandarasekaran and Yeric, Greg},
+  title   = {{ASAP7}: A 7-nm {finFET} predictive process design kit},
+  journal = {Microelectronics Journal},
+  volume  = {53},
+  pages   = {105--115},
+  year    = {2016},
+  doi     = {10.1016/j.mejo.2016.04.006}
+}
+
+@inproceedings{stine2007freepdk,
+  author    = {Stine, James E. and Castellanos, Ivan and Wood, Michael and
+               Henson, Jeff and Love, Fred and Davis, W. Rhett and
+               Franzon, Paul D. and Bucher, Michael and Basavarajaiah, Sunil and
+               Oh, Julie and Jenkal, Ravi},
+  title     = {{FreePDK}: An Open-Source Variation-Aware Design Kit},
+  booktitle = {Proc. IEEE Int. Conf. Microelectronic Systems Education (MSE)},
+  pages     = {173--174},
+  year      = {2007},
+  doi       = {10.1109/MSE.2007.44}
+}
+
+@inproceedings{ajayi2019openroad,
+  author    = {Ajayi, Tutu and Chhabria, Vidya A. and Foga{\c{c}}a, Mateus and
+               Hashemi, Soheil and Hosny, Abdelrahman and others},
+  title     = {Toward an Open-Source Digital Flow: First Learnings from the
+               {OpenROAD} Project},
+  booktitle = {Proc. 56th ACM/IEEE Design Automation Conf. (DAC)},
+  year      = {2019},
+  doi       = {10.1145/3316781.3326334}
+}
+
+@article{zhu2025open3dflow,
+  author  = {Zhu, Yifei and Luan, Zhenxuan and Feng, Dawei and Chen, Weiwei and
+             Ren, Lei and Tan, Zhangxi},
+  title   = {Revolutionize {3D}-Chip Design With {Open3DFlow}, an Open-Source
+             {AI}-Enhanced Solution},
+  journal = {IEEE Open Journal of Circuits and Systems},
+  year    = {2025},
+  doi     = {10.1109/OJCAS.2024.3518754},
+  note    = {NOTE: volume/pages not verified}
+}
+
+@misc{open3dbench2025,
+  title         = {{Open3DBench}: Open-Source Benchmark for {3D-IC} Backend
+                   Implementation and {PPA} Evaluation},
+  year          = {2025},
+  eprint        = {2503.12946},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AR},
+  doi           = {10.48550/arXiv.2503.12946},
+  note          = {NOTE: author list not yet filled in; preprint}
+}
+
+@article{huang2006hotspot,
+  author  = {Huang, Wei and Ghosh, Shougata and Velusamy, Sivakumar and
+             Sankaranarayanan, Karthik and Skadron, Kevin and Stan, Mircea R.},
+  title   = {{HotSpot}: A Compact Thermal Modeling Methodology for Early-Stage
+             {VLSI} Design},
+  journal = {IEEE Trans. Very Large Scale Integr. (VLSI) Syst.},
+  volume  = {14},
+  number  = {5},
+  pages   = {501--513},
+  year    = {2006},
+  doi     = {10.1109/TVLSI.2006.876103}
+}
+
+% ---------------------------------------------------------------------
+% 2. GaN compact models (ASM-HEMT and MVSG)
+% ---------------------------------------------------------------------
+
+@article{khandelwal2019asm1,
+  author  = {Khandelwal, Sourabh and Chauhan, Yogesh Singh and Fjeldly, Tor A. and
+             Ghosh, Sudip and Pampori, Ahtisham and Mahajan, Dhawal and
+             Dangi, Raghvendra and Ahsan, Sheikh Aamir},
+  title   = {{ASM GaN}: Industry Standard Model for {GaN} {RF} and Power
+             Devices---Part 1: {DC}, {CV}, and {RF} Model},
+  journal = {IEEE Trans. Electron Devices},
+  volume  = {66},
+  number  = {1},
+  pages   = {80--86},
+  year    = {2019},
+  doi     = {10.1109/TED.2018.2867874}
+}
+
+@article{albahrani2019asm2,
+  author  = {Albahrani, Sayed Ali and Mahajan, Dhawal and Hodges, Jason and
+             Chauhan, Yogesh Singh and Khandelwal, Sourabh},
+  title   = {{ASM GaN}: Industry Standard Model for {GaN} {RF} and Power
+             Devices---Part {II}: Modeling of Charge Trapping},
+  journal = {IEEE Trans. Electron Devices},
+  volume  = {66},
+  number  = {1},
+  pages   = {87--94},
+  year    = {2019},
+  doi     = {10.1109/TED.2018.2868261}
+}
+
+@article{radhakrishna2019mvsg,
+  author  = {Radhakrishna, Ujwal and Choi, Pilsoon and Antoniadis, Dimitri A.},
+  title   = {Facilitation of {GaN}-Based {RF}- and {HV}-Circuit Designs Using
+             {MVS-GaN} {HEMT} Compact Model},
+  journal = {IEEE Trans. Electron Devices},
+  volume  = {66},
+  number  = {1},
+  pages   = {95--105},
+  year    = {2019},
+  doi     = {10.1109/TED.2018.2848721}
+}
+
+@book{khandelwal2022asmbook,
+  author    = {Khandelwal, Sourabh},
+  title     = {Advanced {SPICE} Model for {GaN} {HEMTs} ({ASM-HEMT}): A New
+               Industry-Standard Compact Model for {GaN}-based Power and {RF}
+               Circuit Design},
+  publisher = {Springer},
+  address   = {Cham},
+  year      = {2022},
+  isbn      = {978-3-030-77729-6},
+  note      = {NOTE: ISBN taken from the publisher URL; confirm print vs.\ eBook}
+}
+
+@book{chauhan2024ganmodeling,
+  author    = {Chauhan, Yogesh Singh and Pampori, Ahtisham Ul Haq and
+               Ahsan, Sheikh Aamir},
+  title     = {{GaN} Transistor Modeling for {RF} and Power Electronics: Using
+               the {ASM-GaN-HEMT} Model},
+  publisher = {Elsevier},
+  year      = {2024},
+  isbn      = {978-0-323-99871-0}
+}
+
+% ---------------------------------------------------------------------
+% 3. GaN-on-Si device physics, reviews, and e-mode p-GaN gates
+% ---------------------------------------------------------------------
+
+@article{ambacher1999polarization,
+  author  = {Ambacher, O. and Smart, J. and Shealy, J. R. and Weimann, N. G. and
+             Chu, K. and Murphy, M. and Schaff, W. J. and Eastman, L. F. and
+             Dimitrov, R. and Wittmer, L. and Stutzmann, M. and Rieger, W. and
+             Hilsenbeck, J.},
+  title   = {Two-dimensional electron gases induced by spontaneous and
+             piezoelectric polarization charges in {N}- and {Ga}-face
+             {AlGaN/GaN} heterostructures},
+  journal = {J. Appl. Phys.},
+  volume  = {85},
+  number  = {6},
+  pages   = {3222--3233},
+  year    = {1999},
+  doi     = {10.1063/1.369664}
+}
+
+@article{chen2017ganonsi,
+  author  = {Chen, Kevin J. and H{\"a}berlen, Oliver and Lidow, Alex and
+             Tsai, Chun Lin and Ueda, Tetsuzo and Uemoto, Yasuhiro and Wu, Yifeng},
+  title   = {{GaN}-on-{Si} Power Technology: Devices and Applications},
+  journal = {IEEE Trans. Electron Devices},
+  volume  = {64},
+  number  = {3},
+  pages   = {779--795},
+  year    = {2017},
+  doi     = {10.1109/TED.2017.2657579}
+}
+
+@article{amano2018roadmap,
+  author  = {Amano, H. and others},
+  title   = {The 2018 {GaN} power electronics roadmap},
+  journal = {J. Phys. D: Appl. Phys.},
+  volume  = {51},
+  number  = {16},
+  pages   = {163001},
+  year    = {2018},
+  doi     = {10.1088/1361-6463/aaaf9d}
+}
+
+@article{meneghini2021ganpower,
+  author  = {Meneghini, Matteo and De Santi, Carlo and Abid, Idriss and
+             Buffolo, Matteo and Cioni, Marcello and Khadar, Riyaz Abdul and
+             Nela, Luca and Zagni, Nicol{\`o} and Chini, Alessandro and
+             Medjdoub, Farid and Meneghesso, Gaudenzio and Verzellesi, Giovanni and
+             Zanoni, Enrico and Matioli, Elison},
+  title   = {{GaN}-based power devices: Physics, reliability, and perspectives},
+  journal = {J. Appl. Phys.},
+  volume  = {130},
+  number  = {18},
+  year    = {2021},
+  doi     = {10.1063/5.0061354},
+  note    = {NOTE: article number not verified}
+}
+
+@article{greco2018pgan,
+  author  = {Greco, Giuseppe and Iucolano, Ferdinando and Roccaforte, Fabrizio},
+  title   = {Review of technology for normally-off {HEMTs} with p-{GaN} gate},
+  journal = {Mater. Sci. Semicond. Process.},
+  volume  = {78},
+  pages   = {96--106},
+  year    = {2018},
+  doi     = {10.1016/j.mssp.2017.09.027}
+}
+
+@article{karmalkar2001fieldplate,
+  author  = {Karmalkar, Shreepad and Mishra, Umesh K.},
+  title   = {Enhancement of breakdown voltage in {AlGaN/GaN} high electron
+             mobility transistors using a field plate},
+  journal = {IEEE Trans. Electron Devices},
+  volume  = {48},
+  number  = {8},
+  pages   = {1515--1521},
+  year    = {2001},
+  doi     = {10.1109/16.936500}
+}
+
+% ---------------------------------------------------------------------
+% 4. Traps, buffers, and current collapse (defect-aware modeling)
+% ---------------------------------------------------------------------
+
+@article{uren2012buffer,
+  author  = {Uren, Michael J. and M{\"o}reke, Janina and Kuball, Martin},
+  title   = {Buffer Design to Minimize Current Collapse in {GaN/AlGaN} {HFETs}},
+  journal = {IEEE Trans. Electron Devices},
+  volume  = {59},
+  number  = {12},
+  pages   = {3327--3333},
+  year    = {2012},
+  doi     = {10.1109/TED.2012.2216535}
+}
+
+@article{bisi2013deeplevel,
+  author  = {Bisi, Davide and Meneghini, Matteo and De Santi, Carlo and
+             Chini, Alessandro and Dammann, Michael and Br{\"u}ckner, Peter and
+             Mikulla, Michael and Meneghesso, Gaudenzio and Zanoni, Enrico},
+  title   = {Deep-Level Characterization in {GaN} {HEMTs}---Part {I}: Advantages
+             and Limitations of Drain Current Transient Measurements},
+  journal = {IEEE Trans. Electron Devices},
+  volume  = {60},
+  number  = {10},
+  pages   = {3166--3175},
+  year    = {2013},
+  doi     = {10.1109/TED.2013.2279021}
+}
+
+@article{li2019bufferleakage,
+  author  = {Li, Xiangdong and Zhao, Ming and Bakeroot, Benoit and others},
+  title   = {Buffer Vertical Leakage Mechanism and Reliability of 200-mm
+             {GaN}-on-{SOI}},
+  journal = {IEEE Trans. Electron Devices},
+  volume  = {66},
+  pages   = {553--},
+  year    = {2019},
+  doi     = {10.1109/TED.2018.2878457},
+  note    = {NOTE: from a citing paper's reference list; verify full author
+             list and end page}
+}
+
+% ---------------------------------------------------------------------
+% 5. Monolithic GaN ICs: isolation, substrate effects, integrated drivers
+% ---------------------------------------------------------------------
+
+@article{li2017gansoi,
+  author  = {Li, Xiangdong and Van Hove, Marleen and Zhao, Ming and Geens, Karen and
+             Lempinen, Vesa-Pekka and Sormunen, Jaakko and Groeseneken, Guido and
+             Decoutere, Stefaan},
+  title   = {200 {V} Enhancement-Mode p-{GaN} {HEMTs} Fabricated on 200 mm
+             {GaN}-on-{SOI} With Trench Isolation for Monolithic Integration},
+  journal = {IEEE Electron Device Lett.},
+  volume  = {38},
+  number  = {7},
+  pages   = {918--921},
+  year    = {2017},
+  doi     = {10.1109/LED.2017.2703304}
+}
+
+@article{li2018backgating,
+  author  = {Li, Xiangdong and Van Hove, Marleen and Zhao, Ming and Geens, Karen and
+             Guo, Weiming and You, Shuzhen and Stoffels, Steve and
+             Lempinen, Vesa-Pekka and Sormunen, Jaakko and Groeseneken, Guido and
+             Decoutere, Stefaan},
+  title   = {Suppression of the Backgating Effect of Enhancement-Mode p-{GaN}
+             {HEMTs} on 200-mm {GaN}-on-{SOI} for Monolithic Integration},
+  journal = {IEEE Electron Device Lett.},
+  volume  = {39},
+  number  = {7},
+  pages   = {999--1002},
+  year    = {2018},
+  doi     = {10.1109/LED.2018.2833883}
+}
+
+@inproceedings{tang2018integrateddriver,
+  author    = {Tang, Gaofei and Kwan, M.-H. and Zhang, Zhaofu and He, Jiabei and
+               Lei, Jiacheng and Su, R.-Y. and Yao, F.-W. and Lin, Y.-M. and
+               Yu, J.-L. and Yang, Thomas and Chern, Chan-Hong and Tsai, Tom and
+               Tuan, H. C. and Kalnitsky, Alexander and Chen, Kevin J.},
+  title     = {High-speed, high-reliability {GaN} power device with integrated
+               gate driver},
+  booktitle = {Proc. IEEE 30th Int. Symp. Power Semiconductor Devices and ICs
+               (ISPSD)},
+  pages     = {76--79},
+  year      = {2018},
+  doi       = {10.1109/ISPSD.2018.8393606}
+}
+
+@article{bau2025monolithic,
+  author  = {Bau, Plinio and Phung, Thanh Hai and Driussi, Stephane and
+             Beauchene, Thomas},
+  title   = {Monolithic integration of circuits in e-mode {GaN} {HEMT} technology},
+  journal = {Power Electronic Devices and Components},
+  volume  = {11},
+  pages   = {100089},
+  year    = {2025},
+  doi     = {10.1016/j.pedc.2025.100089}
+}
+
+% ---------------------------------------------------------------------
+% 6. GaN logic families (DCFL / RTL / NMOS) -- for the standard-cell library
+% ---------------------------------------------------------------------
+
+@article{cai2006dcfl,
+  author  = {Cai, Y. and Cheng, Z. and Tang, W. C. W. and Lau, K. M. and Chen, K. J.},
+  title   = {Monolithically Integrated Enhancement/Depletion-Mode {AlGaN/GaN}
+             {HEMT} Inverters and Ring Oscillators Using {CF$_4$} Plasma Treatment},
+  journal = {IEEE Trans. Electron Devices},
+  volume  = {53},
+  number  = {9},
+  pages   = {2223--2230},
+  year    = {2006},
+  doi     = {10.1109/TED.2005.881002}
+}
+
+@article{xie2011dff,
+  author  = {Xie, Yuanbin and Quan, Si and Ma, Xiaohua and Zhang, Jincheng and
+             Li, Qingmin and Hao, Yue},
+  title   = {Monolithically integrated enhancement/depletion-mode {AlGaN/GaN}
+             {HEMT} {D} flip-flop using fluorine plasma treatment},
+  journal = {J. Semicond.},
+  volume  = {32},
+  number  = {6},
+  pages   = {065001},
+  year    = {2011},
+  doi     = {10.1088/1674-4926/32/6/065001}
+}
+
+@inproceedings{zhu2018nmoslogic,
+  author    = {Zhu, Minghua and Matioli, Elison},
+  title     = {Monolithic integration of {GaN}-based {NMOS} digital logic gate
+               circuits with {E}-mode power {GaN} {MOSHEMTs}},
+  booktitle = {Proc. IEEE 30th Int. Symp. Power Semiconductor Devices and ICs
+               (ISPSD)},
+  year      = {2018},
+  doi       = {10.1109/ISPSD.2018.8393646}
+}
+
+@article{li2021rtl,
+  author  = {Li, Xiangdong and Geens, Karen and Amirifar, Nooshin and Zhao, Ming and
+             You, Shuzhen and Posthuma, Niels and Liang, Hu and
+             Groeseneken, Guido and Decoutere, Stefaan},
+  title   = {Integration of {GaN} analog building blocks on p-{GaN} wafers for
+             {GaN} {ICs}},
+  journal = {J. Semicond.},
+  volume  = {42},
+  number  = {2},
+  pages   = {024103},
+  year    = {2021},
+  doi     = {10.1088/1674-4926/42/2/024103}
+}
+
+@article{liu2011hightemp,
+  author  = {Liu, X. S. and Chen, K. J.},
+  title   = {{GaN} Single-Polarity Power Supply Bootstrapped Comparator for
+             High-Temperature Electronics},
+  journal = {IEEE Electron Device Lett.},
+  volume  = {32},
+  pages   = {27--},
+  year    = {2011},
+  doi     = {10.1109/LED.2010.2088376},
+  note    = {NOTE: from a citing paper's reference list; verify issue and end page}
+}
+
+% ---------------------------------------------------------------------
+% 7. Beyond DCFL: GaN p-FETs and GaN/Si 3D heterogeneous integration
+% ---------------------------------------------------------------------
+
+@article{chowdhury2019pchannel,
+  author  = {Chowdhury, Nadim and Lemettinen, Jori and Xie, Qingyun and
+             Zhang, Yuhao and Rajput, Nitul S. and Xiang, Peng and Cheng, Kai and
+             Suihkonen, Sami and Then, Han Wui and Palacios, Tom{\'a}s},
+  title   = {P-Channel {GaN} Transistor Based on p-{GaN/AlGaN/GaN} on {Si}},
+  journal = {IEEE Electron Device Lett.},
+  volume  = {40},
+  number  = {7},
+  pages   = {1036--1039},
+  year    = {2019},
+  doi     = {10.1109/LED.2019.2916253}
+}
+
+@inproceedings{then2019iedm,
+  author    = {Then, Han Wui and others},
+  title     = {{3D} heterogeneous integration of high performance high-{K} metal
+               gate {GaN} {NMOS} and {Si} {PMOS} transistors on 300mm
+               high-resistivity {Si} substrate for energy-efficient and compact
+               power delivery, {RF} (5{G} and beyond) and {SoC} applications},
+  booktitle = {IEEE Int. Electron Devices Meeting (IEDM)},
+  year      = {2019},
+  doi       = {10.1109/IEDM19573.2019.8993583},
+  note      = {NOTE: DOI inferred from the IEEE Xplore document number; verify
+               the DOI, author list, and pages}
+}
+
+@article{then2020ted,
+  author  = {Then, Han Wui and Koirala, Pratik and Radosavljevic, Marko and
+             Fischer, Paul B. and Talukdar, Tushar and Krist, B. and Jun, Kimin and
+             Thomas, Nicole K. and others},
+  title   = {Gallium Nitride and Silicon Transistors on 300 mm Silicon Wafers
+             Enabled by 3-{D} Monolithic Heterogeneous Integration},
+  journal = {IEEE Trans. Electron Devices},
+  volume  = {67},
+  number  = {12},
+  pages   = {5306--5314},
+  year    = {2020},
+  doi     = {10.1109/TED.2020.3034076}
+}

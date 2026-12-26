@@ -1,0 +1,18 @@
+* Voltage divider with two Verilog-A resistors: V(out) = 1 V * 3k / (1k + 3k) = 0.75 V
+.control
+pre_osdi resistor.osdi
+.endc
+
+V1 in 0 1
+N1 in out r1k
+N2 out 0 r3k
+.model r1k va_resistor r=1k
+.model r3k va_resistor r=3k
+
+.control
+op
+set numdgt=12
+print v(out)
+quit
+.endc
+.end

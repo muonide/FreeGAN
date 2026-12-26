@@ -1,0 +1,237 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FreeGaN provenance entries and parameters",
+  "description": "The root schema validates a file in provenance/entries/. The definition parameterFile validates a file in params/.",
+  "$ref": "#/$defs/entryFile",
+  "$defs": {
+    "unit": {
+      "description": "The only allowed units. To add a unit, edit this list.",
+      "enum": [
+        "nm",
+        "um",
+        "mm",
+        "m",
+        "V",
+        "A",
+        "mA",
+        "uA",
+        "A/mm",
+        "mA/mm",
+        "ohm",
+        "ohm/sq",
+        "ohm*mm",
+        "mohm*cm2",
+        "F",
+        "pF",
+        "fF",
+        "F/cm2",
+        "cm2/(V*s)",
+        "cm/s",
+        "cm-3",
+        "cm-2",
+        "eV",
+        "K",
+        "C",
+        "W",
+        "W/(m*K)",
+        "K/W",
+        "s",
+        "us",
+        "ns",
+        "ps",
+        "Hz",
+        "dimensionless"
+      ]
+    },
+    "dottedName": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+(\\.[a-z0-9_-]+)+$"
+    },
+    "nonEmptyText": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "entryFile": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entry"
+      }
+    },
+    "parameterFile": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/parameter"
+      }
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "quantity",
+        "value",
+        "unit",
+        "uncertainty",
+        "conditions",
+        "source",
+        "location",
+        "method",
+        "derivation",
+        "added_by",
+        "added_on",
+        "notes"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/dottedName"
+        },
+        "quantity": {
+          "$ref": "#/$defs/nonEmptyText"
+        },
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "$ref": "#/$defs/unit"
+        },
+        "uncertainty": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "conditions": {
+          "type": "object"
+        },
+        "source": {
+          "description": "BibTeX key in sources.bib.",
+          "$ref": "#/$defs/nonEmptyText"
+        },
+        "location": {
+          "description": "Figure, table, equation or page.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "method": {
+          "enum": [
+            "reported",
+            "digitized",
+            "derived",
+            "measured",
+            "estimated"
+          ]
+        },
+        "derivation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "added_by": {
+          "$ref": "#/$defs/nonEmptyText"
+        },
+        "added_on": {
+          "type": "string",
+          "format": "date"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "method": {
+                "enum": [
+                  "derived",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "method"
+            ]
+          },
+          "then": {
+            "properties": {
+              "derivation": {
+                "$ref": "#/$defs/nonEmptyText"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "method": {
+                "const": "digitized"
+              }
+            },
+            "required": [
+              "method"
+            ]
+          },
+          "then": {
+            "properties": {
+              "location": {
+                "$ref": "#/$defs/nonEmptyText"
+              },
+              "notes": {
+                "description": "Name the digitizer tool.",
+                "$ref": "#/$defs/nonEmptyText"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "parameter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "value",
+        "unit",
+        "provenance",
+        "status"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/dottedName"
+        },
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "$ref": "#/$defs/unit"
+        },
+        "provenance": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/dottedName"
+          }
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "reviewed",
+            "frozen"
+          ]
+        },
+        "conversion": {
+          "description": "Required if the unit differs from the unit of a provenance entry.",
+          "$ref": "#/$defs/nonEmptyText"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
