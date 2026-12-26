@@ -1,5 +1,63 @@
 # Data
 
-This directory holds the benchmark table and the digitized curves from public sources.
+This directory holds public data on the transistors that FreeGaN models. v0.1 covers two transistors for 5 V logic: an enhancement-mode (e-mode) HEMT, which is off at 0 V on the gate, and a depletion-mode (d-mode) HEMT, which is on at 0 V.
 
-Phase 1 fills it.
+| Path | Content |
+|---|---|
+| `benchmark.csv` | One value per source for each quantity |
+| `spread.csv` | The number of sources, the minimum, the median, and the maximum of each quantity |
+| `fewer_sources.yaml` | The reason for each quantity that has fewer than three sources |
+| `devices.csv` | Geometry, layers, temperatures, reading error, and unknown facts of each measured device |
+| `curves/` | The points of the published curves |
+| `digitize/` | The tool and the settings that read the curves from the papers |
+| `derive_values.py` | The calculation of each value that comes from a curve |
+
+`docs/target_devices.md` explains what the data say and how to use them.
+
+## Curves
+
+Each row is one point. `device_id` points to `devices.csv`. Points with the same `curve_id` make one curve.
+
+| File | Content |
+|---|---|
+| `dc_output.csv` | Drain current against drain voltage |
+| `dc_transfer.csv` | Drain current against gate voltage |
+| `gate_current.csv` | Absolute gate current against gate voltage |
+| `gate_cv.csv` | Gate capacitance against gate voltage, per gate area |
+| `off_state.csv` | Drain leakage against drain voltage |
+| `ron_vs_lgd.csv` | On-resistance against the gate-to-drain distance |
+| `self_heating.csv` | Temperature rise against power |
+
+- Currents are per meter of gate width. 1 A/m is 1 mA/mm.
+- To get the capacitance per meter of gate width, multiply it by the gate length in meters.
+- A temperature of 25 °C can also mean room temperature, if the paper does not give a number.
+- An empty field means that the paper does not give the value.
+- `devices.csv` gives the reading error. It does not include the error of the measurement in the paper.
+
+## Known problems in the papers
+
+| Source | Problem | What the data do |
+|---|---|---|
+| `zhai2025lowvoltage` | The text gives a threshold voltage of 1.6 V. That is the voltage at about 10 µA/mm. A line through the steep part of the curve gives 3.2 V. | `benchmark.csv` uses 3.2 V, because most of the other sources use a line. |
+| `yuan2022thesis`, Fig. 2-4 | The text gives threshold voltages of 1.4 V and −1 V. A line through the steep part of the curves gives 1.8 V and −0.8 V. If you subtract half the drain voltage, it gives 1.5 V and −1.0 V. | `benchmark.csv` uses the values from the text. |
+| `yuan2022thesis`, Fig. 2-4(a) | The text gives a subthreshold swing of 75 mV/dec. The curve gives 122 mV/dec. The curve in Fig. 2-5 gives 78 mV/dec. | All the curves are kept. |
+| `yuan2022thesis`, Fig. 2-5 | The device is not the one in Fig. 2-4. Its current is about 20 % lower. | It has its own `device_id`. |
+| `yuan2022thesis`, Fig. 4-3 | Two panels give different ring oscillator delays for the same supply and temperature: 0.21 ns and 0.31 ns. | `benchmark.csv` uses 0.21 ns, with an uncertainty of 0.1 ns. |
+| `jia2021inverter`, Fig. 3(a) | The right panel has its own current ticks, without numbers. They differ from the left panel by about 12 %. | The tool uses the ticks of the right panel. They agree with the output curves. |
+| `jia2021inverter`, Fig. 3(b) | The transconductance axis does not agree with the current. | The curve is left out. |
+| `jia2021inverter`, Fig. 3(b) | The transfer and output curves of the d-mode device differ by about 2 V near pinch-off. | Both are kept. Do not fit both with one threshold voltage. |
+| `jia2021inverter`, Fig. 3(b) | The gate voltages of the d-mode output curves at 200 °C are not clear. | The curves are left out. |
+| `jia2021inverter`, Fig. 4 | The current axis for the d-mode gate has ticks without numbers. | The curve is left out. |
+
+## Update the data
+
+To compare the stored curves with the papers, run:
+
+```bash
+pip install -r data/digitize/requirements.txt
+python data/digitize/digitize.py --check
+```
+
+The tool downloads the papers from the PMC Open Access dataset and from the thesis server of MIT. Do not add papers or figures to this repository.
+
+To get the derived values again, run `python data/derive_values.py`. After a change to `provenance/entries/`, run `python tools/make_benchmark.py`.

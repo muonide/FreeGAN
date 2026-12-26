@@ -1,0 +1,12 @@
+# Groups with fewer than three independent sources, and the reason for each group.
+# tools/make_benchmark.py fails if a group needs a reason and has none here.
+hemt_e.vth_tempco: The search found two papers with a low-voltage p-GaN HEMT at more than one temperature.
+access.mobility: The other papers give sheet resistance, not mobility. Sheet resistance has four sources.
+hemt_e.cgg: The search found one paper with capacitance curves of a low-voltage p-GaN HEMT.
+hemt_e.id_off: The search found one leakage curve that covers 15 V. The value matters little for logic at 5 V.
+hemt_d.ss: Only one source states it. The other d-mode papers have linear axes, which hide the subthreshold current.
+hemt_d.vth_tempco: The search found two papers with the d-mode threshold voltage at more than one temperature.
+access.vsat: It comes from a measured relation between velocity and sheet density. The search did not look for more.
+ring.delay: This is a circuit result for a check. It is not a device parameter.
+rating.vgs_max: This is a rating of one commercial part, not a device parameter.
+rating.vds_max: This is a rating of one commercial part, not a device parameter.

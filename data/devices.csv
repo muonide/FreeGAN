@@ -1,0 +1,9 @@
+device_id,source,type,substrate,lg_um,lgs_um,lgd_um,w_um,barrier_nm,al_fraction,gate_stack,field_plate,temps_C,v_error_V,i_error_pct,unknown
+zhai2025_e,zhai2025lowvoltage,e-mode,150 mm Si,0.8 (inferred for the DC curves),,1.5,,15,0.25,TiN on 80 nm p-GaN,in on-resistance curves only; not stated for the DC curves,25,0.02,1,"LG of the DC curves, LGS, W, sweep direction, substrate connection"
+jia2021_e,jia2021inverter,e-mode,150 mm Si,1.8,1.0 (Fig. 3) or 1.5 (text),5,100,18,0.13,Ti/Al on 90 nm p-GaN,not stated,25; 200,0.05,3,"sweep direction, substrate connection"
+jia2021_d,jia2021inverter,d-mode,150 mm Si,1.5,1.0 (Fig. 3) or 1.5 (text),5,100,18,0.13,TiN on 20 nm Al2O3,not stated,25,0.1,3,"sweep direction, substrate connection"
+huang2018_d,huang2018vth,d-mode,Si,2,,,200,20,0.25,Ni/Au on 15 nm Al2O3,not stated,25; 50; 75; 100; 125; 150,0.05,3,"LGS, LGD, sweep direction, substrate connection"
+wang2022_e,wang2022thermal,e-mode,500 um Si,6,4,10,,12.5,,p-GaN 60 nm,not stated,25,,5,"W, ambient temperature, gate metal"
+yuan2022_e,yuan2022thesis,e-mode,150 mm Si,2,2,2,100,15,0.15,W on 70 nm p-GaN (Schottky),no,25,0.02,1,"sweep direction, substrate connection"
+yuan2022_d,yuan2022thesis,d-mode,150 mm Si,2,2,2,100,15,0.15,Ni/Au on AlGaN (Schottky),no,25,0.02,1,"sweep direction, substrate connection"
+yuan2022_e2,yuan2022thesis,e-mode,150 mm Si,2,2,2,,15,0.15,W on 70 nm p-GaN (Schottky),no,25; 150; 300,0.02,1,"W, substrate connection; another device of the same design as yuan2022_e"

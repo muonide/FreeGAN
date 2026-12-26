@@ -1,0 +1,798 @@
+# See provenance/README.md for the format, and docs/target_devices.md for the meaning of each group.
+- id: hemt_e.vth.jia2021inverter
+  quantity: Threshold voltage of the e-mode HEMT
+  value: 1.2
+  unit: V
+  uncertainty: null
+  conditions: {T: "RT", criterion: "linear extrapolation"}
+  source: jia2021inverter
+  location: "Section 3, Fig. 3(a)"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: "The extracted transfer curve gives 1.38 V."
+
+- id: hemt_e.vth.zhai2025lowvoltage
+  quantity: Threshold voltage of the e-mode HEMT
+  value: 3.22
+  unit: V
+  uncertainty: 0.1
+  conditions: {T: "RT", VDS: "1 V", mode: "DC", criterion: "linear extrapolation"}
+  source: zhai2025lowvoltage
+  location: "Fig. 4(b)"
+  method: derived
+  derivation: >-
+    Mean of four devices: 3.15 V to 3.31 V. data/derive_values.py fits the steepest 0.5 V of each
+    curve and extends the line to ID = 0.
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: >-
+    The paper reports 1.6 V. The curves show that this is a low-current criterion, near 10 uA/mm. A
+    12 us gate pulse gives 2.16 V.
+
+- id: hemt_e.vth.yuan2022thesis
+  quantity: Threshold voltage of the e-mode HEMT
+  value: 1.4
+  unit: V
+  uncertainty: null
+  conditions: {T: "RT", VDS: "0.5 V", criterion: "linear extrapolation"}
+  source: yuan2022thesis
+  location: "Section 2.3, Fig. 2-4"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: >-
+    The line in data/derive_values.py gives 1.79 V for the extracted curve. If VDS / 2 is
+    subtracted, it gives 1.54 V.
+
+- id: hemt_e.vth.vudumula2023tcad
+  quantity: Threshold voltage of the e-mode HEMT
+  value: 2.9
+  unit: V
+  uncertainty: null
+  conditions: {T: "RT", criterion: "maximum transconductance"}
+  source: vudumula2023tcad
+  location: "Device description"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: hemt_e.vth.li2021rtl
+  quantity: Threshold voltage of the e-mode HEMT
+  value: 3.6
+  unit: V
+  uncertainty: null
+  conditions: {T: "RT"}
+  source: li2021rtl
+  location: "Text on the logic HEMT"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: "The paper gives an approximate value."
+
+- id: hemt_e.vth.yin2025gatefirst
+  quantity: Threshold voltage of the e-mode HEMT
+  value: 2.0
+  unit: V
+  uncertainty: null
+  conditions: {T: "RT", criterion: "linear extrapolation"}
+  source: yin2025gatefirst
+  location: "Section 3.3, page 9"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: "Metal-gate device, not the device with a gate insulator."
+
+- id: hemt_e.ron.jia2021inverter
+  quantity: On-resistance of the e-mode HEMT, times width
+  value: 10
+  unit: ohm*mm
+  uncertainty: 1
+  conditions: {T: "RT", VGS: "7 V", VDS: "about 1 V", LG: "1.8 um", LGD: "5 um"}
+  source: jia2021inverter
+  location: "Fig. 3(a)"
+  method: digitized
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: >-
+    Read by hand on the calibrated axes of data/digitize/digitize.py. The curves merge near VDS = 1
+    V, so the value is rough.
+
+- id: hemt_e.ron.zhai2025lowvoltage
+  quantity: On-resistance of the e-mode HEMT, times width
+  value: 2.8
+  unit: ohm*mm
+  uncertainty: 0.3
+  conditions: {T: "RT", LGD: "1.5 um"}
+  source: zhai2025lowvoltage
+  location: "Fig. 4(a)"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: "The uncertainty is the spread over the wafer: 2.6 to 3.2 ohm*mm."
+
+- id: hemt_e.ron.yuan2022thesis
+  quantity: On-resistance of the e-mode HEMT, times width
+  value: 9.0
+  unit: ohm*mm
+  uncertainty: null
+  conditions: {T: "RT", VGS: "5 V", LG: "2 um", LGS: "2 um", LGD: "2 um"}
+  source: yuan2022thesis
+  location: "Section 2.3, Fig. 2-4"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: >-
+    The extracted curve gives 7.8 ohm*mm below VDS = 0.5 V. Another device of the same design has
+    12 ohm*mm (Fig. 4-1).
+
+- id: hemt_e.ron.vudumula2023tcad
+  quantity: On-resistance of the e-mode HEMT, times width
+  value: 5
+  unit: ohm*mm
+  uncertainty: null
+  conditions: {T: "RT", LG: "1.5 um", LGS: "1.5 um", LGD: "1.5 um"}
+  source: vudumula2023tcad
+  location: "Device description"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: hemt_e.id_max.jia2021inverter
+  quantity: Largest drain current of the e-mode HEMT
+  value: 312
+  unit: mA/mm
+  uncertainty: null
+  conditions: {T: "RT", VGS: "7 V"}
+  source: jia2021inverter
+  location: "Section 3, Fig. 3(a)"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: "The extracted curve gives 313 mA/mm."
+
+- id: hemt_e.id_max.zhai2025lowvoltage
+  quantity: Largest drain current of the e-mode HEMT
+  value: 537
+  unit: mA/mm
+  uncertainty: 16
+  conditions: {T: "RT", VGS: "7 V", mode: "DC"}
+  source: zhai2025lowvoltage
+  location: "Fig. 4(a)"
+  method: digitized
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: "Tool: data/digitize/digitize.py."
+
+- id: hemt_e.id_max.yuan2022thesis
+  quantity: Largest drain current of the e-mode HEMT
+  value: 270
+  unit: mA/mm
+  uncertainty: null
+  conditions: {T: "RT", VGS: "5 V"}
+  source: yuan2022thesis
+  location: "Section 2.3, Fig. 2-4"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: >-
+    The extracted curve gives 272 mA/mm. Another device of the same design has 330 mA/mm (Fig.
+    4-1).
+
+- id: hemt_e.id_max.wang2022thermal
+  quantity: Largest drain current of the e-mode HEMT
+  value: 300
+  unit: mA/mm
+  uncertainty: null
+  conditions: {T: "RT", VGS: "8 V"}
+  source: wang2022thermal
+  location: "Fig. 2"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: "The paper gives an approximate value."
+
+- id: hemt_e.ss.zhai2025lowvoltage
+  quantity: Subthreshold swing of the e-mode HEMT
+  value: 249
+  unit: mV/dec
+  uncertainty: 15
+  conditions: {T: "RT", VDS: "1 V"}
+  source: zhai2025lowvoltage
+  location: "Fig. 4(b)"
+  method: derived
+  derivation: >-
+    Mean of four devices: 231 to 260 mV/dec. data/derive_values.py fits log10(ID) against VGS from
+    1 uA/mm to 0.3 mA/mm.
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: hemt_e.ss.yuan2022thesis
+  quantity: Subthreshold swing of the e-mode HEMT
+  value: 75
+  unit: mV/dec
+  uncertainty: null
+  conditions: {T: "RT"}
+  source: yuan2022thesis
+  location: "Fig. 2-4"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: >-
+    The curve in Fig. 2-4(a) gives 122 mV/dec over most of the range. The curve of another device
+    in Fig. 2-5 gives 78 mV/dec.
+
+- id: hemt_e.ss.yin2025gatefirst
+  quantity: Subthreshold swing of the e-mode HEMT
+  value: 134.48
+  unit: mV/dec
+  uncertainty: null
+  conditions: {T: "RT", VDS: "10 V"}
+  source: yin2025gatefirst
+  location: "Section 3.3"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: hemt_e.vth_tempco.jia2021inverter
+  quantity: Change of the e-mode threshold voltage with temperature
+  value: -0.57
+  unit: mV/K
+  uncertainty: 0.5
+  conditions: {T: "25 C to 200 C"}
+  source: jia2021inverter
+  location: "Section 3, Fig. 3(a)"
+  method: derived
+  derivation: "(1.1 V - 1.2 V) / 175 K = -0.57 mV/K."
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: hemt_e.vth_tempco.yuan2022thesis
+  quantity: Change of the e-mode threshold voltage with temperature
+  value: 0.29
+  unit: mV/K
+  uncertainty: 0.2
+  conditions: {T: "25 C to 200 C"}
+  source: yuan2022thesis
+  location: "Fig. 2-9"
+  method: derived
+  derivation: >-
+    (1.46 V - 1.41 V) / 175 K = 0.29 mV/K. Both values were read by hand from the figure.
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: "The threshold voltage falls above 200 C."
+
+- id: access.mobility.zhai2025lowvoltage
+  quantity: Electron mobility of the 2DEG
+  value: 1452
+  unit: cm2/(V*s)
+  uncertainty: null
+  conditions: {T: "RT", method: "Hall"}
+  source: zhai2025lowvoltage
+  location: "Section 2, page 2"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: access.mobility.huang2018vth
+  quantity: Electron mobility of the 2DEG
+  value: 1050
+  unit: cm2/(V*s)
+  uncertainty: null
+  conditions: {T: "RT"}
+  source: huang2018vth
+  location: "Table 1"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: >-
+    The paper uses this value in its model. It does not say how it was measured.
+
+- id: hemt_e.cgg.zhai2025lowvoltage
+  quantity: Gate capacitance of the e-mode HEMT per gate area
+  value: 2.48e-07
+  unit: F/cm2
+  uncertainty: 1e-08
+  conditions: {T: "RT", VGS: "5 V", f: "100 kHz"}
+  source: zhai2025lowvoltage
+  location: "Fig. 6(b)"
+  method: digitized
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: >-
+    Tool: data/digitize/digitize.py. At 500 kHz it is 2.28e-7 F/cm2, and at 1 MHz it is 1.81e-7
+    F/cm2.
+
+- id: hemt_e.ig_on.jia2021inverter
+  quantity: Gate current of the e-mode HEMT in the on state
+  value: 0.0122
+  unit: mA/mm
+  uncertainty: 0.003
+  conditions: {T: "RT", VGS: "5 V"}
+  source: jia2021inverter
+  location: "Fig. 4"
+  method: digitized
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: "Tool: data/digitize/digitize.py. At 200 C it is 0.028 mA/mm."
+
+- id: hemt_e.ig_on.zhai2025lowvoltage
+  quantity: Gate current of the e-mode HEMT in the on state
+  value: 0.000155
+  unit: mA/mm
+  uncertainty: 8e-05
+  conditions: {T: "RT", VGS: "5 V"}
+  source: zhai2025lowvoltage
+  location: "Fig. 7(a)"
+  method: derived
+  derivation: "Mean of four devices from data/derive_values.py: 7.4e-5 to 2.4e-4 mA/mm."
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: hemt_e.ig_on.yuan2022thesis
+  quantity: Gate current of the e-mode HEMT in the on state
+  value: 1.5
+  unit: mA/mm
+  uncertainty: 0.1
+  conditions: {T: "RT", VGS: "5 V", VDS: "0.5 V"}
+  source: yuan2022thesis
+  location: "Fig. 2-4(a)"
+  method: digitized
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: >-
+    Tool: data/digitize/digitize.py. Another device of the same design has about 0.03 mA/mm (Fig.
+    4-1).
+
+- id: hemt_e.id_off.zhai2025lowvoltage
+  quantity: Drain leakage of the e-mode HEMT in the off state
+  value: 5.4e-06
+  unit: mA/mm
+  uncertainty: 4e-06
+  conditions: {T: "RT", VDS: "15 V", VGS: "-1 V", LG: "0.8 um"}
+  source: zhai2025lowvoltage
+  location: "Fig. 8(a)"
+  method: derived
+  derivation: "Mean of four devices from data/derive_values.py: 1.7e-6 to 9.3e-6 mA/mm."
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: hemt_d.vth.huang2018vth
+  quantity: Threshold voltage of the d-mode HEMT
+  value: -4.05
+  unit: V
+  uncertainty: 0.1
+  conditions: {T: "25 C", VDS: "1 V", criterion: "linear extrapolation"}
+  source: huang2018vth
+  location: "Fig. 4(b)"
+  method: digitized
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: "Tool: data/digitize/digitize.py. The gate insulator is 15 nm of Al2O3."
+
+- id: hemt_d.vth.jia2021inverter
+  quantity: Threshold voltage of the d-mode HEMT
+  value: -14.5
+  unit: V
+  uncertainty: null
+  conditions: {T: "RT", criterion: "linear extrapolation"}
+  source: jia2021inverter
+  location: "Section 3, Fig. 3(b)"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: >-
+    The gate insulator is about 20 nm of Al2O3. The transfer and output curves differ by about 2 V
+    near pinch-off.
+
+- id: hemt_d.vth.yuan2022thesis
+  quantity: Threshold voltage of the d-mode HEMT
+  value: -1.0
+  unit: V
+  uncertainty: null
+  conditions: {T: "RT", criterion: "linear extrapolation"}
+  source: yuan2022thesis
+  location: "Section 2.3, Fig. 2-4"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: >-
+    Schottky gate of Ni/Au, with no gate insulator. The line in data/derive_values.py gives -0.78 V
+    for the extracted curve. If VDS / 2 is subtracted, it gives -1.03 V.
+
+- id: hemt_d.vth.vudumula2023tcad
+  quantity: Threshold voltage of the d-mode HEMT
+  value: -9
+  unit: V
+  uncertainty: null
+  conditions: {T: "RT"}
+  source: vudumula2023tcad
+  location: "Device description"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: >-
+    For 8 nm of barrier under the gate and 45 nm of gate dielectric. It is -6 V for 6 nm and -12 V
+    for 10 nm.
+
+- id: hemt_d.vth.gonzalez2022rth
+  quantity: Threshold voltage of the d-mode HEMT
+  value: -4
+  unit: V
+  uncertainty: null
+  conditions: {T: "RT"}
+  source: gonzalez2022rth
+  location: "Device description"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: "The gate insulator is 30 nm of Al2O3."
+
+- id: hemt_d.ron.huang2018vth
+  quantity: On-resistance of the d-mode HEMT, times width
+  value: 19.0
+  unit: ohm*mm
+  uncertainty: 1
+  conditions: {T: "25 C", VGS - VTH: "5 V", VDS: "1 V", LG: "2 um"}
+  source: huang2018vth
+  location: "Fig. 3"
+  method: derived
+  derivation: >-
+    VDS / ID at VDS = 1 V, from data/derive_values.py. LGS and LGD are not stated.
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: hemt_d.ron.jia2021inverter
+  quantity: On-resistance of the d-mode HEMT, times width
+  value: 13
+  unit: ohm*mm
+  uncertainty: 1
+  conditions: {T: "RT", VGS: "2 V", VDS: "about 1 V", LG: "1.5 um", LGD: "5 um"}
+  source: jia2021inverter
+  location: "Fig. 3(b)"
+  method: digitized
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: >-
+    Read by hand on the calibrated axes of data/digitize/digitize.py. The curves merge near VDS = 1
+    V, so the value is rough.
+
+- id: hemt_d.ron.yuan2022thesis
+  quantity: On-resistance of the d-mode HEMT, times width
+  value: 5.1
+  unit: ohm*mm
+  uncertainty: null
+  conditions: {T: "RT", VGS: "1 V", LG: "2 um", LGS: "2 um", LGD: "2 um"}
+  source: yuan2022thesis
+  location: "Section 2.3, Fig. 2-4"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: hemt_d.id_max.huang2018vth
+  quantity: Largest drain current of the d-mode HEMT
+  value: 274
+  unit: mA/mm
+  uncertainty: 8
+  conditions: {T: "25 C", VGS - VTH: "5 V"}
+  source: huang2018vth
+  location: "Fig. 3"
+  method: digitized
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: "Tool: data/digitize/digitize.py."
+
+- id: hemt_d.id_max.jia2021inverter
+  quantity: Largest drain current of the d-mode HEMT
+  value: 378
+  unit: mA/mm
+  uncertainty: null
+  conditions: {T: "RT", VGS: "2 V"}
+  source: jia2021inverter
+  location: "Section 3, Fig. 3(b)"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: "The extracted curve gives the same value."
+
+- id: hemt_d.id_max.yuan2022thesis
+  quantity: Largest drain current of the d-mode HEMT
+  value: 332
+  unit: mA/mm
+  uncertainty: null
+  conditions: {T: "RT", VGS: "1 V"}
+  source: yuan2022thesis
+  location: "Section 2.3, Fig. 2-4"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: hemt_d.ss.yuan2022thesis
+  quantity: Subthreshold swing of the d-mode HEMT
+  value: 73
+  unit: mV/dec
+  uncertainty: null
+  conditions: {T: "RT"}
+  source: yuan2022thesis
+  location: "Fig. 2-4"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: "The extracted curve gives 74 mV/dec."
+
+- id: hemt_d.vth_tempco.huang2018vth
+  quantity: Change of the d-mode threshold voltage with temperature
+  value: 9.5
+  unit: mV/K
+  uncertainty: 1
+  conditions: {T: "25 C to 150 C"}
+  source: huang2018vth
+  location: "Fig. 4(b)"
+  method: derived
+  derivation: "(-2.86 V + 4.05 V) / 125 K = 9.5 mV/K."
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: "The change is not linear. Most of it occurs below 125 C."
+
+- id: hemt_d.vth_tempco.jia2021inverter
+  quantity: Change of the d-mode threshold voltage with temperature
+  value: 12
+  unit: mV/K
+  uncertainty: 2
+  conditions: {T: "25 C to 200 C"}
+  source: jia2021inverter
+  location: "Section 3, Fig. 3(b)"
+  method: derived
+  derivation: "(-12.4 V + 14.5 V) / 175 K = 12 mV/K."
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: access.rsh.zhai2025lowvoltage
+  quantity: Sheet resistance of the 2DEG outside the gate
+  value: 591
+  unit: ohm/sq
+  uncertainty: 27
+  conditions: {T: "RT"}
+  source: zhai2025lowvoltage
+  location: "Fig. 8(d)"
+  method: derived
+  derivation: >-
+    Slope of RON against LGD, from data/derive_values.py. The uncertainty is the standard error of
+    the slope.
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: access.rsh.yuan2022thesis
+  quantity: Sheet resistance of the 2DEG outside the gate
+  value: 460
+  unit: ohm/sq
+  uncertainty: null
+  conditions: {T: "RT"}
+  source: yuan2022thesis
+  location: "Section 2.2"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: access.rsh.yin2025gatefirst
+  quantity: Sheet resistance of the 2DEG outside the gate
+  value: 320
+  unit: ohm/sq
+  uncertainty: null
+  conditions: {T: "RT"}
+  source: yin2025gatefirst
+  location: "Section 3.2, page 7"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: access.rsh.vudumula2023tcad
+  quantity: Sheet resistance of the 2DEG outside the gate
+  value: 765
+  unit: ohm/sq
+  uncertainty: null
+  conditions: {T: "RT"}
+  source: vudumula2023tcad
+  location: "Device description"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: access.rc.jia2021inverter
+  quantity: Contact resistance times width
+  value: 0.6
+  unit: ohm*mm
+  uncertainty: null
+  conditions: {T: "RT"}
+  source: jia2021inverter
+  location: "Section 2"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: access.rc.yuan2022thesis
+  quantity: Contact resistance times width
+  value: 0.46
+  unit: ohm*mm
+  uncertainty: null
+  conditions: {T: "RT"}
+  source: yuan2022thesis
+  location: "Section 2.2"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: >-
+    The thesis calls it a specific contact resistance, but the unit is that of RC times width.
+
+- id: access.rc.bajaj2015velocity
+  quantity: Contact resistance times width
+  value: 0.4
+  unit: ohm*mm
+  uncertainty: null
+  conditions: {T: "RT"}
+  source: bajaj2015velocity
+  location: "Device description"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: access.vsat.bajaj2015velocity
+  quantity: Saturation velocity of the 2DEG
+  value: 9800000.0
+  unit: cm/s
+  uncertainty: null
+  conditions: {ns: "6.7e12 cm-2"}
+  source: bajaj2015velocity
+  location: "Equation for vsat(ns)"
+  method: derived
+  derivation: >-
+    1e7 / (0.38 + (6.7e12 / 1.8e13)^0.45) = 0.98e7 cm/s. The sheet density is that of huang2018vth.
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: thermal.rth.wang2022thermal
+  quantity: Thermal resistance times width on a Si substrate
+  value: 11.0
+  unit: K*mm/W
+  uncertainty: 1
+  conditions: {VGS: "6 V", power: "below 3 W/mm"}
+  source: wang2022thermal
+  location: "Fig. 4(a)"
+  method: derived
+  derivation: >-
+    Slope of temperature rise against power, from data/derive_values.py. The rise is the average
+    over the channel.
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: "At VGS = 4 V it is 13.9 K*mm/W."
+
+- id: thermal.rth.gonzalez2022rth
+  quantity: Thermal resistance times width on a Si substrate
+  value: 13.7
+  unit: K*mm/W
+  uncertainty: null
+  conditions: {T: "RT", VGS: "0 V", VDS: "5 V"}
+  source: gonzalez2022rth
+  location: "Section IV-A"
+  method: derived
+  derivation: "137 K/W x 0.1 mm of gate width = 13.7 K*mm/W."
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: "The substrate is 1 mm thick."
+
+- id: thermal.rth.chakraborty2022rth
+  quantity: Thermal resistance times width on a Si substrate
+  value: 35
+  unit: K*mm/W
+  uncertainty: null
+  conditions: {T: "RT"}
+  source: chakraborty2022rth
+  location: "Table 4"
+  method: derived
+  derivation: "705 K/W x 0.05 mm of gate width = 35 K*mm/W."
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: >-
+    The paper states the width of 50 um for its model case on sapphire. The value for Si assumes
+    the same width.
+
+- id: ring.delay.yuan2022thesis
+  quantity: Delay of one stage of an e-mode and d-mode ring oscillator
+  value: 0.207
+  unit: ns
+  uncertainty: 0.1
+  conditions: {T: "25 C", VDD: "5 V", stages: 7, driver: "36/2 um", load: "12/2 um"}
+  source: yuan2022thesis
+  location: "Fig. 4-3(b)"
+  method: digitized
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: >-
+    Read by hand from the figure. Fig. 4-3(e) gives 0.31 ns at the same temperature and supply. The
+    best value, 0.175 ns, is for VDD = 4 V. Use it to check the v0.1 inverter, not to fit a
+    transistor.
+
+- id: rating.vgs_max.epc2040datasheet
+  quantity: Largest gate voltage of a 15 V e-mode HEMT
+  value: 6
+  unit: V
+  uncertainty: null
+  conditions: {}
+  source: epc2040datasheet
+  location: "Table of maximum ratings"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: "A rating, not a measured limit."
+
+- id: rating.vds_max.epc2040datasheet
+  quantity: Largest drain voltage of a 15 V e-mode HEMT
+  value: 15
+  unit: V
+  uncertainty: null
+  conditions: {}
+  source: epc2040datasheet
+  location: "Table of maximum ratings"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: "A rating, not a measured limit."

@@ -1,0 +1,64 @@
+# Draft start values for the v0.1 logic HEMTs. The model fit can change them.
+# Both devices follow the pair from one wafer in yuan2022thesis. docs/target_devices.md gives the reason.
+- name: epi.algan.thickness
+  value: 15
+  unit: nm
+  provenance: [epi.algan.thickness.zhai2025lowvoltage, epi.algan.thickness.yuan2022thesis]
+  status: draft
+  notes: "Median of seven sources."
+
+- name: epi.pgan.thickness
+  value: 80
+  unit: nm
+  provenance:
+    - epi.pgan.thickness.zhai2025lowvoltage
+    - epi.pgan.thickness.vudumula2023tcad
+    - epi.pgan.thickness.li2021rtl
+    - epi.pgan.thickness.yin2025gatefirst
+  status: draft
+  notes: "Median of six sources."
+
+- name: epi.nucleation.thickness
+  value: 200
+  unit: nm
+  provenance:
+    - epi.nucleation.thickness.jia2021inverter
+    - epi.nucleation.thickness.zhai2025lowvoltage
+    - epi.nucleation.thickness.vudumula2023tcad
+  status: draft
+  notes: "All three sources agree."
+
+- name: access.rc
+  value: 0.46
+  unit: ohm*mm
+  provenance: [access.rc.jia2021inverter, access.rc.yuan2022thesis, access.rc.bajaj2015velocity]
+  status: draft
+  notes: "Median of three sources."
+
+- name: rating.vgs_max
+  value: 6
+  unit: V
+  provenance: [rating.vgs_max.epc2040datasheet]
+  status: draft
+  notes: "Rating of a commercial 15 V part. The 5 V logic supply leaves 1 V of margin."
+
+- name: hemt_e.vth
+  value: 1.4
+  unit: V
+  provenance: [hemt_e.vth.yuan2022thesis]
+  status: draft
+  notes: "Chosen by the owner on 2026-12-26. This is the value in the text. Fit the curves, not this number."
+
+- name: hemt_d.vth
+  value: -1.0
+  unit: V
+  provenance: [hemt_d.vth.yuan2022thesis]
+  status: draft
+  notes: "Chosen by the owner on 2026-12-26. This is the value in the text. Fit the curves, not this number."
+
+- name: access.rsh
+  value: 460
+  unit: ohm/sq
+  provenance: [access.rsh.yuan2022thesis]
+  status: draft
+  notes: "From the wafer of the chosen pair. The median of four sources is 526 ohm/sq."
