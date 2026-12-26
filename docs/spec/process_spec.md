@@ -22,7 +22,7 @@ Every item is **FIXED** or **OPEN**. Change a FIXED item only with a decision re
 | Field plates | Stacked gate and source field plates | FIXED (layers OPEN) |
 | 3D bond layer | Pads or microbumps on the RDL; pitch coarser than Si hybrid bonding | FIXED (pitch OPEN) |
 | Logic style | DCFL or resistor-load | OPEN (Phase 5 decision) |
-| Compact model | ASM-HEMT or MVSG | OPEN (Phase 2 decision) |
+| Compact model | MVSG_CMC, see [decision 0003](../decisions/0003-compact-model.md) | FIXED |
 | Operating temperature | −40 °C to 150 °C (proposed) | OPEN |
 | Logic supply voltage | TBD | OPEN |
 | Max gate voltage | TBD from public e-mode data | OPEN |
@@ -47,7 +47,6 @@ These items do not block Phase 1. This is also a proposal.
 |---|---|
 | Epi stack thicknesses | Phase 1, task 1.3 |
 | Max gate voltage | Phase 1, from the public e-mode data of task 1.1 |
-| Compact model | Phase 2 |
 | Minimum feature size | Phase 3 |
 | Metal levels | Phase 3 |
 | Field plate layers | Phase 3 |

@@ -3,13 +3,14 @@
 FreeGaN is an open, predictive process design kit (PDK) for gallium nitride on silicon (GaN-on-Si). It is for education, research and open-source EDA. FreeGaN is not a real fab process. You cannot manufacture a chip with it.
 
 [![CI](https://github.com/muonide/freegan/actions/workflows/ci.yml/badge.svg)](https://github.com/muonide/freegan/actions/workflows/ci.yml)
-**Phase 0 — infrastructure only.** The kit has no models, design rules, layouts or cells yet.
+**Early development.** The kit has the source of its transistor model, but no fitted model values, design rules, layouts or cells yet.
 
 ## License
 
 | Paths | License |
 |---|---|
 | `docs/` | Creative Commons Attribution 4.0, see [LICENSE-docs](LICENSE-docs) |
+| `models/mvsg/`, except `build.sh`, `make_variants.py` and `README.md` | Educational Community License 2.0, see [models/mvsg/LICENSE](models/mvsg/LICENSE) |
 | All other paths | Apache License 2.0, see [LICENSE](LICENSE) |
 
 The tools in the container keep their own licenses.
