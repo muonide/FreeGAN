@@ -1,5 +1,5 @@
 # Draft start values for the v0.1 logic HEMTs. The model fit can change them.
-# The threshold voltages, the gate lengths, and the spacings wait for the choice of the d-mode device.
+# Both devices follow the pair from one wafer in yuan2022thesis. docs/target_devices.md gives the reason.
 - name: epi.algan.thickness
   value: 15
   unit: nm
@@ -41,3 +41,24 @@
   provenance: [rating.vgs_max.epc2040datasheet]
   status: draft
   notes: "Rating of a commercial 15 V part. The 5 V logic supply leaves 1 V of margin."
+
+- name: hemt_e.vth
+  value: 1.4
+  unit: V
+  provenance: [hemt_e.vth.yuan2022thesis]
+  status: draft
+  notes: "Chosen by the owner on 2026-12-26. This is the value in the text. Fit the curves, not this number."
+
+- name: hemt_d.vth
+  value: -1.0
+  unit: V
+  provenance: [hemt_d.vth.yuan2022thesis]
+  status: draft
+  notes: "Chosen by the owner on 2026-12-26. This is the value in the text. Fit the curves, not this number."
+
+- name: access.rsh
+  value: 460
+  unit: ohm/sq
+  provenance: [access.rsh.yuan2022thesis]
+  status: draft
+  notes: "From the wafer of the chosen pair. The median of four sources is 526 ohm/sq."

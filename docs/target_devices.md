@@ -1,6 +1,6 @@
 # Target devices of v0.1
 
-**Status:** Draft. The d-mode threshold voltage is open.
+**Status:** Draft. The owner chose the devices on 2026-12-26.
 
 v0.1 needs two transistors for a 5 V logic inverter: an e-mode HEMT that switches, and a d-mode HEMT that serves as the load. This page gives the public data for them. `data/benchmark.csv` has all the values, and `data/README.md` explains the files.
 
@@ -9,6 +9,8 @@ v0.1 needs two transistors for a 5 V logic inverter: an e-mode HEMT that switche
 | Item | Value |
 |---|---|
 | Logic supply voltage | 5 V |
+| E-mode threshold voltage | 1.4 V, from `yuan2022thesis` |
+| D-mode threshold voltage | −1 V, from `yuan2022thesis` |
 | Device voltage class | 15 V |
 | Temperature | −40 °C to 150 °C |
 | Largest gate voltage | 6 V, from the data sheet of a commercial 15 V part |
@@ -57,11 +59,13 @@ No public source found has every curve for both devices from one wafer. `yuan202
 | Comparison with another process | `zhai2025lowvoltage`, `jia2021inverter` | A second e-mode device, and a second pair from one wafer |
 | Check of the finished circuit | `yuan2022thesis`, `yuan2022ring` | Ring oscillators from the same process at 5 V, with the sizes of the transistors |
 
-## Open choice: the d-mode device
+## Why the d-mode threshold is −1 V
+
+The project compared three published devices. The owner chose −1 V.
 
 | Threshold voltage | Source | For | Against |
 |---|---|---|---|
-| −1 V (proposed) | `yuan2022thesis` | It comes from the same wafer as an e-mode device at 1.4 V. The same process made ring oscillators at 5 V. | It has curves only at 25 °C. The gate has no insulator, so gate current starts at about 1 V. A load with its gate tied to its source stays below that. |
+| −1 V (chosen) | `yuan2022thesis` | It comes from the same wafer as an e-mode device at 1.4 V. The same process made ring oscillators at 5 V. | It has curves only at 25 °C. The gate has no insulator, so gate current starts at about 1 V. A load with its gate tied to its source stays below that. |
 | −4 V | `huang2018vth` | The curves cover 25 °C to 150 °C. | It comes from a different wafer than any e-mode device here. At 5 V, the load saturates over only a small part of the output swing. |
 | −14.5 V | `jia2021inverter` | It comes from the same wafer as an e-mode device at 1.2 V. | At 5 V, the load acts as a resistor. |
 

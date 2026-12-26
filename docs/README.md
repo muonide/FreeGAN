@@ -1,7 +1,7 @@
 # Documents
 
 - `spec/` holds the process specification.
-- `target_devices.md` gives the public data for the v0.1 transistors, the open choice, and the gaps.
+- `target_devices.md` gives the public data for the v0.1 transistors, the chosen devices, and the gaps.
 - `nongoals.md` lists what FreeGaN does not do.
 - `model_decision.md` compares the two candidate transistor models.
 - `gates/` holds the gate records and their template.
