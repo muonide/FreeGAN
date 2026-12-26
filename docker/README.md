@@ -30,4 +30,4 @@ docker build -f docker/Dockerfile -t "ghcr.io/muonide/freegan-tools:$(docker/ima
 4. Run the smoke tests in the container.
 5. Commit the changes and push them.
 
-The `Container` workflow builds the new image, tests it and publishes it. The `smoke` job in CI waits for it.
+The `Container` workflow builds the new image, tests it, and publishes it. The `smoke` job in CI waits for it.
