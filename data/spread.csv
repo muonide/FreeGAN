@@ -1,4 +1,12 @@
 group,quantity,unit,sources,min,median,max,reason
+litho.resolution,Smallest line that i-line lithography can print,um,1,0.44,0.44,0.44,This is an estimate from a formula. Only the assumed lens and process change it.
+litho.overlay,Overlay limit between two layers,um,1,0.2,0.2,0.2,The search found one paper with an overlay limit from production. It is for GaAs.
+isolation.voltage,Blocking voltage of an implanted gap at 1 uA/mm,V,1,900,900,900,The search found one paper. The design rule keeps a factor of 12 below this value.
+isolation.gap,Length of the implanted gap that blocks 900 V,um,1,10,10,10,This is the gap of the one isolation measurement.
+device.lg,Gate length of both HEMTs,um,1,2,2,2,This is the size of the chosen devices. Other devices are in data/devices.csv.
+device.lgs,Gate-to-source spacing of both HEMTs,um,2,1,1.5,2,These are the sizes that the design rules use. Other devices are in data/devices.csv.
+device.lgd,Gate-to-drain spacing of both HEMTs,um,2,1.5,1.75,2,These are the sizes that the design rules use. Other devices are in data/devices.csv.
+device.w_min,Smallest gate width in the circuits,um,1,6,6,6,This is the smallest width in the published circuits of the chosen process.
 epi.algan.thickness,AlGaN barrier thickness,nm,7,12.2,15,20,
 epi.algan.al_fraction,Al mole fraction of the AlGaN barrier,dimensionless,6,0.13,0.2325,0.25,
 epi.channel.thickness,Undoped GaN channel thickness,nm,6,150,325,400,

@@ -4,6 +4,7 @@
 - `target_devices.md` gives the public data for the v0.1 transistors, the chosen devices, and the gaps.
 - `nongoals.md` lists what FreeGaN does not do.
 - `model_decision.md` compares the two candidate transistor models.
+- `design_rules.md` gives the process steps and the design rules of the v0.1 logic slice.
 - `gates/` holds the gate records and their template.
 - `decisions/` holds the architecture decision records (ADRs) and the open questions.
 - `plan/` holds the development plan and the executive summary.

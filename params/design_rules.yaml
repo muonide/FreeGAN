@@ -1,0 +1,259 @@
+# Design rules of the FreeGaN layout. docs/design_rules.md explains each rule.
+# The DRC deck and the Pcells read the values from this file.
+# The rule ID is the name without "drc.", in capital letters: drc.ge.1 is rule GE.1.
+- name: drc.gr.1
+  value: 0.05
+  unit: um
+  provenance: [litho.resolution.mack2007lithography]
+  status: draft
+  notes: "One tenth of the smallest feature. A coarser grid makes the enclosures too coarse."
+
+- name: drc.aa.1
+  value: 2.0
+  unit: um
+  provenance: [litho.overlay.wang2021overlay, litho.resolution.mack2007lithography]
+  status: draft
+  notes: >-
+    Ten times the overlay limit of 0.2 um, so that a narrow transistor keeps its width within about
+    10 %.
+
+- name: drc.aa.2
+  value: 2.0
+  unit: um
+  provenance: [isolation.voltage.lo2010isolation, isolation.gap.lo2010isolation]
+  status: draft
+  conversion: >-
+    900 V over 10 um is 90 V/um for an implanted gap. 15 V over 2 um is 7.5 V/um, which leaves a
+    factor of 12. A mesa can leak more than an implanted gap, so the factor is large.
+
+- name: drc.ge.1
+  value: 0.5
+  unit: um
+  provenance: [litho.resolution.mack2007lithography]
+  status: draft
+  notes: "Resolution of 0.44 um, rounded up. The models are valid only at 2 um, see FIT.1."
+
+- name: drc.ge.2
+  value: 0.5
+  unit: um
+  provenance: [litho.resolution.mack2007lithography]
+  status: draft
+  notes: "Same as the smallest line, for equal lines and spaces."
+
+- name: drc.ge.3
+  value: 0.5
+  unit: um
+  provenance: [litho.overlay.wang2021overlay, litho.resolution.mack2007lithography]
+  status: draft
+  notes: >-
+    Overlay of 0.2 um, plus 0.25 um (half of the smallest feature) for the rounded end of the line.
+    The sum of 0.45 um is rounded up.
+
+- name: drc.ge.4
+  value: 0.3
+  unit: um
+  provenance: [litho.overlay.wang2021overlay]
+  status: draft
+  notes: "Two layers that both align to a third layer: 0.2 um x sqrt(2) = 0.28 um, rounded up."
+
+- name: drc.gd.1
+  value: 0.5
+  unit: um
+  provenance: [litho.resolution.mack2007lithography]
+  status: draft
+  notes: "Same as GE.1."
+
+- name: drc.gd.2
+  value: 0.5
+  unit: um
+  provenance: [litho.resolution.mack2007lithography]
+  status: draft
+  notes: "Same as GE.2."
+
+- name: drc.gd.3
+  value: 0.5
+  unit: um
+  provenance: [litho.overlay.wang2021overlay, litho.resolution.mack2007lithography]
+  status: draft
+  notes: "Same as GE.3."
+
+- name: drc.gd.4
+  value: 0.3
+  unit: um
+  provenance: [litho.overlay.wang2021overlay]
+  status: draft
+  notes: "Same as GE.4."
+
+- name: drc.gg.1
+  value: 0.5
+  unit: um
+  provenance: [litho.overlay.wang2021overlay, litho.resolution.mack2007lithography]
+  status: draft
+  notes: >-
+    Overlay of 0.28 um between the two gate layers, plus 0.2 um that must stay open. The sum of 0.48
+    um is rounded up.
+
+- name: drc.oh.1
+  value: 2.0
+  unit: um
+  provenance: [access.rc.yuan2022thesis, access.rsh.yuan2022thesis]
+  status: draft
+  conversion: >-
+    Two transfer lengths. The transfer length is Rc / Rsh = 0.46 ohm*mm / 460 ohm/sq = 1 um. A
+    contact of this length has only 4 % more resistance than a very long one, because coth(2) =
+    1.04.
+
+- name: drc.oh.2
+  value: 1.0
+  unit: um
+  provenance: [litho.resolution.mack2007lithography]
+  status: draft
+  notes: >-
+    Two times the smallest feature. Lift-off, which the published process uses for this metal, makes
+    rough edges.
+
+- name: drc.oh.3
+  value: 0.3
+  unit: um
+  provenance: [litho.overlay.wang2021overlay]
+  status: draft
+  notes: "Same as GE.4. The ohmic metal then covers the full width of the transistor."
+
+- name: drc.go.1
+  value: 1.0
+  unit: um
+  provenance: [device.lgs.jia2021inverter]
+  status: draft
+  notes: "The smallest gate-to-source spacing of the published devices in data/devices.csv."
+
+- name: drc.go.2
+  value: 1.5
+  unit: um
+  provenance: [device.lgd.zhai2025lowvoltage]
+  status: draft
+  notes: >-
+    The smallest gate-to-drain spacing of the published devices in data/devices.csv. At 15 V, the
+    mean field is 10 V/um.
+
+- name: drc.co.1
+  value: 0.5
+  unit: um
+  provenance: [litho.resolution.mack2007lithography]
+  status: draft
+  notes: >-
+    Same as the smallest line. All holes have the same size, so that they etch and fill in the same
+    way.
+
+- name: drc.co.2
+  value: 0.5
+  unit: um
+  provenance: [litho.resolution.mack2007lithography]
+  status: draft
+  notes: "Same as the hole size."
+
+- name: drc.co.3
+  value: 0.3
+  unit: um
+  provenance: [litho.overlay.wang2021overlay]
+  status: draft
+  notes: "Same as GE.4."
+
+- name: drc.co.4
+  value: 0.3
+  unit: um
+  provenance: [litho.overlay.wang2021overlay]
+  status: draft
+  notes: "Same as GE.4."
+
+- name: drc.co.6
+  value: 0.3
+  unit: um
+  provenance: [litho.overlay.wang2021overlay]
+  status: draft
+  notes: "Same as GE.4. A contact on the gate over the active area can damage the gate."
+
+- name: drc.m1.1
+  value: 0.5
+  unit: um
+  provenance: [litho.resolution.mack2007lithography]
+  status: draft
+  notes: "Same as the smallest line."
+
+- name: drc.m1.2
+  value: 0.5
+  unit: um
+  provenance: [litho.resolution.mack2007lithography]
+  status: draft
+  notes: >-
+    Same as the smallest line. At 5 V, the mean field in the oxide is 0.1 MV/cm, which is far below
+    its breakdown field.
+
+- name: drc.m1.3
+  value: 0.3
+  unit: um
+  provenance: [litho.overlay.wang2021overlay]
+  status: draft
+  notes: "Same as GE.4."
+
+- name: drc.v1.1
+  value: 0.5
+  unit: um
+  provenance: [litho.resolution.mack2007lithography]
+  status: draft
+  notes: "Same as CO.1."
+
+- name: drc.v1.2
+  value: 0.5
+  unit: um
+  provenance: [litho.resolution.mack2007lithography]
+  status: draft
+  notes: "Same as CO.2."
+
+- name: drc.v1.3
+  value: 0.3
+  unit: um
+  provenance: [litho.overlay.wang2021overlay]
+  status: draft
+  notes: "Same as GE.4."
+
+- name: drc.m2.1
+  value: 0.5
+  unit: um
+  provenance: [litho.resolution.mack2007lithography]
+  status: draft
+  notes: "Same as M1.1."
+
+- name: drc.m2.2
+  value: 0.5
+  unit: um
+  provenance: [litho.resolution.mack2007lithography]
+  status: draft
+  notes: "Same as M1.2."
+
+- name: drc.m2.3
+  value: 0.3
+  unit: um
+  provenance: [litho.overlay.wang2021overlay]
+  status: draft
+  notes: "Same as GE.4."
+
+- name: drc.fit.1
+  value: 2.0
+  unit: um
+  provenance: [device.lg.yuan2022thesis]
+  status: draft
+  notes: "The models are fitted to devices with this gate length only."
+
+- name: drc.fit.2
+  value: 2.0
+  unit: um
+  provenance: [device.lgs.yuan2022thesis, device.lgd.yuan2022thesis]
+  status: draft
+  notes: "The models are fitted to devices with this spacing on both sides of the gate only."
+
+- name: drc.fit.3
+  value: 6.0
+  unit: um
+  provenance: [device.w_min.yuan2022thesis]
+  status: draft
+  notes: "The narrowest published transistor of the process. Edge effects of narrower fingers are not known."

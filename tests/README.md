@@ -5,6 +5,8 @@
 - `test_new_gate_record.py` tests the gate record script.
 - `smoke/run_smoke.sh` runs each EDA tool once. It also compiles a Verilog-A resistor and simulates it, in ngspice (with OpenVAF) and in Xyce (with `buildxyceplugin`). Run it in the tool container.
 - `test_mvsg_variants.py` tests the script that makes the two simulator versions of MVSG.
+- `test_layermap.py` checks the layer map and the KLayout layer colors.
+- `layout/run_layout_tests.py` tests the DRC deck, the LVS deck, the Pcells, and the inverter. Run it in the tool container. `docs/design_rules.md` describes the rules.
 - `models/run_mvsg.py` runs MVSG in ngspice and Xyce and compares the results. See `models/mvsg/README.md`.
 
 Phase 0 starts this directory. Later phases add golden tests for their own parts.

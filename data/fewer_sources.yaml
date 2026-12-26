@@ -10,3 +10,12 @@ access.vsat: It comes from a measured relation between velocity and sheet densit
 ring.delay: This is a circuit result for a check. It is not a device parameter.
 rating.vgs_max: This is a rating of one commercial part, not a device parameter.
 rating.vds_max: This is a rating of one commercial part, not a device parameter.
+# The groups below are inputs of the design rules, not device parameters. docs/design_rules.md uses them.
+litho.resolution: This is an estimate from a formula. Only the assumed lens and process change it.
+litho.overlay: The search found one paper with an overlay limit from production. It is for GaAs.
+isolation.voltage: The search found one paper. The design rule keeps a factor of 12 below this value.
+isolation.gap: This is the gap of the one isolation measurement.
+device.lg: This is the size of the chosen devices. Other devices are in data/devices.csv.
+device.lgs: These are the sizes that the design rules use. Other devices are in data/devices.csv.
+device.lgd: These are the sizes that the design rules use. Other devices are in data/devices.csv.
+device.w_min: This is the smallest width in the published circuits of the chosen process.
