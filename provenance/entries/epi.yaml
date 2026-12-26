@@ -489,6 +489,20 @@
   added_on: 2026-12-26
   notes: ""
 
+- id: epi.buffer.thickness.yuan2022thesis
+  quantity: Total GaN or AlGaN buffer thickness
+  value: 3.8
+  unit: um
+  uncertainty: null
+  conditions: {}
+  source: yuan2022thesis
+  location: "Fig. 2-2"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: "The figure gives this thickness for all the GaN below the barrier."
+
 - id: epi.buffer.thickness.yin2025gatefirst
   quantity: Total GaN or AlGaN buffer thickness
   value: 4.8

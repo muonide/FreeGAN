@@ -5,15 +5,15 @@ epi.channel.thickness,Undoped GaN channel thickness,nm,6,150,325,400,
 epi.pgan.thickness,p-GaN gate layer thickness,nm,6,70,80,90,
 epi.pgan.mg_doping,Mg concentration of the p-GaN gate layer,cm-3,3,1e+19,3e+19,3.4e+19,
 epi.nucleation.thickness,AlN nucleation layer thickness,nm,3,200,200,200,
-epi.buffer.thickness,Total GaN or AlGaN buffer thickness,um,5,2.65,3.5,5,
+epi.buffer.thickness,Total GaN or AlGaN buffer thickness,um,6,2.65,3.65,5,
 hemt_e.vth,Threshold voltage of the e-mode HEMT,V,6,1.2,2.45,3.6,
 hemt_e.ron,"On-resistance of the e-mode HEMT, times width",ohm*mm,4,2.8,7,10,
 hemt_e.id_max,Largest drain current of the e-mode HEMT,mA/mm,4,270,306,537,
 hemt_e.ss,Subthreshold swing of the e-mode HEMT,mV/dec,3,75,134.5,249,
-hemt_e.vth_tempco,Change of the e-mode threshold voltage with temperature,mV/K,1,-0.57,-0.57,-0.57,The search found one paper with curves of a low-voltage p-GaN HEMT at two temperatures.
+hemt_e.vth_tempco,Change of the e-mode threshold voltage with temperature,mV/K,2,-0.57,-0.14,0.29,The search found two papers with a low-voltage p-GaN HEMT at more than one temperature.
 access.mobility,Electron mobility of the 2DEG,cm2/(V*s),2,1050,1251,1452,"The other papers give sheet resistance, not mobility. Sheet resistance has four sources."
 hemt_e.cgg,Gate capacitance of the e-mode HEMT per gate area,F/cm2,1,2.48e-07,2.48e-07,2.48e-07,The search found one paper with capacitance curves of a low-voltage p-GaN HEMT.
-hemt_e.ig_on,Gate current of the e-mode HEMT in the on state,mA/mm,2,0.000155,0.006178,0.0122,"It depends on the gate metal and the p-GaN doping, so it has no common value."
+hemt_e.ig_on,Gate current of the e-mode HEMT in the on state,mA/mm,3,0.000155,0.0122,1.5,
 hemt_e.id_off,Drain leakage of the e-mode HEMT in the off state,mA/mm,1,5.4e-06,5.4e-06,5.4e-06,The search found one leakage curve that covers 15 V. The value matters little for logic at 5 V.
 hemt_d.vth,Threshold voltage of the d-mode HEMT,V,5,-14.5,-4.05,-1,
 hemt_d.ron,"On-resistance of the d-mode HEMT, times width",ohm*mm,3,5.1,13,19,
@@ -24,6 +24,6 @@ access.rsh,Sheet resistance of the 2DEG outside the gate,ohm/sq,4,320,525.5,765,
 access.rc,Contact resistance times width,ohm*mm,3,0.4,0.46,0.6,
 access.vsat,Saturation velocity of the 2DEG,cm/s,1,9.8e+06,9.8e+06,9.8e+06,It comes from a measured relation between velocity and sheet density. The search did not look for more.
 thermal.rth,Thermal resistance times width on a Si substrate,K*mm/W,3,11,13.7,35,
-ring.delay,Delay of one stage of an e-mode and d-mode ring oscillator,ns,1,0.18,0.18,0.18,This is a circuit result for a check. It is not a device parameter.
+ring.delay,Delay of one stage of an e-mode and d-mode ring oscillator,ns,1,0.207,0.207,0.207,This is a circuit result for a check. It is not a device parameter.
 rating.vgs_max,Largest gate voltage of a 15 V e-mode HEMT,V,1,6,6,6,"This is a rating of one commercial part, not a device parameter."
 rating.vds_max,Largest drain voltage of a 15 V e-mode HEMT,V,1,15,15,15,"This is a rating of one commercial part, not a device parameter."
