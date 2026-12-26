@@ -1,6 +1,6 @@
 # Models
 
-This directory holds the compact models, the model cards and the fitting code.
+This directory holds the compact models, the model cards, and the fitting code.
 
 - `mvsg/` holds the MVSG_CMC transistor model and its build script.
 

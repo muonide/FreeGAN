@@ -24,7 +24,7 @@ All parameter values are placeholders. Tools: ngspice 47, Xyce 7.10, OpenVAF-rel
 |---|---|---|
 | Compiles for ngspice as released | Yes | Yes |
 | Compiles for Xyce as released | No. Works after edits | No. Works after edits |
-| Sensible e-mode and d-mode curves | Yes, −40, 25 and 150 °C | Yes, −40, 25 and 150 °C |
+| Sensible e-mode and d-mode curves | Yes, −40, 25, and 150 °C | Yes, −40, 25, and 150 °C |
 | Largest I_D difference, ngspice to Xyce (I_D > 1 µA) | 0.01 % | 0.01 % |
 | Ring oscillator period, ngspice to Xyce | Within 0.3 % | Within 0.1 % |
 | Logic stress test, ngspice, best settings | 60 of 60 | 60 of 60 |
@@ -96,7 +96,7 @@ Both models use the Educational Community License 2.0 (ECL-2.0). This is Apache-
 
 ## Test files
 
-The repository has the MVSG half of the tests: `tests/models/run_mvsg.py`. It does not have the ASM-HEMT source, the logic stress test or the fit comparison. The license of the ASM-HEMT source needs a check first, and the kit does not use that model.
+The repository has the MVSG half of the tests: `tests/models/run_mvsg.py`. It does not have the ASM-HEMT source, the logic stress test, or the fit comparison. The license of the ASM-HEMT source needs a check first, and the kit does not use that model.
 
 ## Next steps
 

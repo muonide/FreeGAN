@@ -1,9 +1,9 @@
 # FreeGaN
 
-FreeGaN is an open, predictive process design kit (PDK) for gallium nitride on silicon (GaN-on-Si). It is for education, research and open-source EDA. FreeGaN is not a real fab process. You cannot manufacture a chip with it.
+FreeGaN is an open, predictive process design kit (PDK) for gallium nitride on silicon (GaN-on-Si). It is for education, research, and open-source EDA. FreeGaN is not a real fab process. You cannot manufacture a chip with it.
 
 [![CI](https://github.com/muonide/freegan/actions/workflows/ci.yml/badge.svg)](https://github.com/muonide/freegan/actions/workflows/ci.yml)
-**Early development.** The kit has the source of its transistor model, but no fitted model values, design rules, layouts or cells yet.
+**Early development.** The kit has the source of its transistor model, but no fitted model values, design rules, layouts, or cells yet.
 
 ## License
 

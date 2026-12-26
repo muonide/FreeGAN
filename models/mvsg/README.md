@@ -13,7 +13,7 @@ The released source comes from the [VA-Models](https://github.com/dwarning/VA-Mo
 
 ## Build and test
 
-You need openvaf, ngspice, Xyce, `buildxyceplugin` and Python with NumPy. We tested this in the container `hpretl/iic-osic-tools:2026.12`. The FreeGaN container cannot build Xyce plugins yet.
+You need openvaf, ngspice, Xyce, `buildxyceplugin`, and Python with NumPy. We tested this in the container `hpretl/iic-osic-tools:2026.12`. The FreeGaN container cannot build Xyce plugins yet.
 
 ```bash
 models/mvsg/build.sh /tmp/mvsg

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Run MVSG in ngspice and Xyce, and compare the two simulators.
 
-The circuits are transfer and output curves, an inverter, a 5-stage ring oscillator and a
-400 V switch, at -40, 25 and 150 degrees C. First compile the model with models/mvsg/build.sh.
+The circuits are transfer and output curves, an inverter, a 5-stage ring oscillator, and a
+400 V switch, at -40, 25, and 150 degrees C. First compile the model with models/mvsg/build.sh.
 
 All model values here are PLACEHOLDERS. They only test the software. They are not fitted.
 Do not copy them into the kit.
