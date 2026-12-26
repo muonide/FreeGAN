@@ -14,7 +14,7 @@ hemt_e.vth_tempco,Change of the e-mode threshold voltage with temperature,mV/K,1
 access.mobility,Electron mobility of the 2DEG,cm2/(V*s),2,1050,1251,1452,"The other papers give sheet resistance, not mobility. Sheet resistance has four sources."
 hemt_e.cgg,Gate capacitance of the e-mode HEMT per gate area,F/cm2,1,2.48e-07,2.48e-07,2.48e-07,The search found one paper with capacitance curves of a low-voltage p-GaN HEMT.
 hemt_e.ig_on,Gate current of the e-mode HEMT in the on state,mA/mm,2,0.000155,0.006178,0.0122,"It depends on the gate metal and the p-GaN doping, so it has no common value."
-hemt_e.id_off,Drain leakage of the e-mode HEMT in the off state,mA/mm,1,5.4e-06,5.4e-06,5.4e-06,The search found one paper with a leakage curve that covers 15 V. The value matters little for logic at 5 V.
+hemt_e.id_off,Drain leakage of the e-mode HEMT in the off state,mA/mm,1,5.4e-06,5.4e-06,5.4e-06,The search found one leakage curve that covers 15 V. The value matters little for logic at 5 V.
 hemt_d.vth,Threshold voltage of the d-mode HEMT,V,5,-14.5,-4.05,-1,
 hemt_d.ron,"On-resistance of the d-mode HEMT, times width",ohm*mm,3,5.1,13,19,
 hemt_d.id_max,Largest drain current of the d-mode HEMT,mA/mm,3,274,332,378,
