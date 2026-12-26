@@ -80,6 +80,10 @@ jobs:
           exit 1
       - name: Run the smoke tests in the container
         run: docker run --rm -v "$PWD:/work:ro" "$IMAGE" tests/smoke/run_smoke.sh
+      - name: Build MVSG and compare ngspice with Xyce
+        run: |
+          docker run --rm -v "$PWD:/work:ro" "$IMAGE" \
+            bash -c "models/mvsg/build.sh /tmp/mvsg && tests/models/run_mvsg.py /tmp/mvsg"
 
   dco:
     runs-on: ubuntu-latest

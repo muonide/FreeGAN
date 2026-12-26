@@ -13,7 +13,7 @@ The released source comes from the [VA-Models](https://github.com/dwarning/VA-Mo
 
 ## Build and test
 
-You need openvaf, ngspice, Xyce, `buildxyceplugin`, and Python with NumPy. We tested this in the container `hpretl/iic-osic-tools:2026.12`. The FreeGaN container cannot build Xyce plugins yet.
+Run these commands in the [FreeGaN container](../../docker/README.md). CI runs them for every change.
 
 ```bash
 models/mvsg/build.sh /tmp/mvsg
@@ -26,12 +26,14 @@ The build and the test take about one minute each.
 
 | Setting | Where | Reason |
 |---|---|---|
-| `minc=1e-16` | Model card | Some inner nodes have no capacitance. Then ngspice transients fail. |
+| `minc`, 1e-12 F for each meter of width | Model card | Some inner nodes have no capacitance. Then ngspice transients fail. |
 | `reltol=1e-4` | ngspice | Without it, 23 of 60 logic runs failed. |
 | `method=gear` | Xyce, `.options timeint` | The default method rings on GaN ring oscillators. |
 | `searchmethod=2` | Xyce, `.options nonlin` | Without it, one DC point of an inverter failed at −40 °C. |
 
-`minc` does not scale with the device width. The value 1e-16 F is small for a 10 µm device. For a power device, use about 1e-10 F for each meter of width. With this value, 17 of 18 switching runs at 400 V passed in ngspice, and 18 of 18 passed in Xyce.
+`minc` does not scale with the device width, so calculate it for each width. For example, a device of 100 µm needs `minc=1e-16`. A larger value slows the circuit down. In our 5-stage ring oscillator, 1e-12 F/m gave a period of 543 ps, 1e-11 F/m gave 663 ps, and 1e-13 F/m gave 530 ps. Other circuits did not finish with 1e-13 F/m.
+
+For 400 V switching, use about 1e-10 F/m. With this value, 17 of 18 switching runs at 400 V passed in ngspice, and 18 of 18 passed in Xyce.
 
 Do not use `flagres=1` for a power device. This option replaces the access regions with resistors. The full drain voltage then reaches the inner transistor, and our 400 V switch leaked about 0.1 A/mm in the off state.
 

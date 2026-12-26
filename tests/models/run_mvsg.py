@@ -22,6 +22,7 @@ TEMPERATURES = (-40, 25, 150)
 
 # PLACEHOLDER cards: L_G = 0.5 um, L_GD = 1 um, threshold voltages +1.2 V and -1.5 V.
 # minc gives the inner nodes a small capacitance. ngspice transients fail without it.
+# The logic cards use 1e-12 F for each meter of width.
 COMMON = {
     "type": 1, "cg": 5.3e-3, "rsh": 500, "rcs": 5e-4, "rcd": 5e-4, "vx0": 1.5e5, "mu0": 0.15,
     "beta": 1.5, "ss": 0.09, "delta1": 0.01, "alpha": 4.8, "vtzeta": -0.5e-3,
@@ -36,7 +37,7 @@ E_MODE = COMMON | {
 }  # fmt: skip
 CARDS = {
     "ehemt": E_MODE,
-    "dhemt": COMMON | {"vto": -1.5},
+    "dhemt": COMMON | {"vto": -1.5, "minc": 1e-17},
     "switch": E_MODE | {"lgd": 15e-6, "rth": 0.5, "cth": 1e-3, "minc": 4e-11},
 }
 

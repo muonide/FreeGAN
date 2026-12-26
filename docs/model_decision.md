@@ -50,7 +50,7 @@ The circles (Xyce) lie on the lines (ngspice). The two models differ at high gat
 - MVSG as released, with the p-GaN stack on, fails nearly every ngspice transient (3 of 60 passed with `reltol=1e-4`, 0 of 60 with defaults). There are two causes:
   1. The inner nodes of the access-region transistors have no capacitance. The model parameter `minc` adds a small one. The option `flagres=1` replaces these transistors with linear resistors.
   2. The source writes the p-GaN capacitor as `C(V)*ddt(V)`. We changed this one statement to `ddt(Q(V))`.
-- `minc` does not scale with width. A value of 1e-16 F is small for a 10 µm device. Larger values change the result.
+- `minc` does not scale with width. Use about 1e-12 F for each meter of width, which is 1e-16 F for a 100 µm device. The tests in this report used 1e-16 F for every logic device. This is too much for the 10 µm loads. The ring oscillator period changes by about 2 % between 1e-13 and 1e-12 F/m, and by 22 % between 1e-12 and 1e-11 F/m.
 - For 400 V switching, MVSG needs a larger `minc`: about 1e-10 F for each meter of width. With 1e-12 F/m, 11 of 18 ngspice runs passed.
 - Do not use `flagres=1` at 400 V. The switch then leaks about 0.1 A/mm in the off state.
 - `flagres=1` changes the device. In our test the ring period fell by 14 %. Fit the card with the same setting that you use for simulation.
