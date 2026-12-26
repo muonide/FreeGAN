@@ -1,0 +1,89 @@
+group,quantity,source,value,uncertainty,unit,conditions,method
+epi.algan.thickness,AlGaN barrier thickness,jia2021inverter,18,,nm,,reported
+epi.algan.thickness,AlGaN barrier thickness,zhai2025lowvoltage,15,,nm,,reported
+epi.algan.thickness,AlGaN barrier thickness,huang2018vth,20,,nm,,reported
+epi.algan.thickness,AlGaN barrier thickness,vudumula2023tcad,12.2,,nm,,reported
+epi.algan.thickness,AlGaN barrier thickness,li2021rtl,12.5,,nm,,reported
+epi.algan.thickness,AlGaN barrier thickness,yin2025gatefirst,13,,nm,,reported
+epi.algan.thickness,AlGaN barrier thickness,yuan2022thesis,15,,nm,,reported
+epi.algan.al_fraction,Al mole fraction of the AlGaN barrier,jia2021inverter,0.13,,dimensionless,,reported
+epi.algan.al_fraction,Al mole fraction of the AlGaN barrier,zhai2025lowvoltage,0.25,,dimensionless,,reported
+epi.algan.al_fraction,Al mole fraction of the AlGaN barrier,huang2018vth,0.25,,dimensionless,,reported
+epi.algan.al_fraction,Al mole fraction of the AlGaN barrier,li2021rtl,0.235,,dimensionless,,reported
+epi.algan.al_fraction,Al mole fraction of the AlGaN barrier,yin2025gatefirst,0.23,,dimensionless,,reported
+epi.algan.al_fraction,Al mole fraction of the AlGaN barrier,yuan2022thesis,0.15,,dimensionless,,reported
+epi.channel.thickness,Undoped GaN channel thickness,jia2021inverter,300,,nm,,reported
+epi.channel.thickness,Undoped GaN channel thickness,zhai2025lowvoltage,400,,nm,,reported
+epi.channel.thickness,Undoped GaN channel thickness,vudumula2023tcad,200,,nm,,reported
+epi.channel.thickness,Undoped GaN channel thickness,li2021rtl,400,,nm,,reported
+epi.channel.thickness,Undoped GaN channel thickness,yin2025gatefirst,350,,nm,,reported
+epi.channel.thickness,Undoped GaN channel thickness,yuan2022thesis,150,,nm,,reported
+epi.pgan.thickness,p-GaN gate layer thickness,jia2021inverter,90,,nm,,reported
+epi.pgan.thickness,p-GaN gate layer thickness,zhai2025lowvoltage,80,,nm,,reported
+epi.pgan.thickness,p-GaN gate layer thickness,vudumula2023tcad,80,,nm,,reported
+epi.pgan.thickness,p-GaN gate layer thickness,li2021rtl,80,,nm,,reported
+epi.pgan.thickness,p-GaN gate layer thickness,yin2025gatefirst,80,,nm,,reported
+epi.pgan.thickness,p-GaN gate layer thickness,yuan2022thesis,70,,nm,,reported
+epi.pgan.mg_doping,Mg concentration of the p-GaN gate layer,jia2021inverter,1e+19,,cm-3,,reported
+epi.pgan.mg_doping,Mg concentration of the p-GaN gate layer,zhai2025lowvoltage,3.4e+19,,cm-3,,reported
+epi.pgan.mg_doping,Mg concentration of the p-GaN gate layer,yuan2022thesis,3e+19,,cm-3,,reported
+epi.nucleation.thickness,AlN nucleation layer thickness,jia2021inverter,200,,nm,,reported
+epi.nucleation.thickness,AlN nucleation layer thickness,zhai2025lowvoltage,200,,nm,,reported
+epi.nucleation.thickness,AlN nucleation layer thickness,vudumula2023tcad,200,,nm,,reported
+epi.buffer.thickness,Total GaN or AlGaN buffer thickness,jia2021inverter,3.5,,um,,reported
+epi.buffer.thickness,Total GaN or AlGaN buffer thickness,zhai2025lowvoltage,5,,um,,reported
+epi.buffer.thickness,Total GaN or AlGaN buffer thickness,huang2018vth,3.3,,um,,reported
+epi.buffer.thickness,Total GaN or AlGaN buffer thickness,vudumula2023tcad,2.65,,um,,derived
+epi.buffer.thickness,Total GaN or AlGaN buffer thickness,yin2025gatefirst,4.8,,um,,reported
+hemt_e.vth,Threshold voltage of the e-mode HEMT,jia2021inverter,1.2,,V,T = RT; criterion = linear extrapolation,reported
+hemt_e.vth,Threshold voltage of the e-mode HEMT,zhai2025lowvoltage,3.22,0.1,V,T = RT; VDS = 1 V; mode = DC; criterion = linear extrapolation,derived
+hemt_e.vth,Threshold voltage of the e-mode HEMT,yuan2022thesis,1.4,,V,T = RT; criterion = linear extrapolation,reported
+hemt_e.vth,Threshold voltage of the e-mode HEMT,vudumula2023tcad,2.9,,V,T = RT; criterion = maximum transconductance,reported
+hemt_e.vth,Threshold voltage of the e-mode HEMT,li2021rtl,3.6,,V,T = RT,reported
+hemt_e.vth,Threshold voltage of the e-mode HEMT,yin2025gatefirst,2.0,,V,T = RT; criterion = linear extrapolation,reported
+hemt_e.ron,"On-resistance of the e-mode HEMT, times width",jia2021inverter,10,1,ohm*mm,T = RT; VGS = 7 V; VDS = about 1 V; LG = 1.8 um; LGD = 5 um,digitized
+hemt_e.ron,"On-resistance of the e-mode HEMT, times width",zhai2025lowvoltage,2.8,0.3,ohm*mm,T = RT; LGD = 1.5 um,reported
+hemt_e.ron,"On-resistance of the e-mode HEMT, times width",yuan2022thesis,9.0,,ohm*mm,T = RT; VGS = 5 V; LG = 2 um; LGS = 2 um; LGD = 2 um,reported
+hemt_e.ron,"On-resistance of the e-mode HEMT, times width",vudumula2023tcad,5,,ohm*mm,T = RT; LG = 1.5 um; LGS = 1.5 um; LGD = 1.5 um,reported
+hemt_e.id_max,Largest drain current of the e-mode HEMT,jia2021inverter,312,,mA/mm,T = RT; VGS = 7 V,reported
+hemt_e.id_max,Largest drain current of the e-mode HEMT,zhai2025lowvoltage,537,16,mA/mm,T = RT; VGS = 7 V; mode = DC,digitized
+hemt_e.id_max,Largest drain current of the e-mode HEMT,yuan2022thesis,270,,mA/mm,T = RT; VGS = 5 V,reported
+hemt_e.id_max,Largest drain current of the e-mode HEMT,wang2022thermal,300,,mA/mm,T = RT; VGS = 8 V,reported
+hemt_e.ss,Subthreshold swing of the e-mode HEMT,zhai2025lowvoltage,249,15,mV/dec,T = RT; VDS = 1 V,derived
+hemt_e.ss,Subthreshold swing of the e-mode HEMT,yuan2022thesis,75,,mV/dec,T = RT,reported
+hemt_e.ss,Subthreshold swing of the e-mode HEMT,yin2025gatefirst,134.48,,mV/dec,T = RT; VDS = 10 V,reported
+hemt_e.vth_tempco,Change of the e-mode threshold voltage with temperature,jia2021inverter,-0.57,0.5,mV/K,T = 25 C to 200 C,derived
+access.mobility,Electron mobility of the 2DEG,zhai2025lowvoltage,1452,,cm2/(V*s),T = RT; method = Hall,reported
+access.mobility,Electron mobility of the 2DEG,huang2018vth,1050,,cm2/(V*s),T = RT,reported
+hemt_e.cgg,Gate capacitance of the e-mode HEMT per gate area,zhai2025lowvoltage,2.48e-07,1e-08,F/cm2,T = RT; VGS = 5 V; f = 100 kHz,digitized
+hemt_e.ig_on,Gate current of the e-mode HEMT in the on state,jia2021inverter,0.0122,0.003,mA/mm,T = RT; VGS = 5 V,digitized
+hemt_e.ig_on,Gate current of the e-mode HEMT in the on state,zhai2025lowvoltage,0.000155,8e-05,mA/mm,T = RT; VGS = 5 V,derived
+hemt_e.id_off,Drain leakage of the e-mode HEMT in the off state,zhai2025lowvoltage,5.4e-06,4e-06,mA/mm,T = RT; VDS = 15 V; VGS = -1 V; LG = 0.8 um,derived
+hemt_d.vth,Threshold voltage of the d-mode HEMT,huang2018vth,-4.05,0.1,V,T = 25 C; VDS = 1 V; criterion = linear extrapolation,digitized
+hemt_d.vth,Threshold voltage of the d-mode HEMT,jia2021inverter,-14.5,,V,T = RT; criterion = linear extrapolation,reported
+hemt_d.vth,Threshold voltage of the d-mode HEMT,yuan2022thesis,-1.0,,V,T = RT; criterion = linear extrapolation,reported
+hemt_d.vth,Threshold voltage of the d-mode HEMT,vudumula2023tcad,-9,,V,T = RT,reported
+hemt_d.vth,Threshold voltage of the d-mode HEMT,gonzalez2022rth,-4,,V,T = RT,reported
+hemt_d.ron,"On-resistance of the d-mode HEMT, times width",huang2018vth,19.0,1,ohm*mm,T = 25 C; VGS - VTH = 5 V; VDS = 1 V; LG = 2 um,derived
+hemt_d.ron,"On-resistance of the d-mode HEMT, times width",jia2021inverter,13,1,ohm*mm,T = RT; VGS = 2 V; VDS = about 1 V; LG = 1.5 um; LGD = 5 um,digitized
+hemt_d.ron,"On-resistance of the d-mode HEMT, times width",yuan2022thesis,5.1,,ohm*mm,T = RT; VGS = 1 V; LG = 2 um; LGS = 2 um; LGD = 2 um,reported
+hemt_d.id_max,Largest drain current of the d-mode HEMT,huang2018vth,274,8,mA/mm,T = 25 C; VGS - VTH = 5 V,digitized
+hemt_d.id_max,Largest drain current of the d-mode HEMT,jia2021inverter,378,,mA/mm,T = RT; VGS = 2 V,reported
+hemt_d.id_max,Largest drain current of the d-mode HEMT,yuan2022thesis,332,,mA/mm,T = RT; VGS = 1 V,reported
+hemt_d.ss,Subthreshold swing of the d-mode HEMT,yuan2022thesis,73,,mV/dec,T = RT,reported
+hemt_d.vth_tempco,Change of the d-mode threshold voltage with temperature,huang2018vth,9.5,1,mV/K,T = 25 C to 150 C,derived
+hemt_d.vth_tempco,Change of the d-mode threshold voltage with temperature,jia2021inverter,12,2,mV/K,T = 25 C to 200 C,derived
+access.rsh,Sheet resistance of the 2DEG outside the gate,zhai2025lowvoltage,591,27,ohm/sq,T = RT,derived
+access.rsh,Sheet resistance of the 2DEG outside the gate,yuan2022thesis,460,,ohm/sq,T = RT,reported
+access.rsh,Sheet resistance of the 2DEG outside the gate,yin2025gatefirst,320,,ohm/sq,T = RT,reported
+access.rsh,Sheet resistance of the 2DEG outside the gate,vudumula2023tcad,765,,ohm/sq,T = RT,reported
+access.rc,Contact resistance times width,jia2021inverter,0.6,,ohm*mm,T = RT,reported
+access.rc,Contact resistance times width,yuan2022thesis,0.46,,ohm*mm,T = RT,reported
+access.rc,Contact resistance times width,bajaj2015velocity,0.4,,ohm*mm,T = RT,reported
+access.vsat,Saturation velocity of the 2DEG,bajaj2015velocity,9800000.0,,cm/s,ns = 6.7e12 cm-2,derived
+thermal.rth,Thermal resistance times width on a Si substrate,wang2022thermal,11.0,1,K*mm/W,VGS = 6 V; power = below 3 W/mm,derived
+thermal.rth,Thermal resistance times width on a Si substrate,gonzalez2022rth,13.7,,K*mm/W,T = RT; VGS = 0 V; VDS = 5 V,derived
+thermal.rth,Thermal resistance times width on a Si substrate,chakraborty2022rth,35,,K*mm/W,T = RT,derived
+ring.delay,Delay of one stage of an e-mode and d-mode ring oscillator,yuan2022ring,0.18,,ns,T = 25 C; VDD = 5 V; stages = 7; driver = 36/2 um; load = 12/2 um,reported
+rating.vgs_max,Largest gate voltage of a 15 V e-mode HEMT,epc2040datasheet,6,,V,,reported
+rating.vds_max,Largest drain voltage of a 15 V e-mode HEMT,epc2040datasheet,15,,V,,reported

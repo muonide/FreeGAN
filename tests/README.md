@@ -1,6 +1,7 @@
 # Tests
 
 - `test_provenance.py` tests the provenance checker. `fixtures/` holds its small input trees.
+- `test_make_benchmark.py` tests the benchmark script, and checks that its tables are up to date.
 - `test_new_gate_record.py` tests the gate record script.
 - `smoke/run_smoke.sh` runs each EDA tool once. It also compiles a Verilog-A resistor with OpenVAF and simulates it in ngspice. Run it in the tool container.
 

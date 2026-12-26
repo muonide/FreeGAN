@@ -1,0 +1,664 @@
+# Settings of digitize.py. Positions are in PDF points (vector) or image pixels (raster).
+# x_ticks and y_ticks: two pairs of position and value for each axis.
+# guide: rough points on the curve, in the units of the axes. grid: first x, last x and step.
+# y_scale converts the unit of the figure to the unit of the file. 1 mA/mm = 1 A/m.
+
+files:
+  dc_output.csv: [device_id, curve_id, vgs_V, vds_V, id_A_per_m, temp_C, mode]
+  dc_transfer.csv: [device_id, curve_id, vgs_V, vds_V, id_A_per_m, temp_C, mode]
+  gate_current.csv: [device_id, curve_id, vgs_V, vds_V, ig_abs_A_per_m, temp_C]
+  gate_cv.csv: [device_id, curve_id, vgs_V, vds_V, freq_Hz, c_F_per_m2, temp_C]
+  off_state.csv: [device_id, curve_id, vgs_V, vds_V, id_A_per_m, temp_C]
+  ron_vs_lgd.csv: [device_id, curve_id, lgd_um, ron_ohm_mm, temp_C]
+  self_heating.csv: [device_id, curve_id, vgs_V, power_W_per_mm, temp_rise_K, ambient_C]
+
+papers:
+  - name: jia2021inverter
+    doi: 10.3390/mi12060617
+    url: https://pmc-oa-opendata.s3.amazonaws.com/PMC8230248.1/PMC8230248.1.pdf
+    md5: 860ee297837ddf6b1e39a76d21c7d54c
+    panels:
+      - figure: "Fig. 3(a), left, output, e-mode"
+        type: raster
+        page: 4
+        file: dc_output.csv
+        x_ticks: [[79.5, 0], [319.5, 10]]
+        y_ticks: [[355.5, 0], [30.5, 400]]
+        x: vds_V
+        y: id_A_per_m
+        y_scale: 1
+        set: {device_id: jia2021_e, mode: dc}
+        image: 0
+        curves:
+          - id: jia2021_e_out_25C_vg7
+            set: {vgs_V: 7, temp_C: 25}
+            color: blue
+            guide:
+              [[3, 226], [4, 270], [5, 299], [6, 312], [7, 311], [10, 298]]
+            grid: [3.25, 9.75, 0.25]
+            tolerance: 3
+          - id: jia2021_e_out_25C_vg6
+            set: {vgs_V: 6, temp_C: 25}
+            color: blue
+            guide:
+              [[3, 218], [4, 258], [5, 284], [6, 295], [7, 293], [10, 278]]
+            grid: [3.25, 9.75, 0.25]
+            tolerance: 3
+          - id: jia2021_e_out_25C_vg5
+            set: {vgs_V: 5, temp_C: 25}
+            color: blue
+            guide:
+              [[2, 152], [3, 208], [4, 247], [5, 265], [5.5, 267], [7, 263], [10, 251]]
+            grid: [2.75, 9.75, 0.25]
+            tolerance: 3
+          - id: jia2021_e_out_25C_vg4
+            set: {vgs_V: 4, temp_C: 25}
+            color: blue
+            guide:
+              [[1.5, 105], [2, 138], [3, 195], [4, 218], [5, 219], [10, 206]]
+            grid: [1.75, 9.75, 0.25]
+            tolerance: 3
+          - id: jia2021_e_out_25C_vg3
+            set: {vgs_V: 3, temp_C: 25}
+            color: blue
+            guide:
+              [[1, 75], [1.5, 108], [2, 128], [2.5, 142], [3, 146], [4, 149], [5.5, 151]]
+            grid: [1, 5.25, 0.25]
+            tolerance: 3
+          - id: jia2021_e_out_25C_vg2
+            set: {vgs_V: 2, temp_C: 25}
+            color: blue
+            guide:
+              [[0.5, 32], [1, 50], [2, 55], [4, 58], [10, 63]]
+            grid: [0.5, 9.75, 0.25]
+            tolerance: 3
+          - id: jia2021_e_out_200C_vg7
+            set: {vgs_V: 7, temp_C: 200}
+            color: black
+            guide:
+              [[2, 72], [4, 122], [5, 138], [6, 150], [7, 152], [10, 151]]
+            grid: [3.5, 9.5, 0.25]
+            tolerance: 3
+          - id: jia2021_e_out_200C_vg6
+            set: {vgs_V: 6, temp_C: 200}
+            color: black
+            guide:
+              [[2, 65], [4, 112], [5, 125], [6, 131], [10, 131]]
+            grid: [3.5, 9.5, 0.25]
+            tolerance: 3
+          - id: jia2021_e_out_200C_vg5
+            set: {vgs_V: 5, temp_C: 200}
+            color: black
+            guide:
+              [[2, 60], [4, 100], [5, 108], [10, 109]]
+            grid: [3, 9.5, 0.25]
+            tolerance: 3
+          - id: jia2021_e_out_200C_vg4
+            set: {vgs_V: 4, temp_C: 200}
+            color: black
+            guide:
+              [[2, 55], [3, 72], [4, 80], [6, 82.5], [10, 83]]
+            grid: [2.5, 9.5, 0.25]
+            tolerance: 3
+          - id: jia2021_e_out_200C_vg3
+            set: {vgs_V: 3, temp_C: 200}
+            color: black
+            guide:
+              [[1, 30], [2, 47], [3, 53], [5, 54], [10, 55.5]]
+            grid: [2, 9.5, 0.25]
+            tolerance: 3
+          - id: jia2021_e_out_200C_vg2
+            set: {vgs_V: 2, temp_C: 200}
+            color: black
+            guide:
+              [[0.5, 12], [1, 20], [1.5, 24.5], [3, 26], [10, 28.5]]
+            grid: [1, 9.5, 0.25]
+            tolerance: 3
+      - figure: "Fig. 3(a), right, transfer, e-mode, current read on the ticks of this panel"
+        type: raster
+        page: 4
+        file: dc_transfer.csv
+        x_ticks: [[363.5, 1], [571.5, 6]]
+        y_ticks: [[355, 0], [36.5, 350]]
+        x: vgs_V
+        y: id_A_per_m
+        y_scale: 1
+        set: {device_id: jia2021_e, vds_V: 10, mode: dc}
+        image: 0
+        y_min: 1
+        curves:
+          - id: jia2021_e_tr_25C_vd10
+            set: {temp_C: 25}
+            color: blue
+            guide:
+              [[1, 0.0], [1.5, 17.9], [2, 60.7], [2.5, 112.5], [3, 148.2], [3.5, 175.0],
+               [4, 198.2], [5, 239.3], [5.95, 263.4]]
+            grid: [1.2, 5.9, 0.1]
+            tolerance: 4
+            skip: [[3.15, 3.55]]
+          - id: jia2021_e_tr_200C_vd10
+            set: {temp_C: 200}
+            color: black
+            guide:
+              [[1.2, 2], [1.5, 9], [2, 27], [3, 54], [4, 78.7], [5, 104], [6, 128]]
+            grid: [1.3, 5.9, 0.1]
+            tolerance: 3
+            skip: [[2.35, 2.65], [3.85, 4.65], [4.9, 5.1]]
+      - figure: "Fig. 3(b), left, output, d-mode"
+        type: raster
+        page: 4
+        file: dc_output.csv
+        x_ticks: [[77.5, 0], [329.5, 10]]
+        y_ticks: [[349, 0], [38.5, 400]]
+        x: vds_V
+        y: id_A_per_m
+        y_scale: 1
+        set: {device_id: jia2021_d, temp_C: 25, mode: dc}
+        image: 1
+        curves:
+          - id: jia2021_d_out_25C_vg2
+            set: {vgs_V: 2}
+            color: blue
+            guide:
+              [[4, 249], [5, 279], [6, 308.5], [8, 352], [9.7, 378]]
+            grid: [5, 9.75, 0.25]
+            tolerance: 3
+          - id: jia2021_d_out_25C_vg0
+            set: {vgs_V: 0}
+            color: blue
+            guide:
+              [[4, 243], [5, 272.5], [6, 302], [8, 343.3], [9.7, 367.8]]
+            grid: [5, 9.75, 0.25]
+            tolerance: 3
+          - id: jia2021_d_out_25C_vgm2
+            set: {vgs_V: -2}
+            color: blue
+            guide:
+              [[4, 234.5], [5, 262], [6, 290.5], [8, 328], [9.7, 350]]
+            grid: [4.75, 9.75, 0.25]
+            tolerance: 3
+          - id: jia2021_d_out_25C_vgm4
+            set: {vgs_V: -4}
+            color: blue
+            guide:
+              [[2, 118.5], [3, 170], [4, 220], [5, 245.4], [6, 270], [8, 301.4], [9.7, 318.2]]
+            grid: [3, 9.75, 0.25]
+            tolerance: 3
+          - id: jia2021_d_out_25C_vgm6
+            set: {vgs_V: -6}
+            color: blue
+            guide:
+              [[1, 51.5], [2, 108], [3, 150.7], [4, 190], [5, 210], [6, 229.3], [8, 252.5],
+               [9.7, 264.7]]
+            grid: [1.5, 9.75, 0.25]
+            tolerance: 3
+          - id: jia2021_d_out_25C_vgm8
+            set: {vgs_V: -8}
+            color: blue
+            guide:
+              [[2, 78.6], [3, 107.6], [4, 135.9], [5, 150.1], [6, 163.6], [8, 178.4], [9.7, 189.4]]
+            grid: [1.75, 9.75, 0.25]
+            tolerance: 3
+          - id: jia2021_d_out_25C_vgm10
+            set: {vgs_V: -10}
+            color: blue
+            guide:
+              [[1, 9.7], [2, 21.3], [3, 36.1], [4, 51.5], [5, 59.9], [6, 68.9], [8, 83.1],
+               [9.7, 92.1]]
+            grid: [1, 9.75, 0.25]
+            tolerance: 3
+      - figure: "Fig. 3(b), right, transfer, d-mode"
+        type: raster
+        page: 4
+        file: dc_transfer.csv
+        x_ticks: [[350.5, -15], [548, 5]]
+        y_ticks: [[349, 0], [38.5, 400]]
+        x: vgs_V
+        y: id_A_per_m
+        y_scale: 1
+        set: {device_id: jia2021_d, vds_V: 10, mode: dc}
+        image: 1
+        y_min: 2
+        curves:
+          - id: jia2021_d_tr_25C_vd10
+            set: {temp_C: 25}
+            color: blue
+            guide:
+              [[-14.5, 1], [-13, 28], [-12, 65], [-11, 105], [-10, 143], [-8, 208], [-6, 265],
+               [-4, 308], [-2, 342], [0, 367], [2, 383], [4, 394], [6, 402]]
+            grid: [-14, 5.8, 0.2]
+            tolerance: 4
+            skip: [[-5.7, -4.7], [-13.9, -12.5]]
+          - id: jia2021_d_tr_200C_vd10
+            set: {temp_C: 200}
+            color: black
+            guide:
+              [[-13, 5.8], [-12, 11.6], [-11, 18.7], [-10, 34.8], [-8, 60.5], [-6, 83],
+               [-4, 109.5], [-2, 131], [0, 149], [2, 163], [4, 179], [5.8, 193]]
+            grid: [-13, 5.8, 0.2]
+            tolerance: 3
+            skip: [[-3.7, -0.9]]
+      - figure: "Fig. 4, left, gate current, e-mode"
+        type: raster
+        page: 4
+        file: gate_current.csv
+        x_ticks: [[112, -6], [372.5, 6]]
+        y_ticks: [[30.5, 1.0], [381.5, 1.0e-9]]
+        x: vgs_V
+        y: ig_abs_A_per_m
+        y_scale: 1
+        set: {device_id: jia2021_e}
+        image: 2
+        y_log: true
+        curves:
+          - id: jia2021_e_ig_25C_fwd
+            set: {temp_C: 25}
+            color: blue
+            guide:
+              [[1.8, 1.0e-07], [1.9, 2.0e-07], [2, 4.5e-07], [2.2, 1.6e-06], [2.4, 4.7e-06],
+               [2.6, 1.3e-05], [2.8, 3.0e-05], [3, 7.0e-05], [3.5, 4.0e-04], [4, 1.7e-03],
+               [5, 1.1e-02], [5.9, 4.5e-02]]
+            grid: [1.9, 5.8, 0.1]
+            tolerance: 6
+            half_width: 2.5
+          - id: jia2021_e_ig_25C_rev
+            set: {temp_C: 25}
+            color: blue
+            guide:
+              [[-6, 1.4e-07], [-5, 7.0e-08], [-4, 3.4e-08], [-3.4, 2.3e-08]]
+            grid: [-5.8, -3.4, 0.2]
+            tolerance: 6
+            half_width: 2.5
+          - id: jia2021_e_ig_200C_fwd
+            set: {temp_C: 200}
+            color: black
+            guide:
+              [[1, 4.5e-07], [1.1, 7.5e-07], [1.3, 2.3e-06], [1.5, 7.0e-06], [1.8, 2.9e-05],
+               [2, 6.0e-05], [2.5, 2.4e-04], [3, 9.0e-04], [3.5, 2.8e-03], [4, 7.0e-03],
+               [5, 2.7e-02], [5.9, 8.0e-02]]
+            grid: [1, 5.7, 0.1]
+            tolerance: 6
+            half_width: 2.5
+          - id: jia2021_e_ig_200C_rev
+            set: {temp_C: 200}
+            color: black
+            guide:
+              [[-6, 1.5e-05], [-5, 1.1e-05], [-4, 7.5e-06], [-3, 4.3e-06], [-2, 1.6e-06],
+               [-1.6, 6.0e-07], [-1.2, 1.5e-07]]
+            grid: [-5.6, -1.2, 0.2]
+            tolerance: 6
+            half_width: 2.5
+  - name: zhai2025lowvoltage
+    doi: 10.3390/mi16050556
+    url: https://pmc-oa-opendata.s3.amazonaws.com/PMC12114216.1/PMC12114216.1.pdf
+    md5: afe88111add3b50dab4ac2f630816a1e
+    panels:
+      - figure: "Fig. 4(a), output"
+        type: vector
+        page: 4
+        file: dc_output.csv
+        x_ticks: [[202.55, 0], [338.09, 10]]
+        y_ticks: [[277.33, 0], [124.57, 700]]
+        x: vds_V
+        y: id_A_per_m
+        y_scale: 1
+        set: {device_id: zhai2025_e, temp_C: 25, mode: dc}
+        range: [0, 10]
+        curves:
+          - id: zhai2025_e_out_vg2
+            set: {vgs_V: 2}
+            drawing: 36
+          - id: zhai2025_e_out_vg3
+            set: {vgs_V: 3}
+            drawing: 37
+          - id: zhai2025_e_out_vg4
+            set: {vgs_V: 4}
+            drawing: 38
+          - id: zhai2025_e_out_vg5
+            set: {vgs_V: 5}
+            drawing: 39
+          - id: zhai2025_e_out_vg6
+            set: {vgs_V: 6}
+            drawing: 40
+          - id: zhai2025_e_out_vg7
+            set: {vgs_V: 7}
+            drawing: 41
+      - figure: "Fig. 4(b), transfer, log axis, below 20 mA/mm"
+        type: vector
+        page: 4
+        file: dc_transfer.csv
+        x_ticks: [[411.53, -6], [513.59, 6]]
+        y_ticks: [[277.33, 1.0e-12], [122.23, 1.0e+6]]
+        x: vgs_V
+        y: id_A_per_m
+        y_scale: 1
+        set: {device_id: zhai2025_e, vds_V: 1, temp_C: 25, mode: dc}
+        y_log: true
+        range: [0.2, 6]
+        y_max: 20
+        thin: 0.05
+        curves:
+          - id: zhai2025_e_tr_vd1_dev1_log
+            drawing: 248
+          - id: zhai2025_e_tr_vd1_dev2_log
+            drawing: 249
+          - id: zhai2025_e_tr_vd1_dev3_log
+            drawing: 250
+          - id: zhai2025_e_tr_vd1_dev4_log
+            drawing: 251
+      - figure: "Fig. 4(b), transfer, linear axis, above 20 mA/mm"
+        type: vector
+        page: 4
+        file: dc_transfer.csv
+        x_ticks: [[411.53, -6], [513.59, 6]]
+        y_ticks: [[277.32, 0], [119.88, 500]]
+        x: vgs_V
+        y: id_A_per_m
+        y_scale: 1
+        set: {device_id: zhai2025_e, vds_V: 1, temp_C: 25, mode: dc}
+        range: [0.2, 6]
+        y_min: 20
+        thin: 0.05
+        curves:
+          - id: zhai2025_e_tr_vd1_dev1_lin
+            drawing: 269
+          - id: zhai2025_e_tr_vd1_dev2_lin
+            drawing: 270
+          - id: zhai2025_e_tr_vd1_dev3_lin
+            drawing: 271
+          - id: zhai2025_e_tr_vd1_dev4_lin
+            drawing: 272
+      - figure: "Fig. 6(b), gate capacitance"
+        type: vector
+        page: 5
+        file: gate_cv.csv
+        x_ticks: [[418.78, -2], [536.14, 6]]
+        y_ticks: [[414.13, 1], [294.41, 1000]]
+        x: vgs_V
+        y: c_F_per_m2
+        y_scale: 1.0e-5
+        set: {device_id: zhai2025_e, temp_C: 25}
+        y_log: true
+        thin: 0.05
+        curves:
+          - id: zhai2025_e_cv_100k
+            set: {freq_Hz: 100000}
+            drawing: 182
+          - id: zhai2025_e_cv_500k
+            set: {freq_Hz: 500000}
+            drawing: 183
+          - id: zhai2025_e_cv_1M
+            set: {freq_Hz: 1000000}
+            drawing: 181
+      - figure: "Fig. 7(a), gate current, gate length 0.8 um"
+        type: vector
+        page: 5
+        file: gate_current.csv
+        x_ticks: [[215.77, 0], [341.17, 20]]
+        y_ticks: [[642.74, 1.0e-8], [522.05, 1.0e+7]]
+        x: vgs_V
+        y: ig_abs_A_per_m
+        y_scale: 1
+        set: {device_id: zhai2025_e, vds_V: 0, temp_C: 25}
+        y_log: true
+        range: [-2, 10]
+        thin: 0.1
+        curves:
+          - id: zhai2025_e_ig_dev1
+            drawing: 607
+          - id: zhai2025_e_ig_dev2
+            drawing: 608
+          - id: zhai2025_e_ig_dev3
+            drawing: 609
+          - id: zhai2025_e_ig_dev4
+            drawing: 610
+      - figure: "Fig. 8(a), off-state, gate length 0.8 um, no field plate"
+        type: vector
+        page: 6
+        file: off_state.csv
+        x_ticks: [[205.75, 0], [341.29, 200]]
+        y_ticks: [[307.18, 1.0e-13], [154.42, 10]]
+        x: vds_V
+        y: id_A_per_m
+        y_scale: 1000
+        set: {device_id: zhai2025_e, vgs_V: -1, temp_C: 25}
+        y_log: true
+        range: [5, 100]
+        thin: 1
+        curves:
+          - id: zhai2025_e_off_dev1
+            drawing: 189
+          - id: zhai2025_e_off_dev2
+            drawing: 192
+          - id: zhai2025_e_off_dev3
+            drawing: 195
+          - id: zhai2025_e_off_dev4
+            drawing: 198
+      - figure: "Fig. 8(d), on-resistance, with field plate"
+        type: vector_markers
+        page: 6
+        file: ron_vs_lgd.csv
+        x_ticks: [[409.15, 1], [517.0, 3]]
+        y_ticks: [[513.0, 2], [360.2, 5]]
+        x: lgd_um
+        y: ron_ohm_mm
+        y_scale: 1
+        set: {device_id: zhai2025_e, temp_C: 25}
+        curves:
+          - id: zhai2025_e_ron_lgd
+            box: [400, 385, 530, 512]
+            size: 4.85
+      - figure: "Fig. 10(c), pulsed output, no stress"
+        type: vector
+        page: 8
+        file: dc_output.csv
+        x_ticks: [[214.7, 0], [348.86, 10]]
+        y_ticks: [[238.11, 0], [88.05, 500]]
+        x: vds_V
+        y: id_A_per_m
+        y_scale: 1
+        set: {device_id: zhai2025_e, temp_C: 25, mode: pulsed}
+        range: [0, 10]
+        curves:
+          - id: zhai2025_e_out_pulsed_vg6
+            set: {vgs_V: 6}
+            drawing: 39
+      - figure: "Fig. 10(d), pulsed transfer, no stress"
+        type: vector
+        page: 8
+        file: dc_transfer.csv
+        x_ticks: [[406.22, -3], [540.38, 6]]
+        y_ticks: [[238.11, 0], [83.73, 400]]
+        x: vgs_V
+        y: id_A_per_m
+        y_scale: 1
+        set: {device_id: zhai2025_e, vds_V: 1, temp_C: 25, mode: pulsed}
+        range: [0, 6]
+        curves:
+          - id: zhai2025_e_tr_pulsed_vd1
+            drawing: 96
+  - name: huang2018vth
+    doi: 10.3390/mi9120658
+    url: https://pmc-oa-opendata.s3.amazonaws.com/PMC6315632.1/PMC6315632.1.pdf
+    md5: 55d4851c110f19386ef4bd22d1631932
+    panels:
+      - figure: "Fig. 3, output, gate overdrive 5 V"
+        type: raster
+        page: 7
+        file: dc_output.csv
+        x_ticks: [[73.2, 0], [512.5, 15]]
+        y_ticks: [[336.7, 0], [35.5, 300]]
+        x: vds_V
+        y: id_A_per_m
+        y_scale: 1
+        set: {device_id: huang2018_d, mode: dc}
+        image: 0
+        curves:
+          - id: huang2018_d_out_25C
+            set: {vgs_V: 0.95, temp_C: 25}
+            color: black
+            guide:
+              [[1, 52], [2, 102], [3, 147], [4, 184], [5, 217], [6, 242], [7, 260], [8, 270],
+               [9.5, 274], [12, 271], [15, 263]]
+            grid: [0.5, 14.8, 0.1]
+            tolerance: 4
+          - id: huang2018_d_out_50C
+            set: {vgs_V: 1.22, temp_C: 50}
+            color: purple
+            guide:
+              [[1, 45], [2, 92], [3, 132], [4, 168], [5, 197], [6, 219], [7, 235], [8, 244],
+               [9, 250], [11.5, 252], [15, 246]]
+            grid: [0.5, 14.8, 0.1]
+            tolerance: 4
+          - id: huang2018_d_out_75C
+            set: {vgs_V: 1.57, temp_C: 75}
+            color: red
+            guide:
+              [[1, 40], [2, 78], [3, 113], [4, 146], [5, 172], [6, 194], [7, 211], [8, 223],
+               [9, 230], [11.5, 235], [15, 230]]
+            grid: [0.5, 14.8, 0.1]
+            tolerance: 4
+          - id: huang2018_d_out_100C
+            set: {vgs_V: 1.91, temp_C: 100}
+            color: green
+            guide:
+              [[1, 35], [2, 70], [3, 102], [4, 130], [5, 155], [6, 176], [7, 192], [8, 203],
+               [9, 209], [11.5, 215], [15, 210]]
+            grid: [0.5, 14.8, 0.1]
+            tolerance: 4
+          - id: huang2018_d_out_125C
+            set: {vgs_V: 2.09, temp_C: 125}
+            color: blue
+            guide:
+              [[1, 30], [2, 60], [3, 87], [4, 113], [5, 135], [6, 154], [7, 170], [8, 182],
+               [9, 190], [11, 197], [15, 194]]
+            grid: [0.5, 14.8, 0.1]
+            tolerance: 4
+          - id: huang2018_d_out_150C
+            set: {vgs_V: 2.14, temp_C: 150}
+            color: magenta
+            guide:
+              [[1, 27], [2, 53], [3, 78], [4, 101], [5, 121], [6, 139], [7, 153], [8, 163],
+               [9, 168], [11, 170], [15, 167]]
+            grid: [0.5, 14.8, 0.1]
+            tolerance: 4
+      - figure: "Fig. 4(a), transfer"
+        type: raster
+        page: 7
+        file: dc_transfer.csv
+        x_ticks: [[64.5, -6], [500, 2]]
+        y_ticks: [[336.5, 0], [36.5, 60]]
+        x: vgs_V
+        y: id_A_per_m
+        y_scale: 1
+        set: {device_id: huang2018_d, vds_V: 1, mode: dc}
+        image: 1
+        y_min: 1
+        curves:
+          - id: huang2018_d_tr_25C_vd1
+            set: {temp_C: 25}
+            color: black
+            guide:
+              [[-4.5, 0.6], [-4, 3.5], [-3.7, 8], [-3.5, 13], [-3.3, 17], [-3, 24.5], [-2.8, 29],
+               [-2.5, 34], [-2, 40], [-1.5, 44.5], [-1, 47.7], [0, 51.5], [1, 53.7], [2, 54.3]]
+            grid: [-4.5, 1.95, 0.05]
+            tolerance: 4
+            half_width: 2.5
+            skip: [[-2.65, -2.15]]
+          - id: huang2018_d_tr_50C_vd1
+            set: {temp_C: 50}
+            color: purple
+            guide:
+              [[-4, 1.3], [-3.7, 4.5], [-3.4, 9], [-3, 18], [-2.7, 23.5], [-2.4, 28], [-2, 33],
+               [-1.5, 38.3], [-1, 41.5], [0, 45.7], [1, 47.9], [2, 48.8]]
+            grid: [-4, 1.95, 0.05]
+            tolerance: 4
+            half_width: 2.5
+            skip: [[-2.45, -1.95]]
+          - id: huang2018_d_tr_75C_vd1
+            set: {temp_C: 75}
+            color: green
+            guide:
+              [[-3.5, 2.5], [-3.2, 6], [-3, 10], [-2.7, 15], [-2.4, 20], [-2, 26], [-1.5, 31.6],
+               [-1, 35], [0, 39.4], [1, 41.7], [2, 42.7]]
+            grid: [-3.5, 1.95, 0.05]
+            tolerance: 4
+            half_width: 2.5
+            skip: [[-2.1, -1.6]]
+          - id: huang2018_d_tr_100C_vd1
+            set: {temp_C: 100}
+            color: green
+            guide:
+              [[-3, 3], [-2.7, 6.5], [-2.4, 12], [-2, 18.3], [-1.6, 23], [-1, 28.8], [0, 34],
+               [1, 36.4], [2, 37.9]]
+            grid: [-3, 1.95, 0.05]
+            tolerance: 4
+            half_width: 2.5
+            skip: [[-1.75, -1.35]]
+          - id: huang2018_d_tr_125C_vd1
+            set: {temp_C: 125}
+            color: blue
+            guide:
+              [[-3, 1.3], [-2.7, 3], [-2.5, 6.5], [-2, 14.3], [-1.5, 20.5], [-1, 24.7], [0, 29.7],
+               [1, 32.1], [2, 33.3]]
+            grid: [-3, 1.95, 0.05]
+            tolerance: 4
+            half_width: 2.5
+            skip: [[-1.5, -1.1]]
+          - id: huang2018_d_tr_150C_vd1
+            set: {temp_C: 150}
+            color: magenta
+            guide:
+              [[-2.7, 1.5], [-2.5, 4], [-2, 11], [-1.5, 17.3], [-1, 21.5], [0, 26], [1, 28.3],
+               [2, 29.2]]
+            grid: [-2.7, 1.95, 0.05]
+            tolerance: 4
+            half_width: 2.5
+            skip: [[-1.4, -0.95]]
+  - name: wang2022thermal
+    doi: 10.3390/mi13030466
+    url: https://pmc-oa-opendata.s3.amazonaws.com/PMC8952125.1/PMC8952125.1.pdf
+    md5: 67a2fe725b527c2c8c9db8421b0db17f
+    panels:
+      - figure: "Fig. 4(a), temperature rise"
+        type: markers
+        page: 4
+        file: self_heating.csv
+        x_ticks: [[241.5, 0], [1081.5, 10]]
+        y_ticks: [[789.5, 0], [75.5, 200]]
+        x: power_W_per_mm
+        y: temp_rise_K
+        y_scale: 1
+        set: {device_id: wang2022_e}
+        curves:
+          - id: wang2022_e_heat_vg4
+            set: {vgs_V: 4}
+            pixels:
+              - [360.9, 726.7]
+              - [410.3, 690.9]
+              - [455.2, 665.9]
+              - [502.4, 629.4]
+              - [551.8, 591.7]
+              - [587.2, 551.2]
+              - [617.6, 512.3]
+              - [663.5, 462.8]
+              - [708.2, 422.8]
+              - [754.1, 377.6]
+              - [798, 345]
+              - [841.5, 289.7]
+              - [884.8, 269.4]
+              - [927.3, 211.9]
+          - id: wang2022_e_heat_vg6
+            set: {vgs_V: 6}
+            pixels:
+              - [331.2, 760.1]
+              - [412.8, 711.3]
+              - [501.6, 662.6]
+              - [566.5, 619]
+              - [635.1, 572.8]
+              - [692.6, 526.4]
+              - [752.1, 467.6]
+              - [852.2, 399.6]
+              - [926.7, 343.5]
+              - [1003.5, 278.2]
+              - [1080.3, 213.6]

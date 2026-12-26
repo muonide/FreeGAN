@@ -1,6 +1,6 @@
 # Provenance
 
-Every number in the kit must trace back to a public source. This directory holds the sources and the values that they report. Phase 0 makes the format. Phase 1 adds the first real data.
+Every number in the kit must trace back to a public source. This directory holds the sources and the values that they report. `docs/target_devices.md` explains the first set of values.
 
 - `sources.bib` holds the cited documents.
 - `entries/` holds the provenance entries. Use one YAML file per topic, for example `epi.yaml`.

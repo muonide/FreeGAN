@@ -1,0 +1,43 @@
+# Draft start values for the v0.1 logic HEMTs. The model fit can change them.
+# The threshold voltages, the gate lengths, and the spacings wait for the choice of the d-mode device.
+- name: epi.algan.thickness
+  value: 15
+  unit: nm
+  provenance: [epi.algan.thickness.zhai2025lowvoltage, epi.algan.thickness.yuan2022thesis]
+  status: draft
+  notes: "Median of seven sources."
+
+- name: epi.pgan.thickness
+  value: 80
+  unit: nm
+  provenance:
+    - epi.pgan.thickness.zhai2025lowvoltage
+    - epi.pgan.thickness.vudumula2023tcad
+    - epi.pgan.thickness.li2021rtl
+    - epi.pgan.thickness.yin2025gatefirst
+  status: draft
+  notes: "Median of six sources."
+
+- name: epi.nucleation.thickness
+  value: 200
+  unit: nm
+  provenance:
+    - epi.nucleation.thickness.jia2021inverter
+    - epi.nucleation.thickness.zhai2025lowvoltage
+    - epi.nucleation.thickness.vudumula2023tcad
+  status: draft
+  notes: "All three sources agree."
+
+- name: access.rc
+  value: 0.46
+  unit: ohm*mm
+  provenance: [access.rc.jia2021inverter, access.rc.yuan2022thesis, access.rc.bajaj2015velocity]
+  status: draft
+  notes: "Median of three sources."
+
+- name: rating.vgs_max
+  value: 6
+  unit: V
+  provenance: [rating.vgs_max.epc2040datasheet]
+  status: draft
+  notes: "Rating of a commercial 15 V part. The 5 V logic supply leaves 1 V of margin."

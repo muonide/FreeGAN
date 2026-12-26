@@ -1,0 +1,504 @@
+# See provenance/README.md for the format, and docs/target_devices.md for the meaning of each group.
+- id: epi.algan.thickness.jia2021inverter
+  quantity: AlGaN barrier thickness
+  value: 18
+  unit: nm
+  uncertainty: null
+  conditions: {}
+  source: jia2021inverter
+  location: "Section 2"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: epi.algan.thickness.zhai2025lowvoltage
+  quantity: AlGaN barrier thickness
+  value: 15
+  unit: nm
+  uncertainty: null
+  conditions: {}
+  source: zhai2025lowvoltage
+  location: "Section 2, page 2"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: epi.algan.thickness.huang2018vth
+  quantity: AlGaN barrier thickness
+  value: 20
+  unit: nm
+  uncertainty: null
+  conditions: {}
+  source: huang2018vth
+  location: "Section 3.1, Fig. 1(a)"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: epi.algan.thickness.vudumula2023tcad
+  quantity: AlGaN barrier thickness
+  value: 12.2
+  unit: nm
+  uncertainty: null
+  conditions: {}
+  source: vudumula2023tcad
+  location: "Device description"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: "Nominal value of the imec 200 mm SOI process."
+
+- id: epi.algan.thickness.li2021rtl
+  quantity: AlGaN barrier thickness
+  value: 12.5
+  unit: nm
+  uncertainty: null
+  conditions: {}
+  source: li2021rtl
+  location: "Device description"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: epi.algan.thickness.yin2025gatefirst
+  quantity: AlGaN barrier thickness
+  value: 13
+  unit: nm
+  uncertainty: null
+  conditions: {}
+  source: yin2025gatefirst
+  location: "Section 2, page 2"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: epi.algan.thickness.yuan2022thesis
+  quantity: AlGaN barrier thickness
+  value: 15
+  unit: nm
+  uncertainty: null
+  conditions: {}
+  source: yuan2022thesis
+  location: "Section 2.2, Fig. 2-2"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: epi.algan.al_fraction.jia2021inverter
+  quantity: Al mole fraction of the AlGaN barrier
+  value: 0.13
+  unit: dimensionless
+  uncertainty: null
+  conditions: {}
+  source: jia2021inverter
+  location: "Section 2"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: epi.algan.al_fraction.zhai2025lowvoltage
+  quantity: Al mole fraction of the AlGaN barrier
+  value: 0.25
+  unit: dimensionless
+  uncertainty: null
+  conditions: {}
+  source: zhai2025lowvoltage
+  location: "Section 2, page 2"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: epi.algan.al_fraction.huang2018vth
+  quantity: Al mole fraction of the AlGaN barrier
+  value: 0.25
+  unit: dimensionless
+  uncertainty: null
+  conditions: {}
+  source: huang2018vth
+  location: "Section 3.1, Fig. 1(a)"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: epi.algan.al_fraction.li2021rtl
+  quantity: Al mole fraction of the AlGaN barrier
+  value: 0.235
+  unit: dimensionless
+  uncertainty: null
+  conditions: {}
+  source: li2021rtl
+  location: "Device description"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: epi.algan.al_fraction.yin2025gatefirst
+  quantity: Al mole fraction of the AlGaN barrier
+  value: 0.23
+  unit: dimensionless
+  uncertainty: null
+  conditions: {}
+  source: yin2025gatefirst
+  location: "Section 2, page 2"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: epi.algan.al_fraction.yuan2022thesis
+  quantity: Al mole fraction of the AlGaN barrier
+  value: 0.15
+  unit: dimensionless
+  uncertainty: null
+  conditions: {}
+  source: yuan2022thesis
+  location: "Fig. 2-2 caption"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: epi.channel.thickness.jia2021inverter
+  quantity: Undoped GaN channel thickness
+  value: 300
+  unit: nm
+  uncertainty: null
+  conditions: {}
+  source: jia2021inverter
+  location: "Section 2"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: epi.channel.thickness.zhai2025lowvoltage
+  quantity: Undoped GaN channel thickness
+  value: 400
+  unit: nm
+  uncertainty: null
+  conditions: {}
+  source: zhai2025lowvoltage
+  location: "Section 2, page 2"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: epi.channel.thickness.vudumula2023tcad
+  quantity: Undoped GaN channel thickness
+  value: 200
+  unit: nm
+  uncertainty: null
+  conditions: {}
+  source: vudumula2023tcad
+  location: "Device description"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: epi.channel.thickness.li2021rtl
+  quantity: Undoped GaN channel thickness
+  value: 400
+  unit: nm
+  uncertainty: null
+  conditions: {}
+  source: li2021rtl
+  location: "Device description"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: epi.channel.thickness.yin2025gatefirst
+  quantity: Undoped GaN channel thickness
+  value: 350
+  unit: nm
+  uncertainty: null
+  conditions: {}
+  source: yin2025gatefirst
+  location: "Section 2, page 2"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: epi.channel.thickness.yuan2022thesis
+  quantity: Undoped GaN channel thickness
+  value: 150
+  unit: nm
+  uncertainty: null
+  conditions: {}
+  source: yuan2022thesis
+  location: "Section 2.2, Fig. 2-2"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: epi.pgan.thickness.jia2021inverter
+  quantity: p-GaN gate layer thickness
+  value: 90
+  unit: nm
+  uncertainty: null
+  conditions: {}
+  source: jia2021inverter
+  location: "Section 2"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: epi.pgan.thickness.zhai2025lowvoltage
+  quantity: p-GaN gate layer thickness
+  value: 80
+  unit: nm
+  uncertainty: null
+  conditions: {}
+  source: zhai2025lowvoltage
+  location: "Section 2, page 2"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: epi.pgan.thickness.vudumula2023tcad
+  quantity: p-GaN gate layer thickness
+  value: 80
+  unit: nm
+  uncertainty: null
+  conditions: {}
+  source: vudumula2023tcad
+  location: "Device description"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: epi.pgan.thickness.li2021rtl
+  quantity: p-GaN gate layer thickness
+  value: 80
+  unit: nm
+  uncertainty: null
+  conditions: {}
+  source: li2021rtl
+  location: "Device description"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: epi.pgan.thickness.yin2025gatefirst
+  quantity: p-GaN gate layer thickness
+  value: 80
+  unit: nm
+  uncertainty: null
+  conditions: {}
+  source: yin2025gatefirst
+  location: "Section 2, page 2"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: epi.pgan.thickness.yuan2022thesis
+  quantity: p-GaN gate layer thickness
+  value: 70
+  unit: nm
+  uncertainty: null
+  conditions: {}
+  source: yuan2022thesis
+  location: "Section 2.2, Fig. 2-2"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: epi.pgan.mg_doping.jia2021inverter
+  quantity: Mg concentration of the p-GaN gate layer
+  value: 1e+19
+  unit: cm-3
+  uncertainty: null
+  conditions: {}
+  source: jia2021inverter
+  location: "Section 2"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: "The paper gives an approximate value."
+
+- id: epi.pgan.mg_doping.zhai2025lowvoltage
+  quantity: Mg concentration of the p-GaN gate layer
+  value: 3.4e+19
+  unit: cm-3
+  uncertainty: null
+  conditions: {}
+  source: zhai2025lowvoltage
+  location: "Section 2, page 2"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: epi.pgan.mg_doping.yuan2022thesis
+  quantity: Mg concentration of the p-GaN gate layer
+  value: 3e+19
+  unit: cm-3
+  uncertainty: null
+  conditions: {}
+  source: yuan2022thesis
+  location: "Section 2.2"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: epi.nucleation.thickness.jia2021inverter
+  quantity: AlN nucleation layer thickness
+  value: 200
+  unit: nm
+  uncertainty: null
+  conditions: {}
+  source: jia2021inverter
+  location: "Section 2"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: "The paper gives an approximate value."
+
+- id: epi.nucleation.thickness.zhai2025lowvoltage
+  quantity: AlN nucleation layer thickness
+  value: 200
+  unit: nm
+  uncertainty: null
+  conditions: {}
+  source: zhai2025lowvoltage
+  location: "Section 2, page 2"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: epi.nucleation.thickness.vudumula2023tcad
+  quantity: AlN nucleation layer thickness
+  value: 200
+  unit: nm
+  uncertainty: null
+  conditions: {}
+  source: vudumula2023tcad
+  location: "Device description"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: epi.buffer.thickness.jia2021inverter
+  quantity: Total GaN or AlGaN buffer thickness
+  value: 3.5
+  unit: um
+  uncertainty: null
+  conditions: {}
+  source: jia2021inverter
+  location: "Section 2"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: "The paper gives an approximate value."
+
+- id: epi.buffer.thickness.zhai2025lowvoltage
+  quantity: Total GaN or AlGaN buffer thickness
+  value: 5
+  unit: um
+  uncertainty: null
+  conditions: {}
+  source: zhai2025lowvoltage
+  location: "Section 2, page 2"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: "The paper gives an approximate value."
+
+- id: epi.buffer.thickness.huang2018vth
+  quantity: Total GaN or AlGaN buffer thickness
+  value: 3.3
+  unit: um
+  uncertainty: null
+  conditions: {}
+  source: huang2018vth
+  location: "Section 3.1, Fig. 1(a)"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: epi.buffer.thickness.vudumula2023tcad
+  quantity: Total GaN or AlGaN buffer thickness
+  value: 2.65
+  unit: um
+  uncertainty: null
+  conditions: {}
+  source: vudumula2023tcad
+  location: "Device description"
+  method: derived
+  derivation: "1 um of C-doped GaN + 1.65 um of superlattice = 2.65 um."
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
+
+- id: epi.buffer.thickness.yin2025gatefirst
+  quantity: Total GaN or AlGaN buffer thickness
+  value: 4.8
+  unit: um
+  uncertainty: null
+  conditions: {}
+  source: yin2025gatefirst
+  location: "Section 2, page 2"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: ""
