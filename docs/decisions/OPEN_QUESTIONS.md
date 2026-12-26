@@ -16,7 +16,7 @@ The specification requires `location` only for digitized values. **Now:** the ch
 
 ## 4. Which OPEN items block Phase 1?
 
-The specification asks for the list but does not give it. **Now:** `docs/spec/process_spec.md` has a proposal with three items, and a proposed value for each one.
+The specification asks for the list but does not give it. **Answer, 2026-12-26:** the owner fixed the three items that block the v0.1 preview. `docs/spec/process_spec.md` has the values and the reasons.
 
 ## 5. Must CI use the strict mode of the provenance checker?
 
