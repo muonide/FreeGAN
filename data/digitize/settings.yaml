@@ -1,6 +1,6 @@
 # Settings of digitize.py. Positions are in PDF points (vector) or image pixels (raster).
 # x_ticks and y_ticks: two pairs of position and value for each axis.
-# guide: rough points on the curve, in the units of the axes. grid: first x, last x and step.
+# guide: rough points on the curve, in the units of the axes. grid: first x, last x, and step.
 # y_scale converts the unit of the figure to the unit of the file. 1 mA/mm = 1 A/m.
 
 files:

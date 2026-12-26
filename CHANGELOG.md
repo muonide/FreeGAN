@@ -2,13 +2,34 @@
 
 This file lists the changes that matter to users of the kit.
 
-## 0.0.1 — not released
+## 0.1.0-preview.1 — preview, not released
+
+This version is a preview. No phase gate of the plan has passed, so it is not a release. [docs/limitations.md](docs/limitations.md) says where its results can be wrong.
+
+It has one path from end to end: published device curves, fitted models, and an inverter that passes DRC and LVS.
+
+### Learn
+
+- Add a quick start, from a clean checkout to the checked inverter.
+- Add Lab A, device curves and parameter extraction.
+- Add the limitations page.
+
+### Devices and data
+
+- Add public data for the e-mode and d-mode logic HEMTs, with their sources and spread.
+- Choose MVSG as the transistor model. Add its source, a build script, and a test in ngspice and Xyce.
+- Add a repeatable model fit, and draft model cards for the e-mode and d-mode logic HEMTs.
+
+### Layout and circuits
+
+- Add the layer map, the DRC and LVS decks, the Pcells of the two logic HEMTs, and an inverter layout.
+- Add a DC simulation of the inverter.
+- The DRC deck prints its result. Both decks accept a relative path for the report.
+
+### Foundation
 
 - Add the repository layout, the licenses, and the contribution rules.
 - Add the provenance format and its checker.
 - Add the tool container, the smoke tests, and CI.
 - Add the templates for the process specification, the gate records, and the decision records.
-- Choose MVSG as the transistor model. Add its source, a build script, and a test in ngspice and Xyce.
-- Add the layer map, the DRC and LVS decks, the Pcells of the two logic HEMTs, and an inverter layout.
-- Add public data for the e-mode and d-mode logic HEMTs, with their sources and spread.
-- Add a repeatable model fit, and draft model cards for the e-mode and d-mode logic HEMTs.
+- Add Matplotlib and SciPy to the container. It can now run the labs and the model fit, and it works for any user.

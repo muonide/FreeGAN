@@ -52,14 +52,20 @@ RUN mkdir /foss/tools/bin \
     && echo /foss/tools/klayout > /etc/ld.so.conf.d/klayout.conf \
     && ldconfig
 
-# The model tests read simulator output with NumPy.
+# The model tests and the labs read simulator output with NumPy. The labs plot with Matplotlib.
+# The model fit also needs SciPy.
 COPY requirements.txt /tmp/requirements.txt
 RUN python3 -m venv /opt/venv \
-    && /opt/venv/bin/pip install --no-cache-dir numpy==2.5.5 -r /tmp/requirements.txt
+    && /opt/venv/bin/pip install --no-cache-dir matplotlib==3.11.2 numpy==2.5.5 scipy==1.18.1 \
+        -r /tmp/requirements.txt
 
 # Record the versions. A build that cannot run a tool fails here.
 COPY docker/write_tool_versions.sh /tmp/write_tool_versions.sh
 RUN bash /tmp/write_tool_versions.sh > /foss/TOOL_VERSIONS.md
+
+# The container can run as any user. Give each user a place for the settings of the tools.
+RUN mkdir -m 1777 /home/work
+ENV HOME=/home/work
 
 WORKDIR /work
 CMD ["bash"]

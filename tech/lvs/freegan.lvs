@@ -173,9 +173,9 @@ end
 
 deep
 source($input) if $input
-$report ? report_lvs($report) : report_lvs
+# KLayout looks for a relative path beside the layout, so make each path absolute.
+$report ? report_lvs(File.expand_path($report)) : report_lvs
 target_netlist(File.expand_path($netlist), write_spice(HemtWriter.new, true), "Extracted by the FreeGaN LVS deck") if $netlist
-# KLayout looks for a relative path beside the layout, so make the path absolute.
 schematic(File.expand_path($schematic), RBA::NetlistSpiceReader.new(HemtReader.new))
 
 tech_dir = File.expand_path("..", File.dirname(__FILE__))

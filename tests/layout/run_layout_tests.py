@@ -58,10 +58,13 @@ def klayout(script, **variables):
 def drc(layout, folder):
     """Return (all rule IDs of the deck, the rule IDs with an error)."""
     report = folder / f"{layout.stem}.lyrdb"
-    klayout(REPO / "tech" / "drc" / "freegan.drc", input=layout, report=report)
+    text = klayout(REPO / "tech" / "drc" / "freegan.drc", input=layout, report=report)
     root = ElementTree.parse(report).getroot()
     rules = {item.text for item in root.findall("categories/category/name")}
     found = {item.text.strip("'") for item in root.findall("items/item/category")}
+    printed = set(re.findall(r"([A-Z][A-Z0-9]*\.\d+) \(\d+\)", text))
+    if printed != found or ("DRC: clean" in text) != all(r.startswith("FIT") for r in found):
+        raise RuntimeError(f"the printed summary does not agree with the report:\n{text}")
     return rules, found
 
 

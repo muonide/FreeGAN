@@ -1,12 +1,20 @@
 # Tool container
 
-This directory defines the container with every EDA tool that FreeGaN needs. Phase 0 fills it. [ADR 0002](../docs/decisions/0002-container-base.md) explains the choice of the base images.
+This directory defines the container with every EDA tool that FreeGaN needs. The [quick start](../README.md#quick-start) shows how to run it. [ADR 0002](../docs/decisions/0002-container-base.md) explains the choice of the base images.
 
 - `Dockerfile` defines the image.
 - `write_tool_versions.sh` prints `TOOL_VERSIONS.md`. The build runs it.
 - `image_tag.sh` prints the image tag. The tag is a hash of the files that define the image.
 
 The image is for x86-64 computers only.
+
+## Get the image
+
+`docker run` downloads the published image. While that image is private, Docker answers `unauthorized`. Then either build the image, or sign in:
+
+1. Get access to the repository.
+2. Create a [personal access token (classic)](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry) with the scope `read:packages`.
+3. Run `docker login ghcr.io -u YOUR_GITHUB_NAME`, and give the token as the password.
 
 ## Build the image
 

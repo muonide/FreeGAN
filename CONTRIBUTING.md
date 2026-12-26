@@ -42,6 +42,8 @@ You can use AI tools. State in the pull request description where AI tools wrote
 Run the lint checks before you push. They need Python and Node.js.
 
 ```bash
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements-dev.txt
 ruff check
 ruff format --check
