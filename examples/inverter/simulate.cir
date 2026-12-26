@@ -1,0 +1,23 @@
+* DC simulation of the FreeGaN inverter at 5 V
+* Run it from the top of the repository, after models/mvsg/build.sh build/mvsg:
+*   ngspice -b examples/inverter/simulate.cir
+.include ../../models/cards/ngspice/hemt_e.lib
+.include ../../models/cards/ngspice/hemt_d.lib
+.include inverter.cir
+
+Vdd vdd 0 5
+Vin in 0 0
+X1 in out vdd 0 0 inverter
+.options temp=25 reltol=1e-4 method=gear
+
+.control
+pre_osdi build/mvsg/mvsg.osdi
+* The sweep goes one step past 5 V, so that ngspice can measure at 5 V.
+dc Vin 0 5.01 0.01
+echo Results, in volts and amperes:
+meas dc output_high find v(out) at=0
+meas dc output_low find v(out) at=5
+meas dc switching_point when v(out)=v(in)
+meas dc supply_current find i(Vdd) at=5
+.endc
+.end

@@ -11,7 +11,7 @@
 
 ## Run the fit
 
-Use the container `hpretl/iic-osic-tools:2026.12`. The FreeGaN container does not have SciPy and Matplotlib yet. A second run gave the same cards, byte for byte.
+Run these commands in the [FreeGaN container](../../docker/README.md).
 
 ```bash
 models/mvsg/build.sh /tmp/mvsg

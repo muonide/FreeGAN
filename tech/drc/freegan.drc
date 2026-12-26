@@ -2,13 +2,15 @@
 #
 #   klayout -b -r tech/drc/freegan.drc -rd input=chip.gds -rd report=chip.lyrdb
 #
+# The last line of the output is "DRC: clean", or the rules with an error.
 # In the KLayout window, the deck checks the open layout.
 # docs/design_rules.md describes the rules. params/design_rules.yaml holds the values.
 # Rules that start with FIT are warnings: the layout is legal, but the models are not valid there.
 require 'yaml'
 
 source($input) if $input
-$report ? report("FreeGaN DRC", $report) : report("FreeGaN DRC")
+# KLayout looks for a relative path beside the layout, so make the path absolute.
+$report ? report("FreeGaN DRC", File.expand_path($report)) : report("FreeGaN DRC")
 
 tech_dir = File.expand_path("..", File.dirname(__FILE__))
 # %include ../load.rb
@@ -108,3 +110,13 @@ across = active.edges
 (transistor.edges & across).without_length(values["FIT.1"]).output("FIT.1", "Gate length is outside the fitted range")
 ((beside_gate - ohmic).edges & across).without_length(values["FIT.2"]).output("FIT.2", "Gate-to-source or gate-to-drain spacing is outside the fitted range")
 (transistor.edges - across).with_length(0, values["FIT.3"]).output("FIT.3", "Finger is narrower than the published devices")
+
+# --- Summary
+
+database = @def_output.rdb
+found = Hash.new(0)
+database.each_item { |item| found[database.category_by_id(item.category_id).name] += 1 }
+found = found.sort.map { |rule, count| "#{rule} (#{count})" }
+warnings, errors = found.partition { |rule| rule.start_with?("FIT") }
+puts "DRC warnings: #{warnings.join(', ')}" if warnings.any?
+puts "DRC: #{errors.empty? ? 'clean' : errors.join(', ')}"
