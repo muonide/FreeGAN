@@ -54,4 +54,10 @@ jobs:
         run: docker run --rm -v "$PWD:/work:ro" "$IMAGE" tests/smoke/run_smoke.sh
       - name: Publish
         if: env.PUBLISHED != 'true'
-        run: docker push "$IMAGE"
+        # A push normally takes less than a minute, but it can hang. Then stop it and try again.
+        run: |
+          for _ in 1 2 3; do
+            timeout 300 docker push --quiet "$IMAGE" && exit
+          done
+          echo "::error::Cannot publish $IMAGE"
+          exit 1
