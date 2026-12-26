@@ -2,7 +2,7 @@
 """Check that every number in the kit traces back to a public source.
 
 The checker reads provenance/schema.json, provenance/sources.bib,
-provenance/entries/*.yaml and params/*.yaml. It needs no network access.
+provenance/entries/*.yaml, and params/*.yaml. It needs no network access.
 """
 
 import argparse

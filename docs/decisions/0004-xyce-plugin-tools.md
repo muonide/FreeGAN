@@ -10,7 +10,7 @@ Phase 2 must run the same compact model in ngspice and in Xyce. ngspice loads an
 
 ## Decision
 
-We add ADMS from the pinned upstream image, and the Ubuntu packages for g++, libtool, bc and the MPI headers. A smoke test builds a plugin from `tests/smoke/resistor.va` and simulates a voltage divider in Xyce. The result must be within 1e-6 V of the expected value.
+We add ADMS from the pinned upstream image, and the Ubuntu packages for g++, libtool, bc, and the MPI headers. The image also gets NumPy, because the model tests use it. A smoke test builds a plugin from `tests/smoke/resistor.va` and simulates a voltage divider in Xyce. The result must be within 1e-6 V of the expected value.
 
 ## Consequences
 

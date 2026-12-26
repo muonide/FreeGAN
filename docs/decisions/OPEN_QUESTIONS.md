@@ -12,7 +12,7 @@ A DCO sign-off is a statement by a person. **Now:** the commits of the first Pha
 
 ## 3. Must a reported value have a location?
 
-The specification requires `location` only for digitized values. **Now:** the checker follows this. A reported value without a table, figure or page is hard to check, so a stricter rule makes sense for Phase 1.
+The specification requires `location` only for digitized values. **Now:** the checker follows this. A reported value without a table, figure, or page is hard to check, so a stricter rule makes sense for Phase 1.
 
 ## 4. Which OPEN items block Phase 1?
 
@@ -24,4 +24,4 @@ The specification runs the checker in CI without `--strict`, but check G0.5 need
 
 ## 6. Which extra files are allowed?
 
-The layout in the specification does not list some files that the tools need. **Now:** the repository also has `requirements.txt`, `requirements-dev.txt`, `pyproject.toml`, the settings files of the linters, `.gitignore`, `container.yml`, two helper scripts in `docker/` and `tests/test_new_gate_record.py`.
+The layout in the specification does not list some files that the tools need. **Now:** the repository also has `requirements.txt`, `requirements-dev.txt`, `pyproject.toml`, the settings files of the linters, `.gitignore`, `container.yml`, two helper scripts in `docker/`, and `tests/test_new_gate_record.py`.

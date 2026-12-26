@@ -18,7 +18,7 @@ ENV DEBIAN_FRONTEND=noninteractive \
     PATH=/opt/venv/bin:/foss/tools/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
 # The libraries that the tools link to, plus binutils (the linker for OpenVAF).
-# buildxyceplugin needs bc, g++, libtool and the MPI headers.
+# buildxyceplugin needs bc, g++, libtool, and the MPI headers.
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         bc binutils ca-certificates g++ git libopenmpi-dev libtool-bin python3 python3-venv \
@@ -52,9 +52,10 @@ RUN mkdir /foss/tools/bin \
     && echo /foss/tools/klayout > /etc/ld.so.conf.d/klayout.conf \
     && ldconfig
 
+# The model tests read simulator output with NumPy.
 COPY requirements.txt /tmp/requirements.txt
 RUN python3 -m venv /opt/venv \
-    && /opt/venv/bin/pip install --no-cache-dir -r /tmp/requirements.txt
+    && /opt/venv/bin/pip install --no-cache-dir numpy==2.5.5 -r /tmp/requirements.txt
 
 # Record the versions. A build that cannot run a tool fails here.
 COPY docker/write_tool_versions.sh /tmp/write_tool_versions.sh
