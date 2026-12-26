@@ -31,13 +31,19 @@ Every item is **FIXED** or **OPEN**. Change a FIXED item only with a decision re
 
 This list holds every OPEN item that blocks Phase 1. Gate 0 requires that this list is empty.
 
-The list below is a proposal. The owner confirms it or changes it.
+The values below are proposals. The items stay OPEN until the owner accepts or changes them. The proposals cover only the v0.1 preview: one low-voltage e-mode HEMT and one d-mode HEMT for logic. The higher voltage classes stay OPEN and do not block the preview.
 
-| Item | Why Phase 1 needs it |
-|---|---|
-| Voltage classes (values) | Task 1.4 chooses the target devices by voltage. |
-| Operating temperature | Task 1.1 collects data over the temperature range. |
-| Logic supply voltage | Task 1.4 needs it for the data sheet of the logic HEMT. |
+| Item | Why Phase 1 needs it | Proposed value | Reason and public source |
+|---|---|---|---|
+| Logic supply voltage | Task 1.4 needs it for the data sheet of the logic HEMT. | 5 V | It is below the 6 V gate limit of a commercial e-mode part [1]. A p-GaN logic process works at 5 V to 6 V [2]. A published inverter with e-mode and d-mode HEMTs uses 3 V [3], so 3 V is the alternative. |
+| Voltage classes (logic class only) | Task 1.4 chooses the target devices by voltage. | 15 V maximum V_DS, for both HEMTs | It is the rating of a commercial low-voltage e-mode part [1], and three times the proposed supply. |
+| Operating temperature | Task 1.1 collects data over the temperature range. | −40 °C to 150 °C | It is the junction temperature range of the same part [1]. The inverter in [3] has data from 25 °C to 200 °C, so data below 25 °C will be harder to find. |
+
+Sources:
+
+1. [EPC2040 datasheet](https://epc-co.com/epc/documents/datasheets/EPC2040_datasheet.pdf), maximum ratings.
+2. `li2021rtl` in `provenance/sources.bib`, Section 3: inverter at 6 V, comparator from 5 V.
+3. `jia2021edinverter` in `provenance/sources.bib`, Section 3.2 and Table 3.
 
 ## Other OPEN items
 

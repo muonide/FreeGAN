@@ -8,6 +8,7 @@ The container build writes this file. Do not edit it by hand.
 | Python | `Ubuntu 24.04 package` | Python 3.12.3 |
 | ngspice | `ngspice-47` | ngspice-47 : Circuit level simulation program |
 | Xyce | `Release-7.10.0` | Xyce Release 7.10-opensource |
+| ADMS | `from the pinned upstream image` | admsXml 2.3.7 |
 | OpenVAF-reloaded | `cdade27062f1c5f77024698001614827b73842cd` | OpenVAF-Reloaded 20260616-102-gcdade27-dirty |
 | KLayout | `v0.30.14-1` | KLayout 0.30.14 |
 | Magic | `8.3.715` | 8.3.715 |
