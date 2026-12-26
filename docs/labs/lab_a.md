@@ -54,6 +54,8 @@ Open `build/lab_a/transfer_hemt_e.png`. Both plots show the same data. The left 
 
 ![Transfer curves of hemt_e](transfer_hemt_e.png)
 
+On the right plot, the model does not follow the points below 1 V. There, the gate current of the model is too high, and it flows out through the drain. The sharp dips are the places where the current changes its sign. The currents are tiny, less than 0.0001 mA/mm, so ignore this part of the curve in this lab.
+
 Look at the netlist too: `build/lab_a/transfer_hemt_e.cir`. It has one transistor, one swept gate voltage, and one fixed drain voltage.
 
 **Before you continue:** find the threshold voltage by eye on the left plot. Put a ruler along the steepest part of the curve, and read where it crosses zero current. Write the value down.
