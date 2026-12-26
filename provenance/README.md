@@ -40,8 +40,8 @@ An entry is one value as a source reports it, with the conditions.
   uncertainty: null                  # number in the same unit, or null
   conditions: {}                     # for example {T: 300 K, VGS: 0 V}
   source: chen2017ganonsi            # key in sources.bib
-  location: "Table II"               # figure, table, equation or page
-  method: reported                   # reported, digitized, derived, measured or estimated
+  location: "Table II"               # figure, table, equation, or page
+  method: reported                   # reported, digitized, derived, measured, or estimated
   derivation: null                   # text, if the method is derived or estimated
   added_by: example
   added_on: 2026-12-25
@@ -65,7 +65,7 @@ A parameter is a value that the kit uses. The files in `params/` hold them.
   value: 15
   unit: nm
   provenance: [epi.algan.thickness.chen2017]
-  status: draft                      # draft, reviewed or frozen
+  status: draft                      # draft, reviewed, or frozen
   notes: "Example only."
 ```
 

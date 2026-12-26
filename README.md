@@ -17,7 +17,7 @@ The tools in the container keep their own licenses.
 
 ## The no-NDA rule
 
-> FreeGaN contains only public information. Do not contribute material that came from a non-disclosure agreement, a foundry PDK, a confidential document or an internal company source. This includes numbers, rules, layouts and model parameters. If you are not sure, ask before you submit.
+> FreeGaN contains only public information. Do not contribute material that came from a non-disclosure agreement, a foundry PDK, a confidential document, or an internal company source. This includes numbers, rules, layouts, and model parameters. If you are not sure, ask before you submit.
 
 [CONTRIBUTING.md](CONTRIBUTING.md) has the other rules.
 

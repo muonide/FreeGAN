@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Create a gate record from docs/gates/TEMPLATE.md.
 
-The script fills in the gate number, the date, the commit hash and the checks.
+The script fills in the gate number, the date, the commit hash, and the checks.
 A person fills in the results, because a gate needs a judgement.
 """
 
