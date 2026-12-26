@@ -1,0 +1,267 @@
+# Targets of the MVSG fit. fit.py reads this file.
+#
+# fixed:   values that the fit does not change
+# free:    [start, low limit, high limit], and log for a logarithmic scale
+# card:    the name of the card, or false for no card. The default is the name of the target.
+# copy:    values from the fit of another target
+# assumed: values that have no data. They go into the card, but the fit does not use them.
+# curves:  curve_id values from data/curves/
+# threshold: the curves for the threshold check. Curves in one list belong together.
+#
+# Units are SI. rth, cth, and minc are per meter of gate width (K*m/W, W*s/(K*m), F/m).
+
+# Temperature trend of the MIT e-mode device. No card comes from it, because it has no output curves.
+yuan2022_e2:
+  title: E-mode HEMT, transfer curves at 25 C and 150 C of yuan2022thesis, Fig. 2-5
+  card: false
+  length: 2.0e-6
+  fixed: &common
+    type: 1
+    tnom: 25
+    cg: 2.6e-3  # No C-V data. Scaled from zhai2025_e by the layer thicknesses.
+    rsh: 460
+    lgs: 2.0e-6
+    lgd: 2.0e-6
+    rcs: 4.6e-4
+    cgrs: 5.2e-3
+    cgrd: 5.2e-3
+    delta1rs: 0
+    delta1rd: 0
+    ndrd: 0
+    vx0rs: 2.0e+5
+    vx0rd: 2.0e+5
+    betars: 2
+    betard: 2
+    flagpgan: 0  # C-V gives the series capacitance of p-GaN and barrier. It is part of cg.
+    igmod: 0  # No gate current curve for this device
+    vgsatqs: 2
+    betarecs: 2
+    pg_param1: 0.82
+    rth: 0.0137
+    cth: 1.0e-6
+    minc: 1.0e-12
+  assumed: &assumed
+    cofsm0: 1.0e-10
+    cofdm0: 1.0e-10
+    cofdsm0: 1.0e-10
+  free:
+    vto: [1.6, 0.3, 2.5]
+    ss: [0.1, 0.06, 0.35]
+    delta1: [0.01, 0, 0.2]
+    mu0: [0.10, 0.02, 0.2, log]
+    vx0: [8.0e+4, 1.5e+4, 2.5e+5, log]
+    beta: [1.8, 1, 6]
+    mtheta: [0.02, 1.0e-4, 1, log]
+    vtheta: [0.02, 1.0e-4, 1, log]
+    epsilon: [1.8, 0, 4]
+    vzeta: [0.01, 1.0e-4, 1.0e+2, log]
+    vtzeta: [-0.5e-3, -3.0e-3, 2.0e-3]
+    rct1: [0.001, -0.002, 0.01]
+  curves:
+    transfer: [yuan2022_e2_tr_25C_vd3, yuan2022_e2_tr_150C_vd3]
+  threshold:
+    - [yuan2022_e2_tr_25C_vd3]
+    - [yuan2022_e2_tr_150C_vd3]
+
+yuan2022_e:
+  title: E-mode HEMT of the v0.1 logic, typical, from the DC curves of yuan2022thesis
+  card: hemt_e
+  length: 2.0e-6
+  floor: 1.0e-4  # The model has too much gate current at a low gate voltage. It hides lower currents.
+  gate_floor: 1.0e-3  # MVSG cannot follow the steep turn-on and the flat part together.
+  copy:
+    yuan2022_e2: [epsilon, vzeta, vtzeta, rct1]
+  fixed:
+    <<: *common
+    igmod: 1
+    vjg: 0.25  # Sets the temperature trend of the gate current. Chosen to be near jia2021_e.
+  assumed: *assumed
+  free:
+    vto: [1.6, 0.3, 2.5]
+    ss: [0.1, 0.06, 0.35]
+    delta1: [0.01, 0, 0.2]
+    mu0: [0.10, 0.02, 0.2, log]
+    vx0: [8.0e+4, 1.5e+4, 2.5e+5, log]
+    beta: [1.8, 1, 6]
+    mtheta: [0.02, 1.0e-4, 1, log]
+    vtheta: [0.02, 1.0e-4, 1, log]
+    ijs: [1.0e-2, 1.0e-10, 1.0e+8, log]
+    pg_params: [0.1, 0.01, 1, log]
+    vgsats: [2, 0, 6]
+    fracs: [0.3, 0.2, 1]  # Below 0.2, the gate current falls at a high gate voltage.
+    irecs: [1.0e-7, 1.0e-12, 1.0e-3, log]
+    pgsrecs: [0.02, 0.001, 1, log]
+  curves:
+    transfer: [yuan2022_e_tr_25C_vd0p5]
+    output:
+      - yuan2022_e_out_25C_vg2
+      - yuan2022_e_out_25C_vg2p5
+      - yuan2022_e_out_25C_vg3
+      - yuan2022_e_out_25C_vg3p5
+      - yuan2022_e_out_25C_vg4
+      - yuan2022_e_out_25C_vg4p5
+      - yuan2022_e_out_25C_vg5
+    gate: [yuan2022_e_ig_25C]
+  threshold:
+    - [yuan2022_e_tr_25C_vd0p5]
+
+yuan2022_d:
+  title: D-mode HEMT, typical, from the DC curves of yuan2022thesis
+  card: hemt_d
+  length: 2.0e-6
+  floor: 1.0e-3  # Below this drain current, the paper shows the gate leakage.
+  copy:
+    yuan2022_e2: [epsilon, vzeta, vtzeta, rct1]
+  fixed:
+    <<: *common
+    cg: 5.2e-3  # No C-V data. A Schottky gate on 15 nm of AlGaN.
+    igmod: 1
+    vjg: 1.0
+    vgsats: 1
+    fracs: 1
+  assumed: *assumed
+  free:
+    vto: [-0.9, -2.5, 0]
+    ss: [0.1, 0.06, 0.35]
+    delta1: [0.01, 0, 0.2]
+    mu0: [0.10, 0.02, 0.2, log]
+    vx0: [8.0e+4, 1.5e+4, 2.5e+5, log]
+    beta: [1.8, 1, 6]
+    mtheta: [0.02, 1.0e-4, 1, log]
+    vtheta: [0.02, 1.0e-4, 1, log]
+    ijs: [1.0e+3, 1.0e-6, 1.0e+14, log]
+    pg_params: [0.6, 0.1, 1, log]
+    irecs: [1.0e-7, 1.0e-12, 1.0e-3, log]
+    pgsrecs: [0.02, 0.001, 1, log]
+  curves:
+    transfer: [yuan2022_d_tr_25C_vd0p5]
+    output:
+      - yuan2022_d_out_25C_vgm0p5
+      - yuan2022_d_out_25C_vg0
+      - yuan2022_d_out_25C_vg0p5
+      - yuan2022_d_out_25C_vg1
+    gate: [yuan2022_d_ig_25C]
+  threshold:
+    - [yuan2022_d_tr_25C_vd0p5]
+
+jia2021_e:
+  title: E-mode HEMT, +1.4 V threshold, typical, from the DC curves of jia2021inverter
+  length: 1.8e-6
+  fixed:
+    <<: *common
+    cg: 2.1e-3  # No C-V data. Scaled from zhai2025_e by the layer thicknesses.
+    lgs: 1.0e-6
+    lgd: 5.0e-6
+    igmod: 1
+    rcs: 6.0e-4
+    cgrs: 4.4e-3
+    cgrd: 4.4e-3
+  assumed: *assumed
+  free:
+    vto: [1.1, 0.3, 2]
+    ss: [0.1, 0.07, 0.35]
+    delta1: [0.01, 0, 0.2]
+    mu0: [0.10, 0.02, 0.2, log]
+    vx0: [8.0e+4, 1.5e+4, 2.5e+5, log]
+    beta: [1.8, 1, 6]
+    mtheta: [0.02, 1.0e-4, 1, log]
+    vtheta: [0.02, 1.0e-4, 1, log]
+    rsh: [800, 320, 1500, log]
+    epsilon: [1.8, 0, 4]
+    vzeta: [0.01, 1.0e-4, 1.0e+2, log]
+    vtzeta: [-0.5e-3, -3.0e-3, 2.0e-3]
+    rct1: [0.001, -0.002, 0.01]
+    ijs: [1.0e+10, 1.0, 1.0e+20, log]
+    vjg: [1.5, 0.3, 5]
+    pg_params: [0.08, 0.01, 1, log]
+    vgsats: [2.5, 0, 6]
+    fracs: [0.4, 0.2, 1]
+    irecs: [1.0e-9, 1.0e-12, 1.0e-4, log]
+    pgsrecs: [0.1, 0.001, 1, log]
+  curves:
+    transfer: [jia2021_e_tr_25C_vd10, jia2021_e_tr_200C_vd10]
+    output:
+      - jia2021_e_out_25C_vg2
+      - jia2021_e_out_25C_vg3
+      - jia2021_e_out_25C_vg4
+      - jia2021_e_out_25C_vg5
+      - jia2021_e_out_25C_vg6
+      - jia2021_e_out_200C_vg2
+      - jia2021_e_out_200C_vg3
+      - jia2021_e_out_200C_vg4
+      - jia2021_e_out_200C_vg5
+      - jia2021_e_out_200C_vg6
+    gate: [jia2021_e_ig_25C_fwd, jia2021_e_ig_25C_rev, jia2021_e_ig_200C_fwd]
+  threshold:
+    - [jia2021_e_tr_25C_vd10]
+    - [jia2021_e_tr_200C_vd10]
+
+zhai2025_e:
+  title: E-mode HEMT, +2.2 V threshold, typical, from the pulsed curves of zhai2025lowvoltage
+  length: 0.8e-6  # Inferred. The paper does not state it for these curves.
+  pulsed: true  # The fit has no self-heating. The card has it.
+  copy:
+    jia2021_e: [epsilon, vzeta, vtzeta, rct1]
+  fixed: &zhai
+    <<: *common
+    igmod: 1
+    rsh: 591
+    lgs: 0.5e-6  # Assumed. The paper does not state it.
+    lgd: 1.5e-6
+    cgrs: 5.2e-3
+    cgrd: 5.2e-3
+    vjg: 0.25  # Sets the temperature trend of the gate current. Chosen to be near jia2021_e.
+    delta1: 0.028  # From the DC output curve at VGS = 2 V and the DC subthreshold swing.
+  assumed: *assumed
+  free: &zhai_free
+    vto: [2.1, 1.2, 3.8]
+    ss: [0.2, 0.07, 0.35]
+    mu0: [0.10, 0.02, 0.2, log]
+    vx0: [8.0e+4, 1.5e+4, 2.5e+5, log]
+    beta: [1.8, 1, 6]
+    mtheta: [0.02, 1.0e-4, 1, log]
+    vtheta: [0.02, 1.0e-4, 1, log]
+    rcs: [4.6e-4, 2.0e-4, 1.0e-3, log]
+    cg: [2.4e-3, 1.5e-3, 5.2e-3, log]
+    ijs: [1.0e-2, 1.0e-10, 1.0e+8, log]
+    pg_params: [0.08, 0.01, 1, log]
+    vgsats: [2.5, 0, 6]
+    fracs: [0.4, 0.2, 1]
+    irecs: [1.0e-9, 1.0e-12, 1.0e-4, log]
+    pgsrecs: [0.1, 0.001, 1, log]
+  curves:
+    transfer: [zhai2025_e_tr_pulsed_vd1]
+    output: [zhai2025_e_out_pulsed_vg6]
+    gate: &zhai_gate [zhai2025_e_ig_dev1, zhai2025_e_ig_dev2, zhai2025_e_ig_dev3, zhai2025_e_ig_dev4]
+    cv: [zhai2025_e_cv_100k]
+  threshold:
+    - [zhai2025_e_tr_pulsed_vd1]
+
+# The DC curves of the same paper. No card comes from them, because this fit fails Gate 2.
+# models/fit/README.md explains why.
+zhai2025_e_dc:
+  title: E-mode HEMT, DC curves of zhai2025lowvoltage
+  card: false
+  length: 0.8e-6
+  copy:
+    jia2021_e: [epsilon, vzeta, vtzeta, rct1]
+  fixed: *zhai
+  free: *zhai_free
+  curves:
+    transfer:
+      - zhai2025_e_tr_vd1_dev1_log
+      - zhai2025_e_tr_vd1_dev2_log
+      - zhai2025_e_tr_vd1_dev3_log
+      - zhai2025_e_tr_vd1_dev4_log
+      - zhai2025_e_tr_vd1_dev1_lin
+      - zhai2025_e_tr_vd1_dev2_lin
+      - zhai2025_e_tr_vd1_dev3_lin
+      - zhai2025_e_tr_vd1_dev4_lin
+    output: [zhai2025_e_out_vg3, zhai2025_e_out_vg4, zhai2025_e_out_vg5, zhai2025_e_out_vg6]
+    gate: *zhai_gate
+    cv: [zhai2025_e_cv_100k]
+  threshold:
+    - [zhai2025_e_tr_vd1_dev1_log, zhai2025_e_tr_vd1_dev1_lin]
+    - [zhai2025_e_tr_vd1_dev2_log, zhai2025_e_tr_vd1_dev2_lin]
+    - [zhai2025_e_tr_vd1_dev3_log, zhai2025_e_tr_vd1_dev3_lin]
+    - [zhai2025_e_tr_vd1_dev4_log, zhai2025_e_tr_vd1_dev4_lin]
