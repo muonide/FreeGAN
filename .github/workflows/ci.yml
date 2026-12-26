@@ -80,6 +80,8 @@ jobs:
           exit 1
       - name: Run the smoke tests in the container
         run: docker run --rm -v "$PWD:/work:ro" "$IMAGE" tests/smoke/run_smoke.sh
+      - name: Test the layout decks, the Pcells, and the inverter
+        run: docker run --rm -v "$PWD:/work:ro" "$IMAGE" tests/layout/run_layout_tests.py
       - name: Build MVSG and compare ngspice with Xyce
         run: |
           docker run --rm -v "$PWD:/work:ro" "$IMAGE" \

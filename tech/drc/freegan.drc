@@ -1,0 +1,110 @@
+# FreeGaN design rule check for KLayout.
+#
+#   klayout -b -r tech/drc/freegan.drc -rd input=chip.gds -rd report=chip.lyrdb
+#
+# In the KLayout window, the deck checks the open layout.
+# docs/design_rules.md describes the rules. params/design_rules.yaml holds the values.
+# Rules that start with FIT are warnings: the layout is legal, but the models are not valid there.
+require 'yaml'
+
+source($input) if $input
+$report ? report("FreeGaN DRC", $report) : report("FreeGaN DRC")
+
+tech_dir = File.expand_path("..", File.dirname(__FILE__))
+# %include ../load.rb
+
+values = {}
+YAML.load_file(File.join(tech_dir, "..", "params", "design_rules.yaml")).each do |item|
+  values[item["name"].delete_prefix("drc.").upcase] = item["value"].to_f.um
+end
+
+# --- Layers and grid
+
+used_numbers = used_rows.map { |row| [row["gds"].to_i, row["datatype"].to_i] }
+unknown = source.layers.reject { |info| used_numbers.include?([info.layer, info.datatype]) }
+unknown_shapes = polygon_layer
+unknown.each { |info| unknown_shapes += input(info.layer, info.datatype) }
+unknown_shapes.output("LM.1", "Shape on a layer that is reserved or not in the layer map")
+
+drawn = layers.reject { |name, _| name.end_with?("_label") }
+drawn.each_value do |layer|
+  layer.ongrid(values["GR.1"]).output("GR.1", "Point off the grid")
+  layer.edges.without_angle(ortho).without_angle(diagonal).output("GR.2", "Angle is not a multiple of 45 degrees")
+end
+
+# --- Active area
+
+active.width(values["AA.1"]).output("AA.1", "Active area is too narrow")
+active.space(values["AA.2"]).output("AA.2", "Active areas are too close")
+
+# --- Gates. Both gate layers have the same set of rules.
+
+{ "GE" => gate_e, "GD" => gate_d }.each do |id, gate|
+  gate.width(values["#{id}.1"]).output("#{id}.1", "Gate is too narrow")
+  gate.space(values["#{id}.2"]).output("#{id}.2", "Gates are too close")
+  # A gate must cross the active area. A gate corner on the active area leaves a path around the gate.
+  short_end = gate.enclosing(active, values["#{id}.3"], projection).polygons + (gate.corners & active)
+  short_end.output("#{id}.3", "Gate does not extend far enough past the active area")
+  gate.separation(active, values["#{id}.4"]).output("#{id}.4", "Gate is too close to another active area")
+end
+(gate_e.separation(gate_d, values["GG.1"]).polygons + (gate_e & gate_d)).output("GG.1", "E-mode and d-mode gates are too close")
+
+# --- Ohmic metal
+
+ohmic_on_active.width(values["OH.1"]).output("OH.1", "Ohmic contact on the active area is too short")
+ohmic.space(values["OH.2"]).output("OH.2", "Ohmic shapes are too close")
+(ohmic.enclosing(active, values["OH.3"], projection).polygons + (ohmic.corners & active)).output("OH.3", "Ohmic metal does not extend far enough past the active area")
+
+# --- Transistors
+
+drain_ohmic = ohmic.interacting(drain_mark)
+(gates.separation(ohmic, values["GO.1"]).polygons + (gates & ohmic)).output("GO.1", "Gate is too close to ohmic metal")
+# Without the GO.1 errors, so that each error has one ID.
+near_drain = gates.separation(drain_ohmic, values["GO.2"]).polygons
+near_drain.not_interacting(gates.separation(ohmic, values["GO.1"]).polygons).output("GO.2", "Gate is too close to a drain")
+
+transistor = channel.interacting(access, 2, 2)
+(channel - transistor).output("HM.1", "Gate does not split the active area into two sides")
+drain_side = access.interacting(drain_mark)
+transistor.not_interacting(drain_side, 1, 1).output("HM.2", "Transistor does not have exactly one drain")
+(drain_mark ^ ohmic_on_active.interacting(drain_mark)).output("HM.3", "Drain marker does not match an ohmic contact")
+beside_gate = access.interacting(transistor)
+beside_gate.not_interacting(ohmic).output("HM.4", "Active area beside a gate has no ohmic contact")
+
+# --- Contact and via. Both have one size, so that each hole etches and fills in the same way.
+
+{ "CO" => contact, "V1" => via1 }.each do |id, hole|
+  size = values["#{id}.1"]
+  squares = hole.rectangles.with_bbox_width(size).with_bbox_height(size)
+  (hole - squares).output("#{id}.1", "Hole has the wrong size")
+  hole.space(values["#{id}.2"]).output("#{id}.2", "Holes are too close")
+end
+
+# Find holes that stick out of the outer layer, or that are too close to its edge.
+def too_close_to_edge(hole, outer, distance)
+  hole.enclosed(outer, distance).polygons + hole.not_inside(outer)
+end
+
+too_close_to_edge(contact.interacting(ohmic), ohmic, values["CO.3"]).output("CO.3", "Ohmic metal does not enclose the contact")
+gate_contact = contact.interacting(gates)
+too_close_to_edge(gate_contact, gates, values["CO.4"]).output("CO.4", "Gate does not enclose the contact")
+contact.not_interacting(ohmic + gates).output("CO.5", "Contact has no ohmic metal or gate under it")
+(gate_contact.separation(active, values["CO.6"]).polygons + (gate_contact & active)).output("CO.6", "Gate contact is on the active area, or too close to it")
+
+# --- Metal
+
+metal1.width(values["M1.1"]).output("M1.1", "Metal1 is too narrow")
+metal1.space(values["M1.2"]).output("M1.2", "Metal1 shapes are too close")
+too_close_to_edge(contact, metal1, values["M1.3"]).output("M1.3", "Metal1 does not enclose the contact")
+too_close_to_edge(via1, metal1, values["V1.3"]).output("V1.3", "Metal1 does not enclose the via")
+metal2.width(values["M2.1"]).output("M2.1", "Metal2 is too narrow")
+metal2.space(values["M2.2"]).output("M2.2", "Metal2 shapes are too close")
+too_close_to_edge(via1, metal2, values["M2.3"]).output("M2.3", "Metal2 does not enclose the via")
+
+# --- Range of the model fit (warnings)
+# The active edges cut across each gate, so their length under a gate is the gate length.
+
+across = active.edges
+(transistor.edges & across).without_length(values["FIT.1"]).output("FIT.1", "Gate length is outside the fitted range")
+((beside_gate - ohmic).edges & across).without_length(values["FIT.2"]).output("FIT.2", "Gate-to-source or gate-to-drain spacing is outside the fitted range")
+(transistor.edges - across).with_length(0, values["FIT.3"]).output("FIT.3", "Finger is narrower than the published devices")

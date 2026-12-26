@@ -1,0 +1,208 @@
+# FreeGaN layout versus schematic check for KLayout.
+#
+#   klayout -b -r tech/lvs/freegan.lvs -rd input=cell.gds -rd schematic=cell.cir \
+#     -rd report=cell.lvsdb -rd netlist=cell_extracted.cir
+#
+# The last line of the output is "LVS: match" or "LVS: no match".
+# A transistor is a subcircuit call in both netlists:
+#
+#   X1 drain gate source bulk hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
+#
+# w is the total gate width of all nf fingers. The bulk is the silicon substrate of the whole
+# chip. No drawn layer connects it, so it is always the net SUB.
+
+PARAMETERS = {
+  "W" => "Total gate width in um",
+  "L" => "Gate length in um",
+  "LGS" => "Gate-to-source spacing in um",
+  "LGD" => "Gate-to-drain spacing in um",
+  "NF" => "Number of fingers"
+}
+TERMINALS = ["D", "G", "S", "B"]
+
+# Make one transistor from two fingers that share all nets and have the same lengths.
+class FingerCombiner < RBA::GenericDeviceCombiner
+  def combine_devices(a, b)
+    same_nets = TERMINALS.all? { |t| a.net_for_terminal(t)&.expanded_name == b.net_for_terminal(t)&.expanded_name }
+    same_lengths = ["L", "LGS", "LGD"].all? { |p| (a.parameter(p) - b.parameter(p)).abs < 1e-4 }
+    return false unless same_nets && same_lengths
+    ["W", "NF"].each { |p| a.set_parameter(p, a.parameter(p) + b.parameter(p)) }
+    TERMINALS.each { |t| b.disconnect_terminal(t) }
+    true
+  end
+end
+
+# The transistor, with the same terminals and parameters for layout and schematic.
+class Hemt < RBA::DeviceClass
+  def initialize(name)
+    super()
+    self.name = name
+    TERMINALS.each { |t| add_terminal(RBA::DeviceTerminalDefinition.new(t, t)) }
+    PARAMETERS.each { |p, text| add_parameter(RBA::DeviceParameterDefinition.new(p, text)) }
+    self.combiner = FingerCombiner.new
+    self.supports_parallel_combination = true
+    # The layout grid is 0.05 um, so a difference of 0.001 um is only rounding.
+    checks = PARAMETERS.keys.map { |p| RBA::EqualDeviceParameters.new(parameter_id(p), 0.001, 0) }
+    self.equal_parameters = checks.reduce(:+)
+  end
+end
+
+# Find the transistors: one for each place where a gate crosses the active area.
+class HemtExtractor < RBA::GenericDeviceExtractor
+  def initialize(name)
+    super()
+    self.name = name
+  end
+
+  def setup
+    @layer = {}
+    ["channel", "access", "ohmic", "drain", "gate", "bulk"].each_with_index do |layer, index|
+      define_layer(layer, layer)
+      @layer[layer] = index
+    end
+    register_device_class(Hemt.new(name))
+  end
+
+  # Shapes that touch belong to the same group of transistors.
+  def get_connectivity(_layout, indexes)
+    connectivity = RBA::Connectivity.new
+    connectivity.connect(indexes[0])
+    connectivity.connect(indexes[1])
+    connectivity.connect(indexes[2])
+    [[0, 1], [1, 2], [2, 3]].each { |a, b| connectivity.connect(indexes[a], indexes[b]) }
+    connectivity
+  end
+
+  def extract_devices(shapes)
+    shapes[@layer["channel"]].merged.each do |polygon|
+      if polygon.is_box?
+        extract_finger(polygon, shapes)
+      else
+        error("The gate area is not a rectangle", polygon)
+      end
+    end
+  end
+
+  def extract_finger(polygon, shapes)
+    box = polygon.bbox
+    access = shapes[@layer["access"]].merged
+    # Look at the four sides of the gate area. Two opposite sides must touch active area.
+    strips = {
+      left: RBA::Box.new(box.left - 1, box.bottom, box.left, box.top),
+      right: RBA::Box.new(box.right, box.bottom, box.right + 1, box.top),
+      bottom: RBA::Box.new(box.left, box.bottom - 1, box.right, box.bottom),
+      top: RBA::Box.new(box.left, box.top, box.right, box.top + 1)
+    }
+    sides = strips.keys.reject { |side| (access & RBA::Region.new(strips[side])).is_empty? }
+    unless [[:left, :right], [:bottom, :top]].include?(sides)
+      return error("The gate does not split the active area into two sides", polygon)
+    end
+    width, length = sides[0] == :left ? [box.height, box.width] : [box.width, box.height]
+
+    ends = sides.map do |side|
+      area = access.interacting(RBA::Region.new(strips[side]))
+      # Ignore ohmic metal that only touches the area at a gate.
+      contacts = shapes[@layer["ohmic"]].merged & area
+      { contacts: contacts, gap: gap(box, side, contacts),
+        drain: !contacts.interacting(shapes[@layer["drain"]]).is_empty? }
+    end
+    if ends.any? { |one| one[:gap].nil? }
+      return error("The transistor has no ohmic contact on one side", polygon)
+    end
+    drains, sources = ends.partition { |one| one[:drain] }
+    return error("The transistor does not have exactly one drain", polygon) unless drains.size == 1
+
+    device = create_device
+    device.set_parameter("W", width * dbu)
+    device.set_parameter("L", length * dbu)
+    device.set_parameter("LGS", sources[0][:gap] * dbu)
+    device.set_parameter("LGD", drains[0][:gap] * dbu)
+    device.set_parameter("NF", 1)
+    define_terminal(device, 0, @layer["ohmic"], drains[0][:contacts][0])
+    define_terminal(device, 1, @layer["gate"], polygon)
+    define_terminal(device, 2, @layer["ohmic"], sources[0][:contacts][0])
+    define_terminal(device, 3, @layer["bulk"], polygon)
+  end
+
+  # The distance from one side of the gate to the nearest ohmic contact there.
+  def gap(box, side, contacts)
+    boxes = contacts.merged.each.map(&:bbox)
+    distances = boxes.map do |contact|
+      { left: box.left - contact.right, right: contact.left - box.right,
+        bottom: box.bottom - contact.top, top: contact.bottom - box.top }[side]
+    end
+    distances.min
+  end
+end
+
+# Read "X... hemt_e w=... " lines as transistors, not as calls of an unknown subcircuit.
+class HemtReader < RBA::NetlistSpiceReaderDelegate
+  def wants_subcircuit(name)
+    ["HEMT_E", "HEMT_D"].include?(name.upcase)
+  end
+
+  def element(circuit, letter, name, model, value, nets, parameters)
+    return super unless letter == "X" && wants_subcircuit(model)
+    error("#{name}: a transistor needs 4 nodes") unless nets.size == 4
+    missing = PARAMETERS.keys - parameters.keys
+    error("#{name}: missing #{missing.join(', ')}") unless missing.empty?
+    device_class = circuit.netlist.device_class_by_name(model.upcase)
+    unless device_class
+      device_class = Hemt.new(model.upcase)
+      circuit.netlist.add(device_class)
+    end
+    device = circuit.create_device(device_class, name)
+    TERMINALS.zip(nets).each { |terminal, net| device.connect_terminal(terminal, net) }
+    PARAMETERS.each_key do |p|
+      device.set_parameter(p, p == "NF" ? parameters[p] : parameters[p] * 1e6)
+    end
+    true
+  end
+end
+
+# Write transistors in the same form, so that a simulator can read the extracted netlist.
+class HemtWriter < RBA::NetlistSpiceWriterDelegate
+  def write_device(device)
+    nets = TERMINALS.map { |t| net_to_string(device.net_for_terminal(t)) }
+    sizes = PARAMETERS.keys.map do |p|
+      format("%s=%.6g%s", p.downcase, device.parameter(p), p == "NF" ? "" : "u")
+    end
+    emit_line("X#{format_name(device.expanded_name)} #{nets.join(' ')} #{device.device_class.name.downcase} #{sizes.join(' ')}")
+  end
+end
+
+deep
+source($input) if $input
+$report ? report_lvs($report) : report_lvs
+target_netlist(File.expand_path($netlist), write_spice(HemtWriter.new, true), "Extracted by the FreeGaN LVS deck") if $netlist
+# KLayout looks for a relative path beside the layout, so make the path absolute.
+schematic(File.expand_path($schematic), RBA::NetlistSpiceReader.new(HemtReader.new))
+
+tech_dir = File.expand_path("..", File.dirname(__FILE__))
+# %include ../load.rb
+
+bulk = polygon_layer
+drain_ohmic = ohmic_on_active & drain_mark
+{ "HEMT_E" => gate_e, "HEMT_D" => gate_d }.each do |name, gate|
+  extract_devices(
+    HemtExtractor.new(name),
+    "channel" => gate & active, "access" => access, "ohmic" => ohmic_on_active,
+    "drain" => drain_ohmic, "gate" => gate, "bulk" => bulk
+  )
+end
+
+connect(access, ohmic_on_active)  # Two contacts on one active area connect if no gate is between them.
+connect(ohmic_on_active, ohmic)
+connect(ohmic, contact)
+connect(gate_e, contact)
+connect(gate_d, contact)
+connect(contact, metal1)
+connect(metal1, layers["metal1_label"])
+connect(metal1, via1)
+connect(via1, metal2)
+connect(metal2, layers["metal2_label"])
+connect_global(bulk, "SUB")
+
+align
+netlist.simplify
+puts "LVS: #{compare ? 'match' : 'no match'}"

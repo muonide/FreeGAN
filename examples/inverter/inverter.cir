@@ -1,0 +1,6 @@
+* FreeGaN inverter for 5 V logic: e-mode switch and d-mode load
+* The gate of the load connects to its source, so the load is always on.
+.subckt inverter in out vdd gnd sub
+Xswitch out in gnd sub hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
+Xload vdd out out sub hemt_d w=12u l=2u lgs=2u lgd=2u nf=1
+.ends

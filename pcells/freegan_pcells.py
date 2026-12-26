@@ -1,0 +1,234 @@
+"""KLayout Pcells of the FreeGaN logic HEMTs: hemt_e and hemt_d.
+
+Open them in the KLayout window:
+
+    klayout -e -l tech/freegan.lyp -rm pcells/freegan_pcells.py
+
+Then use Edit > Instance, and choose the library "FreeGaN".
+
+The layout of a transistor with two fingers, seen from above:
+
+    ============ drain bar (metal1)
+        |  D  |
+     S  |     |  S      The fingers of the gate run from bottom to top.
+        |     |
+    ============ source bar (metal1)
+      ========   gate bar (gate layer and metal1)
+
+The fingers cross under the source bar, not under the drain bar. This keeps the
+capacitance between the gate and the drain small.
+"""
+
+import csv
+import re
+from pathlib import Path
+
+import pya
+
+ROOT = Path(__file__).resolve().parents[1]
+DBU = 0.001  # Micrometers for each database unit.
+
+
+def read_rules():
+    """Return {rule ID: value} from params/design_rules.yaml.
+
+    The Python in KLayout has no YAML package, so this reads only the names and the values.
+    """
+    text = (ROOT / "params" / "design_rules.yaml").read_text(encoding="utf-8")
+    pairs = re.findall(r"^- name: drc\.(\S+)\n  value: (\S+)$", text, flags=re.MULTILINE)
+    return {name.upper(): float(value) for name, value in pairs}
+
+
+def read_layers():
+    """Return {layer name: pya.LayerInfo} for the used layers of tech/layermap.csv."""
+    with open(ROOT / "tech" / "layermap.csv", encoding="utf-8", newline="") as file:
+        rows = [row for row in csv.DictReader(file) if row["status"] == "used"]
+    return {
+        row["name"]: pya.LayerInfo(int(row["gds"]), int(row["datatype"]), row["name"])
+        for row in rows
+    }
+
+
+RULES = read_rules()
+LAYERS = read_layers()
+
+# The allowed range of each size, in micrometers. The lower limits are design rules.
+# The upper limits keep the devices in the 15 V logic class. They are not physical limits.
+LIMITS = {
+    "wf": (RULES["AA.1"], 200.0),
+    "l": (RULES["GE.1"], 10.0),
+    "lgs": (RULES["GO.1"], 5.0),
+    "lgd": (RULES["GO.2"], 10.0),
+    "wbar": (RULES["M1.1"], 20.0),
+}
+MAX_FINGERS = 50
+
+# The distance from a contact to the edge of the layers above it and below it.
+MARGIN = max(RULES["CO.3"], RULES["CO.4"], RULES["M1.3"])
+
+
+def snap(value):
+    """Round a size in micrometers to the layout grid."""
+    grid = RULES["GR.1"]
+    return round(round(value / grid) * grid, 6)
+
+
+def outside_fit(wf, l, lgs, lgd):  # noqa: E741
+    """Return the names of the sizes for which the models are not fitted."""
+    names = [
+        name
+        for name, value, rule in (("l", l, "FIT.1"), ("lgs", lgs, "FIT.2"), ("lgd", lgd, "FIT.2"))
+        if abs(value - RULES[rule]) > 1e-6
+    ]
+    return names + (["wf"] if wf < RULES["FIT.3"] - 1e-6 else [])
+
+
+class Painter:
+    """Draw rectangles, in micrometers, into one cell."""
+
+    def __init__(self, cell):
+        self.cell = cell
+
+    def box(self, layer, left, bottom, right, top):
+        index = self.cell.layout().layer(LAYERS[layer])
+        shape = pya.DBox(left, bottom, right, top).to_itype(self.cell.layout().dbu)
+        self.cell.shapes(index).insert(shape)
+
+    def holes(self, layer, left, bottom, right, top):
+        """Fill a rectangle with as many contacts or vias as possible, and center them."""
+        size, space = RULES["CO.1"], RULES["CO.2"]
+
+        def positions(low, high):
+            count = int((high - low + space) / (size + space) + 1e-6)
+            used = count * size + (count - 1) * space
+            first = snap(low + (high - low - used) / 2)
+            return [first + i * (size + space) for i in range(count)]
+
+        for x in positions(left, right):
+            for y in positions(bottom, top):
+                self.box(layer, x, y, x + size, y + size)
+
+
+def metal_bars(wf, nf, l, lgs, lgd, wbar):  # noqa: E741
+    """Return the metal1 bars of a HEMT as {"d": DBox, "g": DBox, "s": DBox}.
+
+    wf is the width of one finger, nf is the number of fingers, and wbar is the width of the
+    source bar and the drain bar. The lower left corner of the active area is at (0, 0).
+    """
+    gap = RULES["M1.2"]
+    gate_bar = RULES["CO.1"] + 2 * MARGIN
+    total = (nf + 1) * RULES["OH.1"] + nf * (l + lgs + lgd)
+
+    # The gate bar goes from the first gate to the last gate. If that is too short for one
+    # contact, make it longer on both sides.
+    left = RULES["OH.1"] + lgs
+    last_spacing = lgd if nf % 2 == 1 else lgs
+    right = total - RULES["OH.1"] - last_spacing
+    missing = max(0.0, gate_bar - (right - left))
+    left = snap(left - missing / 2)
+    right = snap(max(right, left + gate_bar))
+
+    # The gate bar must stay away from the source bar and from the end of the drain contacts.
+    gate_top = min(-gap - wbar - gap, -RULES["OH.3"] - RULES["GO.2"])
+    return {
+        "s": pya.DBox(0, snap(-gap - wbar), snap(total), -gap),
+        "d": pya.DBox(0, snap(wf + gap), snap(total), snap(wf + gap + wbar)),
+        "g": pya.DBox(left, snap(gate_top - gate_bar), right, snap(gate_top)),
+    }
+
+
+def draw_hemt(cell, gate_layer, wf, nf, l, lgs, lgd, wbar):  # noqa: E741
+    """Draw one HEMT. metal_bars explains the sizes."""
+    paint = Painter(cell)
+    bars = metal_bars(wf, nf, l, lgs, lgd, wbar)
+    past_active = RULES["OH.3"]
+
+    # Go from left to right: source, gate, drain, gate, source, and so on.
+    left = 0.0
+    for i in range(nf + 1):
+        is_drain = i % 2 == 1
+        right = snap(left + RULES["OH.1"])
+        # The outer contacts also cover the end of the active area.
+        ohmic_left = left - (past_active if i == 0 else 0)
+        ohmic_right = right + (past_active if i == nf else 0)
+        paint.box("ohmic", ohmic_left, -past_active, ohmic_right, wf + past_active)
+        paint.holes("contact", left + MARGIN, MARGIN, right - MARGIN, wf - MARGIN)
+        if is_drain:
+            paint.box("drain_mark", left, 0, right, wf)
+            paint.box("metal1", left, 0, right, bars["d"].top)
+        else:
+            paint.box("metal1", left, bars["s"].bottom, right, wf)
+        if i < nf:
+            before, after = (lgd, lgs) if is_drain else (lgs, lgd)
+            gate_left = snap(right + before)
+            gate_right = snap(gate_left + l)
+            paint.box(gate_layer, gate_left, bars["g"].bottom, gate_right, wf + RULES["GE.3"])
+            left = snap(gate_right + after)
+    paint.box("active", 0, 0, right, wf)
+
+    for bar in bars.values():
+        paint.box("metal1", bar.left, bar.bottom, bar.right, bar.top)
+    g = bars["g"]
+    paint.box(gate_layer, g.left, g.bottom, g.right, g.top)
+    paint.holes("contact", g.left + MARGIN, g.bottom + MARGIN, g.right - MARGIN, g.top - MARGIN)
+
+
+class Hemt(pya.PCellDeclarationHelper):
+    """A HEMT for 5 V logic. The subclasses set the name and the gate layer."""
+
+    device = ""
+    gate_layer = ""
+
+    def __init__(self):
+        super().__init__()
+        size = self.TypeDouble
+        self.param("wf", size, "Width of one finger", unit="um", default=18.0)
+        self.param("nf", self.TypeInt, "Number of fingers", default=2)
+        self.param("l", size, "Gate length", unit="um", default=RULES["FIT.1"])
+        self.param("lgs", size, "Gate-to-source spacing", unit="um", default=RULES["FIT.2"])
+        self.param("lgd", size, "Gate-to-drain spacing", unit="um", default=RULES["FIT.2"])
+        self.param("wbar", size, "Width of the source and drain bars", unit="um", default=2.0)
+
+    def display_text_impl(self):
+        outside = outside_fit(self.wf, self.l, self.lgs, self.lgd)
+        note = f" MODEL NOT FITTED FOR {', '.join(outside)}" if outside else ""
+        return f"{self.device} w={self.wf * self.nf:g}u l={self.l:g}u nf={self.nf}{note}"
+
+    def coerce_parameters_impl(self):
+        """Move each size to the grid and into its allowed range."""
+        for name, (low, high) in LIMITS.items():
+            setattr(self, name, snap(min(max(getattr(self, name), low), high)))
+        self.nf = min(max(self.nf, 1), MAX_FINGERS)
+
+    def produce_impl(self):
+        draw_hemt(
+            self.cell, self.gate_layer, self.wf, self.nf, self.l, self.lgs, self.lgd, self.wbar
+        )
+
+
+class HemtE(Hemt):
+    """The e-mode HEMT. p-GaN under the gate metal makes its threshold voltage positive."""
+
+    device = "hemt_e"
+    gate_layer = "gate_e"
+
+
+class HemtD(Hemt):
+    """The d-mode HEMT. Its gate metal lies directly on the AlGaN barrier."""
+
+    device = "hemt_d"
+    gate_layer = "gate_d"
+
+
+class FreeGaN(pya.Library):
+    """The KLayout library with all Pcells."""
+
+    def __init__(self):
+        super().__init__()
+        self.description = "FreeGaN devices"
+        for declaration in (HemtE, HemtD):
+            self.layout().register_pcell(declaration.device, declaration())
+        self.register("FreeGaN")
+
+
+FreeGaN()

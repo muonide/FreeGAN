@@ -1,0 +1,140 @@
+# Inputs of the design rules in params/design_rules.yaml.
+- id: litho.resolution.mack2007lithography
+  quantity: Smallest line that i-line lithography can print
+  value: 0.44
+  unit: um
+  uncertainty: null
+  conditions: {}
+  source: mack2007lithography
+  location: "Rayleigh resolution criterion"
+  method: estimated
+  derivation: "k1 x wavelength / NA = 0.6 x 0.365 um / 0.5 = 0.44 um"
+  added_by: claude
+  added_on: 2026-12-26
+  notes: "k1 and NA are assumptions for a simple process on an older stepper."
+
+- id: litho.overlay.wang2021overlay
+  quantity: Overlay limit between two layers
+  value: 0.2
+  unit: um
+  uncertainty: null
+  conditions: {}
+  source: wang2021overlay
+  location: "Results and Discussions"
+  method: reported
+  derivation: null
+  added_by: claude
+  added_on: 2026-12-26
+  notes: "From GaAs production. FreeGaN assumes the same limit for GaN-on-Si."
+
+- id: isolation.voltage.lo2010isolation
+  quantity: Blocking voltage of an implanted gap at 1 uA/mm
+  value: 900
+  unit: V
+  uncertainty: null
+  conditions: {gap: 10 um}
+  source: lo2010isolation
+  location: "Abstract"
+  method: reported
+  derivation: null
+  added_by: claude
+  added_on: 2026-12-26
+  notes: "Read from the abstract, not from the full paper."
+
+- id: isolation.gap.lo2010isolation
+  quantity: Length of the implanted gap that blocks 900 V
+  value: 10
+  unit: um
+  uncertainty: null
+  conditions: {voltage: 900 V}
+  source: lo2010isolation
+  location: "Abstract"
+  method: reported
+  derivation: null
+  added_by: claude
+  added_on: 2026-12-26
+  notes: "Read from the abstract, not from the full paper."
+
+- id: device.lg.yuan2022thesis
+  quantity: Gate length of both HEMTs
+  value: 2
+  unit: um
+  uncertainty: null
+  conditions: {}
+  source: yuan2022thesis
+  location: "Section 2.2"
+  method: reported
+  derivation: null
+  added_by: claude
+  added_on: 2026-12-26
+  notes: ""
+
+- id: device.lgs.yuan2022thesis
+  quantity: Gate-to-source spacing of both HEMTs
+  value: 2
+  unit: um
+  uncertainty: null
+  conditions: {}
+  source: yuan2022thesis
+  location: "Section 2.2"
+  method: reported
+  derivation: null
+  added_by: claude
+  added_on: 2026-12-26
+  notes: ""
+
+- id: device.lgd.yuan2022thesis
+  quantity: Gate-to-drain spacing of both HEMTs
+  value: 2
+  unit: um
+  uncertainty: null
+  conditions: {}
+  source: yuan2022thesis
+  location: "Section 2.2"
+  method: reported
+  derivation: null
+  added_by: claude
+  added_on: 2026-12-26
+  notes: ""
+
+- id: device.w_min.yuan2022thesis
+  quantity: Smallest gate width in the circuits
+  value: 6
+  unit: um
+  uncertainty: null
+  conditions: {}
+  source: yuan2022thesis
+  location: "Section 2.2"
+  method: reported
+  derivation: null
+  added_by: claude
+  added_on: 2026-12-26
+  notes: "The load of the smallest inverter. Its switch is 18 um wide."
+
+- id: device.lgs.jia2021inverter
+  quantity: Gate-to-source spacing of the e-mode HEMT
+  value: 1.0
+  unit: um
+  uncertainty: null
+  conditions: {}
+  source: jia2021inverter
+  location: "Fig. 3"
+  method: reported
+  derivation: null
+  added_by: claude
+  added_on: 2026-12-26
+  notes: "The figure gives 1.0 um, but the text gives 1.5 um."
+
+- id: device.lgd.zhai2025lowvoltage
+  quantity: Gate-to-drain spacing of the low-voltage e-mode HEMT
+  value: 1.5
+  unit: um
+  uncertainty: null
+  conditions: {}
+  source: zhai2025lowvoltage
+  location: "DC curves, see data/devices.csv"
+  method: reported
+  derivation: null
+  added_by: claude
+  added_on: 2026-12-26
+  notes: ""

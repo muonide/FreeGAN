@@ -1,4 +1,14 @@
 group,quantity,source,value,uncertainty,unit,conditions,method
+litho.resolution,Smallest line that i-line lithography can print,mack2007lithography,0.44,,um,,estimated
+litho.overlay,Overlay limit between two layers,wang2021overlay,0.2,,um,,reported
+isolation.voltage,Blocking voltage of an implanted gap at 1 uA/mm,lo2010isolation,900,,V,gap = 10 um,reported
+isolation.gap,Length of the implanted gap that blocks 900 V,lo2010isolation,10,,um,voltage = 900 V,reported
+device.lg,Gate length of both HEMTs,yuan2022thesis,2,,um,,reported
+device.lgs,Gate-to-source spacing of both HEMTs,yuan2022thesis,2,,um,,reported
+device.lgs,Gate-to-source spacing of both HEMTs,jia2021inverter,1.0,,um,,reported
+device.lgd,Gate-to-drain spacing of both HEMTs,yuan2022thesis,2,,um,,reported
+device.lgd,Gate-to-drain spacing of both HEMTs,zhai2025lowvoltage,1.5,,um,,reported
+device.w_min,Smallest gate width in the circuits,yuan2022thesis,6,,um,,reported
 epi.algan.thickness,AlGaN barrier thickness,jia2021inverter,18,,nm,,reported
 epi.algan.thickness,AlGaN barrier thickness,zhai2025lowvoltage,15,,nm,,reported
 epi.algan.thickness,AlGaN barrier thickness,huang2018vth,20,,nm,,reported
