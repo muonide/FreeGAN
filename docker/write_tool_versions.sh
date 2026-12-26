@@ -13,7 +13,7 @@ row() {
     shift 2
     output=$("$@" 2>&1 < /dev/null) || { echo "$name does not run: $output" >&2; exit 1; }
     # Keep the first line that holds a digit. ngspice prints a line of stars first.
-    output=$(grep -m 1 '[0-9]' <<< "$output" | sed 's/^[* ]*//; s/ *$//')
+    output=$(grep -m 1 '[0-9]' <<< "$output" | sed 's/^[* ]*//; s/ *$//; s/.*<release name=.\([^" ]*\). version=.\([^" ]*\)" .*/\1 \2/')
     echo "| $name | \`$pin\` | $output |"
 }
 
@@ -34,6 +34,8 @@ EOF
 row Python "Ubuntu 24.04 package" python3 --version
 row ngspice "$(pin ngspice)" ngspice --version
 row Xyce "$(pin xyce)" Xyce -v
+# Upstream builds ADMS without recording the commit. The digest of the upstream image fixes it.
+row ADMS "from the pinned upstream image" admsXml --version
 row OpenVAF-reloaded "$(pin openvaf)" openvaf --version
 row KLayout "$(pin klayout)" klayout -v
 row Magic "$(pin magic)" magic --version

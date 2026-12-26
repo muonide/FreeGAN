@@ -10,7 +10,7 @@ FreeGaN will take many choices over its phases. Students and new contributors mu
 
 ## Decision
 
-We record each important decision as an architecture decision record (ADR) in `docs/decisions/`. An ADR has a title, a status, a context, a decision and its consequences. The file name starts with the next free four-digit number.
+We record each important decision as an architecture decision record (ADR) in `docs/decisions/`. An ADR has a title, a status, a context, a decision, and its consequences. The file name starts with the next free four-digit number.
 
 We do not rewrite an accepted ADR. A new ADR replaces it, and the old one gets the status "Replaced by" with the new number.
 

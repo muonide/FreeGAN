@@ -1,0 +1,10 @@
+* Voltage divider with two Verilog-A resistors: V(out) = 1 V * 3k / (1k + 3k) = 0.75 V
+* In Xyce, a device line for the plugin module <name> starts with Y<name>.
+V1 in 0 1
+Yva_resistor R1 in out r1k
+Yva_resistor R2 out 0 r3k
+.model r1k va_resistor r=1k
+.model r3k va_resistor r=3k
+.dc V1 1 1 1
+.print dc precision=12 V(out)
+.end

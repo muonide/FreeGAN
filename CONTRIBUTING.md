@@ -4,7 +4,7 @@ Thank you for your help. Read these rules before you open a pull request.
 
 ## The no-NDA rule
 
-> FreeGaN contains only public information. Do not contribute material that came from a non-disclosure agreement, a foundry PDK, a confidential document or an internal company source. This includes numbers, rules, layouts and model parameters. If you are not sure, ask before you submit.
+> FreeGaN contains only public information. Do not contribute material that came from a non-disclosure agreement, a foundry PDK, a confidential document, or an internal company source. This includes numbers, rules, layouts, and model parameters. If you are not sure, ask before you submit.
 
 ## Provenance
 
@@ -31,7 +31,7 @@ CI checks every commit.
 
 ## AI assistance
 
-You can use AI tools. State in the pull request description where AI tools wrote or changed code, decks or docs. You are responsible for the whole change. The no-NDA rule and the provenance rule also apply to AI output.
+You can use AI tools. State in the pull request description where AI tools wrote or changed code, decks, or docs. You are responsible for the whole change. The no-NDA rule and the provenance rule also apply to AI output.
 
 ## Style
 

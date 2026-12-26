@@ -11,7 +11,7 @@
 
 ## Run the fit
 
-Use the same tools as in [models/mvsg/README.md](../mvsg/README.md), and SciPy and Matplotlib.
+Use the container `hpretl/iic-osic-tools:2026.12`. The FreeGaN container does not have SciPy and Matplotlib yet. A second run gave the same cards, byte for byte.
 
 ```bash
 models/mvsg/build.sh /tmp/mvsg

@@ -112,7 +112,7 @@
           "$ref": "#/$defs/nonEmptyText"
         },
         "location": {
-          "description": "Figure, table, equation or page.",
+          "description": "Figure, table, equation, or page.",
           "type": [
             "string",
             "null"
