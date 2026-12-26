@@ -2,18 +2,22 @@
 
 `models/fit/fit.py` makes these files. Do not edit them. [models/fit/README.md](../fit/README.md) gives the errors and the limits.
 
-| Card | Device | Gate length | Threshold voltage | Status |
+| Card | Device | Gate length | Threshold voltage | Use |
 |---|---|---|---|---|
-| `jia2021_e` | E-mode HEMT, from DC curves at 25 °C and 200 °C | 1.8 µm | 1.33 V | Draft, typical corner |
-| `zhai2025_e` | E-mode HEMT, from pulsed curves at 25 °C | 0.8 µm | 2.25 V | Draft, typical corner |
+| `hemt_e` | E-mode HEMT, from `yuan2022_e` | 2 µm | 1.75 V | Logic of v0.1 |
+| `hemt_d` | D-mode HEMT, from `yuan2022_d` | 2 µm | −0.81 V | Logic of v0.1 |
+| `jia2021_e` | E-mode HEMT | 1.8 µm | 1.33 V | Comparison |
+| `zhai2025_e` | E-mode HEMT, from pulsed curves | 0.8 µm | 2.25 V | Comparison |
 
-There is no d-mode card yet. The d-mode device is an open choice, see [docs/target_devices.md](../../docs/target_devices.md).
+All the cards are drafts for the typical corner. The threshold voltages come from a line through the steepest part of the transfer curve.
 
-`ngspice/` and `xyce/` hold the same cards. Only the device line and the module name differ. Use a card as a subcircuit, with the gate width in meters:
+`ngspice/` and `xyce/` hold the same cards. Only the device line and the module name differ. Use a card as a subcircuit:
 
 ```spice
-.include models/cards/ngspice/jia2021_e.lib
-X1 drain gate source bulk jia2021_e w=36u
+.include models/cards/ngspice/hemt_e.lib
+X1 drain gate source bulk hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
 ```
 
-Load the model first: `pre_osdi mvsg.osdi` in ngspice, or `Xyce -plugin mvsg.so`. Use `reltol=1e-4` in ngspice, and `method=gear` in Xyce.
+`w` is the total gate width, and `nf` is the number of fingers. The defaults of `l`, `lgs`, and `lgd` are the sizes of the fitted device. Other values are extrapolations.
+
+Load the model first: `pre_osdi mvsg.osdi` in ngspice, or `Xyce -plugin mvsg.so`. Use `reltol=1e-4` and `method=gear` in ngspice, and `method=gear` in Xyce.

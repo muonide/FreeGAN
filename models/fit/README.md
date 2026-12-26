@@ -19,22 +19,40 @@ models/fit/fit.py /tmp/mvsg
 tests/models/run_cards.py /tmp/mvsg
 ```
 
-The fit takes about 7 minutes on 4 cores.
+The fit takes about 5 minutes on 4 cores.
 
 ## Results
 
+The logic of v0.1 uses the first two devices. They come from one wafer of `yuan2022thesis`. The other two cards are for comparison.
+
 The Gate 2 limits are 10 % for the drain current, 0.1 V for the threshold voltage, and 15 % for the capacitance.
 
-| Target | Curves | Drain current, RMS | Threshold voltage, paper | Threshold voltage, model | C-V, RMS | Gate 2 fit limits |
+| Target | Card | Curves | Drain current, RMS | Threshold voltage, paper | Threshold voltage, model | C-V, RMS |
 |---|---|---|---|---|---|---|
-| `jia2021_e`, 25 °C | DC | 6.5 % (both temperatures) | 1.38 V | 1.33 V | No data | Pass, without C-V |
-| `jia2021_e`, 200 °C | DC | | 1.17 V | 1.18 V | No data | Pass, without C-V |
-| `zhai2025_e` | Pulsed | 7.0 % | 2.16 V | 2.25 V | 11.6 % | Pass, at 25 °C only |
-| `zhai2025_e_dc` | DC | **17.2 %** | 3.13 V to 3.31 V | 2.82 V | **22.0 %** | **Fail.** No card |
+| `yuan2022_e` | `hemt_e` | DC, 25 °C | 4.0 % | 1.78 V | 1.75 V | No data |
+| `yuan2022_d` | `hemt_d` | DC, 25 °C | 8.3 % | −0.79 V | −0.81 V | No data |
+| `yuan2022_e2` | None | DC, 25 °C and 150 °C | 7.7 % | 1.80 V and 1.88 V | 1.79 V and 1.78 V | No data |
+| `jia2021_e` | `jia2021_e` | DC, 25 °C and 200 °C | 6.5 % | 1.38 V and 1.17 V | 1.33 V and 1.18 V | No data |
+| `zhai2025_e` | `zhai2025_e` | Pulsed, 25 °C | 7.0 % | 2.16 V | 2.25 V | 11.6 % |
+| `zhai2025_e_dc` | None | DC, 25 °C | **17.2 %** | 3.13 V to 3.31 V | 2.82 V | **22.0 %** |
+
+All targets except `zhai2025_e_dc` meet the limits for which they have data. The capacitance check of Gate 2 is still open for the v0.1 pair.
 
 - The drain current error is relative. It covers all points above 5 % of the largest current of the device. Below this level, `summary.json` gives the error in decades.
-- The threshold voltage comes from a line through the steepest 0.6 V of the transfer curve.
-- `run_cards.py` runs both cards in ngspice and Xyce at −40, 25, and 150 °C.
+- The threshold voltage comes from a line through the steepest 0.6 V of the transfer curve. The thesis states 1.4 V and −1 V for its pair, which is another definition. The model parameters `vto` are 1.57 V and −0.96 V.
+- `yuan2022_e2` gives the temperature coefficients of both v0.1 cards. It is another device of the e-mode design.
+
+## Circuit check
+
+`tests/models/run_cards.py` runs each card in ngspice and Xyce at −40, 25, and 150 °C. This table shows the inverter and the 7-stage ring oscillator of the v0.1 pair at 5 V. The switch is 36 µm wide, and the load is 12 µm wide.
+
+| Temperature | Output low | Switching point | Noise margin, low | Noise margin, high | Delay of one stage |
+|---|---|---|---|---|---|
+| −40 °C | 0.21 V | 2.4 V | 1.8 V | 2.5 V | 0.09 ns |
+| 25 °C | 0.25 V | 2.4 V | 1.7 V | 2.5 V | 0.17 ns |
+| 150 °C | 0.32 V | 2.4 V | 1.6 V | 2.5 V | 0.41 ns |
+
+The thesis shows 0.21 ns for the same circuit at 25 °C in one figure, and 0.31 ns in another. The fit does not use these values. The delay depends on the assumed fringing capacitances: 2e-10 F/m instead of 1e-10 F/m gives 0.19 ns, and 3e-10 F/m gives 0.22 ns.
 
 ## Why the DC curves of Zhai 2025 have no card
 
@@ -48,31 +66,37 @@ The threshold voltage of this device depends on the measurement:
 
 The threshold voltage moves up by about 1 V in the slow DC sweep. Charge trapping in the gate stack can explain this. MVSG has one threshold voltage for all three measurements, so it cannot fit the DC curves and the C-V curve together. Without the C-V curve, the DC error falls to 9 %, but six parameters stop at their limits.
 
-The pulsed curves and the C-V curve agree with each other. They are also closer to the conditions in a logic circuit. Thus the card uses them.
+The pulsed curves and the C-V curve agree with each other. They are also closer to the conditions in a logic circuit. Thus the card `zhai2025_e` uses them.
+
+### Convergence in ngspice
+
+The default integration method of ngspice stopped one ring oscillator, `jia2021_e` at −40 °C, with the message "Timestep too small". With `method=gear` it finished, so the test uses this method. We also ran the ring oscillator of the v0.1 pair at six temperatures from −40 °C to 150 °C, with both methods, and with `minc` at 1e-12 F/m and 3e-12 F/m. All 24 runs finished.
 
 ## Parameters that stop at a limit
 
+`summary.json` lists them for each target. These matter for the cards:
+
 | Target | Parameter | Meaning |
 |---|---|---|
-| Both cards | `vx0` = 2.5e5 m/s | The mobility limits the current of these long gates. The curves do not show the velocity. Do not use the cards for a shorter gate. |
-| Both cards | `irecs` = 1e-12 A/m | The secondary gate leakage is not necessary. |
+| `yuan2022_e` | `fracs` = 0.2 | A lower value makes the gate current fall at a high gate voltage, which is not physical. |
+| `yuan2022_d` | `vx0` = 2.5e5 m/s, `beta` = 6, `mtheta` and `vtheta` near 0 | The current at VGS = 1 V is about 9 % too low, and no parameter can increase it more. |
+| `jia2021_e` | `vx0` = 2.5e5 m/s | The mobility limits the current. The curves do not show the velocity. |
 | `jia2021_e` | `delta1` = 0 | The curves show no DIBL. |
-| `jia2021_e` | `ijs`, `vgsats`, `fracs` | These gate current parameters depend on each other. |
-| `zhai2025_e` | `beta` = 1 | The model has a softer knee than the paper. |
+| `jia2021_e` | `ijs`, `vgsats`, `fracs`, `irecs` | These gate current parameters depend on each other. |
 
 ## Limits of the cards
 
 - **No data below 25 °C.** At −40 °C, the cards are extrapolations.
-- **Subthreshold.** `jia2021_e` has no point below 6 mA/mm. Its swing of 173 mV/dec and its leakage at 0 V are not reliable. The pulsed subthreshold error of `zhai2025_e` is 0.8 decades.
-- **Gate current.** The error is 0.3 to 0.4 decades. At 200 °C, the model is up to about 6 times too high at 6 V. The fit does not use the reverse gate current at 200 °C, because MVSG cannot follow its temperature dependence.
-- **Capacitance.** `jia2021_e` has no C-V data. Its gate capacitance is scaled from `zhai2025_e`. The fringing capacitances of both cards are assumptions. The delay of a circuit depends on them.
-- **Geometry.** Each card is for one gate length and one set of spacings. For `zhai2025_e`, the gate length is inferred, and the gate-to-source spacing is assumed.
-- **Temperature.** `zhai2025_e` takes its temperature coefficients from `jia2021_e`.
-- **p-GaN stack.** The C-V curve gives the series capacitance of the p-GaN layer and the barrier. The cards put it into `cg`, and do not use the p-GaN option of MVSG.
+- **Temperature.** `hemt_d` takes its temperature coefficients from an e-mode device. Seven of the parameters of `yuan2022_e2` stop at a limit, so its coefficients hold only together. `zhai2025_e` takes its coefficients from `jia2021_e`.
+- **Capacitance.** Only `zhai2025_e` has C-V data. The other gate capacitances come from the layer thicknesses. The fringing capacitances of all the cards are assumptions.
+- **Gate current of `hemt_e`.** The fit covers currents above 1 µA/mm. At a lower gate voltage, the model has up to 10,000 times too much gate current. It is still small for the circuit, but it hides the off current. The temperature trend of the gate current is an assumption.
+- **Off current of `jia2021_e`.** It has no point below 6 mA/mm, so its swing and its leakage at 0 V are not reliable.
+- **Geometry.** Each card comes from one gate length and one set of spacings. The subcircuits accept other values of `l`, `lgs`, and `lgd`, but the results are then extrapolations. For `zhai2025_e`, the gate length is inferred, and the gate-to-source spacing is assumed.
+- **p-GaN stack.** The cards put the series capacitance of the p-GaN layer and the barrier into `cg`, and do not use the p-GaN option of MVSG. With this option, the drain current error of `yuan2022_e` was 15 %.
 
 ## The size of `minc`
 
-MVSG needs a small capacitance on its inner nodes, but it does not scale it with the width. The cards use 1e-12 F for each meter of width. We ran a ring oscillator with a placeholder load in ngspice:
+MVSG needs a small capacitance on its inner nodes, but it does not scale it with the width. The cards use 1e-12 F for each meter of width. We ran a ring oscillator with a test load in ngspice, with an earlier fit of these cards:
 
 | `minc` for each meter of width | Period, `jia2021_e` | Period, `zhai2025_e` |
 |---|---|---|
