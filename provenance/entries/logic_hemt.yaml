@@ -36,14 +36,16 @@
   value: 1.4
   unit: V
   uncertainty: null
-  conditions: {T: "RT", criterion: "linear extrapolation"}
+  conditions: {T: "RT", VDS: "0.5 V", criterion: "linear extrapolation"}
   source: yuan2022thesis
   location: "Section 2.3, Fig. 2-4"
   method: reported
   derivation: null
   added_by: claude-code
   added_on: 2026-12-26
-  notes: ""
+  notes: >-
+    The line in data/derive_values.py gives 1.79 V for the extracted curve. If VDS / 2 is
+    subtracted, it gives 1.54 V.
 
 - id: hemt_e.vth.vudumula2023tcad
   quantity: Threshold voltage of the e-mode HEMT
@@ -129,7 +131,9 @@
   derivation: null
   added_by: claude-code
   added_on: 2026-12-26
-  notes: "yuan2022ring gives 12 ohm*mm for a device of the same design."
+  notes: >-
+    The extracted curve gives 7.8 ohm*mm below VDS = 0.5 V. Another device of the same design has
+    12 ohm*mm (Fig. 4-1).
 
 - id: hemt_e.ron.vudumula2023tcad
   quantity: On-resistance of the e-mode HEMT, times width
@@ -185,7 +189,9 @@
   derivation: null
   added_by: claude-code
   added_on: 2026-12-26
-  notes: "yuan2022ring gives 330 mA/mm for a device of the same design."
+  notes: >-
+    The extracted curve gives 272 mA/mm. Another device of the same design has 330 mA/mm (Fig.
+    4-1).
 
 - id: hemt_e.id_max.wang2022thermal
   quantity: Largest drain current of the e-mode HEMT
@@ -229,7 +235,9 @@
   derivation: null
   added_by: claude-code
   added_on: 2026-12-26
-  notes: ""
+  notes: >-
+    The curve in Fig. 2-4(a) gives 122 mV/dec over most of the range. The curve of another device
+    in Fig. 2-5 gives 78 mV/dec.
 
 - id: hemt_e.ss.yin2025gatefirst
   quantity: Subthreshold swing of the e-mode HEMT
@@ -258,6 +266,21 @@
   added_by: claude-code
   added_on: 2026-12-26
   notes: ""
+
+- id: hemt_e.vth_tempco.yuan2022thesis
+  quantity: Change of the e-mode threshold voltage with temperature
+  value: 0.29
+  unit: mV/K
+  uncertainty: 0.2
+  conditions: {T: "25 C to 200 C"}
+  source: yuan2022thesis
+  location: "Fig. 2-9"
+  method: derived
+  derivation: >-
+    (1.46 V - 1.41 V) / 175 K = 0.29 mV/K. Both values were read by hand from the figure.
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: "The threshold voltage falls above 200 C."
 
 - id: access.mobility.zhai2025lowvoltage
   quantity: Electron mobility of the 2DEG
@@ -332,6 +355,22 @@
   added_on: 2026-12-26
   notes: ""
 
+- id: hemt_e.ig_on.yuan2022thesis
+  quantity: Gate current of the e-mode HEMT in the on state
+  value: 1.5
+  unit: mA/mm
+  uncertainty: 0.1
+  conditions: {T: "RT", VGS: "5 V", VDS: "0.5 V"}
+  source: yuan2022thesis
+  location: "Fig. 2-4(a)"
+  method: digitized
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-26
+  notes: >-
+    Tool: data/digitize/digitize.py. Another device of the same design has about 0.03 mA/mm (Fig.
+    4-1).
+
 - id: hemt_e.id_off.zhai2025lowvoltage
   quantity: Drain leakage of the e-mode HEMT in the off state
   value: 5.4e-06
@@ -388,7 +427,9 @@
   derivation: null
   added_by: claude-code
   added_on: 2026-12-26
-  notes: "The gate is Ni/Au. The thesis names SiO2 as the dielectric."
+  notes: >-
+    Schottky gate of Ni/Au, with no gate insulator. The line in data/derive_values.py gives -0.78 V
+    for the extracted curve. If VDS / 2 is subtracted, it gives -1.03 V.
 
 - id: hemt_d.vth.vudumula2023tcad
   quantity: Threshold voltage of the d-mode HEMT
@@ -519,7 +560,7 @@
   derivation: null
   added_by: claude-code
   added_on: 2026-12-26
-  notes: ""
+  notes: "The extracted curve gives 74 mV/dec."
 
 - id: hemt_d.vth_tempco.huang2018vth
   quantity: Change of the d-mode threshold voltage with temperature
@@ -711,21 +752,22 @@
     The paper states the width of 50 um for its model case on sapphire. The value for Si assumes
     the same width.
 
-- id: ring.delay.yuan2022ring
+- id: ring.delay.yuan2022thesis
   quantity: Delay of one stage of an e-mode and d-mode ring oscillator
-  value: 0.18
+  value: 0.207
   unit: ns
-  uncertainty: null
+  uncertainty: 0.1
   conditions: {T: "25 C", VDD: "5 V", stages: 7, driver: "36/2 um", load: "12/2 um"}
-  source: yuan2022ring
-  location: "Ring oscillator results"
-  method: reported
+  source: yuan2022thesis
+  location: "Fig. 4-3(b)"
+  method: digitized
   derivation: null
   added_by: claude-code
   added_on: 2026-12-26
   notes: >-
-    Best value. The paper states a delay below this value. yuan2022thesis gives 0.31 ns at 25 C.
-    Use it to check the v0.1 inverter, not to fit a transistor.
+    Read by hand from the figure. Fig. 4-3(e) gives 0.31 ns at the same temperature and supply. The
+    best value, 0.175 ns, is for VDD = 4 V. Use it to check the v0.1 inverter, not to fit a
+    transistor.
 
 - id: rating.vgs_max.epc2040datasheet
   quantity: Largest gate voltage of a 15 V e-mode HEMT

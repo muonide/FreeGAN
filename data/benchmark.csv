@@ -34,10 +34,11 @@ epi.buffer.thickness,Total GaN or AlGaN buffer thickness,jia2021inverter,3.5,,um
 epi.buffer.thickness,Total GaN or AlGaN buffer thickness,zhai2025lowvoltage,5,,um,,reported
 epi.buffer.thickness,Total GaN or AlGaN buffer thickness,huang2018vth,3.3,,um,,reported
 epi.buffer.thickness,Total GaN or AlGaN buffer thickness,vudumula2023tcad,2.65,,um,,derived
+epi.buffer.thickness,Total GaN or AlGaN buffer thickness,yuan2022thesis,3.8,,um,,reported
 epi.buffer.thickness,Total GaN or AlGaN buffer thickness,yin2025gatefirst,4.8,,um,,reported
 hemt_e.vth,Threshold voltage of the e-mode HEMT,jia2021inverter,1.2,,V,T = RT; criterion = linear extrapolation,reported
 hemt_e.vth,Threshold voltage of the e-mode HEMT,zhai2025lowvoltage,3.22,0.1,V,T = RT; VDS = 1 V; mode = DC; criterion = linear extrapolation,derived
-hemt_e.vth,Threshold voltage of the e-mode HEMT,yuan2022thesis,1.4,,V,T = RT; criterion = linear extrapolation,reported
+hemt_e.vth,Threshold voltage of the e-mode HEMT,yuan2022thesis,1.4,,V,T = RT; VDS = 0.5 V; criterion = linear extrapolation,reported
 hemt_e.vth,Threshold voltage of the e-mode HEMT,vudumula2023tcad,2.9,,V,T = RT; criterion = maximum transconductance,reported
 hemt_e.vth,Threshold voltage of the e-mode HEMT,li2021rtl,3.6,,V,T = RT,reported
 hemt_e.vth,Threshold voltage of the e-mode HEMT,yin2025gatefirst,2.0,,V,T = RT; criterion = linear extrapolation,reported
@@ -53,11 +54,13 @@ hemt_e.ss,Subthreshold swing of the e-mode HEMT,zhai2025lowvoltage,249,15,mV/dec
 hemt_e.ss,Subthreshold swing of the e-mode HEMT,yuan2022thesis,75,,mV/dec,T = RT,reported
 hemt_e.ss,Subthreshold swing of the e-mode HEMT,yin2025gatefirst,134.48,,mV/dec,T = RT; VDS = 10 V,reported
 hemt_e.vth_tempco,Change of the e-mode threshold voltage with temperature,jia2021inverter,-0.57,0.5,mV/K,T = 25 C to 200 C,derived
+hemt_e.vth_tempco,Change of the e-mode threshold voltage with temperature,yuan2022thesis,0.29,0.2,mV/K,T = 25 C to 200 C,derived
 access.mobility,Electron mobility of the 2DEG,zhai2025lowvoltage,1452,,cm2/(V*s),T = RT; method = Hall,reported
 access.mobility,Electron mobility of the 2DEG,huang2018vth,1050,,cm2/(V*s),T = RT,reported
 hemt_e.cgg,Gate capacitance of the e-mode HEMT per gate area,zhai2025lowvoltage,2.48e-07,1e-08,F/cm2,T = RT; VGS = 5 V; f = 100 kHz,digitized
 hemt_e.ig_on,Gate current of the e-mode HEMT in the on state,jia2021inverter,0.0122,0.003,mA/mm,T = RT; VGS = 5 V,digitized
 hemt_e.ig_on,Gate current of the e-mode HEMT in the on state,zhai2025lowvoltage,0.000155,8e-05,mA/mm,T = RT; VGS = 5 V,derived
+hemt_e.ig_on,Gate current of the e-mode HEMT in the on state,yuan2022thesis,1.5,0.1,mA/mm,T = RT; VGS = 5 V; VDS = 0.5 V,digitized
 hemt_e.id_off,Drain leakage of the e-mode HEMT in the off state,zhai2025lowvoltage,5.4e-06,4e-06,mA/mm,T = RT; VDS = 15 V; VGS = -1 V; LG = 0.8 um,derived
 hemt_d.vth,Threshold voltage of the d-mode HEMT,huang2018vth,-4.05,0.1,V,T = 25 C; VDS = 1 V; criterion = linear extrapolation,digitized
 hemt_d.vth,Threshold voltage of the d-mode HEMT,jia2021inverter,-14.5,,V,T = RT; criterion = linear extrapolation,reported
@@ -84,6 +87,6 @@ access.vsat,Saturation velocity of the 2DEG,bajaj2015velocity,9800000.0,,cm/s,ns
 thermal.rth,Thermal resistance times width on a Si substrate,wang2022thermal,11.0,1,K*mm/W,VGS = 6 V; power = below 3 W/mm,derived
 thermal.rth,Thermal resistance times width on a Si substrate,gonzalez2022rth,13.7,,K*mm/W,T = RT; VGS = 0 V; VDS = 5 V,derived
 thermal.rth,Thermal resistance times width on a Si substrate,chakraborty2022rth,35,,K*mm/W,T = RT,derived
-ring.delay,Delay of one stage of an e-mode and d-mode ring oscillator,yuan2022ring,0.18,,ns,T = 25 C; VDD = 5 V; stages = 7; driver = 36/2 um; load = 12/2 um,reported
+ring.delay,Delay of one stage of an e-mode and d-mode ring oscillator,yuan2022thesis,0.207,0.1,ns,T = 25 C; VDD = 5 V; stages = 7; driver = 36/2 um; load = 12/2 um,digitized
 rating.vgs_max,Largest gate voltage of a 15 V e-mode HEMT,epc2040datasheet,6,,V,,reported
 rating.vds_max,Largest drain voltage of a 15 V e-mode HEMT,epc2040datasheet,15,,V,,reported

@@ -54,6 +54,6 @@ pip install -r data/digitize/requirements.txt
 python data/digitize/digitize.py --check
 ```
 
-The tool downloads the papers from the PMC Open Access dataset. Do not add papers or figures to this repository.
+The tool downloads the papers from the PMC Open Access dataset and from the thesis server of MIT. Do not add papers or figures to this repository.
 
 To get the derived values again, run `python data/derive_values.py`. After a change to `provenance/entries/`, run `python tools/make_benchmark.py`.

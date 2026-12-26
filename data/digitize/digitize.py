@@ -9,7 +9,7 @@ The tool reads these types of figure:
 - raster: the PDF holds the curve as an image. The tool follows the curve by its color.
   A guide (a few rough points on the curve) tells it which curve to follow.
 
-The tool downloads the papers from the PMC Open Access dataset. It does not store figures.
+The tool downloads the papers from the PMC Open Access dataset and from MIT. It does not store figures.
 """
 
 import argparse
@@ -31,7 +31,7 @@ HERE = Path(__file__).resolve().parent
 
 def get_pdf(paper, cache):
     """Return the path of the PDF. Download it if it is not in the cache."""
-    path = cache / Path(paper["url"]).name
+    path = cache / f"{paper['name']}.pdf"
     if not path.is_file():
         cache.mkdir(parents=True, exist_ok=True)
         with urllib.request.urlopen(paper["url"], timeout=60) as reply:

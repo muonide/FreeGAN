@@ -662,3 +662,153 @@ papers:
               - [926.7, 343.5]
               - [1003.5, 278.2]
               - [1080.3, 213.6]
+
+  - name: yuan2022thesis
+    url: https://dspace.mit.edu/server/api/core/bitstreams/23d0c111-b66a-49df-ae78-e7f12ba887e4/content
+    md5: e766bf14595e825ea28fdcf146ae28d5
+    panels:
+      - figure: "Fig. 2-4(a), transfer, e-mode"
+        type: vector
+        page: 53
+        file: dc_transfer.csv
+        x_ticks: [[149.26, 0], [284.25, 5]]
+        y_ticks: [[251.99, 1.0e-9], [117.0, 1.0e+3]]
+        x: vgs_V
+        y: id_A_per_m
+        y_scale: 1
+        set: {device_id: yuan2022_e, vds_V: 0.5, temp_C: 25, mode: dc}
+        y_log: true
+        thin: 0.05
+        curves:
+          - id: yuan2022_e_tr_25C_vd0p5
+            drawing: 396
+      - figure: "Fig. 2-4(a), gate current, e-mode"
+        type: vector
+        page: 53
+        file: gate_current.csv
+        x_ticks: [[149.26, 0], [284.25, 5]]
+        y_ticks: [[251.99, 1.0e-9], [117.0, 1.0e+3]]
+        x: vgs_V
+        y: ig_abs_A_per_m
+        y_scale: 1
+        set: {device_id: yuan2022_e, vds_V: 0.5, temp_C: 25}
+        y_log: true
+        thin: 0.05
+        curves:
+          - id: yuan2022_e_ig_25C
+            drawing: 397
+      - figure: "Fig. 2-4(b), output, e-mode"
+        type: vector
+        page: 53
+        file: dc_output.csv
+        x_ticks: [[365.25, 0], [500.24, 5]]
+        y_ticks: [[251.99, 0], [117.0, 450]]
+        x: vds_V
+        y: id_A_per_m
+        y_scale: 1
+        set: {device_id: yuan2022_e, temp_C: 25, mode: dc}
+        thin: 0.1
+        curves:
+          - id: yuan2022_e_out_25C_vg1p5
+            drawing: 293
+            set: {vgs_V: 1.5}
+          - id: yuan2022_e_out_25C_vg2
+            drawing: 294
+            set: {vgs_V: 2}
+          - id: yuan2022_e_out_25C_vg2p5
+            drawing: 295
+            set: {vgs_V: 2.5}
+          - id: yuan2022_e_out_25C_vg3
+            drawing: 296
+            set: {vgs_V: 3}
+          - id: yuan2022_e_out_25C_vg3p5
+            drawing: 297
+            set: {vgs_V: 3.5}
+          - id: yuan2022_e_out_25C_vg4
+            drawing: 298
+            set: {vgs_V: 4}
+          - id: yuan2022_e_out_25C_vg4p5
+            drawing: 299
+            set: {vgs_V: 4.5}
+          - id: yuan2022_e_out_25C_vg5
+            drawing: 300
+            set: {vgs_V: 5}
+      - figure: "Fig. 2-4(c), transfer, d-mode"
+        type: vector
+        page: 53
+        file: dc_transfer.csv
+        x_ticks: [[149.26, -4], [284.25, 2]]
+        y_ticks: [[457.18, 1.0e-9], [322.19, 1.0e+3]]
+        x: vgs_V
+        y: id_A_per_m
+        y_scale: 1
+        set: {device_id: yuan2022_d, vds_V: 0.5, temp_C: 25, mode: dc}
+        y_log: true
+        thin: 0.05
+        curves:
+          - id: yuan2022_d_tr_25C_vd0p5
+            drawing: 69
+      - figure: "Fig. 2-4(c), gate current, d-mode"
+        type: vector
+        page: 53
+        file: gate_current.csv
+        x_ticks: [[149.26, -4], [284.25, 2]]
+        y_ticks: [[457.18, 1.0e-9], [322.19, 1.0e+3]]
+        x: vgs_V
+        y: ig_abs_A_per_m
+        y_scale: 1
+        set: {device_id: yuan2022_d, vds_V: 0.5, temp_C: 25}
+        y_log: true
+        thin: 0.05
+        curves:
+          - id: yuan2022_d_ig_25C
+            drawing: 71
+      - figure: "Fig. 2-4(d), output, d-mode"
+        type: vector
+        page: 53
+        file: dc_output.csv
+        x_ticks: [[365.25, 0], [500.24, 5]]
+        y_ticks: [[457.18, 0], [322.19, 450]]
+        x: vds_V
+        y: id_A_per_m
+        y_scale: 1
+        set: {device_id: yuan2022_d, temp_C: 25, mode: dc}
+        thin: 0.1
+        curves:
+          - id: yuan2022_d_out_25C_vgm1
+            drawing: 180
+            set: {vgs_V: -1}
+          - id: yuan2022_d_out_25C_vgm0p5
+            drawing: 181
+            set: {vgs_V: -0.5}
+          - id: yuan2022_d_out_25C_vg0
+            drawing: 182
+            set: {vgs_V: 0}
+          - id: yuan2022_d_out_25C_vg0p5
+            drawing: 183
+            set: {vgs_V: 0.5}
+          - id: yuan2022_d_out_25C_vg1
+            drawing: 184
+            set: {vgs_V: 1}
+      - figure: "Fig. 2-5, transfer over temperature, e-mode"
+        type: vector
+        page: 54
+        file: dc_transfer.csv
+        x_ticks: [[246.85, -2], [407.39, 5]]
+        y_ticks: [[315.65, 1.0e-9], [154.82, 1.0e+3]]
+        x: vgs_V
+        y: id_A_per_m
+        y_scale: 1
+        set: {device_id: yuan2022_e2, vds_V: 3, mode: dc}
+        y_log: true
+        thin: 0.05
+        curves:
+          - id: yuan2022_e2_tr_25C_vd3
+            drawing: 75
+            set: {temp_C: 25}
+          - id: yuan2022_e2_tr_150C_vd3
+            drawing: 76
+            set: {temp_C: 150}
+          - id: yuan2022_e2_tr_300C_vd3
+            drawing: 77
+            set: {temp_C: 300}
