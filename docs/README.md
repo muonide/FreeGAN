@@ -5,6 +5,7 @@
 - `nongoals.md` lists what FreeGaN does not do.
 - `model_decision.md` compares the two candidate transistor models.
 - `design_rules.md` gives the process steps and the design rules of the v0.1 logic slice.
+- `extraction.md` explains how the capacitance of the wires gets into a netlist.
 - `prior_art.md` compares FreeGaN with earlier work, and says what a paper can claim.
 - `limitations.md` says what the kit does not model, and where its results can be wrong.
 - `labs/` holds the lab exercises.

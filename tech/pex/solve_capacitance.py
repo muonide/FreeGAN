@@ -43,7 +43,8 @@ def heights(stack):
     metal2 = metal1[1] + stack["oxide2"], metal1[1] + stack["oxide2"] + stack["metal2"]
     return {
         "access": sheet, "channel": sheet,
-        "ohmic": (0.0, stack["ohmic"]), "gate_e": (0.0, stack["gate"]), "gate_d": (0.0, stack["gate"]),
+        "ohmic": (0.0, stack["ohmic"]),
+        "gate_e": (0.0, stack["gate"]), "gate_d": (0.0, stack["gate"]),
         "contact": (0.0, metal1[0]), "metal1": metal1,
         "via1": (metal1[1], metal2[0]), "metal2": metal2,
     }  # fmt: skip
@@ -75,7 +76,9 @@ class Grid:
         self.shape = (*np.ceil(size / step).astype(int), len(self.z) - 1)
         middle = (self.z[1:] + self.z[:-1]) / 2
         oxide_top = heights(stack)["metal2"][1] + stack["passivation"]
-        self.eps = np.where(middle < 0, stack["eps_gan"], np.where(middle < oxide_top, stack["eps_oxide"], 1.0))
+        self.eps = np.where(
+            middle < 0, stack["eps_gan"], np.where(middle < oxide_top, stack["eps_oxide"], 1.0)
+        )
         self.levels = heights(stack)
 
     def make_matrix(self, owner):
@@ -153,7 +156,9 @@ def wires(conductors, stack, step, margin):
     nets = sorted({c[0] for c in conductors})
     grid = Grid(conductors, stack, step, margin)
     full = grid.solve(conductors, nets)
-    device = grid.solve([c for c in conductors if c[1] in DEVICE_LAYERS and on_device(c, conductors)], nets)
+    device = grid.solve(
+        [c for c in conductors if c[1] in DEVICE_LAYERS and on_device(c, conductors)], nets
+    )
     result = {}
     for i, a in enumerate(nets):
         result[a, SUBSTRATE] = full[i].sum()
@@ -185,7 +190,9 @@ def main():
                         help="change a value of the stack, for example oxide1=0.3")  # fmt: skip
     parser.add_argument("--step", type=float, default=0.5, help="grid in x and y, in um")
     parser.add_argument("--margin", type=float, default=8.0, help="space around the layout, in um")
-    parser.add_argument("--smallest", type=float, default=0.01, help="leave out less than this, in fF")
+    parser.add_argument(
+        "--smallest", type=float, default=0.01, help="leave out less than this, in fF"
+    )
     args = parser.parse_args()
     changes = {k: float(v) for k, v in (text.split("=") for text in args.set)}
     stack = read_stack(args.stack, changes)

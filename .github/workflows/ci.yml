@@ -82,6 +82,8 @@ jobs:
         run: docker run --rm -v "$PWD:/work:ro" "$IMAGE" tests/smoke/run_smoke.sh
       - name: Test the layout decks, the Pcells, and the inverter
         run: docker run --rm -v "$PWD:/work:ro" "$IMAGE" tests/layout/run_layout_tests.py
+      - name: Test the wire extraction and the ring oscillator layout
+        run: docker run --rm -v "$PWD:/work:ro" "$IMAGE" tests/pex/run_pex.py
       - name: Build MVSG and compare ngspice with Xyce
         run: |
           docker run --rm -v "$PWD:/work:ro" "$IMAGE" \

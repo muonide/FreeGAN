@@ -176,7 +176,7 @@ Steepest line                        -0.79   -0.81 V
 Steepest line, minus half of VDS     -1.04   -1.06 V
 Constant current, 0.01 mA/mm         -1.19   -1.20 V
 Constant current, 1 mA/mm            -0.95   -0.93 V
-RMS error of the model: 3.6 % of the largest current
+RMS error of the model: 2.1 % of the largest current
 ```
 
 The thesis gives −1 V for this device.

@@ -63,7 +63,10 @@ def simulate(osdi, cards, ratio, vdd, temp):
     with tempfile.TemporaryDirectory() as name:
         folder = Path(name)
         lines = ["* inverter", *cards, f"Vdd vdd 0 {vdd}", "Vin in 0 0"]
-        lines += [f"Xe out in 0 0 jia2021_e w={width}u", f"Xd vdd out out 0 jia2021_d w={LOAD_WIDTH}u"]
+        lines += [
+            f"Xe out in 0 0 jia2021_e w={width}u",
+            f"Xd vdd out out 0 jia2021_d w={LOAD_WIDTH}u",
+        ]
         lines += [f".options temp={temp} reltol=1e-5", ".control", f"pre_osdi {osdi}"]
         lines += ["set wr_singlescale", "set numdgt=10", f"dc Vin 0 {vdd} 0.01"]
         lines += ["wrdata out.txt v(out)", ".endc", ".end", ""]

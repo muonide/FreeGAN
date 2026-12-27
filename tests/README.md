@@ -7,9 +7,10 @@
 - `test_mvsg_variants.py` tests the script that makes the two simulator versions of MVSG.
 - `test_layermap.py` checks the layer map and the KLayout layer colors.
 - `layout/run_layout_tests.py` tests the DRC deck, the LVS deck, the Pcells, and the inverter. Run it in the tool container. `docs/design_rules.md` describes the rules.
-- `test_fit_summary.py` checks the errors of the model cards against the limits of Gate 2.
+- `test_fit_summary.py` checks the errors of the model cards against the limits of Gate 2, and checks the corner files.
+- `pex/run_pex.py` tests the wire extraction and the ring oscillator layout. Run it in the tool container.
 - `docs/run_docs.py` runs the commands of the quick start, Lab A, and the inverter example, and compares the output with the text. Run it in the tool container.
-- `models/run_cards.py` runs the fitted cards in ngspice and Xyce, with an inverter and a ring oscillator. CI does not run it yet.
+- `models/run_cards.py` runs the fitted cards in ngspice and Xyce, with an inverter and a ring oscillator. With `--corners`, it runs the corners. CI does not run it yet.
 - `models/run_mvsg.py` runs MVSG in ngspice and Xyce and compares the results. See `models/mvsg/README.md`.
 
 Phase 0 starts this directory. Later phases add golden tests for their own parts.

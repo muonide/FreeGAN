@@ -3,6 +3,7 @@
 
 The circuits are a transfer curve, an output curve, an inverter, and a 7-stage ring oscillator
 at 5 V. The test passes if both simulators finish and agree. First run models/mvsg/build.sh.
+With --corners, the script runs the four outer corners of the v0.1 pair instead.
 
 The load of each inverter is the d-mode card. The sizes are those of the ring oscillators in
 yuan2022thesis: 36/2 um for the switch, and 12/2 um for the load.
@@ -24,6 +25,7 @@ TEMPERATURES = (-40, 25, 150)
 STAGES = 7
 
 LOAD = "hemt_d"
+CORNERS = ("ff", "ss", "fs", "sf")
 
 
 def inverter(card, i, vin, vout):
@@ -51,7 +53,7 @@ def circuits(card):
     return result
 
 
-def simulate(simulator, build, folder, card, circuit, temperature):
+def simulate(simulator, build, folder, card, circuit, temperature, corner=None):
     """Run one circuit. Return its output table, or an error message."""
     lines, analysis, outputs = circuit
     table = folder / "out.csv"
@@ -70,7 +72,10 @@ def simulate(simulator, build, folder, card, circuit, temperature):
         deck += [".options timeint method=gear reltol=1e-3", f".{analysis}"]
         deck += [f".print {kind} format=noindex file={table} {' '.join(outputs)}"]
         command = ["Xyce", "-plugin", str(build / "mvsg.so"), "deck.cir"]
-    deck += [f".include {CARDS / simulator / name}.lib" for name in sorted({card, LOAD})]
+    if corner:
+        deck.append(f".lib {CARDS / simulator / 'corners.lib'} {corner}")
+    else:
+        deck += [f".include {CARDS / simulator / name}.lib" for name in sorted({card, LOAD})]
     deck += [*lines, ".end", ""]
     (folder / "deck.cir").write_text("\n".join(deck))
     try:
@@ -110,6 +115,7 @@ def main():
     parser.add_argument("build", type=Path, help="directory with mvsg.osdi and mvsg.so")
     parser.add_argument("--out", type=Path, help="keep the netlists and results in this directory")
     parser.add_argument("--only", default="", help="run only the tests with this text in the name")
+    parser.add_argument("--corners", action="store_true", help="run the corners of the v0.1 pair")
     parser.add_argument("--jobs", type=int, default=os.cpu_count(), help="parallel simulations")
     args = parser.parse_args()
     build = args.build.resolve()
@@ -118,9 +124,13 @@ def main():
             parser.error(f"{build / name} does not exist. Run models/mvsg/build.sh first.")
     os.environ["OMP_NUM_THREADS"] = "1"
     out = (args.out or Path(tempfile.mkdtemp(prefix="cards_"))).resolve()
+    # The loads of other processes have no inverter here. validation/ tests jia2021_d.
+    skip = {"corners", "jia2021_d"}
+    cards = sorted({path.stem for path in (CARDS / "ngspice").glob("*.lib")} - skip)
     tests = [
-        (card, name, circuit, temperature)
-        for card in sorted(path.stem for path in (CARDS / "ngspice").glob("*.lib"))
+        (card, name, circuit, temperature, corner)
+        for card in (["hemt_e"] if args.corners else cards)
+        for corner in (CORNERS if args.corners else (None,))
         for name, circuit in circuits(card).items()
         for temperature in TEMPERATURES
         if args.only in f"{card} {name}"
@@ -129,18 +139,18 @@ def main():
         parser.error(f"no test has {args.only!r} in its name")
 
     def run(job):
-        (card, name, circuit, temperature), simulator = job
-        folder = out / f"{card}_{name}_{temperature}C_{simulator}"
+        (card, name, circuit, temperature, corner), simulator = job
+        folder = out / f"{corner or card}_{name}_{temperature}C_{simulator}"
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "out.csv").unlink(missing_ok=True)
-        return simulate(simulator, build, folder, card, circuit, temperature)
+        return simulate(simulator, build, folder, card, circuit, temperature, corner)
 
     jobs = [(test, simulator) for test in tests for simulator in ("ngspice", "xyce")]
     with ThreadPoolExecutor(args.jobs) as pool:
         tables = list(pool.map(run, jobs))
 
     failures = 0
-    for (card, name, _, temperature), spice, xyce in zip(
+    for (card, name, _, temperature, corner), spice, xyce in zip(
         tests, tables[::2], tables[1::2], strict=True
     ):
         found = [f"{s} {t}" for s, t in (("ngspice", spice), ("Xyce", xyce)) if isinstance(t, str)]
@@ -153,7 +163,9 @@ def main():
         except ValueError as error:
             passed, message = False, str(error)
         failures += not passed
-        print(f"{'PASS' if passed else 'FAIL'}  {card} {name} at {temperature} C: {message}")
+        print(
+            f"{'PASS' if passed else 'FAIL'}  {corner or card} {name} at {temperature} C: {message}"
+        )
     print(f"{len(tests) - failures} of {len(tests)} passed. Netlists and logs: {out}")
     return 1 if failures else 0
 

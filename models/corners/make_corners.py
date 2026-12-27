@@ -50,7 +50,14 @@ def largest_current(card, osdi):
         folder = Path(name)
         lines = ["* largest current", card, "Vg g 0 5", "Vd d 0 0", "X1 d g 0 0 hemt_e w=1m"]
         lines += [".options temp=25 reltol=1e-4", ".control", f"pre_osdi {osdi}"]
-        lines += ["set wr_singlescale", "dc Vd 0 5 0.1", "wrdata out.txt i(Vd)", ".endc", ".end", ""]
+        lines += [
+            "set wr_singlescale",
+            "dc Vd 0 5 0.1",
+            "wrdata out.txt i(Vd)",
+            ".endc",
+            ".end",
+            "",
+        ]
         (folder / "deck.cir").write_text("\n".join(lines))
         subprocess.run(["ngspice", "-b", "deck.cir"], cwd=folder, capture_output=True, check=True)
         rows = (folder / "out.txt").read_text().splitlines()
