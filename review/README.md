@@ -22,14 +22,12 @@ Five new papers are too few for a rate that describes the whole field. They are 
 | `yu2026ingan` | A | Differs (+0.25 V) | Agrees | N-channel agrees (3 %). P-channel differs (28 %), mostly at a low gate voltage. | Thresholds, noise margins, and ring oscillator agree. |
 | `nagy2017inverter` | B | Agrees (+0.10 V) | Not possible | Load differs (factor 70). | The supply current agrees with the output curve. The switch is 10 µm wide in the figures and 25 µm in the text. The inverter fits 10 µm. |
 | `zhu2018nmos` | B | Not possible | Not possible | Not possible | The noise margins agree. Output low at 300 °C is 0.15 V in the text and 0.21 V in the figure. |
-
 | `zhu2023nand` | B | Not possible | Not possible | Both switches agree (5 % and 2 %), if the transfer curves are at 9 V. | The largest current of the two switches in series is 124.8 mA/mm in the text and 111 mA/mm in the figure. Output low agrees. |
 
 A plus sign means that the transistor curves give the larger value.
 
 - **`yu2026ingan`:** this result is close. With a smooth curve between the gate voltages, and not the shape of the transfer curve, the difference is 0.13 V and agrees.
 - **`nagy2017inverter`:** the paper has no output curves of the switch. We used its transfer curve as if the switch were saturated.
-
 - **`zhu2023nand`:** the paper has no curve of the load. At an input of 9 V, its NAND gates and its switches together ask for a load current of about 6 mA. The text gives a load width of 5 µm, so this is about 1.2 A/mm, ten times the largest current of the switches. The current that they ask for also rises by 50 % and 130 %, while the voltage over the load rises by about 10 % ([checks_load.csv](checks_load.csv)). A transistor in saturation does not do that. The paper does not show a cause, so we do not judge this.
 
 Two more papers met the rules, but we could not judge them. The Sandia paper (10.4071/imaps.1832996) has only transfer curves with a logarithmic axis and no drain voltage. The Nanomaterials paper 10.3390/nano14241984 has only waveforms.
