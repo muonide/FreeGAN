@@ -106,7 +106,7 @@ examples/lab_a/lab_a.py output hemt_e
 On-resistance at VGS = 5 V
   Paper at 25 °C: 7.2 ohm*mm
   Model at 25 °C: 6.7 ohm*mm
-RMS error of the model: 1.3 % of the largest current
+RMS error of the model: 1.2 % of the largest current
 ```
 
 ![Output curves of hemt_e](output_hemt_e.png)
@@ -125,7 +125,7 @@ The on-resistance has three parts in series:
 
 **Question 3.** Calculate the three parts from the measured on-resistance. Which part is the largest?
 
-**Question 4.** The model has a lower on-resistance than the measured device, but its RMS error is only 1.3 %. How can both be true? Look at the 5 V curves in the plot.
+**Question 4.** The model has a lower on-resistance than the measured device, but its RMS error is only 1.2 %. How can both be true? Look at the 5 V curves in the plot.
 
 ## Step 4: Change the model
 
@@ -135,10 +135,10 @@ Now go the other way: change a parameter, and see which curve moves. Copy the mo
 cp models/cards/ngspice/hemt_e.lib build/lab_a/my_card.lib
 ```
 
-The parameter `vto` sets the threshold voltage of the model. Raise it by 0.2 V, from 1.565 to 1.765. Use an editor, or this command:
+The parameter `vto` sets the threshold voltage of the model. Raise it by 0.2 V, from 1.566 to 1.766. Use an editor, or this command:
 
 ```bash
-sed -i 's/vto=1.565/vto=1.765/' build/lab_a/my_card.lib
+sed -i 's/vto=1.566/vto=1.766/' build/lab_a/my_card.lib
 ```
 
 **Before you run the next command,** write down your prediction. How much does each threshold voltage change? Does the on-resistance change?
@@ -195,14 +195,14 @@ examples/lab_a/lab_a.py output hemt_e --temp 150
 ```
 
 ```text
-Subthreshold swing                     137     128 mV/dec
+Subthreshold swing                     137     179 mV/dec
   Paper at 25 °C: 7.2 ohm*mm
-  Model at 150 °C: 17.8 ohm*mm
+  Model at 150 °C: 16.9 ohm*mm
 ```
 
 Heat makes the electrons scatter more, so the on-resistance rises. This direction is correct.
 
-The swing is a different case. In the model, it falls from 153 mV/dec to 128 mV/dec. In the published curves of another device of the same design, it rises from 91 mV/dec at 25 °C to 140 mV/dec at 150 °C. The model has the wrong trend.
+The swing also rises, from 153 mV/dec to 179 mV/dec. In the published curves of another device of the same design, it rises from 91 mV/dec at 25 °C to 140 mV/dec at 150 °C. The direction is correct, but the model starts from a higher value.
 
 **Question 8.** Read the [limitations](../limitations.md). Name two results from this model that you would not use in a report without a warning.
 

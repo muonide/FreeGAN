@@ -72,8 +72,8 @@ ngspice -b examples/inverter/simulate.cir
 
 ```text
 output_high         =  5.00000e+00
-output_low          =  2.54076e-01
-switching_point     =  2.37503e+00
+output_low          =  2.58281e-01
+switching_point     =  2.37665e+00
 ```
 
 ### 5. Check the layout of the inverter

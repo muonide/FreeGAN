@@ -18,7 +18,7 @@ The test is not fully blind, because we chose the sources and read them.
 | Data | What we knew when we wrote the rules |
 |---|---|
 | Inverters of `jia2021inverter` | We had read the three tables in this directory. We had no card of the d-mode load, and we had not simulated these inverters. |
-| Ring oscillators of `yuan2022thesis` at 5 V and 25 °C | We knew both published delays, 0.21 ns and 0.31 ns, and that an early card gave 0.17 ns without wires. |
+| Ring oscillators of `yuan2022thesis` at 25 °C | We knew both published delays at 5 V, 0.21 ns and 0.31 ns, and one at 4 V, 0.175 ns. We also knew that an early card gave 0.17 ns at 5 V without wires. |
 | All other circuits of `yuan2022thesis` | We knew the topics of the figures and a few numbers from the text, but we had not read any point of the curves. |
 
 ## Test A: inverters of another process
@@ -63,3 +63,43 @@ The prediction of the ring oscillator includes the wires of a FreeGaN layout. Th
 | Ratio of two delays of one figure | 15 % | A ratio does not depend on the unknown wires of the published circuit |
 
 We also report if the published value lies between the slowest and the fastest corner. This does not count as a pass, because wide corners can cover any value.
+
+## Results of test A
+
+Round 1, 2026-12-27. `results_inverters.csv` has every value.
+
+| Quantity | At 25 °C, 6 cases | RMS error | At 100 °C to 200 °C, 3 cases | RMS error |
+|---|---|---|---|---|
+| Output low | 6 of 6 inside the limit | 0.03 V | 3 of 3 inside the limit | 0.01 V |
+| Switching point | 6 of 6 inside the limit | 0.04 V | 1 of 3 inside the limit | 0.20 V |
+| Noise margin, high | 6 of 6 inside the limit | 0.03 V | 1 of 3 inside the limit | 0.25 V |
+| Noise margin, low | 6 of 6 inside the limit | 0.14 V | 0 of 3 inside the limit | 0.30 V |
+| Gain | 2 of 6 inside the limit | 43 % | 2 of 3 inside the limit | 35 % |
+
+In total, 33 of 45 values are inside the limits. Output high is also inside the limit in all nine cases, but this proves nothing: it equals the supply voltage.
+
+- **The DC levels at 25 °C are correct.** All 24 levels and margins are inside the limits, for four sizes and three supply voltages.
+- **The gain is too high.** The model gives up to 69 % more. The published gain grows slowly with the size of the switch, and the simulated gain grows fast. We do not know the reason. A measurement with large input steps, or a drain conductance that the model does not have, can both cause this.
+- **The trend with temperature is too strong.** From 25 °C to 200 °C, the switching point moves by −0.28 V in the model, and by −0.09 V in the paper. The curves in the paper also disagree with its text here: a line through the transfer curves gives a threshold shift of −0.21 V, but the text gives −0.1 V. The model follows the curves.
+
+## Predictions of test B
+
+`predicted_rings.csv` and `predicted_inverter.csv` hold the predictions. We made them on 2026-12-27, before we read the figures.
+
+| Condition | Typical | Range of the corners |
+|---|---|---|
+| 4 V, 25 °C | 0.174 ns | 0.119 ns to 0.309 ns |
+| 5 V, 25 °C | 0.192 ns | 0.130 ns to 0.343 ns |
+| 6 V, 25 °C | 0.210 ns | 0.143 ns to 0.371 ns |
+| 5 V, 100 °C | 0.298 ns | 0.205 ns to 0.529 ns |
+| 5 V, 150 °C | 0.384 ns | 0.268 ns to 0.676 ns |
+
+We already knew two of the published values, so they are a check and not a blind test: 0.175 ns at 4 V, and 0.21 ns or 0.31 ns at 5 V.
+
+These choices without data change the delay at 5 V and 25 °C:
+
+| Choice | Delay |
+|---|---|
+| No wires | 0.166 ns |
+| Oxides of 0.3 µm or 1 µm instead of 0.5 µm | 0.196 ns or 0.191 ns |
+| Fringing capacitance of the transistors two or three times larger | 0.219 ns or 0.246 ns |

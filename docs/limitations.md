@@ -29,7 +29,7 @@ The [development plan](plan/freegan_plan.pdf) has a gate at the end of each phas
 ### Temperature
 
 - **No data below 25 °C.** No public source that we found has curves there. The specification goes down to −40 °C, so results between −40 °C and 25 °C are extrapolations.
-- **The d-mode trend is borrowed.** `hemt_d` uses the temperature coefficients of an e-mode device.
+- **The d-mode trend is borrowed.** The current of `hemt_d` follows the d-mode device of another paper, and its threshold voltage follows an e-mode device.
 - **The subthreshold swing of `hemt_e` has the wrong trend.** In the model, it falls from 153 mV/dec at 25 °C to 128 mV/dec at 150 °C. In the published curves of a similar device, it rises from 91 mV/dec to 140 mV/dec. Do not use the off current at a high temperature.
 
 ### Speed

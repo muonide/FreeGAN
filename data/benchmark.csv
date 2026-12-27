@@ -100,3 +100,9 @@ thermal.rth,Thermal resistance times width on a Si substrate,chakraborty2022rth,
 ring.delay,Delay of one stage of an e-mode and d-mode ring oscillator,yuan2022thesis,0.207,0.1,ns,T = 25 C; VDD = 5 V; stages = 7; driver = 36/2 um; load = 12/2 um,digitized
 rating.vgs_max,Largest gate voltage of a 15 V e-mode HEMT,epc2040datasheet,6,,V,,reported
 rating.vds_max,Largest drain voltage of a 15 V e-mode HEMT,epc2040datasheet,15,,V,,reported
+stack.metal1,Thickness of the first metal,yuan2022thesis,0.23,,um,,derived
+stack.metal2,Thickness of the second metal,yuan2022thesis,0.32,,um,,derived
+stack.oxide,Thickness of the oxide between two metals,yuan2022thesis,0.5,0.5,um,,estimated
+stack.eps_oxide,Relative permittivity of the oxide between two metals,yuan2022thesis,4.2,0.4,dimensionless,,estimated
+stack.eps_gan,Static relative permittivity of GaN along the layers,barker1973gan,9.5,,dimensionless,T = 300 K,reported
+stack.eps_gan_c,Static relative permittivity of GaN across the layers,barker1973gan,10.4,,dimensionless,T = 300 K,reported

@@ -35,3 +35,9 @@ thermal.rth,Thermal resistance times width on a Si substrate,K*mm/W,3,11,13.7,35
 ring.delay,Delay of one stage of an e-mode and d-mode ring oscillator,ns,1,0.207,0.207,0.207,This is a circuit result for a check. It is not a device parameter.
 rating.vgs_max,Largest gate voltage of a 15 V e-mode HEMT,V,1,6,6,6,"This is a rating of one commercial part, not a device parameter."
 rating.vds_max,Largest drain voltage of a 15 V e-mode HEMT,V,1,15,15,15,"This is a rating of one commercial part, not a device parameter."
+stack.metal1,Thickness of the first metal,um,1,0.23,0.23,0.23,This is the metal of the chosen process.
+stack.metal2,Thickness of the second metal,um,1,0.32,0.32,0.32,This is the metal of the chosen process.
+stack.oxide,Thickness of the oxide between two metals,um,1,0.5,0.5,0.5,No source gives the thickness for the chosen process. docs/extraction.md shows the effect of other values.
+stack.eps_oxide,Relative permittivity of the oxide between two metals,dimensionless,1,4.2,4.2,4.2,This is an assumption. The unknown thickness of the oxide matters more.
+stack.eps_gan,Static relative permittivity of GaN along the layers,dimensionless,1,9.5,9.5,9.5,This is a constant of the material.
+stack.eps_gan_c,Static relative permittivity of GaN across the layers,dimensionless,1,10.4,10.4,10.4,This is a constant of the material.
