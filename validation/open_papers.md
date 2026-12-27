@@ -52,3 +52,52 @@ They explain the test result. They never change the count above.
 
 1. **Who makes the error?** We calculate the switching point and the output low from the published transistor curves alone, without a model. If this result misses the published inverter by more than the limit, the paper disagrees with itself. If only the model misses, the error is ours.
 2. **Is a predicted range honest?** We simulate 200 pairs of transistors. The threshold voltages have a standard deviation of 0.094 V, and the currents have 8 %. Both numbers come from `yuan2022thesis`, Section 2.4, because no other source gives them. The range holds the middle 90 % of the results. We report how many published values are in the range, and how wide it is.
+
+## Notes before the comparison
+
+We wrote this section after we read the transistor figures, and before we read an inverter figure.
+
+**What we saw too early.** Our script did not hide a few sentences of `wang2025trigate`. They give the power of the inverter, about 1.2 mW at 10 V, and its delays, 1.8 ns and 0.2 ns, with the rise and fall times. The text of `lee2023mishemt` says that the peak gain grows slowly with the temperature. None of these values counts in test E, and we did not use them for the cards.
+
+**Both papers stay in the test.** Both have the transistor curves that the rules ask for. The table shows the error of the drain current in the on state.
+
+| Card | Transistor | RMS error |
+|---|---|---|
+| `lee2023_e` | E-mode, 25 °C to 300 °C | 7 % |
+| `lee2023_e_350C` | E-mode, 350 °C | 3 % |
+| `lee2023_e_400C` | E-mode, 400 °C | 4 % |
+| `lee2023_d` | D-mode, 25 °C to 300 °C | 17 % |
+| `lee2023_d_350C` | D-mode, 350 °C | 6 % |
+| `lee2023_d_400C` | D-mode, 400 °C | 5 % |
+| `wang2025_e` | E-mode, 25 °C and 200 °C | 10 % |
+| `wang2025_d` | D-mode, 25 °C | 28 % |
+
+- **Both papers disagree with themselves.** At the same bias and 25 °C, their output curves and transfer curves give different currents. `data/README.md` has the details. No card can follow both, and this causes most of the larger errors.
+- **Cards for 350 °C and 400 °C.** The paper of Lee reports a change of the material above 300 °C, and the threshold voltage jumps. A model with a linear trend cannot follow it, so these two temperatures have their own cards. They use only transistor curves of that temperature.
+- **D-mode transistor of Wang.** The paper has no hot curve of it, so the inverters above 25 °C do not count. For the separate table, the card takes the temperature trend of the e-mode transistor.
+
+**Assumptions**
+
+| Item | Value | Source |
+|---|---|---|
+| Lee, width ratio | 17.6:1 | Text. We assume 440 µm for the switch, as for the single transistor. |
+| Lee, supply voltage | 2 V to 15 V | We have not found it in the text, so we predict many values. If it is another value, we simulate it with the same cards. |
+| Wang, widths | 100 µm and 10 µm | Text |
+| Wang, supply voltage | 10 V | Text |
+| Gate of the load | Tied to the output | The papers call the circuit direct-coupled FET logic. |
+
+**How we read the published values.** We read each value from the published transfer curve, in the same way as from the simulated curve. We use a number from the text only if the curve does not give it. Output low is the output voltage at an input equal to the supply voltage. If the published curve ends earlier, we compare both curves at its last input voltage.
+
+**The calculation without a model.** `from_curves.csv` has two results, because of the disagreement above. The first uses the output curves, and it decides who makes the error. The second moves these curves so that they agree with the transfer curves.
+
+## Predictions
+
+`predicted.csv` has all values with their ranges, and `predicted_curves.csv` has the transfer curves. `predict_open_papers.py` makes both files. The table shows a supply voltage of 10 V.
+
+| Inverter | Output low | Switching point | Gain | Noise margin, low | Noise margin, high |
+|---|---|---|---|---|---|
+| Lee, 25 °C | 0.47 V | 2.95 V | 6.3 | 0.33 V | 6.46 V |
+| Lee, 200 °C | 0.44 V | 3.03 V | 5.8 | 0.55 V | 6.36 V |
+| Lee, 300 °C | 0.42 V | 3.11 V | 5.8 | 0.71 V | 6.27 V |
+| Lee, 400 °C | 0.47 V | 2.74 V | 7.9 | 0.55 V | 6.86 V |
+| Wang, 25 °C | 0.07 V | 2.05 V | 27.0 | 1.24 V | 7.71 V |
