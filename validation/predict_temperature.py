@@ -86,7 +86,11 @@ def main():
                 ]
     for name, head, rows in (
         ("predicted_temperature.csv", ["cards", "load", "vdd_V", "temp_C", *QUANTITIES], levels),
-        ("predicted_temperature_curves.csv", ["cards", "load", "temp_C", "vin_V", "vout_V"], curves),
+        (
+            "predicted_temperature_curves.csv",
+            ["cards", "load", "temp_C", "vin_V", "vout_V"],
+            curves,
+        ),
     ):
         with open(args.out / name, "w", encoding="utf-8", newline="") as file:
             csv.writer(file, lineterminator="\n").writerows([head, *rows])

@@ -6,6 +6,7 @@
 |---|---|
 | `fit.py` | The fit. It runs ngspice for each trial card. |
 | `targets.yaml` | The curves, the fixed values, and the free parameters with their limits |
+| `check_trend.py` | It compares the cards with temperature data that the fit does not use, and writes `trend_check.csv`. |
 | `summary.json` | The errors, the threshold voltages, and the parameters of each fit |
 | `*.png` | The fits against the published curves |
 
@@ -19,7 +20,7 @@ models/fit/fit.py /tmp/mvsg
 tests/models/run_cards.py /tmp/mvsg
 ```
 
-The fit takes about 5 minutes on 4 cores.
+The fit takes about 10 minutes on 4 cores.
 
 The cards in this repository come from the container `hpretl/iic-osic-tools:2026.12`, where a second run gave the same cards, byte for byte. The FreeGaN container has other versions of NumPy and SciPy, so its cards are not identical. The errors of the drain current change by less than 0.1 percentage points, and the threshold voltages change by less than 5 mV. Some parameters of the gate current change much more, because the curves do not fix them well.
 
@@ -31,12 +32,10 @@ The Gate 2 limits are 10 % for the drain current, 0.1 V for the threshold voltag
 
 | Target | Card | Curves | Drain current, RMS | Threshold voltage, paper | Threshold voltage, model | C-V, RMS |
 |---|---|---|---|---|---|---|
-| `yuan2022_e` | `hemt_e` | DC, 25 °C | 3.9 % | 1.78 V | 1.75 V | No data |
-| `yuan2022_d` | `hemt_d` | DC, 25 °C | 7.5 % | −0.79 V | −0.81 V | No data |
-| `yuan2022_e2` | None | DC, 25 °C and 150 °C | 7.8 % | 1.80 V and 1.88 V | 1.77 V and 1.81 V | No data |
-| `huang2018_d` | None | DC, 25 °C to 150 °C | **19.1 %** | −4.08 V and −3.80 V | −4.12 V and −3.83 V | No data |
+| `yuan2022_e` | `hemt_e` | DC, 25 °C to 300 °C | 4.7 % | 1.78 V | 1.75 V | No data |
+| `yuan2022_d` | `hemt_d` | DC, 25 °C, and one curve at 300 °C | 8.0 % | −0.79 V | −0.81 V | No data |
 | `jia2021_e` | `jia2021_e` | DC, 25 °C and 200 °C | 6.5 % | 1.38 V and 1.17 V | 1.33 V and 1.18 V | No data |
-| `jia2021_d` | `jia2021_d` | DC, 25 °C and 200 °C | 4.3 % | −13.59 V and −12.03 V | −13.60 V and −12.02 V | No data |
+| `jia2021_d` | `jia2021_d` | DC, 25 °C and 200 °C | 4.2 % | −13.59 V and −12.03 V | −13.61 V and −12.03 V | No data |
 | `zhai2025_e` | `zhai2025_e` | Pulsed, 25 °C | 7.0 % | 2.16 V | 2.25 V | 11.6 % |
 | `zhai2025_e_dc` | None | DC, 25 °C | **17.2 %** | 3.13 V to 3.31 V | 2.82 V | **22.0 %** |
 
@@ -44,9 +43,43 @@ All targets with a card meet the limits for which they have data. The capacitanc
 
 - The drain current error is relative. It covers all points above 5 % of the largest current of the device. Below this level, `summary.json` gives the error in decades.
 - The threshold voltage comes from a line through the steepest 0.6 V of the transfer curve. The thesis states 1.4 V and −1 V for its pair, which is another definition. The model parameters `vto` are 1.57 V and −0.96 V.
-- `yuan2022_e2` gives the temperature coefficients of `hemt_e`. It is another device of the e-mode design.
-- `huang2018_d` gives the temperature coefficients of the current of `hemt_d`: `epsilon`, `vzeta`, and `rct1`. Its card would be poor, because its output curves show about 22 % more error than its transfer curves at every temperature. A constant error does not change the trend. The threshold voltage and the swing of `hemt_d` still follow `yuan2022_e2`, because the gate of `huang2018_d` has an insulator.
-- `tss` is not a parameter of MVSG. MVSG keeps the subthreshold swing constant over temperature, but the measured swing grows. The cards multiply `ss` and `alpha` by 1 + `tss` × (T − 25 °C). T is the temperature of the simulation, without the self-heating.
+
+## Temperature
+
+In round 1 of the [prediction test](../../validation/README.md), the circuits got worse too fast with temperature. Transistor data show four causes. No circuit result is in this list.
+
+| Cause in the old cards | Evidence | Now |
+|---|---|---|
+| The trend of `hemt_e` came from one unusual transistor, in Fig. 2-5 of `yuan2022thesis`. | At 150 °C, its current falls to 0.40 of its value at 25 °C. Three other measurements of the same design give 0.57 to 0.65. | `hemt_e` uses transfer curves at 25 °C, 100 °C, 200 °C, and 300 °C, and output curves at 25 °C and 300 °C, of the usual design. |
+| The trend of `hemt_d` came from another laboratory. | `xie2023dtco`, Fig. 4, has the load current of the right transistor at 25 °C, 300 °C, and 500 °C. | `hemt_d` uses the curves at 25 °C and 300 °C. The curve at 500 °C is a check. |
+| The gate current grew with temperature. | The measured forward gate current falls to 0.35 at 150 °C, and to 0.17 at 300 °C. | The cards use the measured gate current at three temperatures. |
+| `alpha` grew twice with temperature. | MVSG already multiplies `alpha` by the thermal voltage. | `alpha` is constant. |
+
+The new values and their sources:
+
+| Parameter | Meaning | `hemt_e` | `hemt_d` | Source |
+|---|---|---|---|---|
+| `epsilon` | Fall of the mobility with temperature, as a power | 2.26 | 2.04 | The fit. Phonon scattering makes the mobility fall in this way. |
+| `vtzeta` | Shift of the threshold voltage | −0.09 mV/K | −0.2 mV/K | The fit, and Table II of `xie2023dtco` |
+| `rct1`, `rct2` | Contact resistance | 1e-3, 2.2e-5 | 6e-3, 3.6e-6 | Table II of `xie2023dtco` |
+| `vzeta` | Velocity | 1000 | 1000 | Table II of `xie2023dtco` |
+| `tss` | Subthreshold swing | 1/298 K | 1/298 K | Physical law: the swing is proportional to the absolute temperature. |
+
+`tss` is not a parameter of MVSG, because MVSG keeps the swing constant. The cards multiply `ss` by 1 + `tss` × (T − 25 °C). T is the temperature of the simulation, without the self-heating. The measured swing of the device in Fig. 2-5 grows by 1.39 at 150 °C and 2.15 at 300 °C. The law gives 1.42 and 1.92.
+
+**Check with data that the fit does not use.** `trend_check.csv` has every value.
+
+| Quantity | Temperature | Error, old card | Error, new card |
+|---|---|---|---|
+| `hemt_e`, saturation current divided by its value at 25 °C | 150 °C | −27 % | −11 % |
+| | 300 °C | −42 % | −16 % |
+| `hemt_e`, linear current divided by its value at 25 °C | 150 °C | −36 % | −16 % |
+| | 300 °C | −61 % | −25 % |
+| `hemt_e`, on-resistance | 200 °C | +317 % | −17 % |
+| | 300 °C | Negative in the model | −15 % |
+| `hemt_d`, load current | 500 °C | Not calculated | +7 % |
+
+These errors are smaller than before, but they are not zero. The current of `hemt_e` still falls too fast in this comparison. The published curves of the same design do not agree with each other within these errors, so one card cannot follow all of them. The thesis also plots a threshold voltage that stays at 1.40 V to 1.46 V up to 300 °C. A line through the curves of the model gives a rise of 0.17 V. The thesis does not state its definition, so we do not know if this is an error.
 
 ## Circuit check
 
@@ -54,9 +87,9 @@ All targets with a card meet the limits for which they have data. The capacitanc
 
 | Temperature | Output low | Switching point | Noise margin, low | Noise margin, high | Delay of one stage |
 |---|---|---|---|---|---|
-| −40 °C | 0.18 V | 2.3 V | 1.7 V | 2.6 V | 0.10 ns |
-| 25 °C | 0.26 V | 2.4 V | 1.7 V | 2.5 V | 0.17 ns |
-| 150 °C | 0.41 V | 2.6 V | 1.8 V | 2.2 V | 0.33 ns |
+| −40 °C | 0.26 V | 2.4 V | 1.7 V | 2.5 V | 0.11 ns |
+| 25 °C | 0.26 V | 2.4 V | 1.7 V | 2.4 V | 0.17 ns |
+| 150 °C | 0.28 V | 2.4 V | 1.7 V | 2.4 V | 0.33 ns |
 
 The best published ring of this design has 0.21 ns at 25 °C, and another one has 0.31 ns. The fit does not use these values. The [prediction test](../../validation/README.md) compares them with a ring that includes its wires. The delay depends on the assumed fringing capacitances: 2e-10 F/m instead of 1e-10 F/m gives 0.19 ns, and 3e-10 F/m gives 0.22 ns.
 
@@ -93,9 +126,11 @@ The default integration method of ngspice stopped one ring oscillator, `jia2021_
 ## Limits of the cards
 
 - **No data below 25 °C.** At −40 °C, the cards are extrapolations.
-- **Temperature.** `hemt_d` takes its temperature coefficients from two other devices. Seven of the parameters of `yuan2022_e2` stop at a limit, so its coefficients hold only together. `zhai2025_e` takes its coefficients from `jia2021_e`.
+- **Temperature.** `hemt_d` has one load curve above 25 °C, at a gate voltage of 0 V. Its other temperature values come from Table II of `xie2023dtco`. `zhai2025_e` takes its coefficients from `jia2021_e`.
+- **Width of the hot curves.** The caption of Fig. 4 in `xie2023dtco` gives widths of 36 µm and 12 µm. Its currents agree with the thesis only for widths of 100 µm and 33.3 µm, so we use these. The load current at 25 °C then agrees within 4 %.
+- **Low drain voltage.** Below about 0.5 V, the published curves of `hemt_e` start with a small slope. The model has a 25 % lower resistance there at 25 °C.
 - **Capacitance.** Only `zhai2025_e` has C-V data. The other gate capacitances come from the layer thicknesses. The fringing capacitances of all the cards are assumptions.
-- **Gate current of `hemt_e`.** The fit covers currents above 1 µA/mm. At a lower gate voltage, the model has up to 10,000 times too much gate current. It is still small for the circuit, but it hides the off current. The temperature trend of the gate current is an assumption.
+- **Gate current of `hemt_e`.** The fit covers currents above 1 µA/mm. At a lower gate voltage, the model has up to 10,000 times too much gate current. It is still small for the circuit, but it hides the off current. The temperature trend above 1 µA/mm comes from measured curves.
 - **Off current of `jia2021_e`.** It has no point below 6 mA/mm, so its swing and its leakage at 0 V are not reliable.
 - **Geometry.** Each card comes from one gate length and one set of spacings. The subcircuits accept other values of `l`, `lgs`, and `lgd`, but the results are then extrapolations. For `zhai2025_e`, the gate length is inferred, and the gate-to-source spacing is assumed.
 - **p-GaN stack.** The cards put the series capacitance of the p-GaN layer and the barrier into `cg`, and do not use the p-GaN option of MVSG. With this option, the drain current error of `yuan2022_e` was 15 %.

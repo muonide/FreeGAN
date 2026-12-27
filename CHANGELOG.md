@@ -19,9 +19,10 @@ It has one path from end to end: published device curves, fitted models, and an 
 - Add public data for the e-mode and d-mode logic HEMTs, with their sources and spread.
 - Choose MVSG as the transistor model. Add its source, a build script, and a test in ngspice and Xyce.
 - Add five process corners of the v0.1 pair, for ngspice and Xyce.
-- Improve the temperature trend: `hemt_d` follows a d-mode device, and the subthreshold swing now rises with the temperature.
+- Correct the temperature behavior of `hemt_e` and `hemt_d`. Both cards now use curves of their own design up to 300 °C, and the subthreshold swing follows the absolute temperature.
 - Add a prediction test against published circuits that the fit does not use, with the results of the first round for two GaN processes.
 - Add prediction test C, for a published flip-flop, a latch, and logic gates. Most of its values are outside the limits.
+- Add prediction test D, for inverters at 300 °C. It failed: 8 of 23 values are inside the limits.
 - Add a repeatable model fit, and draft model cards for the e-mode and d-mode logic HEMTs.
 
 ### Layout and circuits

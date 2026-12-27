@@ -52,8 +52,8 @@ No public source found has every curve for both devices from one wafer. `yuan202
 | Need | Source | Why |
 |---|---|---|
 | DC and gate current of both devices | `yuan2022thesis` | Both devices come from one wafer, with the same geometry, contact resistance, and sheet resistance. Transfer curves are at a drain voltage of 0.5 V. |
-| E-mode temperature trend | `yuan2022thesis`, `jia2021inverter` | Transfer curves at 25 °C, 150 °C, and 300 °C, and output curves at 25 °C and 200 °C |
-| D-mode temperature trend | `huang2018vth` | Curves at six temperatures from 25 °C to 150 °C |
+| E-mode temperature trend | `yuan2022thesis`, `xie2023dtco` | Transfer, output, and gate current curves of the same design from 25 °C to 300 °C, and trends up to 500 °C |
+| D-mode temperature trend | `xie2023dtco` | The load current of the same design at 25 °C, 300 °C, and 500 °C |
 | C-V | `zhai2025lowvoltage` | The only C-V data. The layers differ, so scale it with care. |
 | Self-heating | `wang2022thermal`, `gonzalez2022rth` | Two methods on Si give 11 and 13.7 K·mm/W. |
 | Comparison with another process | `zhai2025lowvoltage`, `jia2021inverter` | A second e-mode device, and a second pair from one wafer |
@@ -65,7 +65,7 @@ The project compared three published devices. The owner chose −1 V.
 
 | Threshold voltage | Source | For | Against |
 |---|---|---|---|
-| −1 V (chosen) | `yuan2022thesis` | It comes from the same wafer as an e-mode device at 1.4 V. The same process made ring oscillators at 5 V. | It has curves only at 25 °C. The gate has no insulator, so gate current starts at about 1 V. A load with its gate tied to its source stays below that. |
+| −1 V (chosen) | `yuan2022thesis` | It comes from the same wafer as an e-mode device at 1.4 V. The same process made ring oscillators at 5 V. | Above 25 °C, only its load current is published. The gate has no insulator, so gate current starts at about 1 V. A load with its gate tied to its source stays below that. |
 | −4 V | `huang2018vth` | The curves cover 25 °C to 150 °C. | It comes from a different wafer than any e-mode device here. At 5 V, the load saturates over only a small part of the output swing. |
 | −14.5 V | `jia2021inverter` | It comes from the same wafer as an e-mode device at 1.2 V. | At 5 V, the load acts as a resistor. |
 
@@ -75,7 +75,8 @@ A d-mode load with its gate tied to its source saturates when its drain voltage 
 
 - No curve is below 25 °C. The model at −40 °C is an extrapolation.
 - No source gives the gate capacitance of the d-mode device.
-- No source gives d-mode curves above room temperature for a threshold voltage near −1 V.
+- For a d-mode threshold voltage near −1 V, no source gives a transfer curve above room temperature. `xie2023dtco` gives only the current at a gate voltage of 0 V.
+- The published inverter and the published transistors of `yuan2022thesis` do not agree at 300 °C. The switching point differs by 0.4 V. [Test D](../validation/temperature.md) explains it.
 - The gate current of the e-mode device at 5 V ranges from 0.0002 mA/mm to 1.5 mA/mm between processes. A high value loads the stage before it.
 - No source gives the gate-to-drain and drain-to-source capacitance of a small logic device. The EPC2040 data sheet gives them for a large part. FreeGaN does not scale them, because the gate width of that part is not public.
 - `zhai2025lowvoltage` does not state the gate length of its DC curves. The 0.8 µm in `data/devices.csv` is inferred from the other figures.

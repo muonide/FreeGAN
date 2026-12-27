@@ -4,6 +4,8 @@ This test continues the [prediction test](README.md) with circuits that have mor
 
 The rules 1 to 4 of the [prediction test](README.md#rules) apply. The cards and the corners are those of round 1. We do not change them.
 
+**Later, round 2:** new cards bring 17 of 28 values inside the limits, but this is a regression check and not a prediction. [temperature.md](temperature.md) explains it. The results on this page are those of round 1.
+
 ## Published circuits
 
 All circuits come from the FreeGaN process, and have a supply of 5 V.

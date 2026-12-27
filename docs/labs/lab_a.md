@@ -76,8 +76,8 @@ Paper at 25 °C, model at 25 °C
 Steepest line                         1.78    1.75 V
 Steepest line, minus half of VDS      1.53    1.50 V
 Constant current, 0.01 mA/mm          1.26    1.27 V
-Constant current, 1 mA/mm             1.60    1.63 V
-Subthreshold swing                     137     153 mV/dec
+Constant current, 1 mA/mm             1.60    1.64 V
+Subthreshold swing                     137     154 mV/dec
 ```
 
 | Method | What it does |
@@ -105,8 +105,8 @@ examples/lab_a/lab_a.py output hemt_e
 ```text
 On-resistance at VGS = 5 V
   Paper at 25 °C: 7.2 ohm*mm
-  Model at 25 °C: 6.7 ohm*mm
-RMS error of the model: 1.2 % of the largest current
+  Model at 25 °C: 6.6 ohm*mm
+RMS error of the model: 1.1 % of the largest current
 ```
 
 ![Output curves of hemt_e](output_hemt_e.png)
@@ -125,7 +125,7 @@ The on-resistance has three parts in series:
 
 **Question 3.** Calculate the three parts from the measured on-resistance. Which part is the largest?
 
-**Question 4.** The model has a lower on-resistance than the measured device, but its RMS error is only 1.2 %. How can both be true? Look at the 5 V curves in the plot.
+**Question 4.** The model has a lower on-resistance than the measured device, but its RMS error is only 1.1 %. How can both be true? Look at the 5 V curves in the plot.
 
 ## Step 4: Change the model
 
@@ -135,10 +135,10 @@ Now go the other way: change a parameter, and see which curve moves. Copy the mo
 cp models/cards/ngspice/hemt_e.lib build/lab_a/my_card.lib
 ```
 
-The parameter `vto` sets the threshold voltage of the model. Raise it by 0.2 V, from 1.566 to 1.766. Use an editor, or this command:
+The parameter `vto` sets the threshold voltage of the model. Raise it by 0.2 V, from 1.565 to 1.765. Use an editor, or this command:
 
 ```bash
-sed -i 's/vto=1.566/vto=1.766/' build/lab_a/my_card.lib
+sed -i 's/vto=1.565/vto=1.765/' build/lab_a/my_card.lib
 ```
 
 **Before you run the next command,** write down your prediction. How much does each threshold voltage change? Does the on-resistance change?
@@ -152,8 +152,8 @@ examples/lab_a/lab_a.py output hemt_e --card build/lab_a/my_card.lib
 Steepest line                         1.78    1.95 V
 Steepest line, minus half of VDS      1.53    1.70 V
 Constant current, 0.01 mA/mm          1.26    1.47 V
-Constant current, 1 mA/mm             1.60    1.83 V
-  Model at 25 °C: 6.9 ohm*mm
+Constant current, 1 mA/mm             1.60    1.84 V
+  Model at 25 °C: 6.8 ohm*mm
 RMS error of the model: 5.1 % of the largest current
 ```
 
@@ -176,7 +176,7 @@ Steepest line                        -0.79   -0.81 V
 Steepest line, minus half of VDS     -1.04   -1.06 V
 Constant current, 0.01 mA/mm         -1.19   -1.20 V
 Constant current, 1 mA/mm            -0.95   -0.93 V
-RMS error of the model: 2.1 % of the largest current
+RMS error of the model: 2.3 % of the largest current
 ```
 
 The thesis gives −1 V for this device.
@@ -195,14 +195,14 @@ examples/lab_a/lab_a.py output hemt_e --temp 150
 ```
 
 ```text
-Subthreshold swing                     137     179 mV/dec
+Subthreshold swing                     137     223 mV/dec
   Paper at 25 °C: 7.2 ohm*mm
-  Model at 150 °C: 16.9 ohm*mm
+  Model at 150 °C: 13.9 ohm*mm
 ```
 
 Heat makes the electrons scatter more, so the on-resistance rises. This direction is correct.
 
-The swing also rises, from 153 mV/dec to 179 mV/dec. In the published curves of another device of the same design, it rises from 91 mV/dec at 25 °C to 140 mV/dec at 150 °C. The direction is correct, but the model starts from a higher value.
+The swing also rises, from 154 mV/dec to 223 mV/dec. In the published curves of another device of the same design, it rises from 91 mV/dec at 25 °C to 140 mV/dec at 150 °C. Both rise by about the same factor, but the model starts from a higher value.
 
 **Question 8.** Read the [limitations](../limitations.md). Name two results from this model that you would not use in a report without a warning.
 

@@ -119,13 +119,14 @@ def main():
             published = float(case[quantity])
             value = found[case["case"], "tt"][quantity]
             spread = [found[case["case"], corner][quantity] for corner in CORNERS]
+            low, high = np.nanmin(spread), np.nanmax(spread)
             limit = absolute if absolute else relative * published
             rows.append({
                 "case": case["case"], "quantity": quantity, "published": published,
                 "predicted": round(value, 3), "error": round(value - published, 3),
                 "limit": round(limit, 3), "inside_limit": abs(value - published) <= limit,
-                "corner_min": round(np.nanmin(spread), 3), "corner_max": round(np.nanmax(spread), 3),
-                "inside_corners": bool(np.nanmin(spread) <= published <= np.nanmax(spread)),
+                "corner_min": round(low, 3), "corner_max": round(high, 3),
+                "inside_corners": bool(low <= published <= high),
             })  # fmt: skip
     with open(args.out, "w", encoding="utf-8", newline="") as file:
         writer = csv.DictWriter(file, rows[0].keys(), lineterminator="\n")

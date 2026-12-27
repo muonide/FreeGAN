@@ -6,6 +6,7 @@ nothing. It writes results_temperature.csv, and prints which values are inside t
 temperature.md.
 """
 
+import argparse
 import csv
 from pathlib import Path
 
@@ -57,6 +58,9 @@ def published():
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, default=HERE / "results_temperature.csv")
+    args = parser.parse_args()
     predicted = {}
     for r in read(HERE / "predicted_temperature.csv"):
         r["swing_V"] = float(r["voh_V"]) - float(r["vol_V"])
@@ -81,7 +85,7 @@ def main():
             row[cards] = round(got, 3)
             row[f"{cards}_inside"] = bool(abs(got - value) <= limit)
         rows.append(row)
-    with open(HERE / "results_temperature.csv", "w", encoding="utf-8", newline="") as file:
+    with open(args.out, "w", encoding="utf-8", newline="") as file:
         writer = csv.DictWriter(file, rows[0].keys(), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)

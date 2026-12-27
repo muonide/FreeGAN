@@ -131,8 +131,8 @@ def edge_charge(t, current, time, slew):
     value. This one makes the delays too long, so a design flow stays on the safe side.
     """
     used = (t > time - slew / 0.4) & (t < time + slew / 0.4 + 3)
-    # Subtract the DC current of the gate, so that only the charge remains.
-    after = current[used][-1] * (t[used][-1] - time)
+    # Subtract the DC current of the gate after the edge. It is small until the edge ends.
+    after = current[used][-1] * (t[used][-1] - time - slew / 0.8)
     return abs(np.trapezoid(current[used], t[used]) - after) / VDD * 1e3
 
 
