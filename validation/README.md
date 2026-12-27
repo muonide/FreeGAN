@@ -44,6 +44,10 @@ These circuits use `hemt_e` and `hemt_d`, 36/2 µm and 12/2 µm. We commit the p
 
 The prediction of the ring oscillator includes the wires of a FreeGaN layout. The layout of the published circuit is not public, so its wires can differ.
 
+## Test C: flip-flop, latch, and logic gates
+
+[sequential.md](sequential.md) has the rules and the results of a third test, for larger circuits of the FreeGaN process. It failed: only 9 of 28 values are inside the limits.
+
 ## How we measure
 
 - **Output high** and **output low** are the output voltages at an input of 0 V and of the supply voltage.

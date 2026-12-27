@@ -32,12 +32,19 @@ The [development plan](plan/freegan_plan.pdf) has a gate at the end of each phas
 - **The d-mode trend is borrowed.** The current of `hemt_d` follows the d-mode device of another paper, and its threshold voltage follows an e-mode device.
 - **The subthreshold swing of `hemt_e` starts too high.** In the model, it rises from 153 mV/dec at 25 °C to 179 mV/dec at 150 °C. In the published curves of a similar device, it rises from 91 mV/dec to 140 mV/dec. Do not use the off current at a high temperature.
 - **Circuits at a high temperature are less certain.** In the [prediction test](../validation/README.md), the levels of published inverters of another process were correct at 25 °C, but the switching point moved too much up to 200 °C. In our process, the delay grows by 100 % from 25 °C to 150 °C in the model, and by 75 % in the measurement.
+- **Do not use the kit above 150 °C.** We tried 300 °C in [test C](../validation/sequential.md). The output low of a NOR was 0.65 V in the model and 0.3 V in the measurement.
 
 ### Speed
 
 - **The capacitances are not measured.** No public source gives C-V data for the logic pair. The gate capacitance comes from the layer thicknesses, and the fringing capacitances are assumptions.
 - **The delay is uncertain.** The 7-stage ring oscillator with its wires gives 0.19 ns for each stage at 25 °C. The best published ring has 0.21 ns, and another ring of the same design has 0.31 ns. Thus the model is probably too fast for a typical chip. Other fringing capacitances, two or three times larger, give 0.22 ns and 0.25 ns.
-- **The wire extraction is small.** It finds the capacitance of the wires, but not their resistance. It covers only metal1 and metal2, and it is too slow for more than about ten inverters. [extraction.md](extraction.md) has the details.
+- **The wire extraction is small.** It finds the capacitance of the wires, but not their resistance. It covers only metal1 and metal2, and it is too slow for more than about 20 transistors. [extraction.md](extraction.md) has the details.
+
+### Logic cells
+
+- **Nobody has made these cells.** Their timing files have the errors of the models. In [test C](../validation/sequential.md), only 9 of 28 predictions for a published flip-flop, latch, and logic gates were inside the limits.
+- **There is no place and route.** The cells have timing files for synthesis and timing analysis, but no LEF file.
+- **The flip-flop time is not confirmed.** The model gives a setup time of 1 ns for the published flip-flop, and two measurements give 9 ns and 21 ns. We think that the pads and the wires of the test cause most of this.
 
 ### Effects that are missing
 

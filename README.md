@@ -11,7 +11,7 @@ FreeGaN is an open, predictive process design kit (PDK) for gallium nitride on s
 | One e-mode and one d-mode HEMT for 5 V logic | 100 V and 650 V devices |
 | Model cards and five process corners for ngspice and Xyce | Trapping, mismatch, and the resistance of wires |
 | DRC, LVS, and Pcells for the two HEMTs | Rules for metal3, metal4, and the other devices |
-| One inverter and one ring oscillator | A cell library, and a digital design flow |
+| Eight logic cells with timing files, a ring oscillator, and an 8-bit adder | Place and route |
 
 ## Quick start
 
@@ -127,6 +127,7 @@ python tools/check_provenance.py
 pytest
 tests/smoke/run_smoke.sh
 tests/layout/run_layout_tests.py
+tests/stdcell/run_stdcell.py
 ```
 
 The first two also work outside the container, with Python 3.11 or later. Use a virtual environment, because some Linux systems do not let `pip` change the system Python:

@@ -22,6 +22,7 @@ device.w_min: This is the smallest width in the published circuits of the chosen
 # The groups below are inputs of the wire extraction, not device parameters.
 stack.metal1: This is the metal of the chosen process.
 stack.metal2: This is the metal of the chosen process.
+stack.sheet_metal2: This is the measured metal of the chosen process. The value scales with the thickness of the gold.
 stack.oxide: No source gives the thickness for the chosen process. docs/extraction.md shows the effect of other values.
 stack.eps_oxide: This is an assumption. The unknown thickness of the oxide matters more.
 stack.eps_gan: This is a constant of the material.

@@ -56,6 +56,8 @@ class Bench:
     def __init__(self, osdi, circuit, corner, temp):
         self.osdi, self.circuit, self.temp = osdi, circuit, temp
         self.cards = model_cards(corner)
+        # Slow transistors need more time for a complete edge.
+        self.stretch = 3 if corner in ("ss", "fs") or temp > 100 else 1
 
     def call(self, name, nets):
         """Return the line that places the cell. Nets without an entry get a private name."""
@@ -122,6 +124,18 @@ def edge(t, v, start, rising):
     return middle, b - a
 
 
+def edge_charge(t, current, time, slew):
+    """Return the capacitance of an input in pF, from the charge of one complete edge.
+
+    The capacitance grows a lot when the transistor turns on, and a Liberty file can hold only one
+    value. This one makes the delays too long, so a design flow stays on the safe side.
+    """
+    used = (t > time - slew / 0.4) & (t < time + slew / 0.4 + 3)
+    # Subtract the DC current of the gate, so that only the charge remains.
+    after = current[used][-1] * (t[used][-1] - time)
+    return abs(np.trapezoid(current[used], t[used]) - after) / VDD * 1e3
+
+
 def noise(bench, cell, pin):
     """Return the levels and noise margins, with a slow sweep of one input."""
     side = SIDE[cell.name[:3]]
@@ -143,21 +157,22 @@ def noise(bench, cell, pin):
 
 def delay(bench, cell, pin, slew, load):
     """Return {quantity: value} in ns and pF for both edges of one input."""
-    side = SIDE[cell.name[:3]]
+    side, k = SIDE[cell.name[:3]], bench.stretch
+    first, second, end = 6 * k, 26 * k, 60 * k
     lines = [bench.call(cell.name, {"y": "y"} | {a: "in" if a == pin else a for a in cell.inputs})]
-    lines += [f"Vin in 0 {edges([(6, 5), (26, 0)], slew)}", f"Cload y 0 {load}p"]
+    lines += [f"Vin in 0 {edges([(first, 5), (second, 0)], slew)}", f"Cload y 0 {load}p"]
     lines += [f"V{a} {a} 0 {side}" for a in cell.inputs if a != pin]
-    rows = bench.run(lines, "tran 5p 60n 0 50p", "v(y) i(Vin)")
+    rows = bench.run(lines, f"tran 5p {end}n 0 {50 * k}p", "v(y) i(Vin)")
     t, y, i = rows[:, 0] * 1e9, rows[:, 1], -rows[:, 2]
     same = cell.name.startswith("buf")
-    up, down = (6, 26) if same else (26, 6)
+    up, down = (first, second) if same else (second, first)
     rise, rise_time = edge(t, y, up - 3, True)
     fall, fall_time = edge(t, y, down - 3, False)
-    during = (t > 1) & (t < 12)
-    # Subtract the DC current of the gate, so that only the charge remains.
-    charge = np.trapezoid(i[during], t[during]) - i[during][-1] * (t[during][-1] - 6)
-    return {"cell_rise": rise - up, "rise_transition": rise_time, "cell_fall": fall - down,
-            "fall_transition": fall_time, "cap": charge / VDD * 1e3}  # fmt: skip
+    return {
+        "cell_rise": rise - up, "rise_transition": rise_time,
+        "cell_fall": fall - down, "fall_transition": fall_time,
+        "cap": edge_charge(t, i, first, slew),
+    }  # fmt: skip
 
 
 EDGE = 32.0  # ns, the clock edge under test
@@ -231,18 +246,20 @@ def latch_setup_hold(bench, name, rising, clk_slew, d_slew):
 
 def storage_delay(bench, name, source, slew, load):
     """Return the delays and transitions from the clock or from D to Q, for both values."""
-    flip_flop = name.startswith("dff")
-    clock = {"clk": [(8, 5), (16, 0), (24, 5), (32, 0), (40, 5)]}
+    flip_flop, k = name.startswith("dff"), bench.stretch
+    clock = [(8, 5), (16, 0), (24, 5), (32, 0), (40, 5)]
     data = [(12, 5), (28, 0)]
     if source == "d":  # The latch is open all the time.
-        clock, data, events = {"clk": []}, [(10, 5), (30, 0)], (10, 30)
+        clock, data, events = [], [(10, 5), (30, 0)], (10, 30)
     elif flip_flop:
         events = (24, 40)
     else:
         events = (16, 32)
+    clock, data = ([(time * k, level) for time, level in x] for x in (clock, data))
+    events = [time * k for time in events]
     lines = [bench.call(name, {net: net for net in ("d", "clk", "q")}), f"Cload q 0 {load}p"]
-    lines += [f"Vd d 0 {edges(data, slew)}", f"Vclk clk 0 {edges(clock['clk'], slew)}"]
-    rows = bench.run(lines, "tran 10p 55n 0 100p", "v(q)")
+    lines += [f"Vd d 0 {edges(data, slew)}", f"Vclk clk 0 {edges(clock, slew)}"]
+    rows = bench.run(lines, f"tran 10p {55 * k}n 0 {100 * k}p", "v(q)")
     t, q = rows[:, 0] * 1e9, rows[:, 1]
     rise, rise_time = edge(t, q, events[0] - 1, True)
     fall, fall_time = edge(t, q, events[1] - 1, False)
@@ -255,10 +272,9 @@ def input_cap(bench, cell, pin):
     others = [f"V{a} {a} 0 0" for a in cell.inputs if a != pin]
     lines = [bench.call(cell.name, {a: a for a in cell.inputs}), *others]
     lines += [f"Vin {pin} 0 {edges([(6, 5)], 0.4)}"]
-    rows = bench.run(lines, "tran 10p 20n 0 100p", "i(Vin)")
+    rows = bench.run(lines, "tran 10p 20n 0 50p", "i(Vin)")
     t, i = rows[:, 0] * 1e9, -rows[:, 1]
-    used = t > 1
-    return (np.trapezoid(i[used], t[used]) - i[-1] * (t[-1] - 6)) / VDD * 1e3
+    return edge_charge(t, i, 6, 0.4)
 
 
 def static_power(bench, cell):

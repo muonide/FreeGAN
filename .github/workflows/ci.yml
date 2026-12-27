@@ -88,6 +88,10 @@ jobs:
         run: |
           docker run --rm -v "$PWD:/work:ro" "$IMAGE" \
             bash -c "models/mvsg/build.sh /tmp/mvsg && tests/models/run_mvsg.py /tmp/mvsg"
+      - name: Test the standard cells and the adder
+        run: |
+          docker run --rm -v "$PWD:/work:ro" "$IMAGE" \
+            bash -c "models/mvsg/build.sh /tmp/mvsg && tests/stdcell/run_stdcell.py /tmp/mvsg"
       - name: Run the commands of the quick start and the labs
         # A student runs the container as their own user, so do the same here.
         run: docker run --rm --user 1234:1234 -v "$PWD:/work:ro" "$IMAGE" tests/docs/run_docs.py

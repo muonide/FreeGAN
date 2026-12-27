@@ -3,6 +3,7 @@
 
 - Layout: the stored files are up to date. Each cell and the adder pass DRC and LVS.
 - Wires: the stored netlists with wires have the transistors of the layout.
+- Timing files: Yosys maps a counter to the cells, and OpenSTA finds the delay of the adder.
 - Simulation, only with a directory that has mvsg.osdi: the noise margins agree with
   noise_margins.csv, and the adder gives the results of results.csv in the typical case.
 
@@ -24,6 +25,7 @@ CELLS = REPO / "libs" / "stdcell"
 ADDER = REPO / "examples" / "adder"
 sys.path[:0] = [str(CELLS), str(REPO / "tests" / "layout")]
 import cells  # noqa: E402
+from characterize import LIBRARIES  # noqa: E402
 from run_layout_tests import drc, expect, klayout, lvs  # noqa: E402
 
 STORED = {"full_adder": ADDER / "full_adder_wires.cir"}
@@ -91,6 +93,29 @@ def check_adder(build):
     return close(dict(pair.split("=") for pair in out.split()), read(ADDER / "results.csv")[0])
 
 
+def check_timing(library):
+    """Use one timing file in Yosys and OpenSTA."""
+    lib = CELLS / f"freegan_stdcell_{library}.lib"
+    source = REPO / "tests" / "stdcell" / "counter.v"
+    steps = [f"read_liberty -lib {lib}", f"read_verilog {source}", "synth -top counter"]
+    steps += [f"dfflibmap -liberty {lib}", f"abc -liberty {lib}", "opt_clean", "check -assert"]
+    steps += ["select -assert-count 4 t:dff_x1", "select -assert-none t:$*"]
+    subprocess.run(["yosys", "-q", "-p", "; ".join(steps)], check=True, capture_output=True)
+    command = [sys.executable, ADDER / "timing.py", "--library", library]
+    out = subprocess.run(command, check=True, capture_output=True, text=True).stdout
+    found = re.findall(r"^(?:co|s\[7\]) \(output\) +\S+ +([\d.]+)", out, re.MULTILINE)
+    if len(found) != 2:
+        return "OpenSTA does not find both paths"
+    corner, temp = LIBRARIES[library]
+    simulated = next(
+        float(r["delay_ns"])
+        for r in read(ADDER / "results.csv")
+        if (r["corner"], int(r["temp_C"])) == (corner, temp)
+    )
+    ratio = max(map(float, found)) / simulated
+    return "" if 1.0 < ratio < 1.3 else f"OpenSTA gives {ratio:.2f} times the simulated delay"
+
+
 def main():
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
@@ -101,8 +126,8 @@ def main():
     klayout(CELLS / "draw_cells.py", output=folder / "all.gds", folder=folder)
     names = [cell.name for cell in (*cells.CELLS, *cells.PUBLISHED, cells.FULL_ADDER)]
     tests = {f"{name}: DRC, LVS, and wires": lambda n=name: check_cell(n, folder) for name in names}
-    library = CELLS / "freegan_stdcell.gds"
-    tests["cells: files"] = lambda: check_files(CELLS / "draw_cells.py", library, folder)
+    layouts = CELLS / "freegan_stdcell.gds"
+    tests["cells: files"] = lambda: check_files(CELLS / "draw_cells.py", layouts, folder)
     top = ADDER / "adder.gds"
 
     def adder():
@@ -110,6 +135,8 @@ def main():
         return problem or check_cell("adder", folder)
 
     tests["adder: files, DRC, and LVS"] = adder
+    for library in LIBRARIES:
+        tests[f"timing file {library}"] = lambda name=library: check_timing(name)
     if args.build:
         build = args.build.resolve()
         tests["cells: noise margins"] = lambda: check_noise(build, folder)

@@ -5,7 +5,9 @@
 
 files:
   circuit_delay.csv: [curve_id, stages, vdd_V, temp_C, delay_ns]
+  circuit_setup.csv: [curve_id, vdd_V, temp_C, setup_ns]
   circuit_transfer.csv: [curve_id, vdd_V, temp_C, vin_V, vout_V]
+  circuit_waveform.csv: [curve_id, vdd_V, temp_C, time_ms, vout_V]
   dc_output.csv: [device_id, curve_id, vgs_V, vds_V, id_A_per_m, temp_C, mode]
   dc_transfer.csv: [device_id, curve_id, vgs_V, vds_V, id_A_per_m, temp_C, mode]
   gate_current.csv: [device_id, curve_id, vgs_V, vds_V, ig_abs_A_per_m, temp_C]
@@ -888,3 +890,122 @@ papers:
                [310.9, 329.5], [315.9, 386.5], [320.8, 393.9], [325.8, 397.1], [330.7, 398.7],
                [335.7, 400.5], [340.7, 403.2], [345.6, 406.0], [350.6, 408.5], [360.5, 411.4],
                [380.4, 414.4], [430.1, 417.7], [479.7, 418.3], [529.4, 417.8], [579.0, 416.9]]
+      - figure: "Fig. 4-6(e), setup time of the flip-flop"
+        type: vector_markers
+        page: 113
+        file: circuit_setup.csv
+        x_ticks: [[373.34, 0], [454.42, 300]]
+        y_ticks: [[553.45, 5], [418.3, 20]]
+        x: temp_C
+        y: setup_ns
+        y_scale: 1
+        set: {vdd_V: 5}
+        curves:
+          - id: yuan2022_dff_setup
+            box: [360, 420, 468, 550]
+            size: 12.0
+            marker: f
+      - figure: "Fig. 4-6(c), output of the latch, 300 C"
+        type: vector
+        page: 113
+        file: circuit_waveform.csv
+        x_ticks: [[337.06, 0], [506.0, 2.5]]
+        y_ticks: [[262.44, 0], [199.87, 5]]
+        x: time_ms
+        y: vout_V
+        y_scale: 1
+        set: {vdd_V: 5, temp_C: 300}
+        thin: 0.02
+        curves:
+          - id: yuan2022_latch_q
+            drawing: 499
+      - figure: "Fig. 4-6(c), output of the flip-flop, 300 C"
+        type: vector
+        page: 113
+        file: circuit_waveform.csv
+        x_ticks: [[337.06, 0], [506.0, 2.5]]
+        y_ticks: [[353.3, 0], [290.73, 5]]
+        x: time_ms
+        y: vout_V
+        y_scale: 1
+        set: {vdd_V: 5, temp_C: 300}
+        thin: 0.02
+        curves:
+          - id: yuan2022_dff_q
+            drawing: 622
+
+  # MIT serves this PDF only to a browser. Save it as xie2023dtco.pdf in the cache folder.
+  # The levels are the middle of the line in each of the four parts of the waveform. We took the
+  # median of the blue pixels, because the lines have some noise.
+  - name: xie2023dtco
+    doi: 10.23919/VLSITechnologyandCir57934.2023.10185364
+    url: https://dspace.mit.edu/entities/publication/ed8e1453-39a9-4054-b852-b23a0f99e932
+    md5: cb8fea050ba173316d3df9a65b491d1c
+    panels:
+      - figure: "Fig. 3(b), NAND, 300 C"
+        type: markers
+        page: 3
+        file: circuit_waveform.csv
+        x_ticks: [[522, 0], [846, 0.1]]
+        y_ticks: [[171.5, 0], [69.5, 5]]
+        x: time_ms
+        y: vout_V
+        y_scale: 1
+        set: {vdd_V: 5, temp_C: 300}
+        curves:
+          - id: xie2023_nand
+            pixels: [[562.5, 71], [643.5, 71], [724.5, 163], [818.5, 72]]
+      - figure: "Fig. 3(b), NOR, 300 C"
+        type: markers
+        page: 3
+        file: circuit_waveform.csv
+        x_ticks: [[522, 0], [846, 0.1]]
+        y_ticks: [[338.5, 0], [236, 5]]
+        x: time_ms
+        y: vout_V
+        y_scale: 1
+        set: {vdd_V: 5, temp_C: 300}
+        curves:
+          - id: xie2023_nor
+            pixels: [[562.5, 237], [643.5, 333], [724.5, 334.5], [805.5, 332.5]]
+      - figure: "Fig. 3(d), XOR output of the logic unit, 300 C"
+        type: markers
+        page: 3
+        file: circuit_waveform.csv
+        x_ticks: [[1486.5, 0], [1810.5, 0.5]]
+        y_ticks: [[171.5, 0], [69.5, 5]]
+        x: time_ms
+        y: vout_V
+        y_scale: 1
+        set: {vdd_V: 5, temp_C: 300}
+        curves:
+          - id: xie2023_xor
+            pixels: [[1527.0, 165], [1609.6, 71], [1687.4, 164.5], [1771.6, 70.5]]
+      - figure: "Fig. 3(d), A > B output of the logic unit, 300 C"
+        type: markers
+        page: 3
+        file: circuit_waveform.csv
+        x_ticks: [[1486.5, 0], [1810.5, 0.5]]
+        y_ticks: [[338.5, 0], [236, 5]]
+        x: time_ms
+        y: vout_V
+        y_scale: 1
+        set: {vdd_V: 5, temp_C: 300}
+        curves:
+          - id: xie2023_greater
+            pixels: [[1527.0, 333], [1609.6, 333.5], [1687.4, 332], [1771.6, 236]]
+      - figure: "Fig. 5(d), setup time of another flip-flop, measured"
+        type: markers
+        page: 3
+        file: circuit_setup.csv
+        x_ticks: [[1372, 0], [1653.2, 500]]
+        y_ticks: [[197.2, 20], [150.2, 25]]
+        x: temp_C
+        y: setup_ns
+        y_scale: 1
+        set: {vdd_V: 5}
+        curves:
+          - id: xie2023_dff_setup
+            pixels:
+              [[1386.25, 187.75], [1428.25, 169.25], [1484.5, 159.75],
+               [1540.75, 122.5], [1597.0, 113.0], [1653.25, 113.0]]

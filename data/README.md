@@ -16,12 +16,14 @@ This directory holds public data on the transistors that FreeGaN models. v0.1 co
 
 ## Curves
 
-Each row is one point. `device_id` points to `devices.csv`. The two circuit files have no `device_id`. Points with the same `curve_id` make one curve.
+Each row is one point. `device_id` points to `devices.csv`. The four circuit files have no `device_id`. Points with the same `curve_id` make one curve.
 
 | File | Content |
 |---|---|
 | `circuit_delay.csv` | Delay of one stage of ring oscillators, against supply voltage and temperature. Not for the model fit. |
 | `circuit_transfer.csv` | Output voltage of an inverter against its input voltage. Not for the model fit. |
+| `circuit_setup.csv` | Setup time of flip-flops against temperature. Not for the model fit. |
+| `circuit_waveform.csv` | Output voltage of a latch, a flip-flop, and logic gates against time, at 300 °C. Not for the model fit. |
 | `dc_output.csv` | Drain current against drain voltage |
 | `dc_transfer.csv` | Drain current against gate voltage |
 | `gate_current.csv` | Absolute gate current against gate voltage |
@@ -50,6 +52,7 @@ Each row is one point. `device_id` points to `devices.csv`. The two circuit file
 | `jia2021inverter`, Fig. 3(b) | The transfer and output curves of the d-mode device differ by about 2 V near pinch-off. | Both are kept. Do not fit both with one threshold voltage. |
 | `jia2021inverter`, Fig. 3(b) | The gate voltages of the d-mode output curves at 200 °C are not clear. | The curves are left out. |
 | `jia2021inverter`, Fig. 4 | The current axis for the d-mode gate has ticks without numbers. | The curve is left out. |
+| `yuan2022thesis`, Fig. 4-6(e), and `xie2023dtco`, Fig. 5(d) | They give 9 ns and 21 ns for the setup time of the same flip-flop at 25 °C. They are different samples. | `circuit_setup.csv` has both. |
 
 ## Update the data
 
@@ -60,6 +63,6 @@ pip install -r data/digitize/requirements.txt
 python data/digitize/digitize.py --check
 ```
 
-The tool downloads the papers from the PMC Open Access dataset and from the thesis server of MIT. Do not add papers or figures to this repository.
+The tool downloads the papers from the PMC Open Access dataset and from the thesis server of MIT. For `xie2023dtco`, save the PDF by hand, because the server sends it only to a browser. `digitize/settings.yaml` has the address and the file name. Do not add papers or figures to this repository.
 
 To get the derived values again, run `python data/derive_values.py`. After a change to `provenance/entries/`, run `python tools/make_benchmark.py`.
