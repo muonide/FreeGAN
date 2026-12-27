@@ -1442,6 +1442,27 @@ papers:
           - {id: lee2023_e_out_300C_vg8, set: {temp_C: 300}, drawing: 567}
           - {id: lee2023_e_out_350C_vg8, set: {temp_C: 350}, drawing: 568}
           - {id: lee2023_e_out_400C_vg8, set: {temp_C: 400}, drawing: 569}
+      - figure: "Fig. 6(c), inverter, supply 5 V"
+        type: vector
+        page: 6
+        file: circuit_transfer.csv
+        x_ticks: [[59.17, -2], [131.11, 4]]
+        y_ticks: [[248.28, 0], [169.8, 5]]
+        x: vin_V
+        y: vout_V
+        y_scale: 1
+        set: {vdd_V: 5}
+        thin: 0.05
+        curves:
+          - {id: lee2023_inverter_25C, set: {temp_C: 25}, drawing: 90}
+          - {id: lee2023_inverter_50C, set: {temp_C: 50}, drawing: 91}
+          - {id: lee2023_inverter_100C, set: {temp_C: 100}, drawing: 92}
+          - {id: lee2023_inverter_150C, set: {temp_C: 150}, drawing: 93}
+          - {id: lee2023_inverter_200C, set: {temp_C: 200}, drawing: 94}
+          - {id: lee2023_inverter_250C, set: {temp_C: 250}, drawing: 95}
+          - {id: lee2023_inverter_300C, set: {temp_C: 300}, drawing: 96}
+          - {id: lee2023_inverter_350C, set: {temp_C: 350}, drawing: 97}
+          - {id: lee2023_inverter_400C, set: {temp_C: 400}, drawing: 98}
   - name: wang2025trigate
     doi: 10.1063/5.0282818
     url: https://doi.org/10.1063/5.0282818
@@ -1703,3 +1724,55 @@ papers:
               [[3.74, 62.6], [4.38, 64.2], [5.55, 65.1], [6.72, 65.9], [7.89, 65.1], [9.05, 64.2], [9.7, 64.2]]
             grid: [4, 9.75, 0.25]
             tolerance: 7
+      - figure: "Fig. 4(c), inverter"
+        type: raster
+        page: 6
+        file: circuit_transfer.csv
+        x_ticks: [[1310.5, 0], [1786.5, 10]]
+        y_ticks: [[352, 0], [108, 8]]
+        x: vin_V
+        y: vout_V
+        y_scale: 1
+        set: {vdd_V: 10, temp_C: 25}
+        image: 0
+        curves:
+          - id: wang2025_inverter_25C
+            set: {}
+            color: steel
+            guide:
+              [[0, 10], [1.05, 10], [1.67, 9.9], [2.1, 9.4], [2.41, 8.5], [2.56, 7], [2.63, 5.5],
+               [2.67, 4], [2.73, 2.5], [2.81, 1.2], [3.14, 0.57], [4, 0.34], [6, 0.23], [9.76, 0.18]]
+            grid: [0.5, 2.1, 0.1]
+            tolerance: 5
+          - id: wang2025_inverter_25C
+            set: {}
+            color: steel
+            guide:
+              [[0, 10], [1.05, 10], [1.67, 9.9], [2.1, 9.4], [2.41, 8.5], [2.56, 7], [2.63, 5.5],
+               [2.67, 4], [2.73, 2.5], [2.81, 1.2], [3.14, 0.57], [4, 0.34], [6, 0.23], [9.76, 0.18]]
+            grid: [1.5, 9, 0.5]
+            scan: rows
+            tolerance: 5
+            half_width: 1.6
+          - id: wang2025_inverter_25C
+            set: {}
+            color: steel
+            guide:
+              [[0, 10], [1.05, 10], [1.67, 9.9], [2.1, 9.4], [2.41, 8.5], [2.56, 7], [2.63, 5.5],
+               [2.67, 4], [2.73, 2.5], [2.81, 1.2], [3.14, 0.57], [4, 0.34], [6, 0.23], [9.76, 0.18]]
+            grid: [3.2, 9.8, 0.2]
+            tolerance: 5
+      - figure: "Fig. 4(e), switching point"
+        type: markers
+        page: 6
+        file: circuit_levels.csv
+        x_ticks: [[761.5, 0], [1007.5, 200]]
+        y_ticks: [[462.5, 3.5], [790.5, 2.5]]
+        x: temp_C
+        y: value_V
+        y_scale: 1
+        set: {vdd_V: 10, load: ED, quantity: vm_V}
+        curves:
+          - id: wang2025_vm
+            pixels:
+              [[792.25, 711], [823, 704], [884.5, 691], [946, 679.5], [1007.5, 667], [1069, 659]]

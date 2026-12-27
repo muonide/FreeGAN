@@ -35,6 +35,8 @@ def published():
     """Return {(load, quantity, supply, temperature): (figure, value)}."""
     found = {}
     for r in read(CURVES / "circuit_levels.csv"):
+        if not r["curve_id"].startswith("yuan2022"):
+            continue
         figure = "4-2(b)" if r["quantity"].startswith("vo") else "4-2(c)"
         key = r["load"], r["quantity"], round(float(r["vdd_V"])), int(r["temp_C"])
         found[key] = figure, float(r["value_V"])

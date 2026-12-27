@@ -23,6 +23,8 @@ It has one path from end to end: published device curves, fitted models, and an 
 - Add a prediction test against published circuits that the fit does not use, with the results of the first round for two GaN processes.
 - Add prediction test C, for a published flip-flop, a latch, and logic gates. Most of its values are outside the limits.
 - Add prediction test D, for inverters at 300 °C. It failed: 8 of 23 values are inside the limits.
+- Add prediction test E, for the inverters of two other published processes. It failed: 9 of 50 values are inside the limits. The published transistor curves miss the same inverters without any model.
+- Add the transistor and inverter curves of `lee2023mishemt` and `wang2025trigate`.
 - Add a repeatable model fit, and draft model cards for the e-mode and d-mode logic HEMTs.
 
 ### Layout and circuits
