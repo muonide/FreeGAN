@@ -124,6 +124,7 @@ The drawing is not to scale: the GaN is some micrometers thick, and the AlGaN on
 | `metal2` | 53 | Second metal | 0.32 µm: 20 nm of Ti and 300 nm of Au |
 | `metal2_label` | 53/10 | Net names on metal2 | — |
 | `drain_mark` | 90 | Marker: this ohmic contact is a drain | — |
+| `voltage_class` | 91 | Marker: the transistors here are for 100 V | — |
 | `boundary` | 99 | Outline of a cell | — |
 
 ### Films that you do not draw
@@ -160,7 +161,6 @@ These layers have a GDS number, but no design rules. DRC reports an error if you
 | `rdl` | 61 | Thick redistribution layer |
 | `pad_opening` | 62 | Opening in the top passivation |
 | `bond_pad` | 63 | Pad for 3D bonding |
-| `voltage_class` | 91 | Marker: voltage class |
 | `no_fill` | 92 | Marker: no metal fill here |
 | `diode_mark` | 93 | Marker: Schottky barrier diode |
 | `resistor_mark` | 94 | Marker: resistor |
