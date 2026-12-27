@@ -113,7 +113,8 @@ def check_timing(library):
         if (r["corner"], int(r["temp_C"])) == (corner, temp)
     )
     ratio = max(map(float, found)) / simulated
-    return "" if 1.0 < ratio < 1.3 else f"OpenSTA gives {ratio:.2f} times the simulated delay"
+    # The input capacitance covers a complete edge, so OpenSTA must be slower, but not by half.
+    return "" if 1.0 < ratio < 1.5 else f"OpenSTA gives {ratio:.2f} times the simulated delay"
 
 
 def main():

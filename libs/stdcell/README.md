@@ -65,5 +65,5 @@ yosys -p "read_liberty -lib libs/stdcell/freegan_stdcell_tt_25C.lib
 - **There is no place and route.** The cells have no LEF file and no technology file for a router. The adder has a script that places its gates.
 - **The delays are predictions.** They have the errors of the transistor models. The [prediction tests](../../validation/README.md) show that the model is probably too fast at 25 °C, and that the delay grows a little too fast with temperature.
 - **The timing files have static power only.** The dynamic power is not in them.
-- **The input capacitance is an average over a complete edge.** It makes the timing analysis slower than a simulation, so it is on the safe side.
+- **The input capacitance is an average over a complete edge.** It makes the timing analysis of the adder 26 % to 40 % slower than a simulation, so it is on the safe side. With the charge up to 3.5 V only, the analysis was 7 % too fast in the typical corner, so we did not use it.
 - **Hold times stop at −4 ns.** The search ends there. In the slow file, some values are at this limit, and the real value is more negative. This is on the safe side.
