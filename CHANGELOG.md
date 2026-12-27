@@ -12,6 +12,7 @@ It has one path from end to end: published device curves, fitted models, and an 
 
 - Add a quick start, from a clean checkout to the checked inverter.
 - Add Lab A, device curves and parameter extraction.
+- Add Lab B, the inverter and the ring oscillator.
 - Add the limitations page.
 
 ### Devices and data

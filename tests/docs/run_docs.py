@@ -21,7 +21,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 # The tests in the README run in their own CI steps.
 DOCUMENTS = [("README.md", "## Run the tests"), ("docs/labs/lab_a.md", None)]
-DOCUMENTS += [("examples/inverter/README.md", None)]
+DOCUMENTS += [("docs/labs/lab_b.md", None), ("examples/inverter/README.md", None)]
 OUTSIDE = ("docker ", "git clone")
 NUMBER = re.compile(r"[-+−]?\d+(?:\.\d+)?(?:e[-+]\d+)?")
 
