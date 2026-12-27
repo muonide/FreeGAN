@@ -65,6 +65,7 @@ There is one power device, `hemt_p` for 100 V. It has a model card and a layout 
 - **The threshold voltage is 0.2 V too low** compared with the published curve. The limit of Gate 2 is 0.1 V.
 - **The current is too low in saturation for the 200 V transistor**, by up to 16 % at 25 °C and 33 % at 150 °C.
 - **It has no trapping.** The losses of a converter are too low.
+- **The [gate driver](../libs/power/README.md) has little margin.** Its highest gate voltage is 0.17 V below the limit, and it works only up to 50 mA for a 1 mm transistor. It needs the 5 V supply before the 6.5 V supply.
 - **The metal is too thin for a large transistor.** Metal1 adds 9 % to 33 % to the on-resistance of a 1 mm transistor, and the simulation does not include it.
 
 At 400 V, with placeholder values, one of 18 switching tests of MVSG still fails in ngspice. All 18 tests pass in Xyce. [The model decision](model_decision.md) has the details.

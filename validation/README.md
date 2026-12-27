@@ -58,6 +58,10 @@ The results on the rest of this page are those of round 1. `round2/` has the sam
 
 [open_papers.md](open_papers.md) has the rules and the results of test E. We fitted new cards to the transistors of two open papers, and predicted their inverters before we read them. It failed: only 9 of 50 values are inside the limits. The published transistor curves, without any model, also miss the published inverters, in all 20 cases that we can check.
 
+## Test F: published gate drivers
+
+[gate_driver.md](gate_driver.md) has the rules for a test of the 100 V transistor in published circuits. We have not started it, and nobody has opened the measured results.
+
 ## Round 4: low drain voltage
 
 The output low of the inverter was too low in test B. Part of this error came from the fit: it almost ignored the transistor curves at a low drain voltage. The new card of `hemt_e` corrects this with transistor data only. [models/fit/README.md](../models/fit/README.md#low-drain-voltage) explains it.

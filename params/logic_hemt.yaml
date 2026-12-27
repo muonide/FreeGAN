@@ -42,6 +42,13 @@
   status: draft
   notes: "Rating of a commercial 15 V part. The 5 V logic supply leaves 1 V of margin."
 
+- name: rating.vgs_min
+  value: -4
+  unit: V
+  provenance: [rating.vgs_min.epc2040datasheet]
+  status: draft
+  notes: "Rating of a commercial 15 V part. The gate driver uses it for the power HEMT too."
+
 - name: hemt_e.vth
   value: 1.4
   unit: V

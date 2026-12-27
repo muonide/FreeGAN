@@ -39,6 +39,8 @@ It has one path from end to end: published device curves, fitted models, and an 
 - Add a 7-stage ring oscillator, and the extraction of the wire capacitance.
 - Add eight logic cells with noise margins, and with timing files for three corners.
 - Add an 8-bit adder of 216 transistors, with the resistance of its supply lines.
+- Add a gate driver for the 100 V HEMT, with both on one layout, and a check in 61 cases.
+- Add the rules of prediction test F, for published gate drivers. The test has not started.
 - The DRC deck prints its result. Both decks accept a relative path for the report.
 
 ### Foundation

@@ -100,6 +100,7 @@ thermal.rth,Thermal resistance times width on a Si substrate,chakraborty2022rth,
 ring.delay,Delay of one stage of an e-mode and d-mode ring oscillator,yuan2022thesis,0.206,0.1,ns,T = 25 C; VDD = 5 V; stages = 7; driver = 36/2 um; load = 12/2 um,digitized
 rating.vgs_max,Largest gate voltage of a 15 V e-mode HEMT,epc2040datasheet,6,,V,,reported
 rating.vds_max,Largest drain voltage of a 15 V e-mode HEMT,epc2040datasheet,15,,V,,reported
+rating.vgs_min,Lowest gate voltage of a 15 V e-mode HEMT,epc2040datasheet,-4,,V,,reported
 stack.metal1,Thickness of the first metal,yuan2022thesis,0.23,,um,,derived
 stack.metal2,Thickness of the second metal,yuan2022thesis,0.32,,um,,derived
 stack.oxide,Thickness of the oxide between two metals,yuan2022thesis,0.5,0.5,um,,estimated
@@ -113,3 +114,4 @@ hemt_p.lgs,Gate-to-source distance of the 100 V e-mode HEMT,yamashita2018driver,
 hemt_p.lgd,Gate-to-drain distance of the 100 V e-mode HEMT,yamashita2018driver,4,,um,,reported
 hemt_p.lfp,Field plate length of the 100 V e-mode HEMT,yamashita2018driver,0.65,,um,,reported
 rating.vds_power,Largest drain voltage of a 100 V e-mode HEMT,epc2036datasheet,100,,V,,reported
+rating.vgs_power,Largest gate voltage of a p-GaN gate HEMT of imec,millesimo2021tdgb,7,,V,T = 150 degC,reported
