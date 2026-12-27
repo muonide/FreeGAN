@@ -31,12 +31,12 @@ The [development plan](plan/freegan_plan.pdf) has a gate at the end of each phas
 - **No data below 25 °C.** No public source that we found has curves there. The specification goes down to −40 °C, so results between −40 °C and 25 °C are extrapolations.
 - **The d-mode trend is borrowed.** The current of `hemt_d` follows the d-mode device of another paper, and its threshold voltage follows an e-mode device.
 - **The subthreshold swing of `hemt_e` starts too high.** In the model, it rises from 153 mV/dec at 25 °C to 179 mV/dec at 150 °C. In the published curves of a similar device, it rises from 91 mV/dec to 140 mV/dec. Do not use the off current at a high temperature.
-- **Circuits at a high temperature are less certain.** In the [prediction test](../validation/README.md), the levels of published inverters of another process were correct at 25 °C, but the switching point moved too much up to 200 °C.
+- **Circuits at a high temperature are less certain.** In the [prediction test](../validation/README.md), the levels of published inverters of another process were correct at 25 °C, but the switching point moved too much up to 200 °C. In our process, the delay grows by 100 % from 25 °C to 150 °C in the model, and by 75 % in the measurement.
 
 ### Speed
 
 - **The capacitances are not measured.** No public source gives C-V data for the logic pair. The gate capacitance comes from the layer thicknesses, and the fringing capacitances are assumptions.
-- **The delay is uncertain.** The 7-stage ring oscillator with its wires gives 0.19 ns for each stage at 25 °C. The thesis shows 0.21 ns in one figure and 0.31 ns in another, for the same circuit. Other fringing capacitances, two or three times larger, give 0.22 ns and 0.25 ns.
+- **The delay is uncertain.** The 7-stage ring oscillator with its wires gives 0.19 ns for each stage at 25 °C. The best published ring has 0.21 ns, and another ring of the same design has 0.31 ns. Thus the model is probably too fast for a typical chip. Other fringing capacitances, two or three times larger, give 0.22 ns and 0.25 ns.
 - **The wire extraction is small.** It finds the capacitance of the wires, but not their resistance. It covers only metal1 and metal2, and it is too slow for more than about ten inverters. [extraction.md](extraction.md) has the details.
 
 ### Effects that are missing

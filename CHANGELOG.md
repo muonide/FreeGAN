@@ -20,7 +20,7 @@ It has one path from end to end: published device curves, fitted models, and an 
 - Choose MVSG as the transistor model. Add its source, a build script, and a test in ngspice and Xyce.
 - Add five process corners of the v0.1 pair, for ngspice and Xyce.
 - Improve the temperature trend: `hemt_d` follows a d-mode device, and the subthreshold swing now rises with the temperature.
-- Add a prediction test against published circuits that the fit does not use.
+- Add a prediction test against published circuits that the fit does not use, with the results of the first round for two GaN processes.
 - Add a repeatable model fit, and draft model cards for the e-mode and d-mode logic HEMTs.
 
 ### Layout and circuits

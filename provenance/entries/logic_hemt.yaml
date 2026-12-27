@@ -754,7 +754,7 @@
 
 - id: ring.delay.yuan2022thesis
   quantity: Delay of one stage of an e-mode and d-mode ring oscillator
-  value: 0.207
+  value: 0.206
   unit: ns
   uncertainty: 0.1
   conditions: {T: "25 C", VDD: "5 V", stages: 7, driver: "36/2 um", load: "12/2 um"}
@@ -765,9 +765,9 @@
   added_by: claude-code
   added_on: 2026-12-26
   notes: >-
-    Read by hand from the figure. Fig. 4-3(e) gives 0.31 ns at the same temperature and supply. The
-    best value, 0.175 ns, is for VDD = 4 V. Use it to check the v0.1 inverter, not to fit a
-    transistor.
+    Tool: data/digitize/digitize.py. This is the best 7-stage ring, as yuan2022ring says. Another
+    7-stage ring has 0.31 ns at the same temperature and supply, Fig. 4-3(e). At VDD = 4 V, the best
+    ring has 0.175 ns. Use it to check a circuit, not to fit a transistor.
 
 - id: rating.vgs_max.epc2040datasheet
   quantity: Largest gate voltage of a 15 V e-mode HEMT

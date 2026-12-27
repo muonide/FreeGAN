@@ -97,7 +97,7 @@ access.vsat,Saturation velocity of the 2DEG,bajaj2015velocity,9800000.0,,cm/s,ns
 thermal.rth,Thermal resistance times width on a Si substrate,wang2022thermal,11.0,1,K*mm/W,VGS = 6 V; power = below 3 W/mm,derived
 thermal.rth,Thermal resistance times width on a Si substrate,gonzalez2022rth,13.7,,K*mm/W,T = RT; VGS = 0 V; VDS = 5 V,derived
 thermal.rth,Thermal resistance times width on a Si substrate,chakraborty2022rth,35,,K*mm/W,T = RT,derived
-ring.delay,Delay of one stage of an e-mode and d-mode ring oscillator,yuan2022thesis,0.207,0.1,ns,T = 25 C; VDD = 5 V; stages = 7; driver = 36/2 um; load = 12/2 um,digitized
+ring.delay,Delay of one stage of an e-mode and d-mode ring oscillator,yuan2022thesis,0.206,0.1,ns,T = 25 C; VDD = 5 V; stages = 7; driver = 36/2 um; load = 12/2 um,digitized
 rating.vgs_max,Largest gate voltage of a 15 V e-mode HEMT,epc2040datasheet,6,,V,,reported
 rating.vds_max,Largest drain voltage of a 15 V e-mode HEMT,epc2040datasheet,15,,V,,reported
 stack.metal1,Thickness of the first metal,yuan2022thesis,0.23,,um,,derived

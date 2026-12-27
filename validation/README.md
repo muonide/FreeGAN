@@ -62,6 +62,8 @@ The prediction of the ring oscillator includes the wires of a FreeGaN layout. Th
 | Delay | 30 % | The two published values for the same circuit differ by 48 % |
 | Ratio of two delays of one figure | 15 % | A ratio does not depend on the unknown wires of the published circuit |
 
+**Correction, 2026-12-27:** the reason for the delay limit was wrong. The two published values, 0.21 ns and 0.31 ns, are for two different ring oscillators of the same design. `yuan2022ring` says this, but the thesis does not. The limit stays at 30 %, because we do not change a rule after the comparison.
+
 We also report if the published value lies between the slowest and the fastest corner. This does not count as a pass, because wide corners can cover any value.
 
 ## Results of test A
@@ -103,3 +105,44 @@ These choices without data change the delay at 5 V and 25 °C:
 | No wires | 0.166 ns |
 | Oxides of 0.3 µm or 1 µm instead of 0.5 µm | 0.196 ns or 0.191 ns |
 | Fringing capacitance of the transistors two or three times larger | 0.219 ns or 0.246 ns |
+
+## Results of test B
+
+Round 1, 2026-12-27. `compare_circuits.py` compares the saved predictions with the measured points, and `results_circuits.csv` has every value. We did not change the cards, the corners, or the wires after we read the figures.
+
+**11 of 13 values are inside the limits.** Output high is also inside, but this proves nothing.
+
+| Quantity | Published | Predicted | Error | Inside the limit |
+|---|---|---|---|---|
+| Delay of the best ring, 4 V, 25 °C | 0.175 ns | 0.174 ns | −1 % | Yes |
+| Delay of the best ring, 5 V, 25 °C | 0.206 ns | 0.192 ns | −7 % | Yes |
+| Delay of the best ring, 6 V, 25 °C | 0.211 ns | 0.210 ns | 0 % | Yes |
+| Best ring, delay at 4 V divided by delay at 5 V | 0.85 | 0.90 | +7 % | Yes |
+| Best ring, delay at 6 V divided by delay at 5 V | 1.02 | 1.09 | +7 % | Yes |
+| Delay of another ring, 5 V, 25 °C | 0.309 ns | 0.192 ns | −38 % | **No** |
+| Delay of another ring, 5 V, 150 °C | 0.539 ns | 0.384 ns | −29 % | Yes, but close to the limit |
+| Other ring, delay at 150 °C divided by delay at 25 °C | 1.75 | 2.00 | +14 % | Yes, but close to the limit |
+| Inverter, output low | 0.33 V | 0.26 V | −0.07 V | **No** |
+| Inverter, switching point | 2.28 V | 2.37 V | +0.09 V | Yes |
+| Inverter, gain | 30 | 28 | −7 % | Yes |
+| Inverter, noise margin, low | 1.51 V | 1.69 V | +0.18 V | Yes, but close to the limit |
+| Inverter, noise margin, high | 2.58 V | 2.46 V | −0.12 V | Yes |
+
+All rings have seven stages. The gain is the slope over steps of 0.05 V, for both curves.
+
+- **The model gives the speed of the best ring, not of a usual ring.** The first three delays come from the fastest ring that the authors measured. Another ring of the same design is 50 % slower, and the model is 38 % too fast for it. A typical model must not match the best sample, so our typical delay is probably too short.
+- **The published rings also drive an output buffer.** It adds a delay that our ring does not have. The authors call their values an upper limit.
+- **The delay grows too fast with temperature.** From 25 °C to 150 °C, it doubles in the model and grows by 75 % in the measurement. Test A shows the same direction: the model reacts too much to temperature.
+- **The output low is too low.** The published on-resistance of the switch differs between samples: 9 Ω·mm in the thesis and 12 Ω·mm in `yuan2022ring`. The model follows the first. This ratio is close to the ratio of the output levels, so it can explain the error, but we did not test it.
+- **This test is not fully blind.** We knew the delays at 4 V and 5 V before. Of the nine values that we did not know, eight are inside the limits.
+- **The sample is small.** It has two rings and one inverter from one laboratory. The corners cover every delay, but they are wide: the slowest is 2.6 times the fastest.
+
+The delays of the 5-stage rings are in `data/curves/circuit_delay.csv`. We made no prediction for them.
+
+## Ideas for a second round
+
+These facts came from the papers after the first comparison. They must not change round 1.
+
+- `xie2023dtco` gives parameters of an MVSG model for the same process, with other values for the access resistance than the thesis.
+- `xie2023dtco` shows a cross-section of the metals. We read about 0.4 µm to 0.5 µm of oxide, so our assumption of 0.5 µm is reasonable.
+- A test ring needs the output buffer of the published circuit.

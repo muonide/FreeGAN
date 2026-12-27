@@ -58,7 +58,7 @@ All targets with a card meet the limits for which they have data. The capacitanc
 | 25 °C | 0.26 V | 2.4 V | 1.7 V | 2.5 V | 0.17 ns |
 | 150 °C | 0.41 V | 2.6 V | 1.8 V | 2.2 V | 0.33 ns |
 
-The thesis shows 0.21 ns for the same circuit at 25 °C in one figure, and 0.31 ns in another. The fit does not use these values. The delay depends on the assumed fringing capacitances: 2e-10 F/m instead of 1e-10 F/m gives 0.19 ns, and 3e-10 F/m gives 0.22 ns.
+The best published ring of this design has 0.21 ns at 25 °C, and another one has 0.31 ns. The fit does not use these values. The [prediction test](../../validation/README.md) compares them with a ring that includes its wires. The delay depends on the assumed fringing capacitances: 2e-10 F/m instead of 1e-10 F/m gives 0.19 ns, and 3e-10 F/m gives 0.22 ns.
 
 ## Why the DC curves of Zhai 2025 have no card
 
