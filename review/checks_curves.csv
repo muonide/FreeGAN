@@ -1,4 +1,12 @@
 transistor,vgs_V,vds_V,output_curve_A_per_m,transfer_curve_A_per_m,ratio,median_difference,result
+"zhu2023nand, dual gate",3,9,27.51,25.27,0.92,0.05,agrees
+"zhu2023nand, dual gate",5,9,62.42,59.76,0.96,0.05,agrees
+"zhu2023nand, dual gate",7,9,97.91,93.77,0.96,0.05,agrees
+"zhu2023nand, dual gate",9,9,126,119.1,0.95,0.05,agrees
+"zhu2023nand, two switches",3,9,17.14,17.39,1.01,0.02,agrees
+"zhu2023nand, two switches",5,9,47.3,47.78,1.01,0.02,agrees
+"zhu2023nand, two switches",7,9,80.53,81.96,1.02,0.02,agrees
+"zhu2023nand, two switches",9,9,111,114.4,1.03,0.02,agrees
 "chen2026cmoshemt, switch",3,10,121.7,122.8,1.01,0.01,agrees
 "chen2026cmoshemt, switch",4,10,388.8,392,1.01,0.01,agrees
 "chen2026cmoshemt, switch",5,10,479.6,476.9,0.99,0.01,agrees

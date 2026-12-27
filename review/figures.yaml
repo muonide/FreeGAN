@@ -1,7 +1,7 @@
 # yamllint disable rule:line-length
 # Settings of read_figures.py. Positions are in PDF points (vector) or image pixels (raster).
 # x and y: position and value of two ticks. A marker is [kind, line color, fill, size, items]
-# as PyMuPDF reports it. color: red, green, and blue of a raster curve, and the largest distance.
+# as PyMuPDF reports it. A stroke is [line color, line width, fewest and most lines in one path]. color: red, green, and blue of a raster curve, and the largest distance.
 papers:
   chen2026cmoshemt:
     pdf: fpcmos2026.pdf
@@ -59,3 +59,21 @@ papers:
       - {id: n_out_vg2, page: 3, image: 0, x: [[2620, 0], [3410, 10]], y: [[1523, 0], [893.5, 400]], color: [206, 156, 133, 50], start: [3014, 1467.5], range: [2660, 3400]}
       - {id: vtc, page: 4, image: 0, x: [[204, 0], [880.5, 6]], y: [[644, 0], [103, 6]], color: [255, 128, 0, 90], start: [260, 364], scan: rows, range: [105, 640]}
       - {id: idd_uA, page: 4, image: 0, x: [[1421, 0], [2097, 6]], y: [[617, 0], [58, 15]], color: [255, 125, 0, 90], start: [1600, 445], range: [1440, 2090]}
+  zhu2023nand:
+    pdf: nand2023.pdf
+    doi: 10.1109/jeds.2023.3265372
+    panels:
+      - {id: dg_transfer, page: 3, box: [319, 72, 425.2, 189], x: [[319.8, 0], [425.1, 9]], y: [[188.4, 0], [72.7, 140]], stroke: [[0, 0.09, 0.75], 1.86, 6, 200]}
+      - {id: dd_transfer, page: 3, box: [319, 72, 425.2, 189], x: [[319.8, 0], [425.1, 9]], y: [[188.4, 0], [72.7, 140]], stroke: [[0, 0.55, 0.37], 1.86, 6, 200]}
+      - {id: dg_out_vg1, page: 3, box: [425, 72, 531, 189], x: [[425.25, 0], [530.4, 9]], y: [[188.4, 0], [72.7, 140]], stroke: [[0.29, 0, 0.58], 1.86, 6, 200]}
+      - {id: dg_out_vg3, page: 3, box: [425, 72, 531, 189], x: [[425.25, 0], [530.4, 9]], y: [[188.4, 0], [72.7, 140]], stroke: [[0, 0.42, 0.67], 1.86, 6, 200]}
+      - {id: dg_out_vg5, page: 3, box: [425, 72, 531, 189], x: [[425.25, 0], [530.4, 9]], y: [[188.4, 0], [72.7, 140]], stroke: [[0, 0.55, 0.37], 1.86, 6, 200]}
+      - {id: dg_out_vg7, page: 3, box: [425, 72, 531, 189], x: [[425.25, 0], [530.4, 9]], y: [[188.4, 0], [72.7, 140]], stroke: [[0.42, 0.65, 0.08], 1.86, 6, 200]}
+      - {id: dg_out_vg9, page: 3, box: [425, 72, 531, 189], x: [[425.25, 0], [530.4, 9]], y: [[188.4, 0], [72.7, 140]], stroke: [[0.65, 0.48, 0.07], 1.86, 6, 200]}
+      - {id: dd_out_vg1, page: 3, box: [425, 72, 531, 189], x: [[425.25, 0], [530.4, 9]], y: [[188.4, 0], [72.7, 140]], stroke: [[0.29, 0, 0.58], 1.86, 1, 5], skip: [[0.3, 1.45, 55, 140]]}
+      - {id: dd_out_vg3, page: 3, box: [425, 72, 531, 189], x: [[425.25, 0], [530.4, 9]], y: [[188.4, 0], [72.7, 140]], stroke: [[0, 0.42, 0.67], 1.86, 1, 5], skip: [[0.3, 1.45, 55, 140]]}
+      - {id: dd_out_vg5, page: 3, box: [425, 72, 531, 189], x: [[425.25, 0], [530.4, 9]], y: [[188.4, 0], [72.7, 140]], stroke: [[0, 0.55, 0.37], 1.86, 1, 5], skip: [[0.3, 1.45, 55, 140]]}
+      - {id: dd_out_vg7, page: 3, box: [425, 72, 531, 189], x: [[425.25, 0], [530.4, 9]], y: [[188.4, 0], [72.7, 140]], stroke: [[0.42, 0.65, 0.08], 1.86, 1, 5], skip: [[0.3, 1.45, 55, 140]]}
+      - {id: dd_out_vg9, page: 3, box: [425, 72, 531, 189], x: [[425.25, 0], [530.4, 9]], y: [[188.4, 0], [72.7, 140]], stroke: [[0.65, 0.48, 0.07], 1.86, 1, 5], skip: [[0.3, 1.45, 55, 140]]}
+      - {id: dg_vtc, page: 3, box: [311, 258, 424, 380], x: [[312.5, 0], [423.5, 9]], y: [[379.7, 0], [258.6, 10]], stroke: [[0.65, 0.48, 0.07], 1.43, 6, 200]}
+      - {id: dd_vtc, page: 3, box: [423, 258, 535, 380], x: [[423.4, 0], [534.4, 9]], y: [[379.7, 0], [258.6, 10]], stroke: [[0.65, 0.48, 0.07], 1.43, 6, 200]}

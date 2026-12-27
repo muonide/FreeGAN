@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Compare each paper with itself: checks 1, 2, and 3 of protocol.md. No transistor model is used.
 
-The script writes three files to this directory:
+The script writes four files to this directory:
 
 - checks_inverter.csv: the switching point and the output low, from the transistors and as published
 - checks_curves.csv: the drain current of one transistor in its output and its transfer curves
+- checks_load.csv: the load current that one gate and its switches ask for
 - checks_method.csv: the error of the method itself, on artificial transistors
 """
 
@@ -271,6 +272,11 @@ def check_inverters():
 # ---------------------------------------------------------------- output and transfer curves
 
 PAIRS = (  # name, transfer curve, its drain voltage, output curves, gate voltages
+    # zhu2023nand does not give the drain voltage of its transfer curves. We take the supply.
+    ("zhu2023nand, dual gate", "zhu2023nand dg_transfer", 9, "zhu2023nand dg_out_vg{}",
+     (1, 3, 5, 7, 9)),
+    ("zhu2023nand, two switches", "zhu2023nand dd_transfer", 9, "zhu2023nand dd_out_vg{}",
+     (1, 3, 5, 7, 9)),
     ("chen2026cmoshemt, switch", "chen2026cmoshemt e_transfer", 10,
      "chen2026cmoshemt e_out_vg{}", (2, 3, 4, 5, 6, 7)),
     ("chen2026cmoshemt, load", "chen2026cmoshemt d_transfer", 5,
@@ -320,6 +326,24 @@ def check_curves():
             rows.append([
                 name, gate, vds, f"{output:.4g}", f"{value:.4g}", f"{value / output:.2f}",
                 f"{middle:.2f}", result,
+            ])  # fmt: skip
+    return rows
+
+
+def implied_load():
+    """Return the load current of zhu2023nand that its gate and its switches ask for.
+
+    The paper has no curve of the load. The switches are 200 um wide, and the load is 5 um wide.
+    """
+    rows = []
+    for name in ("dg", "dd"):
+        gate = curve(f"zhu2023nand {name}_vtc")
+        for vin in (3, 5, 7, 9):
+            vout = float(np.interp(vin, *gate.T))
+            current = float(np.interp(vout, *curve(f"zhu2023nand {name}_out_vg{vin}", True).T))
+            rows.append([
+                f"zhu2023nand {name}", vin, f"{vout:.2f}", f"{9 - vout:.2f}",
+                f"{0.2 * current:.2f}", f"{40 * current:.0f}",
             ])  # fmt: skip
     return rows
 
@@ -391,6 +415,11 @@ def main():
         "checks_curves.csv",
         ["transistor", "vgs_V", "vds_V", "output_curve_A_per_m", "transfer_curve_A_per_m",
          "ratio", "median_difference", "result"], check_curves(),
+    )  # fmt: skip
+    write(
+        "checks_load.csv",
+        ["gate", "vin_V", "vout_V", "load_voltage_V", "load_current_mA", "load_mA_per_mm"],
+        implied_load(),
     )  # fmt: skip
     write(
         "checks_inverter.csv",

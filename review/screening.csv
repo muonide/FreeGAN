@@ -5,6 +5,7 @@ W4379233060,10.4071/imaps.1832996,2023,AlGaN High Electron Mobility Transistor f
 W4405283996,10.3390/nano14241984,2024,The Trapping Mechanism at the AlGaN/GaN Interface and the Turn-On Characteristics of the p-GaN Direct-Coupled FET Logic Inverters,included,Level C: only dynamic waveforms,full text
 W7139013907,10.3390/ma19061209,2026,Source Field Plate Incorporated Monolithic Inverters Composed of GaN-Based CMOS-HEMTs with Double-2DEG Channels and Fin-Gated Multiple Nanochannels,included,Level A,full text
 W7201854497,10.1126/sciadv.aec4563,2026,Monolithically integrating polarization-doped InGaN p-FET and GaN n-FET for complementary logic circuitry,included,Level A,full text
+W4364302668,10.1109/jeds.2023.3265372,2023,Monolithic Dual-Gate E-Mode Device-Based NAND Logic Block for GaN MIS-HEMTs IC Platform,included,Level B: no curves of the load,full text
 W3114607971,,2020,GaN electronics for high-temperature applications,known before,"yuan2022thesis: transistors, inverters, and ring oscillators from the same project",full text
 W3163997051,10.3390/mi12060617,2021,E/D-Mode GaN Inverter on a 150-mm Si Wafer Based on p-GaN Gate E-Mode HEMT Technology,known before,jia2021inverter,full text
 W4294643394,10.1109/led.2022.3204566,2022,GaN Ring Oscillators Operational at 500 °C Based on a GaN-on-Si Platform,known before,"yuan2022thesis: transistors, inverters, and ring oscillators from the same project",full text
@@ -24,7 +25,6 @@ W4321434392,10.14711/thesis-991012994406303412,2021,p-channel field-effect trans
 W4206616873,10.1109/access.2021.3132667,2021,Building Blocks for GaN Power Integration,not read,The site refuses automated downloads,abstract
 W4225667759,10.1109/iedm19574.2021.9720653,2021,SiN/in-situ-GaON Staggered Gate Stack on p-GaN for Enhanced Stability in Buried-Channel GaN p-FETs,not read,The site refuses automated downloads,abstract
 W4321499391,10.14711/thesis-991013106349903412,2022,GaN-based device technology advancement for power integration,not read,The site refuses automated downloads,abstract
-W4364302668,10.1109/jeds.2023.3265372,2023,Monolithic Dual-Gate E-Mode Device-Based NAND Logic Block for GaN MIS-HEMTs IC Platform,not read,The site refuses automated downloads,abstract
 W4399310795,10.1109/jeds.2024.3407098,2024,Investigation on the Dynamic Characteristics of Hydrogen Plasma Treated p-GaN HEMTs Circuit Using ASM-GaN Model,not read,The site refuses automated downloads,abstract
 W4410106704,10.1049/ell2.70272,2025,A Low‐Power GaN Shift Register in GaN Monolithic Technology,not read,The site refuses automated downloads,abstract
 W7154699385,10.1109/ted.2026.3683046,2026,Monolithic Integrated GaN Complementary Logic Circuits Using AlON/Al 2 O 3 Bilayer Gate Dielectric,not read,The site refuses automated downloads,abstract

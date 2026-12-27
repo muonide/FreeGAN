@@ -6,13 +6,13 @@
 
 ## Result
 
-1. **The open literature is small.** Of 1,761 records on GaN transistors and logic, 529 have some open copy, and 70 of them looked relevant. Only four new papers have static numbers that we can compare. Only two of them have all curves for checks 1 to 3.
-2. **No new paper agrees with itself in every check, and most checks agree.** Each of the four has at least one pair of numbers that differ.
-3. **Load transistors are the weak point.** In the new papers, the output and transfer curves agree for both n-channel switches, and differ for all three loads. The difference is 28 %, a factor of 10, and a factor of 70. In two of the papers, the inverter fits the output curves.
+1. **The open literature is small.** Of 1,761 records on GaN transistors and logic, 529 have some open copy, and 70 of them looked relevant. Only five new papers have static numbers that we can compare. Only two of them have all curves for checks 1 to 3.
+2. **No new paper agrees with itself in every check, and most checks agree.** Each of the five has at least one pair of numbers that differ. In `zhu2023nand`, it is a close call: 11 %, with a limit of 10 %.
+3. **Load transistors are the weak point.** In the new papers, the output and transfer curves agree for all four n-channel switches that we could check, and differ for all three loads. The difference is 28 %, a factor of 10, and a factor of 70. In two of the papers, the inverter fits the output curves.
 4. **At 25 °C, the switching point agrees in four of seven papers** (two of three new ones), inside 0.19 V.
 5. **Two sources are sound at 25 °C, and FreeGaN already uses both:** `yuan2022thesis` (MIT) and `jia2021inverter`.
 
-Four new papers are too few for a rate that describes the whole field. They are only the papers that we could open.
+Five new papers are too few for a rate that describes the whole field. They are only the papers that we could open.
 
 ## Results by paper
 
@@ -23,10 +23,14 @@ Four new papers are too few for a rate that describes the whole field. They are 
 | `nagy2017inverter` | B | Agrees (+0.10 V) | Not possible | Load differs (factor 70). | The supply current agrees with the output curve. The switch is 10 µm wide in the figures and 25 µm in the text. The inverter fits 10 µm. |
 | `zhu2018nmos` | B | Not possible | Not possible | Not possible | The noise margins agree. Output low at 300 °C is 0.15 V in the text and 0.21 V in the figure. |
 
+| `zhu2023nand` | B | Not possible | Not possible | Both switches agree (5 % and 2 %), if the transfer curves are at 9 V. | The largest current of the two switches in series is 124.8 mA/mm in the text and 111 mA/mm in the figure. Output low agrees. |
+
 A plus sign means that the transistor curves give the larger value.
 
 - **`yu2026ingan`:** this result is close. With a smooth curve between the gate voltages, and not the shape of the transfer curve, the difference is 0.13 V and agrees.
 - **`nagy2017inverter`:** the paper has no output curves of the switch. We used its transfer curve as if the switch were saturated.
+
+- **`zhu2023nand`:** the paper has no curve of the load. At an input of 9 V, its NAND gates and its switches together ask for a load current of about 6 mA. The text gives a load width of 5 µm, so this is about 1.2 A/mm, ten times the largest current of the switches. The current that they ask for also rises by 50 % and 130 %, while the voltage over the load rises by about 10 % ([checks_load.csv](checks_load.csv)). A transistor in saturation does not do that. The paper does not show a cause, so we do not judge this.
 
 Two more papers met the rules, but we could not judge them. The Sandia paper (10.4071/imaps.1832996) has only transfer curves with a logarithmic axis and no drain voltage. The Nanomaterials paper 10.3390/nano14241984 has only waveforms.
 
@@ -53,9 +57,9 @@ The delay per stage agrees with the frequency and the number of stages in all fi
 | Use | Data |
 |---|---|
 | Fit and test of a transistor pair | `yuan2022thesis` and `jia2021inverter`, at 25 °C. We have seen their circuit results, so a new test with them is not blind. |
-| Fit of one transistor | The switch of `chen2026cmoshemt`, the n-channel transistor of `yu2026ingan`, and the hot switches of `yuan2022thesis` (300 °C) and `jia2021inverter` (200 °C) |
+| Fit of one transistor | The switch of `chen2026cmoshemt`, the two switches of `zhu2023nand` (each is a pair of gates in series), the n-channel transistor of `yu2026ingan`, and the hot switches of `yuan2022thesis` (300 °C) and `jia2021inverter` (200 °C) |
 | Only with a warning | The loads of `chen2026cmoshemt` and `nagy2017inverter`: use the output curves, because the inverter fits them. The p-channel transistor of `yu2026ingan`. |
-| Not for a pass or fail test | `lee2023mishemt`, `wang2025trigate`, `yu2026ingan`, and the inverter of `yuan2022thesis` at 300 °C |
+| Not for a pass or fail test | `lee2023mishemt`, `wang2025trigate`, `yu2026ingan`, the NAND gates of `zhu2023nand`, and the inverter of `yuan2022thesis` at 300 °C |
 | Kept for a blind test | Section 5.4 of EPFL thesis 7623 ([set_aside.md](set_aside.md)) |
 
 **No paper in this review passes all checks above 25 °C.** The switches of `yuan2022thesis` at 300 °C and `jia2021inverter` at 200 °C agree with themselves (4 % each), so they are usable for a fit of one transistor. The open data that we found cannot confirm the temperature behavior of a model in a circuit.
@@ -76,13 +80,13 @@ The delay per stage agrees with the frequency and the number of stages in all fi
 | After the word filter ([records.csv](records.csv)) | 1,761 |
 | With an open copy, as OpenAlex reports it | 529 |
 | Selected by title and abstract, and checked ([screening.csv](screening.csv)) | 70 |
-| Included | 6 (2 of level A, 3 of level B, 1 of level C) |
+| Included | 7 (2 of level A, 4 of level B, 1 of level C) |
 | Known before | 7 records of 4 sources |
 | Set aside | 1 |
-| Not read, because the site refuses automated downloads | 19 |
+| Not read, because the site refuses automated downloads | 18 |
 | Excluded | 37 |
 
-**Limits of the search.** One reader, an AI model, selected the papers, and nobody repeated the selection. Many excluded papers were judged from the abstract. The 19 papers that we could not read include theses and complementary logic papers that can change the result. Most early circuit papers have no open copy. OpenAlex does not know every copy on an author's own page.
+**Limits of the search.** One reader, an AI model, selected the papers, and nobody repeated the selection. Many excluded papers were judged from the abstract. The 18 papers that we could not read include theses and complementary logic papers that can change the result. Most early circuit papers have no open copy. OpenAlex does not know every copy on an author's own page.
 
 ## Files
 
@@ -91,7 +95,7 @@ The delay per stage agrees with the frequency and the number of stages in all fi
 | `search.py`, `seeds.txt` | The search. Writes `records.csv` and `search_log.json`. |
 | `figures.yaml`, `read_figures.py` | The reading of the curves. Writes `curves.csv`. |
 | `compare_readings.py` | The second reading. Writes `readings.csv`. |
-| `check_papers.py` | Checks 1 to 3, and the test of the method. Writes `checks_inverter.csv`, `checks_curves.csv`, and `checks_method.csv`. |
+| `check_papers.py` | Checks 1 to 3, and the test of the method. Writes `checks_inverter.csv`, `checks_curves.csv`, `checks_load.csv`, and `checks_method.csv`. |
 | `checks_text.csv` | Checks 4 to 6, made by hand |
 
 To repeat the checks, install NumPy and SciPy, and run `python3 review/check_papers.py`. The two scripts that read figures also need PyMuPDF, Pillow, and PyYAML, and the PDFs. The papers are not in this repository.

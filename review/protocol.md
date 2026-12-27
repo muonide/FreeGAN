@@ -99,3 +99,4 @@ All changes are from 2026-12-27.
 | Check 3 counts gate voltages with at least 10 % of the largest current, and judges the median difference. | After the first look at the data. The protocol did not say how to join several gate voltages. |
 | The Monte Carlo runs use an error of 0.5 % of each axis. | The second reading gave 0.05 % for eight curves with vector graphics. We kept the larger value for the older figures and for images. |
 | An older transfer curve that starts at a large current gets an extension. The square root of the current then falls in a straight line. | After the first run, for `jia2021inverter`. The column `note` marks these rows. |
+| The review also reports the load current that the NAND gates of `zhu2023nand` ask for, without a judgment. | After we read the paper. It has no curve of the load, so checks 1 and 2 are not possible. |

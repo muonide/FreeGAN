@@ -51,6 +51,26 @@ def markers(page, panel):
     return sorted(centers.values())
 
 
+def strokes(page, panel):
+    """Return the points of the stroked paths of one color in a box.
+
+    A solid curve is one path with many lines. A dashed curve is many paths with one or two lines.
+    """
+    color, width, low, high = panel["stroke"]
+    left, top, right, bottom = panel["box"]
+    points = set()
+    for drawing in page.get_drawings():
+        box = drawing["rect"]
+        if drawing["type"] != "s" or not low <= len(drawing["items"]) <= high:
+            continue
+        if not same_color(color, drawing.get("color")) or abs(drawing["width"] - width) > 0.1:
+            continue
+        if left <= box.x0 and box.x1 <= right and top <= box.y0 and box.y1 <= bottom:
+            for item in drawing["items"]:
+                points.update((p.x, p.y) for p in item[1:3] if item[0] == "l")
+    return sorted(points)
+
+
 def follow(image, panel):
     """Follow a curve by its color, from a start point, in both directions."""
     rows = panel.get("scan") == "rows"
@@ -82,6 +102,8 @@ def read(document, panel):
     if "image" in panel:
         data = document.extract_image(page.get_images(full=True)[panel["image"]][0])["image"]
         raw = follow(np.asarray(Image.open(io.BytesIO(data)).convert("RGB")), panel)
+    elif "stroke" in panel:
+        raw = strokes(page, panel)
     else:
         raw = markers(page, panel)
     raw = np.array(raw)
