@@ -1,0 +1,84 @@
+# The 100 V power transistor. See docs/power_device.md.
+- id: hemt_p.ron.yamashita2018driver
+  quantity: On-resistance times width of the 100 V e-mode HEMT
+  value: 4.69
+  unit: ohm*mm
+  uncertainty: null
+  conditions: {T: "RT"}
+  source: yamashita2018driver
+  location: "Section III, Table I"
+  method: derived
+  derivation: "67 mohm x 70 mm = 4.69 ohm*mm"
+  added_by: claude-code
+  added_on: 2026-12-27
+  notes: "The paper does not give the gate voltage. The model fit does not use this value."
+
+- id: hemt_p.lg.yamashita2018driver
+  quantity: Gate length of the 100 V e-mode HEMT
+  value: 1.3
+  unit: um
+  uncertainty: null
+  conditions: {}
+  source: yamashita2018driver
+  location: "Table I"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-27
+  notes: "The device has a drain-source breakdown voltage of 100 V."
+
+- id: hemt_p.lgs.yamashita2018driver
+  quantity: Gate-to-source distance of the 100 V e-mode HEMT
+  value: 0.75
+  unit: um
+  uncertainty: null
+  conditions: {}
+  source: yamashita2018driver
+  location: "Table I"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-27
+  notes: "The device has a drain-source breakdown voltage of 100 V."
+
+- id: hemt_p.lgd.yamashita2018driver
+  quantity: Gate-to-drain distance of the 100 V e-mode HEMT
+  value: 4
+  unit: um
+  uncertainty: null
+  conditions: {}
+  source: yamashita2018driver
+  location: "Table I"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-27
+  notes: "The device has a drain-source breakdown voltage of 100 V."
+
+- id: hemt_p.lfp.yamashita2018driver
+  quantity: Field plate length of the 100 V e-mode HEMT
+  value: 0.65
+  unit: um
+  uncertainty: null
+  conditions: {}
+  source: yamashita2018driver
+  location: "Table I"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-27
+  notes: "The device has a drain-source breakdown voltage of 100 V."
+
+- id: rating.vds_power.epc2036datasheet
+  quantity: Largest drain voltage of a 100 V e-mode HEMT
+  value: 100
+  unit: V
+  uncertainty: null
+  conditions: {}
+  source: epc2036datasheet
+  location: "Table of maximum ratings"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-27
+  notes: "A rating, not a measured limit."

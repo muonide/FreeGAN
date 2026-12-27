@@ -2,6 +2,7 @@
 
 - `spec/` holds the process specification.
 - `target_devices.md` gives the public data for the v0.1 transistors, the chosen devices, and the gaps.
+- `power_device.md` gives the data, the checks, and the limits of the 100 V power transistor.
 - `nongoals.md` lists what FreeGaN does not do.
 - `model_decision.md` compares the two candidate transistor models.
 - `design_rules.md` gives the process steps and the design rules of the v0.1 logic slice.

@@ -59,7 +59,14 @@ The [development plan](plan/freegan_plan.pdf) has a gate at the end of each phas
 
 ### High voltage
 
-The preview has no power device. With placeholder values, one of 18 switching tests of MVSG at 400 V still fails in ngspice, and field plates are not tested. All 18 tests pass in Xyce. [The model decision](model_decision.md) has the details.
+There is one power device, `hemt_p` for 100 V. It has a model card, but no layout, no design rules, and no corners. [power_device.md](power_device.md) gives its data and its limits. These matter most:
+
+- **It is a combination.** Its current comes from a low-voltage transistor, and its capacitances come from a 200 V transistor of the same laboratory. Only its on-resistance is checked against a published 100 V transistor.
+- **The threshold voltage is 0.2 V too low** compared with the published curve. The limit of Gate 2 is 0.1 V.
+- **The current is too low in saturation for the 200 V transistor**, by up to 16 % at 25 °C and 33 % at 150 °C.
+- **It has no trapping.** The losses of a converter are too low.
+
+At 400 V, with placeholder values, one of 18 switching tests of MVSG still fails in ngspice. All 18 tests pass in Xyce. [The model decision](model_decision.md) has the details.
 
 [models/fit/README.md](../models/fit/README.md) gives the error of each fit.
 

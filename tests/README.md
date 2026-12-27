@@ -15,6 +15,7 @@
 - `pex/run_pex.py` tests the wire extraction and the ring oscillator layout. Run it in the tool container.
 - `docs/run_docs.py` runs the commands of the quick start, Lab A, Lab B, and the inverter example, and compares the output with the text. Run it in the tool container.
 - `models/run_cards.py` runs the fitted cards in ngspice and Xyce, with an inverter and a ring oscillator. With `--corners`, it runs the corners. CI does not run it yet.
+- `models/run_power.py` switches 50 V and 100 V with the card of the power transistor, in ngspice and Xyce. CI does not run it yet.
 - `models/run_mvsg.py` runs MVSG in ngspice and Xyce and compares the results. See `models/mvsg/README.md`.
 
 Phase 0 starts this directory. Later phases add golden tests for their own parts.

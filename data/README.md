@@ -1,6 +1,6 @@
 # Data
 
-This directory holds public data on the transistors that FreeGaN models. v0.1 covers two transistors for 5 V logic: an enhancement-mode (e-mode) HEMT, which is off at 0 V on the gate, and a depletion-mode (d-mode) HEMT, which is on at 0 V.
+This directory holds public data on the transistors that FreeGaN models. `docs/power_device.md` explains the data of the 100 V power transistor. v0.1 covers two transistors for 5 V logic: an enhancement-mode (e-mode) HEMT, which is off at 0 V on the gate, and a depletion-mode (d-mode) HEMT, which is on at 0 V.
 
 | Path | Content |
 |---|---|
@@ -27,6 +27,7 @@ Each row is one point. `device_id` points to `devices.csv`. The five circuit fil
 | `circuit_waveform.csv` | Output voltage of a latch, a flip-flop, and logic gates against time, at 300 °C. Not for the model fit. |
 | `dc_output.csv` | Drain current against drain voltage |
 | `dc_transfer.csv` | Drain current against gate voltage |
+| `drain_cv.csv` | Capacitances between the terminals against drain voltage, at a gate voltage of 0 V, per meter of gate width |
 | `gate_current.csv` | Absolute gate current against gate voltage |
 | `gate_cv.csv` | Gate capacitance against gate voltage, per gate area |
 | `off_state.csv` | Drain leakage against drain voltage |
@@ -60,6 +61,9 @@ Each row is one point. `device_id` points to `devices.csv`. The five circuit fil
 | `lee2023mishemt`, Figs. 1 and 3 | At 25 °C and the same bias, the output curves give less current than the transfer curve. For the e-mode device, this equals a shift of the gate voltage by about 0.8 V. | Both are kept. A model fit lies between them. |
 | `wang2025trigate`, Fig. 2 | At a drain voltage of 10 V, the output curves of the e-mode device give 35 % less current than the transfer curve at a gate voltage of 3 V to 5 V. For the d-mode device, they give more current at 0 V and less above 1 V. | Both are kept. |
 | `wang2025trigate`, Fig. 2(c) | A filled area hides the output curves below about 45 mA/mm. | These curves are left out. |
+| `you2019mvsg`, Fig. 4 | The caption gives a drain voltage of 0.1 V for the transfer curves. The label in the plot gives 1 V, and the output curves agree with 1 V. | The data use 1 V. |
+| `you2019mvsg`, Figs. 2(a) and 2(b) | These curves of the 200 V device give an on-resistance of 17 Ω·mm. Fig. 2(c) gives 5.9 Ω·mm for the same device. | The curves of Figs. 2(a) and 2(b) are left out. |
+| `you2019mvsg`, Figs. 2 and 4 | At a gate voltage of 7 V, the largest current per width of the 200 V device is about 34 % below that of the low-voltage device. | Both are kept. The model fit uses the low-voltage device. |
 
 ## Update the data
 
