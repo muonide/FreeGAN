@@ -1,0 +1,13 @@
+method,gate_step_V,quantity,mean_error,error_p95
+transfer,0.5,vm_V,-0.001,0.005
+transfer,0.5,vol_V,+0.000,0.001
+smooth,0.5,vm_V,-0.005,0.096
+smooth,0.5,vol_V,+0.000,0.000
+linear,0.5,vm_V,-0.124,0.398
+linear,0.5,vol_V,+0.000,0.001
+transfer,1.0,vm_V,+0.002,0.018
+transfer,1.0,vol_V,+0.000,0.001
+smooth,1.0,vm_V,-0.039,0.138
+smooth,1.0,vol_V,+0.000,0.000
+linear,1.0,vm_V,-0.244,0.414
+linear,1.0,vol_V,+0.000,0.001

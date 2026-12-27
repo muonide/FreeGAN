@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-27",
+  "steps": [
+    {
+      "source": "OpenAlex",
+      "query": "(\"GaN\" OR \"gallium nitride\" OR \"AlGaN\" OR \"InAlN\" OR \"III-nitride\") AND (\"HEMT\" OR \"HEMTs\" OR \"transistor\" OR \"transistors\" OR \"MIS-HEMT\" OR \"FET\" OR \"FETs\" OR \"MOSFET\") AND (\"inverter\" OR \"inverters\" OR \"ring oscillator\" OR \"ring oscillators\" OR \"logic gate\" OR \"logic gates\" OR \"logic circuit\" OR \"logic circuits\" OR \"digital circuits\" OR \"digital integrated circuits\" OR \"direct-coupled FET logic\" OR \"DCFL\" OR \"flip-flop\" OR \"SRAM\" OR \"NAND\" OR \"complementary logic\" OR \"monolithic integration\" OR \"monolithically integrated\" OR \"integrated circuits\")",
+      "server_count": 2823,
+      "records": 2823
+    },
+    {
+      "source": "Crossref",
+      "query": "GaN HEMT inverter enhancement depletion mode monolithic",
+      "records": 200,
+      "with_material_in_title": 190
+    },
+    {
+      "source": "Crossref",
+      "query": "AlGaN/GaN ring oscillator direct-coupled FET logic",
+      "records": 200,
+      "with_material_in_title": 131
+    },
+    {
+      "source": "Crossref",
+      "query": "GaN digital integrated circuits high temperature logic",
+      "records": 200,
+      "with_material_in_title": 42
+    },
+    {
+      "source": "Crossref",
+      "query": "GaN complementary logic inverter p-channel n-channel",
+      "records": 200,
+      "with_material_in_title": 69
+    },
+    {
+      "source": "Crossref",
+      "query": "GaN E/D-mode logic gates NAND NOR flip-flop",
+      "records": 200,
+      "with_material_in_title": 7
+    },
+    {
+      "source": "Crossref",
+      "query": "GaN MIS-HEMT monolithic inverter recessed gate",
+      "records": 200,
+      "with_material_in_title": 196
+    },
+    {
+      "source": "Crossref",
+      "query": "InAlN GaN ring oscillator inverter logic",
+      "records": 200,
+      "with_material_in_title": 121
+    },
+    {
+      "source": "Crossref",
+      "query": "p-GaN gate HEMT DCFL inverter integrated logic",
+      "records": 200,
+      "with_material_in_title": 182
+    },
+    {
+      "source": "Crossref",
+      "query": "all, new records only",
+      "records": 668
+    },
+    {
+      "source": "References",
+      "seeds": 29,
+      "records": 829,
+      "new": 675
+    },
+    {
+      "source": "Citations",
+      "seeds": 29,
+      "records": 479,
+      "new": 349
+    }
+  ],
+  "unique_records": 4515,
+  "after_word_filter": 1761
+}

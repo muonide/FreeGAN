@@ -1,0 +1,71 @@
+transistor,vgs_V,vds_V,output_curve_A_per_m,transfer_curve_A_per_m,ratio,median_difference,result
+"zhu2023nand, dual gate",3,9,27.51,25.27,0.92,0.05,agrees
+"zhu2023nand, dual gate",5,9,62.42,59.76,0.96,0.05,agrees
+"zhu2023nand, dual gate",7,9,97.91,93.77,0.96,0.05,agrees
+"zhu2023nand, dual gate",9,9,126,119.1,0.95,0.05,agrees
+"zhu2023nand, two switches",3,9,17.14,17.39,1.01,0.02,agrees
+"zhu2023nand, two switches",5,9,47.3,47.78,1.01,0.02,agrees
+"zhu2023nand, two switches",7,9,80.53,81.96,1.02,0.02,agrees
+"zhu2023nand, two switches",9,9,111,114.4,1.03,0.02,agrees
+"chen2026cmoshemt, switch",3,10,121.7,122.8,1.01,0.01,agrees
+"chen2026cmoshemt, switch",4,10,388.8,392,1.01,0.01,agrees
+"chen2026cmoshemt, switch",5,10,479.6,476.9,0.99,0.01,agrees
+"chen2026cmoshemt, switch",6,10,485.4,485.3,1.00,0.01,agrees
+"chen2026cmoshemt, switch",7,10,492,492.1,1.00,0.01,agrees
+"chen2026cmoshemt, load",0,5,27.46,271.3,9.88,8.88,differs
+"nagy2017inverter, load",0,4,163.7,2.239,0.01,0.99,differs
+"yu2026ingan, n-channel",3,6,178.9,167.9,0.94,0.03,agrees
+"yu2026ingan, n-channel",5,6,335.5,341.2,1.02,0.03,agrees
+"yu2026ingan, n-channel",6,6,352.5,364.4,1.03,0.03,agrees
+"yu2026ingan, p-channel",5,6,1.621,1.141,0.70,0.28,differs
+"yu2026ingan, p-channel",6,6,3.063,2.193,0.72,0.28,differs
+"yu2026ingan, p-channel",10,6,7.266,7.824,1.08,0.28,differs
+"yuan2022thesis, switch",2.5,3,48.2,53.95,1.12,0.05,agrees
+"yuan2022thesis, switch",3,3,92.85,92.44,1.00,0.05,agrees
+"yuan2022thesis, switch",3.5,3,142,135.8,0.96,0.05,agrees
+"yuan2022thesis, switch",4,3,191.1,179.9,0.94,0.05,agrees
+"yuan2022thesis, switch, 300 C",3,3,23.62,23.09,0.98,0.04,agrees
+"yuan2022thesis, switch, 300 C",4,3,53.04,50.43,0.95,0.04,agrees
+"yuan2022thesis, load",0,0.5,71.93,74,1.03,0.04,agrees
+"yuan2022thesis, load",0.5,0.5,88.93,93.49,1.05,0.04,agrees
+"yuan2022thesis, load",1,0.5,98.22,102,1.04,0.04,agrees
+"lee2023mishemt, switch",2,1,4.07,7.815,1.92,0.26,differs
+"lee2023mishemt, switch",3,1,10.72,16.05,1.50,0.26,differs
+"lee2023mishemt, switch",4,1,18.26,24.23,1.33,0.26,differs
+"lee2023mishemt, switch",5,1,25.41,31.91,1.26,0.26,differs
+"lee2023mishemt, switch",6,1,32.06,38.43,1.20,0.26,differs
+"lee2023mishemt, switch",7,1,38.96,43.99,1.13,0.26,differs
+"lee2023mishemt, switch",8,1,47.7,48.44,1.02,0.26,differs
+"lee2023mishemt, load",-12,1,26.91,64.22,2.39,0.35,differs
+"lee2023mishemt, load",-10,1,61.67,94,1.52,0.35,differs
+"lee2023mishemt, load",-8,1,75.5,104.4,1.38,0.35,differs
+"lee2023mishemt, load",-6,1,82.63,111.4,1.35,0.35,differs
+"lee2023mishemt, load",-4,1,87.73,114,1.30,0.35,differs
+"lee2023mishemt, load",-2,1,91.66,116,1.27,0.35,differs
+"lee2023mishemt, load",0,1,95.55,118.6,1.24,0.35,differs
+"wang2025trigate, switch",3,9.75,64.23,95.81,1.49,0.49,differs
+"wang2025trigate, switch",4,9.75,119.3,190.3,1.60,0.49,differs
+"wang2025trigate, switch",5,9.75,189.4,299.8,1.58,0.49,differs
+"wang2025trigate, switch",6,9.75,251.1,382.1,1.52,0.49,differs
+"wang2025trigate, switch",7,9.75,318.9,466.2,1.46,0.49,differs
+"wang2025trigate, switch",8,9.75,382.9,532.4,1.39,0.49,differs
+"wang2025trigate, switch",9,9.75,436.3,568.9,1.30,0.49,differs
+"wang2025trigate, load",-1,9.75,71.74,14.49,0.20,0.36,differs
+"wang2025trigate, load",0,9.75,128.5,94.83,0.74,0.36,differs
+"wang2025trigate, load",1,9.75,196,224.7,1.15,0.36,differs
+"wang2025trigate, load",2,9.75,263.6,357.5,1.36,0.36,differs
+"wang2025trigate, load",3,9.75,327.8,481.9,1.47,0.36,differs
+"jia2021inverter, switch",2,9.75,64,62.09,0.97,0.04,agrees
+"jia2021inverter, switch",4,9.75,208,199.5,0.96,0.04,agrees
+"jia2021inverter, switch",5,9.75,252.3,238.6,0.95,0.04,agrees
+"jia2021inverter, switch, 200 C",2,9.5,28.92,27.47,0.95,0.04,agrees
+"jia2021inverter, switch, 200 C",3,9.5,56,53.85,0.96,0.04,agrees
+"jia2021inverter, switch, 200 C",4,9.5,83.08,79.27,0.95,0.04,agrees
+"jia2021inverter, switch, 200 C",5,9.5,109.5,105.2,0.96,0.04,agrees
+"jia2021inverter, load",-10,9.75,92.11,142.1,1.54,0.01,agrees
+"jia2021inverter, load",-8,9.75,188.7,206.5,1.09,0.01,agrees
+"jia2021inverter, load",-6,9.75,264.3,263.2,1.00,0.01,agrees
+"jia2021inverter, load",-4,9.75,317.3,310.8,0.98,0.01,agrees
+"jia2021inverter, load",-2,9.75,349.6,347.4,0.99,0.01,agrees
+"jia2021inverter, load",0,9.75,367.1,368.9,1.00,0.01,agrees
+"jia2021inverter, load",2,9.75,378.1,383,1.01,0.01,agrees

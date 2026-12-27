@@ -1,0 +1,30 @@
+paper,check,quantity,first,second,unit,result,note
+chen2026cmoshemt,4,Threshold voltage of the load at 0.1 mA/mm,-1.9,,V,not possible,The linear axis does not show a current this small
+chen2026cmoshemt,4,Threshold voltage of the switch,2.3,2.59,V,not judged,No definition for the switch; the second value is a linear extrapolation
+chen2026cmoshemt,5,Drain current of the load at 0 V and 5 V,27.3,27.4,mA/mm,agrees,Text and output curve
+chen2026cmoshemt,5,Drain current of the load at 0 V and 5 V,27.3,271,mA/mm,differs,Text and transfer curve; the inverter fits the smaller value
+chen2026cmoshemt,5,Largest transconductance of the load,125,126,mS/mm,agrees,Text and figure
+chen2026cmoshemt,5,Largest transconductance of the switch,125.9,176,mS/mm,differs,Text and figure
+chen2026cmoshemt,5,Largest transconductance of the switch,176,294,mS/mm,differs,Transconductance curve and the slope of the current in the same figure
+yu2026ingan,4,Threshold voltage of the n-channel transistor at 10 uA/mm,1.2,1.21,V,agrees,Text and transfer curve
+yu2026ingan,4,Threshold voltage of the p-channel transistor at 10 uA/mm,-2.2,-2.21,V,agrees,Text and transfer curve
+yu2026ingan,5,Largest current of the p-channel transistor,20.4,20.3,mA/mm,agrees,Text and output curve
+yu2026ingan,5,Noise margin (high),4.38,4.53,V,agrees,Two figures of the inverter at 25 C
+yu2026ingan,6,Delay per stage of 5 stages at 9.6 MHz,10.4,10.4,ns,agrees,Text and 1/(2 x stages x frequency)
+nagy2017inverter,5,Width of the switch,10,25,um,differs,Figures and text; the switching point fits 10 um
+nagy2017inverter,5,Supply current of the inverter at an input of 4 V,643,697,uA,agrees,Inverter figure and output curve of the load at 5 um
+nagy2017inverter,5,Largest gain,1.75,1.62,V/V,agrees,Text and slope of the transfer curve
+zhu2018nmos,5,Output low at 25 C,0.07,0.075,V,agrees,Text and transfer curve
+zhu2018nmos,5,Output low at 300 C,0.15,0.212,V,differs,Text and transfer curve; the limit is 0.05 V
+zhu2018nmos,5,Noise margins from the levels in the text,,,V,agrees,Both margins at both temperatures
+10.1109/led.2007.895391,6,Delay per stage of 17 stages at 66 MHz,446,446,ps,agrees,Abstract only
+10.1109/led.2013.2297433,6,Delay per stage of 51 stages at 427.6 MHz,23,22.9,ps,agrees,Abstract only
+10.1063/1.4789868,6,Delay per stage of 17 stages at 201 MHz,146,146,ps,agrees,Abstract only
+epfl-thesis-7623 Section 5.3,6,Delay per stage of 59 stages at 3.27 MHz,2.59,2.59,ns,agrees,Text
+10.1109/led.2022.3218671,6,Clock frequency of the flip-flop at 25 C with a setup time of 9 ns,55,55.6,MHz,agrees,Text and 1/(2 x setup time); known before from yuan2022thesis
+10.1109/led.2022.3218671,6,Clock frequency of the flip-flop at 300 C with a setup time of 14 ns,36,35.7,MHz,agrees,Text and 1/(2 x setup time); known before from yuan2022thesis
+zhu2023nand,4,Threshold voltage of the dual-gate switch and of the two switches,1.7 and 1.9,,V,not judged,The paper gives no definition
+zhu2023nand,5,Largest current of the dual-gate switch,133.9,125.8,mA/mm,agrees,Text and output curve
+zhu2023nand,5,Largest current of the two switches,124.8,111,mA/mm,differs,Text and output curve; 11 % below the text and the limit is 10 %
+zhu2023nand,5,Output low of the dual-gate NAND,1.56,1.57,V,agrees,Text and transfer curve
+zhu2023nand,5,Output low of the NAND with two switches,1.69,1.69,V,agrees,Text and transfer curve
