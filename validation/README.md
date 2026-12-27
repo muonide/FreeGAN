@@ -54,6 +54,18 @@ Tests A, B, and C showed that the cards of round 1 reacted too much to temperatu
 
 The results on the rest of this page are those of round 1. `round2/` has the same tests with the new cards, as a regression check.
 
+## Round 4: low drain voltage
+
+The output low of the inverter was too low in test B. Part of this error came from the fit: it almost ignored the transistor curves at a low drain voltage. The new card of `hemt_e` corrects this with transistor data only. [models/fit/README.md](../models/fit/README.md#low-drain-voltage) explains it.
+
+**This is a regression check, not a prediction.** We knew every published value of tests B, C, and D before we made this card. `round4/` has every value. Test A uses other cards, so it does not change. Round 3 is a test with other published devices, and it does not use these cards.
+
+| Test | Round 2 | Round 4 | What changes |
+|---|---|---|---|
+| B, ring oscillators and inverter | 11 of 13 | **10 of 13** | The output low is 0.28 V. It was 0.26 V, and the measurement gives 0.33 V, so it is still outside the limit. One ring delay at 150 °C becomes worse: it is now 0.166 ns too short, and the limit is 0.162 ns. |
+| C, flip-flop, latch, and logic gates | 17 of 28 | 17 of 28 | The same values are inside. Most levels change by less than 0.01 V. |
+| D, inverters at 300 °C | 8 of 23 | 8 of 23 | The same values are inside. |
+
 ## How we measure
 
 - **Output high** and **output low** are the output voltages at an input of 0 V and of the supply voltage.
@@ -143,7 +155,7 @@ All rings have seven stages. The gain is the slope over steps of 0.05 V, for bot
 - **The model gives the speed of the best ring, not of a usual ring.** The first three delays come from the fastest ring that the authors measured. Another ring of the same design is 50 % slower, and the model is 38 % too fast for it. A typical model must not match the best sample, so our typical delay is probably too short.
 - **The published rings also drive an output buffer.** It adds a delay that our ring does not have. The authors call their values an upper limit.
 - **The delay grows too fast with temperature.** From 25 °C to 150 °C, it doubles in the model and grows by 75 % in the measurement. Test A shows the same direction: the model reacts too much to temperature.
-- **The output low is too low.** The published on-resistance of the switch differs between samples: 9 Ω·mm in the thesis and 12 Ω·mm in `yuan2022ring`. The model follows the first. This ratio is close to the ratio of the output levels, so it can explain the error, but we did not test it.
+- **The output low is too low.** The published on-resistance of the switch differs between samples: 9 Ω·mm in the thesis and 12 Ω·mm in `yuan2022ring`. The model follows the first. This ratio is close to the ratio of the output levels, so it can explain the error, but we did not test it. **Correction, 2026-12-27:** it does not explain the error. The published curves of the 9 Ω·mm transistor alone give an output low of 0.32 V, so most of the error came from our fit. [Round 4](#round-4-low-drain-voltage) corrects a part of it.
 - **This test is not fully blind.** We knew the delays at 4 V and 5 V before. Of the nine values that we did not know, eight are inside the limits.
 - **The sample is small.** It has two rings and one inverter from one laboratory. The corners cover every delay, but they are wide: the slowest is 2.6 times the fastest.
 
