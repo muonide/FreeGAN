@@ -54,11 +54,15 @@ Tests A, B, and C showed that the cards of round 1 reacted too much to temperatu
 
 The results on the rest of this page are those of round 1. `round2/` has the same tests with the new cards, as a regression check.
 
+## Round 3: two other processes
+
+[open_papers.md](open_papers.md) has the rules and the results of test E. We fitted new cards to the transistors of two open papers, and predicted their inverters before we read them. It failed: only 9 of 50 values are inside the limits. The published transistor curves, without any model, also miss the published inverters, in all 20 cases that we can check.
+
 ## Round 4: low drain voltage
 
 The output low of the inverter was too low in test B. Part of this error came from the fit: it almost ignored the transistor curves at a low drain voltage. The new card of `hemt_e` corrects this with transistor data only. [models/fit/README.md](../models/fit/README.md#low-drain-voltage) explains it.
 
-**This is a regression check, not a prediction.** We knew every published value of tests B, C, and D before we made this card. `round4/` has every value. Test A uses other cards, so it does not change. Round 3 is a test with other published devices, and it does not use these cards.
+**This is a regression check, not a prediction.** We knew every published value of tests B, C, and D before we made this card. `round4/` has every value. Test A uses other cards, so it does not change. Test E also uses other cards.
 
 | Test | Round 2 | Round 4 | What changes |
 |---|---|---|---|

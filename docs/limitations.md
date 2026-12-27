@@ -36,6 +36,7 @@ The [development plan](plan/freegan_plan.pdf) has a gate at the end of each phas
 - **The published circuits and transistors do not agree at 300 °C.** The switching point of the published inverter is 0.4 V lower than the published transistor curves give. We do not know why, and no model of these curves can correct it.
 - **The output low of a logic gate is a little too low.** At 25 °C, the inverter of the published size gives 0.28 V, and the measurement gives 0.33 V. The published transistor curves have an offset of about 0.03 V at a low drain voltage, and the model does not follow it. [models/fit/README.md](../models/fit/README.md#low-drain-voltage) explains this.
 - **Do not use the kit above 150 °C.** At 300 °C, the model predicts the output low of published circuits, but not the switching point and the noise margins. [Test D](../validation/temperature.md) failed: only 8 of 23 values are inside the limits.
+- **Do not trust a prediction for another process.** [Test E](../validation/open_papers.md) used the same method for two other published processes, and only 9 of 50 values are inside the limits. The published transistor curves miss the same inverters without any model.
 
 ### Speed
 

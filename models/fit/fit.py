@@ -453,6 +453,7 @@ def main():
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     parser.add_argument("build", type=Path, help="directory with mvsg.osdi")
+    parser.add_argument("--targets", type=Path, default=HERE / "targets.yaml")
     parser.add_argument("--only", nargs="+", help="fit only these targets")
     parser.add_argument("--starts", type=int, default=2, help="number of starts for each target")
     parser.add_argument("--jobs", type=int, default=os.cpu_count(), help="parallel simulations")
@@ -463,7 +464,7 @@ def main():
     if not osdi.exists():
         parser.error(f"{osdi} does not exist. Run models/mvsg/build.sh first.")
     os.environ["OMP_NUM_THREADS"] = "1"
-    targets = yaml.safe_load((HERE / "targets.yaml").read_text(encoding="utf-8"))
+    targets = yaml.safe_load(args.targets.read_text(encoding="utf-8"))
     args.out.mkdir(parents=True, exist_ok=True)
     summary = args.out / "summary.json"
     results = json.loads(summary.read_text()) if args.only and summary.exists() else {}

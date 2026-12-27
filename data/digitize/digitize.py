@@ -35,10 +35,13 @@ def get_pdf(paper, cache):
     """Return the path of the PDF. Download it if it is not in the cache."""
     path = cache / f"{paper['name']}.pdf"
     if not path.is_file():
+        if paper.get("manual"):
+            raise SystemExit(f"Download {paper['url']} with a browser, and save it as {path}")
         cache.mkdir(parents=True, exist_ok=True)
         with urllib.request.urlopen(paper["url"], timeout=60) as reply:
             path.write_bytes(reply.read())
-    if hashlib.md5(path.read_bytes()).hexdigest() != paper["md5"]:
+    # Some publishers write the time of the download into the file, so its MD5 sum always differs.
+    if "md5" in paper and hashlib.md5(path.read_bytes()).hexdigest() != paper["md5"]:
         raise SystemExit(f"{path}: the MD5 sum differs from settings.yaml")
     return path
 
@@ -66,11 +69,16 @@ def vector_points(page, index):
     """Return the points of the drawing with this number on the page."""
     points = []
     for item in page.get_drawings()[index]["items"]:
-        if item[0] != "l":
-            raise SystemExit(f"drawing {index}: expected line segments only")
-        for point in item[1:3]:
-            if not points or points[-1] != (point.x, point.y):
-                points.append((point.x, point.y))
+        if item[0] == "l":
+            new = [(p.x, p.y) for p in item[1:3]]
+        elif item[0] == "c":  # a Bezier curve with four control points
+            t = np.linspace(0, 1, 101)[:, None]
+            a, b, c, d = (np.array([p.x, p.y]) for p in item[1:5])
+            curve = (1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * b + 3 * (1 - t) * t**2 * c + t**3 * d
+            new = [(float(x), float(y)) for x, y in curve]
+        else:
+            raise SystemExit(f"drawing {index}: expected lines and Bezier curves only")
+        points += new[1:] if points and points[-1] == new[0] else new
     return np.array(points)
 
 
@@ -96,6 +104,10 @@ def color_mask(image, color):
         return image.max(axis=2) < 110
     if color == "blue":
         return (blue - np.maximum(red, green)) > 80
+    if color == "steel":
+        return (blue - red) > 90
+    if color == "dark_red":
+        return (red > 110) & (red < 165) & (np.maximum(green, blue) < 45)
     if color == "red":
         return (red - np.maximum(green, blue)) > 80
     if color == "green":
@@ -109,15 +121,22 @@ def color_mask(image, color):
 
 def trace(image, curve, x_axis, y_axis):
     """Follow one curve in an image. Return the points (x, y) in the units of the axes."""
+    if curve.get("scan") == "rows":  # For a steep curve: the grid is on the y axis.
+        turned = {k: v for k, v in curve.items() if k != "scan"}
+        turned["guide"] = [[y, x] for x, y in curve["guide"]]
+        points = trace(image.transpose(1, 0, 2), turned, y_axis, x_axis)
+        return [(x, y) for y, x in points]
     mask = color_mask(image, curve["color"])
     guide = np.array(curve["guide"], float)
+    guide = guide[np.argsort(x_axis.position(guide[:, 0]))]
     guide_x = x_axis.position(guide[:, 0])
     guide_y = y_axis.position(guide[:, 1])
     start, stop, step = curve["grid"]
     tolerance = curve.get("tolerance", 5)
     half = curve.get("half_width", 1.5)
     points = []
-    for x in np.arange(start, stop + step / 2, step):
+    grid = np.arange(start, stop + step / 2, step)
+    for x in 10**grid if x_axis.log else grid:  # on a logarithmic axis, the grid is in decades
         column = float(x_axis.position(x))
         row = float(np.interp(column, guide_x, guide_y))
         first = max(0, math.ceil(column - half))
@@ -131,7 +150,8 @@ def trace(image, curve, x_axis, y_axis):
         else:
             offset = columns[near].mean() + first - column
             if abs(offset) <= half / 2:  # skip a point if the line has a gap here
-                points.append((round(float(x), 6), float(y_axis.value(row))))
+                x = float(f"{x:.6g}") if x_axis.log else round(float(x), 6)
+                points.append((x, float(y_axis.value(row))))
     return points
 
 
