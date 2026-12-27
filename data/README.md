@@ -57,6 +57,9 @@ Each row is one point. `device_id` points to `devices.csv`. The five circuit fil
 | `jia2021inverter`, Fig. 3(b) | The gate voltages of the d-mode output curves at 200 °C are not clear. | The curves are left out. |
 | `jia2021inverter`, Fig. 4 | The current axis for the d-mode gate has ticks without numbers. | The curve is left out. |
 | `yuan2022thesis`, Fig. 4-6(e), and `xie2023dtco`, Fig. 5(d) | They give 9 ns and 21 ns for the setup time of the same flip-flop at 25 °C. They are different samples. | `circuit_setup.csv` has both. |
+| `lee2023mishemt`, Figs. 1 and 3 | At 25 °C and the same bias, the output curves give less current than the transfer curve. For the e-mode device, this equals a shift of the gate voltage by about 0.8 V. | Both are kept. A model fit lies between them. |
+| `wang2025trigate`, Fig. 2 | At a drain voltage of 10 V, the output curves of the e-mode device give 35 % less current than the transfer curve at a gate voltage of 3 V to 5 V. For the d-mode device, they give more current at 0 V and less above 1 V. | Both are kept. |
+| `wang2025trigate`, Fig. 2(c) | A filled area hides the output curves below about 45 mA/mm. | These curves are left out. |
 
 ## Update the data
 
@@ -67,6 +70,6 @@ pip install -r data/digitize/requirements.txt
 python data/digitize/digitize.py --check
 ```
 
-The tool downloads the papers from the PMC Open Access dataset and from the thesis server of MIT. For `xie2023dtco`, save the PDF by hand, because the server sends it only to a browser. `digitize/settings.yaml` has the address and the file name. Do not add papers or figures to this repository.
+The tool downloads the papers from the PMC Open Access dataset and from the thesis server of MIT. For `xie2023dtco`, save the PDF by hand, because the server sends it only to a browser. The same applies to `lee2023mishemt` and `wang2025trigate`. `digitize/settings.yaml` has the address and the file name. Do not add papers or figures to this repository.
 
 To get the derived values again, run `python data/derive_values.py`. After a change to `provenance/entries/`, run `python tools/make_benchmark.py`.

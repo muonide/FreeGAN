@@ -7,3 +7,7 @@ wang2022_e,wang2022thermal,e-mode,500 um Si,6,4,10,,12.5,,p-GaN 60 nm,not stated
 yuan2022_e,yuan2022thesis,e-mode,150 mm Si,2,2,2,100,15,0.15,W on 70 nm p-GaN (Schottky),no,25,0.02,1,"sweep direction, substrate connection"
 yuan2022_d,yuan2022thesis,d-mode,150 mm Si,2,2,2,100,15,0.15,Ni/Au on AlGaN (Schottky),no,25,0.02,1,"sweep direction, substrate connection"
 yuan2022_e2,yuan2022thesis,e-mode,150 mm Si,2,2,2,,15,0.15,W on 70 nm p-GaN (Schottky),no,25; 150; 300,0.02,1,"W, substrate connection; another device of the same design as yuan2022_e"
+lee2023_e,lee2023mishemt,e-mode,Si,2,12,12,440,20 (4.3 under the gate),0.25,SiON/SiO2/Al2O3 (10 nm each) in a recess,not stated,25 to 400,0.05,3,"sweep direction, substrate connection; circular device"
+lee2023_d,lee2023mishemt,d-mode,Si,2,12,12,440,20,0.25,SiON/SiO2/Al2O3 (10 nm each),not stated,25 to 400,0.05,3,"sweep direction, substrate connection; circular device"
+wang2025_e,wang2025trigate,e-mode,Si,2,3,5,100,23,0.25,18 nm Al2O3 on fins of 56 nm,not stated,25; 200,0.05,7,"substrate connection; W is the footprint"
+wang2025_d,wang2025trigate,d-mode,Si,2,3,5,100,23,0.25,18 nm Al2O3 on fins of 125 nm,not stated,25,0.05,7,"substrate connection; W is the footprint"

@@ -1,0 +1,268 @@
+# Targets of the fit for test E. models/fit/targets.yaml explains the keys.
+#
+# models/fit/fit.py build/mvsg --targets validation/open_papers/targets.yaml \
+#   --out validation/open_papers --cards validation/open_papers/cards
+#
+# Both gates have an insulator, so the cards have no gate current. The papers give no contact
+# resistance and no sheet resistance, so both are free.
+
+lee2023_e:
+  title: E-mode HEMT of lee2023mishemt, 25 C to 300 C
+  length: 2.0e-6
+  fixed: &lee
+    type: 1
+    tnom: 25
+    cg: 1.6e-3  # Fig. 4(a)
+    lgs: 12.0e-6
+    lgd: 12.0e-6
+    cgrs: 1.0e-3  # Assumed. It has no effect on a DC curve.
+    cgrd: 1.0e-3
+    delta1rs: 0
+    delta1rd: 0
+    ndrd: 0
+    vx0rs: 2.0e+5
+    vx0rd: 2.0e+5
+    betars: 2
+    betard: 2
+    flagpgan: 0
+    igmod: 0
+    rth: 0.0137  # From the other cards.
+    cth: 1.0e-6
+    minc: 1.0e-12
+    tss: 3.354e-3  # 1/(298.15 K)
+    rct2: 0
+  assumed: &assumed
+    cofsm0: 1.0e-10
+    cofdm0: 1.0e-10
+    cofdsm0: 1.0e-10
+  free: &free
+    vto: [0.8, -1, 3]
+    ss: [0.12, 0.06, 0.35]
+    delta1: [0.01, 0, 0.2]
+    mu0: [0.10, 0.005, 0.25, log]
+    vx0: [8.0e+4, 5.0e+3, 2.5e+5, log]
+    beta: [1.8, 1, 6]
+    mtheta: [0.02, 1.0e-4, 1, log]
+    vtheta: [0.02, 1.0e-4, 1, log]
+    rsh: [500, 200, 1500, log]
+    rcs: [6.0e-4, 1.0e-4, 3.0e-3, log]
+    epsilon: [1.8, 0, 4]
+    vzeta: [0.01, 1.0e-4, 1.0e+3, log]
+    vtzeta: [1.0e-4, -5.0e-3, 5.0e-3]
+    rct1: [0.001, -0.002, 0.01]
+  curves:
+    transfer:
+      - lee2023_e_tr_25C_vd1
+      - lee2023_e_tr_100C_vd1
+      - lee2023_e_tr_200C_vd1
+      - lee2023_e_tr_300C_vd1
+    output:
+      - lee2023_e_out_25C_vg2
+      - lee2023_e_out_25C_vg3
+      - lee2023_e_out_25C_vg4
+      - lee2023_e_out_25C_vg5
+      - lee2023_e_out_25C_vg6
+      - lee2023_e_out_25C_vg7
+      - lee2023_e_out_25C_vg8
+      - lee2023_e_out_100C_vg8
+      - lee2023_e_out_200C_vg8
+      - lee2023_e_out_300C_vg8
+  threshold:
+    - [lee2023_e_tr_25C_vd1]
+    - [lee2023_e_tr_100C_vd1]
+    - [lee2023_e_tr_200C_vd1]
+    - [lee2023_e_tr_300C_vd1]
+
+lee2023_d:
+  title: D-mode HEMT of lee2023mishemt, 25 C to 300 C
+  length: 2.0e-6
+  fixed:
+    <<: *lee
+    cg: 1.0e-3  # Fig. 4(b)
+  assumed: *assumed
+  free:
+    <<: *free
+    vto: [-14, -17, -8]
+    vtzeta: [4.0e-3, -5.0e-3, 2.0e-2]
+  curves:
+    transfer:
+      - lee2023_d_tr_25C_vd1
+      - lee2023_d_tr_100C_vd1
+      - lee2023_d_tr_200C_vd1
+      - lee2023_d_tr_300C_vd1
+    output:
+      - lee2023_d_out_25C_vgm12
+      - lee2023_d_out_25C_vgm10
+      - lee2023_d_out_25C_vgm8
+      - lee2023_d_out_25C_vgm6
+      - lee2023_d_out_25C_vgm4
+      - lee2023_d_out_25C_vgm2
+      - lee2023_d_out_25C_vg0
+      - lee2023_d_out_100C_vg0
+      - lee2023_d_out_200C_vg0
+      - lee2023_d_out_300C_vg0
+  threshold:
+    - [lee2023_d_tr_25C_vd1]
+    - [lee2023_d_tr_100C_vd1]
+    - [lee2023_d_tr_200C_vd1]
+    - [lee2023_d_tr_300C_vd1]
+
+# Above 300 C, the paper reports that the AlGaN layer relaxes. The threshold voltage then jumps.
+# A linear coefficient cannot follow this, so 350 C and 400 C have their own cards.
+
+lee2023_e_350C:
+  title: E-mode HEMT of lee2023mishemt, only for 350 C
+  length: 2.0e-6
+  copy:
+    lee2023_e: [delta1, beta, mtheta, vtheta, rcs, epsilon, vzeta, vtzeta, rct1]
+  fixed:
+    <<: *lee
+    tnom: 350
+    tss: 0.001605
+    cg: 1.6e-3
+  assumed: *assumed
+  free:
+    vto: [0.8, -1, 4]
+    ss: [0.2, 0.06, 0.6]
+    mu0: [0.05, 0.002, 0.25, log]
+    vx0: [4.0e+4, 5.0e+3, 2.5e+5, log]
+    rsh: [1000, 200, 6000, log]
+  curves:
+    transfer: [lee2023_e_tr_350C_vd1]
+    output: [lee2023_e_out_350C_vg8]
+  threshold:
+    - [lee2023_e_tr_350C_vd1]
+
+lee2023_e_400C:
+  title: E-mode HEMT of lee2023mishemt, only for 400 C
+  length: 2.0e-6
+  copy:
+    lee2023_e: [delta1, beta, mtheta, vtheta, rcs, epsilon, vzeta, vtzeta, rct1]
+  fixed:
+    <<: *lee
+    tnom: 400
+    tss: 0.001486
+    cg: 1.6e-3
+  assumed: *assumed
+  free:
+    vto: [0.8, -1, 4]
+    ss: [0.2, 0.06, 0.6]
+    mu0: [0.05, 0.002, 0.25, log]
+    vx0: [4.0e+4, 5.0e+3, 2.5e+5, log]
+    rsh: [1000, 200, 6000, log]
+  curves:
+    transfer: [lee2023_e_tr_400C_vd1]
+    output: [lee2023_e_out_400C_vg8]
+  threshold:
+    - [lee2023_e_tr_400C_vd1]
+
+lee2023_d_350C:
+  title: D-mode HEMT of lee2023mishemt, only for 350 C
+  length: 2.0e-6
+  copy:
+    lee2023_d: [delta1, beta, mtheta, vtheta, rcs, epsilon, vzeta, vtzeta, rct1]
+  fixed:
+    <<: *lee
+    tnom: 350
+    tss: 0.001605
+    cg: 1.0e-3
+  assumed: *assumed
+  free:
+    vto: [-12, -17, -6]
+    ss: [0.2, 0.06, 0.6]
+    mu0: [0.05, 0.002, 0.25, log]
+    vx0: [4.0e+4, 5.0e+3, 2.5e+5, log]
+    rsh: [1000, 200, 6000, log]
+  curves:
+    transfer: [lee2023_d_tr_350C_vd1]
+    output: [lee2023_d_out_350C_vg0]
+  threshold:
+    - [lee2023_d_tr_350C_vd1]
+
+lee2023_d_400C:
+  title: D-mode HEMT of lee2023mishemt, only for 400 C
+  length: 2.0e-6
+  copy:
+    lee2023_d: [delta1, beta, mtheta, vtheta, rcs, epsilon, vzeta, vtzeta, rct1]
+  fixed:
+    <<: *lee
+    tnom: 400
+    tss: 0.001486
+    cg: 1.0e-3
+  assumed: *assumed
+  free:
+    vto: [-12, -17, -6]
+    ss: [0.2, 0.06, 0.6]
+    mu0: [0.05, 0.002, 0.25, log]
+    vx0: [4.0e+4, 5.0e+3, 2.5e+5, log]
+    rsh: [1000, 200, 6000, log]
+  curves:
+    transfer: [lee2023_d_tr_400C_vd1]
+    output: [lee2023_d_out_400C_vg0]
+  threshold:
+    - [lee2023_d_tr_400C_vd1]
+
+wang2025_e:
+  title: E-mode HEMT of wang2025trigate, fins of 56 nm
+  length: 2.0e-6
+  floor: 1.0e-3
+  fixed: &wang
+    <<: *lee
+    cg: 2.0e-3  # Assumed: 18 nm of Al2O3 on AlGaN, per area of the footprint
+    lgs: 3.0e-6
+    lgd: 5.0e-6
+  assumed: *assumed
+  free:
+    <<: *free
+    vto: [1.8, 0, 4]
+  curves:
+    transfer: [wang2025_e_tr_25C_vd10, wang2025_e_tr_200C_vd10]
+    output:
+      - wang2025_e_out_25C_vg3
+      - wang2025_e_out_25C_vg4
+      - wang2025_e_out_25C_vg5
+      - wang2025_e_out_25C_vg6
+      - wang2025_e_out_25C_vg7
+      - wang2025_e_out_25C_vg8
+      - wang2025_e_out_25C_vg9
+      - wang2025_e_out_25C_vg10
+  threshold:
+    - [wang2025_e_tr_25C_vd10]
+    - [wang2025_e_tr_200C_vd10]
+
+wang2025_d:
+  title: D-mode HEMT of wang2025trigate, fins of 125 nm
+  length: 2.0e-6
+  floor: 1.0e-3
+  copy:  # The paper has no hot curve of this transistor.
+    wang2025_e: [epsilon, vzeta, vtzeta, rct1]
+  fixed: *wang
+  assumed: *assumed
+  free:
+    vto: [-1, -4, 1]
+    ss: [0.12, 0.06, 0.35]
+    delta1: [0.01, 0, 0.2]
+    mu0: [0.10, 0.005, 0.25, log]
+    vx0: [8.0e+4, 5.0e+3, 2.5e+5, log]
+    beta: [1.8, 1, 6]
+    mtheta: [0.02, 1.0e-4, 1, log]
+    vtheta: [0.02, 1.0e-4, 1, log]
+    rsh: [500, 200, 1500, log]
+    rcs: [6.0e-4, 1.0e-4, 3.0e-3, log]
+  curves:
+    transfer: [wang2025_d_tr_25C_vd10]
+    output:
+      - wang2025_d_out_25C_vgm1
+      - wang2025_d_out_25C_vg0
+      - wang2025_d_out_25C_vg1
+      - wang2025_d_out_25C_vg2
+      - wang2025_d_out_25C_vg3
+      - wang2025_d_out_25C_vg4
+      - wang2025_d_out_25C_vg5
+      - wang2025_d_out_25C_vg6
+      - wang2025_d_out_25C_vg7
+      - wang2025_d_out_25C_vg8
+      - wang2025_d_out_25C_vg9
+      - wang2025_d_out_25C_vg10
+  threshold:
+    - [wang2025_d_tr_25C_vd10]

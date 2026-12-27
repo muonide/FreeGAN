@@ -54,6 +54,10 @@ Tests A, B, and C showed that the cards of round 1 reacted too much to temperatu
 
 The results on the rest of this page are those of round 1. `round2/` has the same tests with the new cards, as a regression check.
 
+## Round 3: two other processes
+
+[open_papers.md](open_papers.md) has the rules and the results of test E. We fitted new cards to the transistors of two open papers, and predicted their inverters before we read them. It failed: only 9 of 50 values are inside the limits. The published transistor curves, without any model, also miss the published inverters, in all 20 cases that we can check.
+
 ## How we measure
 
 - **Output high** and **output low** are the output voltages at an input of 0 V and of the supply voltage.

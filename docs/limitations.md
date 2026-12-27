@@ -35,6 +35,7 @@ The [development plan](plan/freegan_plan.pdf) has a gate at the end of each phas
 - **Circuits at a high temperature are less certain.** From 25 °C to 150 °C, the delay grows by 96 % in the model, and by 75 % in the measurement. We found no published noise margins of this process between 25 °C and 300 °C.
 - **The published circuits and transistors do not agree at 300 °C.** The switching point of the published inverter is 0.4 V lower than the published transistor curves give. We do not know why, and no model of these curves can correct it.
 - **Do not use the kit above 150 °C.** At 300 °C, the model predicts the output low of published circuits, but not the switching point and the noise margins. [Test D](../validation/temperature.md) failed: only 8 of 23 values are inside the limits.
+- **Do not trust a prediction for another process.** [Test E](../validation/open_papers.md) used the same method for two other published processes, and only 9 of 50 values are inside the limits. The published transistor curves miss the same inverters without any model.
 
 ### Speed
 
