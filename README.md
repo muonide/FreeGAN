@@ -97,7 +97,7 @@ LVS: match
 
 ## Next steps
 
-- **Learn:** do [Lab A](docs/labs/lab_a.md), device curves and parameter extraction.
+- **Learn:** do [Lab A](docs/labs/lab_a.md), device curves and parameter extraction. Then do [Lab B](docs/labs/lab_b.md), the inverter and the ring oscillator.
 - **Draw a transistor:** use the [Pcells](pcells/README.md).
 - **Look up a rule or a source:** read the [design rules](docs/design_rules.md) and the [device data](docs/target_devices.md).
 - **Help:** read [CONTRIBUTING.md](CONTRIBUTING.md). The [limitations](docs/limitations.md) list the gaps that need work. Most of them need public data or a reviewer.
