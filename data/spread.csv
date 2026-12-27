@@ -42,3 +42,9 @@ stack.eps_oxide,Relative permittivity of the oxide between two metals,dimensionl
 stack.eps_gan,Static relative permittivity of GaN along the layers,dimensionless,1,9.5,9.5,9.5,This is a constant of the material.
 stack.eps_gan_c,Static relative permittivity of GaN across the layers,dimensionless,1,10.4,10.4,10.4,This is a constant of the material.
 stack.sheet_metal2,"Sheet resistance of a Ti/Au wire, 20 nm and 200 nm",ohm/sq,1,0.21,0.21,0.21,This is the measured metal of the chosen process. The value scales with the thickness of the gold.
+hemt_p.ron,On-resistance times width of the 100 V e-mode HEMT,ohm*mm,1,4.69,4.69,4.69,"This is the only paper found that gives the on-resistance, the width, and the distances of one 100 V device."
+hemt_p.lg,Gate length of the 100 V e-mode HEMT,um,1,1.3,1.3,1.3,This is the size of the chosen device.
+hemt_p.lgs,Gate-to-source distance of the 100 V e-mode HEMT,um,1,0.75,0.75,0.75,This is the size of the chosen device.
+hemt_p.lgd,Gate-to-drain distance of the 100 V e-mode HEMT,um,1,4,4,4,This is the size of the chosen device.
+hemt_p.lfp,Field plate length of the 100 V e-mode HEMT,um,1,0.65,0.65,0.65,This is the size of the chosen device.
+rating.vds_power,Largest drain voltage of a 100 V e-mode HEMT,V,1,100,100,100,"This is a rating of one commercial part, not a device parameter."

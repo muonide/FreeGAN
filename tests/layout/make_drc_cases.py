@@ -261,6 +261,79 @@ def no_source_contact(paint):
             shapes.erase(shape)
 
 
+# --- Power transistors
+
+
+def power_transistor(paint, gate=(2.75, 4.05), drain_start=8.05, active_end=10.05, **options):
+    """Draw a power transistor without contacts. The default values break no rule."""
+    transistor(paint, gate=gate, drain_start=drain_start, active_end=active_end, **options)
+    paint.box("voltage_class", -0.3, -1.1, active_end + 0.3, 11)
+
+
+def drain_wire(paint):
+    """Connect the drain of a power transistor to a metal1 shape."""
+    paint.box("contact", 8.8, 5, 9.3, 5.5)
+    paint.box("metal1", 8.05, 4, 10.05, 6)
+
+
+@breaks()
+def clean_power_transistor(paint):
+    power_transistor(paint)
+    drain_wire(paint)
+    paint.box("metal1", 14.05, 4, 16, 6)
+    paint.box("active", 23.55, 0, 26, 5)
+
+
+@breaks("HV.1", "FIT.5")
+def power_gate_near_source(paint):
+    power_transistor(paint, source_end=2.05)
+
+
+@breaks("HV.2", "FIT.6")
+def power_gate_near_drain(paint):
+    power_transistor(paint, drain_start=8, active_end=10)
+
+
+@breaks("HV.3")
+def small_voltage_marker(paint):
+    transistor(paint, gate=(2.75, 4.05), drain_start=8.05, active_end=10.05)
+    paint.box("voltage_class", 0, 0, 10.05, 9)
+
+
+@breaks("HV.4")
+def power_gate_d(paint):
+    power_transistor(paint, layer="gate_d")
+
+
+@breaks("HV.5")
+def active_near_power(paint):
+    power_transistor(paint)
+    paint.box("active", 23.5, 0, 26, 5)
+
+
+@breaks("HV.6")
+def metal1_near_power_drain(paint):
+    power_transistor(paint)
+    drain_wire(paint)
+    paint.box("metal1", 14, 4, 16, 6)
+
+
+@breaks("HV.6")
+def metal2_near_power_drain(paint):
+    power_transistor(paint)
+    drain_wire(paint)
+    paint.box("via1", 8.8, 5, 9.3, 5.5)
+    paint.box("metal2", 8.05, 4, 10.05, 6)
+    paint.box("metal2", 14, 4, 16, 6)
+
+
+@breaks("HV.6")
+def drain_metal_over_power_gate(paint):
+    power_transistor(paint)
+    drain_wire(paint)
+    paint.box("metal1", 2, 4, 9, 6)
+
+
 # --- Contacts
 
 
@@ -389,6 +462,21 @@ def long_drain_spacing(paint):
 @breaks("FIT.3")
 def narrow_finger(paint):
     transistor(paint, width=5.95)
+
+
+@breaks("FIT.4")
+def short_power_channel(paint):
+    power_transistor(paint, gate=(2.75, 4), drain_start=8, active_end=10)
+
+
+@breaks("FIT.5")
+def long_power_source_spacing(paint):
+    power_transistor(paint, gate=(2.8, 4.1), drain_start=8.1, active_end=10.1)
+
+
+@breaks("FIT.6")
+def long_power_drain_spacing(paint):
+    power_transistor(paint, drain_start=8.1, active_end=10.1)
 
 
 def main(folder):

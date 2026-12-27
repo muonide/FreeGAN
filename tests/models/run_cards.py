@@ -125,7 +125,8 @@ def main():
     os.environ["OMP_NUM_THREADS"] = "1"
     out = (args.out or Path(tempfile.mkdtemp(prefix="cards_"))).resolve()
     # The loads of other processes have no inverter here. validation/ tests jia2021_d.
-    skip = {"corners", "jia2021_d"}
+    # run_power.py tests hemt_p, which cannot replace the switch of a 5 V inverter.
+    skip = {"corners", "jia2021_d", "hemt_p"}
     cards = sorted({path.stem for path in (CARDS / "ngspice").glob("*.lib")} - skip)
     tests = [
         (card, name, circuit, temperature, corner)

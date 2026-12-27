@@ -8,9 +8,10 @@ FreeGaN is an open, predictive process design kit (PDK) for gallium nitride on s
 
 | The preview has | It does not have yet |
 |---|---|
-| One e-mode and one d-mode HEMT for 5 V logic | 100 V and 650 V devices |
+| One e-mode and one d-mode HEMT for 5 V logic | 650 V devices |
+| A draft of a [100 V power HEMT](docs/power_device.md) | Its corners, trapping, and thick metal |
 | Model cards and five process corners for ngspice and Xyce | Trapping, mismatch, and the resistance of wires |
-| DRC, LVS, and Pcells for the two HEMTs | Rules for metal3, metal4, and the other devices |
+| DRC, LVS, and Pcells for the three HEMTs | Rules for metal3, metal4, and the other devices |
 | Eight logic cells with timing files, a ring oscillator, and an 8-bit adder | Place and route |
 
 ## Quick start
@@ -123,6 +124,7 @@ The drawing is not to scale: the GaN is some micrometers thick, and the AlGaN on
 | `metal2` | 53 | Second metal | 0.32 µm: 20 nm of Ti and 300 nm of Au |
 | `metal2_label` | 53/10 | Net names on metal2 | — |
 | `drain_mark` | 90 | Marker: this ohmic contact is a drain | — |
+| `voltage_class` | 91 | Marker: the transistors here are for 100 V | — |
 | `boundary` | 99 | Outline of a cell | — |
 
 ### Films that you do not draw
@@ -159,7 +161,6 @@ These layers have a GDS number, but no design rules. DRC reports an error if you
 | `rdl` | 61 | Thick redistribution layer |
 | `pad_opening` | 62 | Opening in the top passivation |
 | `bond_pad` | 63 | Pad for 3D bonding |
-| `voltage_class` | 91 | Marker: voltage class |
 | `no_fill` | 92 | Marker: no metal fill here |
 | `diode_mark` | 93 | Marker: Schottky barrier diode |
 | `resistor_mark` | 94 | Marker: resistor |

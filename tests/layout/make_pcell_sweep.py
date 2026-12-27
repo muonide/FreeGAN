@@ -18,22 +18,28 @@ import freegan_pcells as pcells  # noqa: E402
 
 COUNT = 64
 SEED = 1
-DEFAULT = {"wf": 18.0, "nf": 2, "l": 2.0, "lgs": 2.0, "lgd": 2.0, "wbar": 2.0}
-RANGES = {**pcells.LIMITS, "nf": (1, pcells.MAX_FINGERS)}
+LOGIC = {"wf": 18.0, "nf": 2, "l": 2.0, "lgs": 2.0, "lgd": 2.0, "wbar": 2.0}
+POWER = {"wf": 50.0, "nf": 20, "l": 1.3, "lgs": 0.75, "lgd": 4.0, "wbar": 20.0}
+# The default sizes, their limits, the space between two devices, and the power option.
+DEVICES = {
+    "hemt_e": (LOGIC, pcells.LIMITS, 5, False),
+    "hemt_d": (LOGIC, pcells.LIMITS, 5, False),
+    "hemt_p": (POWER, pcells.POWER_LIMITS, pcells.RULES["HV.5"], True),
+}
 
 
-def sizes():
+def sizes(default, limits):
     """Return COUNT sets of sizes."""
-    lowest = {name: low for name, (low, _) in RANGES.items()}
-    highest = {name: high for name, (_, high) in RANGES.items()}
-    result = [DEFAULT, lowest, highest]
-    for name, limits in RANGES.items():
-        result += [{**DEFAULT, name: limit} for limit in limits]
+    ranges = {**limits, "nf": (1, pcells.MAX_FINGERS)}
+    lowest = {name: low for name, (low, _) in ranges.items()}
+    highest = {name: high for name, (_, high) in ranges.items()}
+    result = [default, lowest, highest]
+    for name, ends in ranges.items():
+        result += [{**default, name: end} for end in ends]
     generator = random.Random(SEED)
     while len(result) < COUNT:
         one = {
-            name: pcells.snap(generator.uniform(low, high))
-            for name, (low, high) in pcells.LIMITS.items()
+            name: pcells.snap(generator.uniform(low, high)) for name, (low, high) in limits.items()
         }
         # Most random devices have few fingers, to keep the layout small.
         result.append({**one, "nf": generator.randint(1, 12)})
@@ -41,21 +47,22 @@ def sizes():
 
 
 def make(device, folder):
+    default, limits, space, power = DEVICES[device]
     layout = pya.Layout()
     layout.dbu = pcells.DBU
     top = layout.create_cell(f"sweep_{device}")
     labels = top.shapes(layout.layer(pcells.LAYERS["metal1_label"]))
     pins, lines = [], []
     y = 0.0
-    for i, one in enumerate(sizes()):
+    for i, one in enumerate(sizes(default, limits)):
         cell = layout.create_cell(device, "FreeGaN", one)
         # Use all eight rotations and mirrored forms. Stack the devices without overlap.
         turn = pya.DTrans(i % 8, False, 0, 0) if i % 8 < 4 else pya.DTrans(i % 4, True, 0, 0)
         outline = cell.dbbox().transformed(turn)
         place = pya.DTrans(0, pcells.snap(y - outline.bottom)) * turn
         top.insert(pya.DCellInstArray(cell, place))
-        y = pcells.snap(y + outline.height() + 5)
-        for terminal, box in pcells.metal_bars(**one).items():
+        y = pcells.snap(y + outline.height() + space)
+        for terminal, box in pcells.metal_bars(**one, power=power).items():
             center = place * box.center()
             labels.insert(pya.DText(f"{terminal}{i}", pya.DTrans(center.x, center.y)))
         nets = [f"d{i}", f"g{i}", f"s{i}"]
@@ -74,7 +81,7 @@ def make(device, folder):
 def main(folder):
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
-    for device in ("hemt_e", "hemt_d"):
+    for device in DEVICES:
         make(device, folder)
 
 

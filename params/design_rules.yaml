@@ -135,6 +135,39 @@
     The smallest gate-to-drain spacing of the published devices in data/devices.csv. At 15 V, the
     mean field is 10 V/um.
 
+- name: drc.hv.1
+  value: 0.75
+  unit: um
+  provenance: [hemt_p.lgs.yamashita2018driver]
+  status: draft
+  notes: >-
+    The spacing of the published 100 V transistor.
+
+- name: drc.hv.2
+  value: 4.0
+  unit: um
+  provenance: [hemt_p.lgd.yamashita2018driver]
+  status: draft
+  notes: >-
+    The spacing of the published 100 V transistor. At 100 V, the mean field is 25 V/um.
+
+- name: drc.hv.5
+  value: 13.5
+  unit: um
+  provenance: [isolation.voltage.lo2010isolation, isolation.gap.lo2010isolation, rating.vds_power.epc2036datasheet]
+  status: draft
+  conversion: >-
+    The field of AA.2, which is 7.5 V/um. 100 V / 7.5 V/um = 13.3 um, rounded up.
+
+- name: drc.hv.6
+  value: 4.0
+  unit: um
+  provenance: [hemt_p.lgd.yamashita2018driver]
+  status: draft
+  notes: >-
+    An assumption: the mean field in the oxide is not higher than between the gate and the drain. No
+    public value for the oxide of this process was found.
+
 - name: drc.co.1
   value: 0.5
   unit: um
@@ -257,3 +290,27 @@
   provenance: [device.w_min.yuan2022thesis]
   status: draft
   notes: "The narrowest published transistor of the process. Edge effects of narrower fingers are not known."
+
+- name: drc.fit.4
+  value: 1.3
+  unit: um
+  provenance: [hemt_p.lg.yamashita2018driver]
+  status: draft
+  notes: >-
+    The model hemt_p is fitted to this gate length only.
+
+- name: drc.fit.5
+  value: 0.75
+  unit: um
+  provenance: [hemt_p.lgs.yamashita2018driver]
+  status: draft
+  notes: >-
+    The model hemt_p is fitted to this gate-to-source spacing only.
+
+- name: drc.fit.6
+  value: 4.0
+  unit: um
+  provenance: [hemt_p.lgd.yamashita2018driver]
+  status: draft
+  notes: >-
+    The model hemt_p uses this gate-to-drain spacing.

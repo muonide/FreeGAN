@@ -1,0 +1,90 @@
+# Settings of the 100 V power transistor. fit_power.py reads this file, and targets.yaml explains
+# the format of the first part. The logic of v0.1 does not depend on it.
+
+# Part 1: the gate region, from the curves of the low-voltage transistor
+gate_region:
+  title: E-mode HEMT of imec, low voltage, from the DC curves of you2019mvsg
+  card: false
+  length: 1.3e-6
+  floor: 1.0
+  gate_floor: 1.0e-6
+  fixed:
+    type: 1
+    tnom: 25
+    cg: 2.6e-3  # No C-V data. The gate layers are close to those of zhai2025_e.
+    rsh: 600  # Between the values of yamashita2018driver (500) and vudumula2023tcad (765)
+    lgs: 0.75e-6  # From yamashita2018driver, for the transistors of the same process.
+    lgd: 1.5e-6
+    cgrs: 5.2e-3
+    cgrd: 5.2e-3
+    delta1rs: 0
+    delta1rd: 0
+    ndrd: 0
+    vx0rs: 2.0e+5
+    vx0rd: 2.0e+5
+    betars: 2
+    betard: 2
+    flagpgan: 0
+    igmod: 1
+    vgsatqs: 2
+    betarecs: 2
+    pg_param1: 0.82
+    cth: 1.0e-6
+    rth: 0.008  # Estimated from the fall of the current at 7 V. This gate is only 6 um wide.
+    rct1: 0
+    rct2: 0
+    tss: 3.354e-3
+    minc: 1.0e-11  # The logic cards have 1.0e-12. With that, some runs at 100 V stop in ngspice.
+  free:
+    vto: [3.0, 2, 4]
+    ss: [0.15, 0.08, 0.2]  # Fig. 4(b) shows about 0.2 V per decade above 1e-4 A/m.
+    delta1: [0.005, 0, 0.03]
+    mu0: [0.10, 0.02, 0.25, log]
+    vx0: [8.0e+4, 1.5e+4, 2.5e+5, log]
+    beta: [1.8, 1, 6]
+    mtheta: [0.02, 1.0e-4, 1, log]
+    vtheta: [0.02, 1.0e-4, 1, log]
+    rcs: [3.0e-4, 1.5e-4, 6.0e-4]  # Contacts below 0.15 ohm*mm are not credible.
+    epsilon: [1.8, 0.5, 3]
+    vzeta: [100, 0.01, 1.0e+3, log]
+    vtzeta: [1.0e-4, -3.0e-3, 3.0e-3]
+    vjg: [0.3, 1.0e-3, 2]
+    ijs: [1.0e-2, 1.0e-10, 1.0e+8, log]
+    pg_params: [0.1, 0.01, 1, log]
+    vgsats: [2, 0, 6]
+    fracs: [0.3, 0.2, 1]
+    irecs: [1.0e-7, 1.0e-12, 1.0e-3, log]
+    pgsrecs: [0.02, 0.001, 1, log]
+  assumed:
+    rth: 0.0137  # The value of the logic cards, for a wide transistor
+  curves:
+    transfer: [you2019_lv_tr_25C_vd1, you2019_lv_tr_75C_vd1, you2019_lv_tr_150C_vd1]
+    output:
+      - you2019_lv_out_25C_vg4
+      - you2019_lv_out_25C_vg5
+      - you2019_lv_out_25C_vg6
+      - you2019_lv_out_25C_vg7
+      - you2019_lv_out_75C_vg7
+      - you2019_lv_out_150C_vg7
+    gate: [you2019_hv_ig_25C, you2019_hv_ig_75C, you2019_hv_ig_150C]
+  threshold:
+    - [you2019_lv_tr_25C_vd1]
+    - [you2019_lv_tr_150C_vd1]
+
+# Part 2: the drain region, from the off-state capacitances of the 200 V transistor
+drain_region:
+  curves: [you2019_hv_cgs, you2019_hv_cds, you2019_hv_cgd]
+  hot_curves: [25, 150]  # you2019_hv_out_*C_vg7. Only a check. The fit does not use them.
+  lgd_200v: 6.0e-6
+  lgd_100v: 4.0e-6  # yamashita2018driver, Table I
+  # A field plate empties the channel below it at some drain voltage, and then the capacitances fall.
+  # MVSG has transistors for field plates, but they do not follow the slow fall of these curves, and
+  # they add too much resistance. The bias-dependent fringing capacitances follow it.
+  free:
+    cofsm0: [1.4e-9, 1.0e-10, 3.0e-9, log]  # Gate to source
+    cofdsm0: [9.0e-10, 1.0e-10, 3.0e-9, log]  # Drain to source, at a high drain voltage
+    cofdsm: [3.0e-10, 1.0e-11, 3.0e-9, log]  # Drain to source, the part that falls
+    cofdm0: [2.7e-11, 1.0e-12, 1.0e-10, log]  # Gate to drain, at a high drain voltage
+    cofdm: [6.0e-10, 1.0e-11, 3.0e-9, log]  # Gate to drain, the part that falls
+    vtfrin: [-20, -80, -2]  # Minus the drain voltage at which half of this part is left
+    nfrin: [8, 1, 40, log]  # How slowly it falls

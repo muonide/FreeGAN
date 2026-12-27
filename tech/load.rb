@@ -20,6 +20,7 @@ metal1 = layers["metal1"]
 via1 = layers["via1"]
 metal2 = layers["metal2"]
 drain_mark = layers["drain_mark"]
+voltage_class = layers["voltage_class"]
 
 # Layers that both decks derive in the same way.
 gates = gate_e + gate_d

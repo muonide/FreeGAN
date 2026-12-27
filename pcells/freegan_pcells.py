@@ -1,4 +1,4 @@
-"""KLayout Pcells of the FreeGaN logic HEMTs: hemt_e and hemt_d.
+"""KLayout Pcells of the FreeGaN HEMTs: hemt_e and hemt_d for logic, and hemt_p for 100 V.
 
 Open them in the KLayout window:
 
@@ -62,6 +62,14 @@ LIMITS = {
     "wbar": (RULES["M1.1"], 20.0),
 }
 MAX_FINGERS = 50
+# The power HEMT. Longer fingers would lose too much voltage in metal1.
+POWER_LIMITS = {
+    "wf": (RULES["FIT.3"], 100.0),
+    "l": (RULES["GE.1"], 3.0),
+    "lgs": (RULES["HV.1"], 2.0),
+    "lgd": (RULES["HV.2"], 10.0),
+    "wbar": (RULES["M1.1"], 100.0),
+}
 
 # The distance from a contact to the edge of the layers above it and below it.
 MARGIN = max(RULES["CO.3"], RULES["CO.4"], RULES["M1.3"])
@@ -73,11 +81,11 @@ def snap(value):
     return round(round(value / grid) * grid, 6)
 
 
-def outside_fit(wf, l, lgs, lgd):  # noqa: E741
+def outside_fit(wf, l, lgs, lgd, fit=("FIT.1", "FIT.2", "FIT.2")):  # noqa: E741
     """Return the names of the sizes for which the models are not fitted."""
     names = [
         name
-        for name, value, rule in (("l", l, "FIT.1"), ("lgs", lgs, "FIT.2"), ("lgd", lgd, "FIT.2"))
+        for name, value, rule in zip(("l", "lgs", "lgd"), (l, lgs, lgd), fit, strict=True)
         if abs(value - RULES[rule]) > 1e-6
     ]
     return names + (["wf"] if wf < RULES["FIT.3"] - 1e-6 else [])
@@ -109,13 +117,17 @@ class Painter:
                 self.box(layer, x, y, x + size, y + size)
 
 
-def metal_bars(wf, nf, l, lgs, lgd, wbar):  # noqa: E741
+def metal_bars(wf, nf, l, lgs, lgd, wbar, power=False):  # noqa: E741
     """Return the metal1 bars of a HEMT as {"d": DBox, "g": DBox, "s": DBox}.
 
     wf is the width of one finger, nf is the number of fingers, and wbar is the width of the
-    source bar and the drain bar. The lower left corner of the active area is at (0, 0).
+    source bar and the drain bar. A power HEMT has more space around its
+    drain metal. The lower left corner of the active area is at (0, 0).
     """
     gap = RULES["M1.2"]
+    source_gap = RULES["HV.6"] if power else gap
+    drain_gap = RULES["GE.3"] + RULES["HV.6"] if power else gap
+    gate_to_drain = RULES["HV.2"] if power else RULES["GO.2"]
     gate_bar = RULES["CO.1"] + 2 * MARGIN
     total = (nf + 1) * RULES["OH.1"] + nf * (l + lgs + lgd)
 
@@ -129,18 +141,18 @@ def metal_bars(wf, nf, l, lgs, lgd, wbar):  # noqa: E741
     right = snap(max(right, left + gate_bar))
 
     # The gate bar must stay away from the source bar and from the end of the drain contacts.
-    gate_top = min(-gap - wbar - gap, -RULES["OH.3"] - RULES["GO.2"])
+    gate_top = min(-source_gap - wbar - gap, -RULES["OH.3"] - gate_to_drain)
     return {
-        "s": pya.DBox(0, snap(-gap - wbar), snap(total), -gap),
-        "d": pya.DBox(0, snap(wf + gap), snap(total), snap(wf + gap + wbar)),
+        "s": pya.DBox(0, snap(-source_gap - wbar), snap(total), -source_gap),
+        "d": pya.DBox(0, snap(wf + drain_gap), snap(total), snap(wf + drain_gap + wbar)),
         "g": pya.DBox(left, snap(gate_top - gate_bar), right, snap(gate_top)),
     }
 
 
-def draw_hemt(cell, gate_layer, wf, nf, l, lgs, lgd, wbar):  # noqa: E741
+def draw_hemt(cell, gate_layer, wf, nf, l, lgs, lgd, wbar, power=False):  # noqa: E741
     """Draw one HEMT. metal_bars explains the sizes."""
     paint = Painter(cell)
-    bars = metal_bars(wf, nf, l, lgs, lgd, wbar)
+    bars = metal_bars(wf, nf, l, lgs, lgd, wbar, power)
     past_active = RULES["OH.3"]
 
     # Go from left to right: source, gate, drain, gate, source, and so on.
@@ -165,6 +177,10 @@ def draw_hemt(cell, gate_layer, wf, nf, l, lgs, lgd, wbar):  # noqa: E741
             paint.box(gate_layer, gate_left, bars["g"].bottom, gate_right, wf + RULES["GE.3"])
             left = snap(gate_right + after)
     paint.box("active", 0, 0, right, wf)
+    if power:
+        paint.box(
+            "voltage_class", -past_active, bars["g"].bottom, right + past_active, bars["d"].top
+        )
 
     for bar in bars.values():
         paint.box("metal1", bar.left, bar.bottom, bar.right, bar.top)
@@ -174,35 +190,53 @@ def draw_hemt(cell, gate_layer, wf, nf, l, lgs, lgd, wbar):  # noqa: E741
 
 
 class Hemt(pya.PCellDeclarationHelper):
-    """A HEMT for 5 V logic. The subclasses set the name and the gate layer."""
+    """A HEMT for 5 V logic. The subclasses set the name, the gate layer, and other limits."""
 
     device = ""
     gate_layer = ""
+    limits = LIMITS
+    fit = ("FIT.1", "FIT.2", "FIT.2")  # The rules with the fitted l, lgs, and lgd.
+    fingers = {"wf": 18.0, "nf": 2, "wbar": 2.0}
+    power = False
 
     def __init__(self):
         super().__init__()
         size = self.TypeDouble
-        self.param("wf", size, "Width of one finger", unit="um", default=18.0)
-        self.param("nf", self.TypeInt, "Number of fingers", default=2)
-        self.param("l", size, "Gate length", unit="um", default=RULES["FIT.1"])
-        self.param("lgs", size, "Gate-to-source spacing", unit="um", default=RULES["FIT.2"])
-        self.param("lgd", size, "Gate-to-drain spacing", unit="um", default=RULES["FIT.2"])
-        self.param("wbar", size, "Width of the source and drain bars", unit="um", default=2.0)
+        self.param("wf", size, "Width of one finger", unit="um", default=self.fingers["wf"])
+        self.param("nf", self.TypeInt, "Number of fingers", default=self.fingers["nf"])
+        self.param("l", size, "Gate length", unit="um", default=RULES[self.fit[0]])
+        self.param("lgs", size, "Gate-to-source spacing", unit="um", default=RULES[self.fit[1]])
+        self.param("lgd", size, "Gate-to-drain spacing", unit="um", default=RULES[self.fit[2]])
+        self.param(
+            "wbar",
+            size,
+            "Width of the source and drain bars",
+            unit="um",
+            default=self.fingers["wbar"],
+        )
 
     def display_text_impl(self):
-        outside = outside_fit(self.wf, self.l, self.lgs, self.lgd)
+        outside = outside_fit(self.wf, self.l, self.lgs, self.lgd, self.fit)
         note = f" MODEL NOT FITTED FOR {', '.join(outside)}" if outside else ""
         return f"{self.device} w={self.wf * self.nf:g}u l={self.l:g}u nf={self.nf}{note}"
 
     def coerce_parameters_impl(self):
         """Move each size to the grid and into its allowed range."""
-        for name, (low, high) in LIMITS.items():
+        for name, (low, high) in self.limits.items():
             setattr(self, name, snap(min(max(getattr(self, name), low), high)))
         self.nf = min(max(self.nf, 1), MAX_FINGERS)
 
     def produce_impl(self):
         draw_hemt(
-            self.cell, self.gate_layer, self.wf, self.nf, self.l, self.lgs, self.lgd, self.wbar
+            self.cell,
+            self.gate_layer,
+            self.wf,
+            self.nf,
+            self.l,
+            self.lgs,
+            self.lgd,
+            self.wbar,
+            self.power,
         )
 
 
@@ -220,13 +254,24 @@ class HemtD(Hemt):
     gate_layer = "gate_d"
 
 
+class HemtP(Hemt):
+    """The 100 V power HEMT: an e-mode HEMT with a longer drain side, and the voltage marker."""
+
+    device = "hemt_p"
+    gate_layer = "gate_e"
+    limits = POWER_LIMITS
+    fit = ("FIT.4", "FIT.5", "FIT.6")
+    fingers = {"wf": 50.0, "nf": 20, "wbar": 20.0}
+    power = True
+
+
 class FreeGaN(pya.Library):
     """The KLayout library with all Pcells."""
 
     def __init__(self):
         super().__init__()
         self.description = "FreeGaN devices"
-        for declaration in (HemtE, HemtD):
+        for declaration in (HemtE, HemtD, HemtP):
             self.layout().register_pcell(declaration.device, declaration())
         self.register("FreeGaN")
 

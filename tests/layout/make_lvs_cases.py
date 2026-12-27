@@ -60,10 +60,22 @@ def metal2_drain():
     return layout
 
 
+def power():
+    """A power HEMT with four fingers. A logic HEMT without the marker has the same gate layer."""
+    layout = new_layout()
+    cell = layout.create_cell("power")
+    sizes = {"wf": 20.0, "nf": 4, "l": 1.3, "lgs": 0.75, "lgd": 4.0, "wbar": 5.0}
+    cell.insert(pya.DCellInstArray(layout.create_cell("hemt_p", "FreeGaN", sizes), pya.DTrans()))
+    labels = cell.shapes(layout.layer(pcells.LAYERS["metal1_label"]))
+    for text, box in pcells.metal_bars(**sizes, power=True).items():
+        labels.insert(pya.DText(text, pya.DTrans(box.center().x, box.center().y)))
+    return layout
+
+
 def main(folder):
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
-    for function in (inverter_with_short, inverter_with_open, metal2_drain):
+    for function in (inverter_with_short, inverter_with_open, metal2_drain, power):
         function().write(str(folder / f"{function.__name__}.gds"))
     (folder / "metal2_drain.cir").write_text(
         "* Four fingers with the drain on metal2\n"
@@ -72,6 +84,14 @@ def main(folder):
         ".ends\n",
         encoding="utf-8",
     )
+    for device in ("hemt_p", "hemt_e"):
+        (folder / f"power_{device}.cir").write_text(
+            "* Four fingers for 100 V\n"
+            ".subckt power d g s sub\n"
+            f"X1 d g s sub {device} w=80u l=1.3u lgs=0.75u lgd=4u nf=4\n"
+            ".ends\n",
+            encoding="utf-8",
+        )
 
 
 main(globals()["folder"])

@@ -125,6 +125,12 @@ def lvs_tests(folder):
             lvs(folder / "metal2_drain.gds", folder / "metal2_drain.cir", folder, "metal2"), True
         )
     }
+    # The layout is a power transistor, so a netlist with a logic transistor must not match.
+    power = folder / "power.gds"
+    for device, match in (("hemt_p", True), ("hemt_e", False)):
+        tests[f"lvs: power transistor as {device}"] = lambda device=device, match=match: expect(
+            lvs(power, folder / f"power_{device}.cir", folder, f"power_{device}"), match
+        )
     for name in ("inverter_with_short", "inverter_with_open"):
         tests[f"lvs: {name}"] = lambda name=name: expect(
             lvs(folder / f"{name}.gds", NETLIST, folder, name), False
@@ -142,7 +148,7 @@ def lvs_tests(folder):
 
 def pcell_tests(folder):
     tests = {}
-    for device in ("hemt_e", "hemt_d"):
+    for device in ("hemt_e", "hemt_d", "hemt_p"):
         layout = folder / f"{device}.gds"
         # A size outside the fitted range is legal, so ignore the FIT warnings.
         tests[f"pcell: {device} drc"] = lambda layout=layout: expect(

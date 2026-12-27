@@ -2,7 +2,7 @@
 
 **Status:** Draft for the v0.1 logic slice.
 
-These rules are for the two logic HEMTs, metal1, via1, and metal2. They belong to a predictive process. They are not the rules of a real fab.
+These rules are for the two logic HEMTs, the 100 V power HEMT, metal1, via1, and metal2. They belong to a predictive process. They are not the rules of a real fab.
 
 `tech/drc/freegan.drc` checks the rules. `params/design_rules.yaml` holds the values, with the source and the reason of each one. A test checks that the deck, this page, and the parameter file agree.
 
@@ -24,7 +24,7 @@ FreeGaN differs from the published process in two points:
 - **The mesa etch comes first.** The published process etches the mesa after the ohmic metal. FreeGaN etches it first, so that a gate line can cross the edge of the mesa.
 - **The d-mode gate has its own layer.** In the published process, one metal is both the d-mode gate and the first wiring layer. A separate layer keeps metal1 off the AlGaN, so wires can cross a transistor.
 
-The gate layer makes the difference between the two transistors. A `gate_e` line on `active` is an e-mode HEMT. A `gate_d` line on `active` is a d-mode HEMT. No other marker is necessary.
+The gate layer makes the difference between the two transistors. A `gate_e` line on `active` is an e-mode HEMT. A `gate_d` line on `active` is a d-mode HEMT. No other marker is necessary for logic. The marker `voltage_class` makes an e-mode HEMT a power HEMT, `hemt_p`. The published power HEMT also has another threshold voltage. The layers do not show how a process makes both on one chip.
 
 The drain needs a marker, `drain_mark`, because the source and the drain look the same.
 
@@ -96,6 +96,19 @@ All values are in µm. A rule without a value has a dash.
 | HM.3 | `drain_mark` covers exactly the part of an `ohmic` shape that is on `active`. | — |
 | HM.4 | `active` on each side of a gate has an ohmic contact. | — |
 
+### Power transistors
+
+The marker `voltage_class` makes a transistor a `hemt_p` for 100 V. GO.1 and GO.2 do not apply there.
+
+| ID | Rule | Value |
+|---|---|---|
+| HV.1 | Smallest space from a gate to `ohmic` | 0.75 |
+| HV.2 | Smallest space from a gate to the `ohmic` of a drain | 4.0 |
+| HV.3 | `voltage_class` covers each `active` area completely, or does not touch it. | — |
+| HV.4 | There is no `gate_d` in a power transistor. | — |
+| HV.5 | Smallest space from the `active` area of a power transistor to other `active` areas | 13.5 |
+| HV.6 | Smallest space from the drain metal of a power transistor to other metal on the same layer, and from its `metal1` to a gate | 4.0 |
+
 ### Contact and via
 
 | ID | Rule | Value |
@@ -130,6 +143,9 @@ These rules are warnings. The layout is legal, but the simulation is not reliabl
 | FIT.1 | The gate length has this value. | 2.0 |
 | FIT.2 | The gate-to-source and gate-to-drain spacings have this value. | 2.0 |
 | FIT.3 | A finger is not narrower than this value. | 6.0 |
+| FIT.4 | The gate length of a power transistor has this value. | 1.3 |
+| FIT.5 | The gate-to-source spacing of a power transistor has this value. | 0.75 |
+| FIT.6 | The gate-to-drain spacing of a power transistor has this value. | 4.0 |
 
 ## Not covered yet
 
@@ -137,4 +153,4 @@ These rules are warnings. The layout is legal, but the simulation is not reliabl
 - **Current density.** The deck does not check if a wire is wide enough for its current.
 - **Metal density.** There are no fill rules yet.
 - **Other devices.** The layer map reserves numbers for field plates, resistors, capacitors, the Schottky diode, the RDL, and the bond pads. They have no rules.
-- **Higher voltages.** GO.2 is for the 15 V class only. Spacing between nets at higher voltages has no rule.
+- **Higher voltages.** The HV rules find the drain metal only through its contact. They do not follow the net through more than one via, and they do not check the oxide between metal1 and metal2. There is no rule above 100 V.

@@ -21,7 +21,7 @@ def test_every_target_has_a_result():
 @pytest.mark.parametrize("simulator", ["ngspice", "xyce"])
 def test_no_card_without_a_target(simulator):
     files = {path.stem for path in (MODELS / "cards" / simulator).glob("*.lib")}
-    assert files == {*CARDS, "corners"}
+    assert files == {*CARDS, "corners", "hemt_p"}
 
 
 @pytest.mark.parametrize("name", CARDS)
@@ -33,14 +33,32 @@ def test_gate_2_limits(name):
         assert abs(simulated - measured) <= 0.1
 
 
-@pytest.mark.parametrize("simulator", ["ngspice", "xyce"])
-@pytest.mark.parametrize("name", CARDS)
-def test_card_has_the_fitted_values(name, simulator):
+def card_values(name, simulator):
     text = (MODELS / "cards" / simulator / f"{name}.lib").read_text(encoding="utf-8")
     # The card gives tss as a factor of ss: ss={0.1*(1+0.002*(temper-25))}
     text = re.sub(r"\{([\d.e-]+)\*\(1\+([\d.e-]+)\*\(\w+-25\)\)\}", r"\1 tss=\2", text)
-    card = dict(re.findall(r"(\w+)=([-+.\deE]+)(?=\s)", text))
+    return dict(re.findall(r"(\w+)=([-+.\deE]+)(?=\s)", text))
+
+
+@pytest.mark.parametrize("simulator", ["ngspice", "xyce"])
+@pytest.mark.parametrize("name", CARDS)
+def test_card_has_the_fitted_values(name, simulator):
+    card = card_values(name, simulator)
     for parameter, value in SUMMARY[CARDS[name]]["free"].items():
+        assert float(card[parameter]) == pytest.approx(value, rel=1e-3), parameter
+
+
+@pytest.mark.parametrize("simulator", ["ngspice", "xyce"])
+def test_power_card(simulator):
+    """hemt_p meets the limits of Gate 2, except the one for the threshold voltage."""
+    result = json.loads((MODELS / "fit" / "power" / "summary.json").read_text(encoding="utf-8"))
+    gate, drain = result["gate_region"], result["drain_region"]
+    assert gate["on_rms_percent"] <= 10
+    assert max(drain["rms_percent"].values()) <= 15
+    # The published on-resistance of the 100 V transistor. The fit does not use it.
+    assert result["checks"]["100v"]["ron_ohm_mm_vgs7_25C"] == pytest.approx(4.69, rel=0.1)
+    card = card_values("hemt_p", simulator)
+    for parameter, value in (gate["free"] | drain["free"]).items():
         assert float(card[parameter]) == pytest.approx(value, rel=1e-3), parameter
 
 

@@ -59,15 +59,23 @@ The [development plan](plan/freegan_plan.pdf) has a gate at the end of each phas
 
 ### High voltage
 
-The preview has no power device. With placeholder values, one of 18 switching tests of MVSG at 400 V still fails in ngspice, and field plates are not tested. All 18 tests pass in Xyce. [The model decision](model_decision.md) has the details.
+There is one power device, `hemt_p` for 100 V. It has a model card and a layout with design rules, but no corners. [power_device.md](power_device.md) gives its data and its limits. These matter most:
+
+- **It is a combination.** Its current comes from a low-voltage transistor, and its capacitances come from a 200 V transistor of the same laboratory. Only its on-resistance is checked against a published 100 V transistor.
+- **The threshold voltage is 0.2 V too low** compared with the published curve. The limit of Gate 2 is 0.1 V.
+- **The current is too low in saturation for the 200 V transistor**, by up to 16 % at 25 °C and 33 % at 150 °C.
+- **It has no trapping.** The losses of a converter are too low.
+- **The metal is too thin for a large transistor.** Metal1 adds 9 % to 33 % to the on-resistance of a 1 mm transistor, and the simulation does not include it.
+
+At 400 V, with placeholder values, one of 18 switching tests of MVSG still fails in ngspice. All 18 tests pass in Xyce. [The model decision](model_decision.md) has the details.
 
 [models/fit/README.md](../models/fit/README.md) gives the error of each fit.
 
 ## Layout
 
 - **The design rules are estimates.** They come from a few public numbers, not from a fab. [design_rules.md](design_rules.md) gives the reason for each one.
-- **Only the inverter needs are covered.** There are rules for the two HEMTs, metal1, via1, and metal2. Metal3, metal4, the RDL, and the other devices have only layer numbers.
-- **Some checks do not exist.** The DRC deck does not check the current density, the metal density, or the spacing at a high voltage.
+- **Only the inverter needs are covered.** There are rules for the two logic HEMTs, the 100 V HEMT, metal1, via1, and metal2. Metal3, metal4, the RDL, and the other devices have only layer numbers.
+- **Some checks do not exist.** The DRC deck does not check the current density, the metal density, or the oxide between two metals at a high voltage.
 
 ## Threshold voltages
 

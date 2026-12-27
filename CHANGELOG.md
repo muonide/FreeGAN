@@ -28,11 +28,13 @@ It has one path from end to end: published device curves, fitted models, and an 
 - Add prediction test D, for inverters at 300 °C. It failed: 8 of 23 values are inside the limits.
 - Add prediction test E, for the inverters of two other published processes. It failed: 9 of 50 values are inside the limits. The published transistor curves miss the same inverters without any model.
 - Add the transistor and inverter curves of `lee2023mishemt` and `wang2025trigate`.
+- Add `hemt_p`, a draft model card of a 100 V e-mode power HEMT, with its public data, its fit, and a switching test in ngspice and Xyce.
 - Add a repeatable model fit, and draft model cards for the e-mode and d-mode logic HEMTs.
 
 ### Layout and circuits
 
 - Add the layer map, the DRC and LVS decks, the Pcells of the two logic HEMTs, and an inverter layout.
+- Add the Pcell of the 100 V power HEMT, with its design rules and its LVS check.
 - Add a DC simulation of the inverter.
 - Add a 7-stage ring oscillator, and the extraction of the wire capacitance.
 - Add eight logic cells with noise margins, and with timing files for three corners.

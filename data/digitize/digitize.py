@@ -5,7 +5,7 @@ The tool reads these types of figure:
 
 - vector: the PDF holds the curve as a line path. The tool reads the points of the path.
 - vector_markers: the PDF holds the points as round markers or diamonds. The tool reads their
-  centers.
+  centers. If several curves have markers at the same x values, rank tells them apart.
 - markers: the settings give the centers of the markers in an image.
 - raster: the PDF holds the curve as an image. The tool follows the curve by its color.
   A guide (a few rough points on the curve) tells it which curve to follow.
@@ -94,7 +94,24 @@ def marker_centers(page, curve):
         x, y = (box.x0 + box.x1) / 2, (box.y0 + box.y1) / 2
         if left <= x <= right and top <= y <= bottom:
             centers.add((round(x, 2), round(y, 2)))
+    if "rank" in curve:
+        return ranked(sorted(centers), *curve["rank"])
     return sorted(centers)
+
+
+def ranked(centers, rank, count):
+    """Return one of several curves with markers at the same x values. Rank 1 is the top curve.
+
+    Leave out each x value that does not have one marker for each curve.
+    """
+    columns = []
+    for center in centers:
+        if columns and center[0] - columns[-1][0][0] < 0.25:
+            columns[-1].append(center)
+        else:
+            columns.append([center])
+    full = [sorted(column, key=lambda c: c[1]) for column in columns if len(column) == count]
+    return [column[rank - 1] for column in full]
 
 
 def color_mask(image, color):

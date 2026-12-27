@@ -1,6 +1,6 @@
 # Model cards
 
-`models/fit/fit.py` makes these files, and `models/corners/make_corners.py` makes `corners.lib`. Do not edit them. [models/fit/README.md](../fit/README.md) gives the errors and the limits.
+`models/fit/fit.py` makes these files, `models/fit/fit_power.py` makes `hemt_p`, and `models/corners/make_corners.py` makes `corners.lib`. Do not edit them. [models/fit/README.md](../fit/README.md) gives the errors and the limits.
 
 | Card | Device | Gate length | Threshold voltage | Use |
 |---|---|---|---|---|
@@ -9,6 +9,7 @@
 | `jia2021_e` | E-mode HEMT | 1.8 µm | 1.33 V | Prediction test |
 | `jia2021_d` | D-mode HEMT | 1.5 µm | −13.61 V | Prediction test |
 | `zhai2025_e` | E-mode HEMT, from pulsed curves | 0.8 µm | 2.25 V | Comparison |
+| `hemt_p` | E-mode power HEMT for 100 V, see [power_device.md](../../docs/power_device.md) | 1.3 µm | 3.79 V | Power switch |
 
 All the cards are drafts for the typical corner. The threshold voltages come from a line through the steepest part of the transfer curve.
 
@@ -21,4 +22,4 @@ X1 drain gate source bulk hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
 
 `w` is the total gate width, and `nf` is the number of fingers. The defaults of `l`, `lgs`, and `lgd` are the sizes of the fitted device. Other values are extrapolations.
 
-Load the model first: `pre_osdi mvsg.osdi` in ngspice, or `Xyce -plugin mvsg.so`. Use `reltol=1e-4` and `method=gear` in ngspice, and `method=gear` in Xyce.
+Load the model first: `pre_osdi mvsg.osdi` in ngspice, or `Xyce -plugin mvsg.so`. Use `reltol=1e-4` and `method=gear` in ngspice, and `method=gear` in Xyce. `hemt_p` needs other settings in ngspice, see [power_device.md](../../docs/power_device.md#how-to-use-it).
