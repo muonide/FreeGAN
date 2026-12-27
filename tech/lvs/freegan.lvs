@@ -138,7 +138,7 @@ end
 # Read "X... hemt_e w=... " lines as transistors, not as calls of an unknown subcircuit.
 class HemtReader < RBA::NetlistSpiceReaderDelegate
   def wants_subcircuit(name)
-    ["HEMT_E", "HEMT_D"].include?(name.upcase)
+    ["HEMT_E", "HEMT_D", "HEMT_P"].include?(name.upcase)
   end
 
   def element(circuit, letter, name, model, value, nets, parameters)
@@ -187,10 +187,12 @@ tech_dir = File.expand_path("..", File.dirname(__FILE__))
 
 bulk = polygon_layer
 drain_ohmic = ohmic_on_active & drain_mark
-{ "HEMT_E" => gate_e, "HEMT_D" => gate_d }.each do |name, gate|
+# The marker voltage_class makes the difference between a logic HEMT and a power HEMT.
+{ "HEMT_E" => [gate_e, channel - voltage_class], "HEMT_D" => [gate_d, channel],
+  "HEMT_P" => [gate_e, channel & voltage_class] }.each do |name, (gate, area)|
   extract_devices(
     HemtExtractor.new(name),
-    "channel" => gate & active, "access" => access, "ohmic" => ohmic_on_active,
+    "channel" => gate & area, "access" => access, "ohmic" => ohmic_on_active,
     "drain" => drain_ohmic, "gate" => gate, "bulk" => bulk
   )
 end

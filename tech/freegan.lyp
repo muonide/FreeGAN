@@ -89,6 +89,14 @@
   <source>90/0@1</source>
  </properties>
  <properties>
+  <frame-color>#f7b6d2</frame-color>
+  <fill-color>#f7b6d2</fill-color>
+  <dither-pattern>I1</dither-pattern>
+  <visible>true</visible>
+  <name>voltage_class</name>
+  <source>91/0@1</source>
+ </properties>
+ <properties>
   <frame-color>#000000</frame-color>
   <fill-color>#000000</fill-color>
   <dither-pattern>I1</dither-pattern>
@@ -207,14 +215,6 @@
   <visible>false</visible>
   <name>bond_pad</name>
   <source>63/0@1</source>
- </properties>
- <properties>
-  <frame-color>#f7b6d2</frame-color>
-  <fill-color>#f7b6d2</fill-color>
-  <dither-pattern>I1</dither-pattern>
-  <visible>false</visible>
-  <name>voltage_class</name>
-  <source>91/0@1</source>
  </properties>
  <properties>
   <frame-color>#c7c7c7</frame-color>

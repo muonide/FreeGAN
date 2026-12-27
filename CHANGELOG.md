@@ -33,6 +33,7 @@ It has one path from end to end: published device curves, fitted models, and an 
 ### Layout and circuits
 
 - Add the layer map, the DRC and LVS decks, the Pcells of the two logic HEMTs, and an inverter layout.
+- Add the Pcell of the 100 V power HEMT, with its design rules and its LVS check.
 - Add a DC simulation of the inverter.
 - Add a 7-stage ring oscillator, and the extraction of the wire capacitance.
 - Add eight logic cells with noise margins, and with timing files for three corners.

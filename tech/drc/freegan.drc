@@ -60,10 +60,11 @@ ohmic.space(values["OH.2"]).output("OH.2", "Ohmic shapes are too close")
 # --- Transistors
 
 drain_ohmic = ohmic.interacting(drain_mark)
-(gates.separation(ohmic, values["GO.1"]).polygons + (gates & ohmic)).output("GO.1", "Gate is too close to ohmic metal")
+near_ohmic = gates.separation(ohmic, values["GO.1"]).polygons.not_interacting(voltage_class)
+(near_ohmic + (gates & ohmic)).output("GO.1", "Gate is too close to ohmic metal")
 # Without the GO.1 errors, so that each error has one ID.
-near_drain = gates.separation(drain_ohmic, values["GO.2"]).polygons
-near_drain.not_interacting(gates.separation(ohmic, values["GO.1"]).polygons).output("GO.2", "Gate is too close to a drain")
+near_drain = gates.separation(drain_ohmic, values["GO.2"]).polygons.not_interacting(voltage_class)
+near_drain.not_interacting(near_ohmic).output("GO.2", "Gate is too close to a drain")
 
 transistor = channel.interacting(access, 2, 2)
 (channel - transistor).output("HM.1", "Gate does not split the active area into two sides")
@@ -72,6 +73,24 @@ transistor.not_interacting(drain_side, 1, 1).output("HM.2", "Transistor does not
 (drain_mark ^ ohmic_on_active.interacting(drain_mark)).output("HM.3", "Drain marker does not match an ohmic contact")
 beside_gate = access.interacting(transistor)
 beside_gate.not_interacting(ohmic).output("HM.4", "Active area beside a gate has no ohmic contact")
+
+# --- Power transistors. voltage_class marks them.
+
+near_ohmic = gates.separation(ohmic, values["HV.1"]).polygons.interacting(voltage_class)
+near_ohmic.output("HV.1", "Gate is too close to ohmic metal in a power transistor")
+near_drain = gates.separation(drain_ohmic, values["HV.2"]).polygons.interacting(voltage_class)
+near_drain.not_interacting(near_ohmic).output("HV.2", "Gate is too close to the drain of a power transistor")
+power_active = active.interacting(voltage_class)
+(power_active - voltage_class).output("HV.3", "Voltage class marker covers only a part of the active area")
+(gate_d & power_active).output("HV.4", "D-mode gate in a power transistor")
+near_active = power_active.separation(active - power_active, values["HV.5"]).polygons + power_active.isolated(values["HV.5"]).polygons
+near_active.output("HV.5", "Active area is too close to a power transistor")
+drain_metal1 = metal1.interacting(contact & drain_ohmic & voltage_class)
+drain_metal2 = metal2.interacting(via1 & drain_metal1)
+near_metal = drain_metal1.separation(metal1 - drain_metal1, values["HV.6"]).polygons + drain_metal1.isolated(values["HV.6"]).polygons
+near_metal += drain_metal2.separation(metal2 - drain_metal2, values["HV.6"]).polygons + drain_metal2.isolated(values["HV.6"]).polygons
+near_metal += drain_metal1.separation(gates, values["HV.6"]).polygons + (drain_metal1 & gates)
+near_metal.output("HV.6", "Drain metal of a power transistor is too close to other metal or to a gate")
 
 # --- Contact and via. Both have one size, so that each hole etches and fills in the same way.
 
@@ -107,9 +126,14 @@ too_close_to_edge(via1, metal2, values["M2.3"]).output("M2.3", "Metal2 does not 
 # The active edges cut across each gate, so their length under a gate is the gate length.
 
 across = active.edges
-(transistor.edges & across).without_length(values["FIT.1"]).output("FIT.1", "Gate length is outside the fitted range")
-((beside_gate - ohmic).edges & across).without_length(values["FIT.2"]).output("FIT.2", "Gate-to-source or gate-to-drain spacing is outside the fitted range")
+((transistor - power_active).edges & across).without_length(values["FIT.1"]).output("FIT.1", "Gate length is outside the fitted range")
+((beside_gate - ohmic - power_active).edges & across).without_length(values["FIT.2"]).output("FIT.2", "Gate-to-source or gate-to-drain spacing is outside the fitted range")
 (transistor.edges - across).with_length(0, values["FIT.3"]).output("FIT.3", "Finger is narrower than the published devices")
+beside_drain = beside_gate.interacting(drain_mark)
+{ "FIT.4" => [transistor, "Gate length"], "FIT.5" => [beside_gate - beside_drain - ohmic, "Gate-to-source spacing"],
+  "FIT.6" => [beside_drain - ohmic, "Gate-to-drain spacing"] }.each do |id, (area, size)|
+  ((area & power_active).edges & across).without_length(values[id]).output(id, "#{size} of a power transistor is outside the fitted range")
+end
 
 # --- Summary
 

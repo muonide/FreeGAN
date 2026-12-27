@@ -2,7 +2,7 @@
 
 **Status:** Draft. The owner chose the data on 2026-12-27.
 
-`hemt_p` is an e-mode power HEMT for 100 V. It is the switch for a small power converter. It has a model card, but no layout yet.
+`hemt_p` is an e-mode power HEMT for 100 V. It is the switch for a small power converter. It has a model card, a Pcell, design rules for 100 V, and an LVS check.
 
 ## Where the numbers come from
 
@@ -45,6 +45,24 @@ X1 drain gate source bulk hemt_p w=70m nf=70
 - **Use other settings in ngspice.** The absolute limits for logic are too small for the charge of a power transistor. `tests/models/run_power.py` has settings that work: `method=gear reltol=3e-4 abstol=1e-8 vntol=1e-5 chgtol=1e-13 gmin=1e-10`.
 
 `tests/models/run_power.py` switches 50 V and 100 V with a 70 mm transistor at −40 °C, 25 °C, and 150 °C. All 12 tests pass in both simulators, and the switching energies agree within 2 %. In ngspice, we also ran 108 cases with other widths, edges, and gate voltages. All of them finished.
+
+## Layout
+
+The Pcell `hemt_p` in `pcells/freegan_pcells.py` draws the transistor. The marker `voltage_class` makes it a power HEMT for the DRC and LVS decks. [design_rules.md](design_rules.md#power-transistors) has the rules.
+
+**The metal wires add a lot of resistance.** The simulation does not include it. Only metal1 has a thickness in the kit that a power transistor can use now, 0.21 Ω/sq. We calculated the network of the fingers and the bars with this value:
+
+| Finger width | Fingers | Total width | Bar width | On-resistance from the model | Added by metal1 |
+|---|---|---|---|---|---|
+| 25 µm | 20 | 0.5 mm | 20 µm | 9.1 Ω | 3 % to 15 % |
+| 50 µm | 20 | 1 mm | 20 µm | 4.6 Ω | 9 % to 33 % |
+| 100 µm | 20 | 2 mm | 20 µm | 2.3 Ω | 33 % to 79 % |
+
+The first number is for a wide connection along both bars. The second one is for a connection at one end of each bar.
+
+So this layout is good for a transistor of about 1 mm. The published 70 mm transistor needs the thick upper metals. They have layer numbers, but no rules yet.
+
+The Pcell draws no field plates. The capacitances of the model come from a transistor with field plates.
 
 ## What it leaves out
 
