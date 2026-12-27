@@ -96,6 +96,81 @@ LVS: match
 
 [examples/inverter/](examples/inverter/README.md) shows the layout and explains the circuit.
 
+## Layer stack
+
+The drawing cuts through one e-mode HEMT and one d-mode HEMT. S is the source, and D is the drain. The dashed blue line is the 2DEG, a thin sheet of electrons that carries the current. The e-mode gate interrupts the 2DEG at 0 V, and the d-mode gate does not.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/layer_stack_dark.svg">
+  <img src="docs/layer_stack_light.svg" width="720" alt="Cross-section of the FreeGaN layers, not to scale. From the bottom: silicon, AlN, GaN, the 2DEG, and AlGaN. On the AlGaN are the ohmic source and drain contacts, an e-mode gate with p-GaN under its metal, and a d-mode gate without p-GaN. Contacts, metal1, via1, and metal2 are above them in oxide. Dashed outlines show the planned layers: via2, metal3, via3, metal4, via_rdl, and rdl.">
+</picture>
+
+The drawing is not to scale: the GaN is some micrometers thick, and the AlGaN on it is some nanometers thick. This is not the stack of a real foundry, and nobody has made a chip with it. The thicknesses are draft values. They come from public sources, except where a table says "assumed".
+
+<!-- layer tables: start -->
+
+### Layers that you can draw today
+
+| Layer | GDS | What it is | Material and thickness |
+| --- | --- | --- | --- |
+| `active` | 10 | 2DEG area that stays after the mesa etch | 2DEG under 15 nm of AlGaN |
+| `gate_e` | 20 | E-mode gate: gate metal and the p-GaN under it, etched with one mask | Tungsten, 0.2 µm (assumed), on 80 nm of p-GaN |
+| `gate_d` | 21 | D-mode gate: Schottky metal on the AlGaN barrier | Schottky metal, 0.2 µm (assumed) |
+| `ohmic` | 30 | Ohmic metal of the source and the drain | Metal, 0.2 µm (assumed) |
+| `contact` | 50 | Contact from metal1 to ohmic metal or gate metal | Metal, through the oxide |
+| `metal1` | 51 | First metal | 0.23 µm: 30 nm of Ni and 200 nm of Au |
+| `metal1_label` | 51/10 | Net names on metal1 | — |
+| `via1` | 52 | Via from metal1 to metal2 | Metal, through the oxide |
+| `metal2` | 53 | Second metal | 0.32 µm: 20 nm of Ti and 300 nm of Au |
+| `metal2_label` | 53/10 | Net names on metal2 | — |
+| `drain_mark` | 90 | Marker: this ohmic contact is a drain | — |
+| `boundary` | 99 | Outline of a cell | — |
+
+### Films that you do not draw
+
+The table goes from the top to the bottom. The mesa etch removes the AlGaN outside `active`.
+
+| Film | Thickness | What it does |
+| --- | --- | --- |
+| Oxide above metal2 | 0.5 µm (assumed) | Protects the chip |
+| Oxide between metal1 and metal2 | 0.5 µm (assumed) | Insulates the wires |
+| Oxide below metal1 | 0.5 µm (assumed) | Insulates the wires from the transistors |
+| AlGaN barrier | 15 nm | Creates the 2DEG in the GaN below it |
+| GaN channel and buffer | 3.8 µm | The channel carries the current. The buffer separates it from the silicon. |
+| AlN nucleation layer | 200 nm | Lets GaN grow on silicon |
+| Silicon substrate | Not set | Carries all the other layers |
+
+### Planned layers
+
+These layers have a GDS number, but no design rules. DRC reports an error if you use one.
+
+| Layer | GDS | What it is |
+| --- | --- | --- |
+| `deep_trench` | 11 | Deep trench isolation on SOI (v2) |
+| `field_plate_1` | 40 | First field plate |
+| `field_plate_2` | 41 | Second field plate |
+| `field_plate_3` | 42 | Third field plate |
+| `thin_film_resistor` | 45 | Thin-film resistor |
+| `mim_top` | 46 | Top plate of the MIM capacitor |
+| `via2` | 54 | Via from metal2 to metal3 |
+| `metal3` | 55 | Third metal |
+| `via3` | 56 | Via from metal3 to metal4 |
+| `metal4` | 57 | Fourth metal |
+| `via_rdl` | 60 | Via from the top metal to the RDL |
+| `rdl` | 61 | Thick redistribution layer |
+| `pad_opening` | 62 | Opening in the top passivation |
+| `bond_pad` | 63 | Pad for 3D bonding |
+| `voltage_class` | 91 | Marker: voltage class |
+| `no_fill` | 92 | Marker: no metal fill here |
+| `diode_mark` | 93 | Marker: Schottky barrier diode |
+| `resistor_mark` | 94 | Marker: resistor |
+
+<!-- layer tables: end -->
+
+The [process specification](docs/spec/process_spec.md) also lists a SiN film on the AlGaN. The process steps and the wire extraction do not have it yet, so it is not in the drawing or the tables.
+
+The [design rules](docs/design_rules.md) give the process steps, and the smallest size and spacing on each layer. `tools/make_layer_stack.py` makes the drawing and the tables from the [layer map](tech/layermap.csv) and the [parameter files](params/README.md).
+
 ## Next steps
 
 - **Learn:** do [Lab A](docs/labs/lab_a.md), device curves and parameter extraction. Then do [Lab B](docs/labs/lab_b.md), the inverter and the ring oscillator.

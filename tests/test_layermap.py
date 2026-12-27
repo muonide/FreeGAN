@@ -5,6 +5,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 REPO = Path(__file__).resolve().parents[1]
 
 
@@ -27,7 +29,8 @@ def test_numbers_and_status_are_valid():
         assert 0 <= int(row["gds"]) <= 255 and 0 <= int(row["datatype"]) <= 255, row
 
 
-def test_layer_properties_are_up_to_date():
-    script = REPO / "tools" / "make_layer_properties.py"
+@pytest.mark.parametrize("name", ["make_layer_properties.py", "make_layer_stack.py"])
+def test_generated_files_are_up_to_date(name):
+    script = REPO / "tools" / name
     result = subprocess.run([sys.executable, script, "--check"], capture_output=True, text=True)
     assert result.returncode == 0, result.stdout
