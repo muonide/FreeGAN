@@ -33,7 +33,7 @@ DEVICES = {
 
 
 def published(name, device, x):
-    """Return the curves of one device at 25 °C as {gate or drain voltage: array of (x, current)}."""
+    """Return the curves of one device at 25 °C as {fixed voltage: array of (x, current)}."""
     fixed = "vds_V" if x == "vgs_V" else "vgs_V"
     curves = {}
     with open(REPO / "data" / "curves" / name, encoding="utf-8", newline="") as file:
