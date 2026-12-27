@@ -14,6 +14,7 @@ It has one path from end to end: published device curves, fitted models, and an 
 - Add Lab A, device curves and parameter extraction.
 - Add Lab B, the inverter and the ring oscillator.
 - Add the limitations page.
+- Add a drawing of the layer stack and the layer tables to the main README.
 
 ### Devices and data
 
