@@ -87,4 +87,15 @@ A source is **sound for a test** if it is level A, the transistors and the circu
 
 ## 9. Changes after the start
 
-None.
+All changes are from 2026-12-27.
+
+| Change | When and why |
+|---|---|
+| One thesis chapter is set aside, not two papers. | After screening. No second open paper had enough data. |
+| The word filter also accepts "logic" and "CMOS" as a word for the transistor. | After the first search. The filter had removed papers on complementary logic. It added 12 records and no new candidate. |
+| Between two gate voltages, the current of the switch follows the shape of the published transfer curve, and not a straight line. | After we read `chen2026cmoshemt`. On artificial transistors, the straight line moves the switching point by 0.24 V on average, which is more than the limit. `checks_inverter.csv` also has the results of the straight line and of a smooth curve. |
+| If a paper has no output curves of the switch, the switching point can come from its transfer curve. The paper stays at level B. | After we read `nagy2017inverter`. |
+| Check 2 needs a point of the output curve at or below 0.6 V. | After the first run. Without such a point, the output low comes from our interpolation, and not from the paper. |
+| Check 3 counts gate voltages with at least 10 % of the largest current, and judges the median difference. | After the first look at the data. The protocol did not say how to join several gate voltages. |
+| The Monte Carlo runs use an error of 0.5 % of each axis. | The second reading gave 0.05 % for eight curves with vector graphics. We kept the larger value for the older figures and for images. |
+| An older transfer curve that starts at a large current gets an extension. The square root of the current then falls in a straight line. | After the first run, for `jia2021inverter`. The column `note` marks these rows. |

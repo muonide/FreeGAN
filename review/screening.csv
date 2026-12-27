@@ -1,0 +1,71 @@
+openalex,doi,year,title,decision,reason,read
+W2756761978,10.23919/ae.2017.8053599,2017,Performance analysis of monolithically integrated depletion-/enhancement-mode InAlN/GaN heterostructure HEMT transistors,included,Level B: no output curves of the switch,full text
+W2809889545,10.1109/ispsd.2018.8393646,2018,Monolithic integration of GaN-based NMOS digital logic gate circuits with E-mode power GaN MOSHEMTs,included,Level B: no curves of the load,full text
+W4379233060,10.4071/imaps.1832996,2023,AlGaN High Electron Mobility Transistor for High-Temperature Logic,included,"Level B: only transfer curves with a logarithmic axis, without the drain voltage",full text
+W4405283996,10.3390/nano14241984,2024,The Trapping Mechanism at the AlGaN/GaN Interface and the Turn-On Characteristics of the p-GaN Direct-Coupled FET Logic Inverters,included,Level C: only dynamic waveforms,full text
+W7139013907,10.3390/ma19061209,2026,Source Field Plate Incorporated Monolithic Inverters Composed of GaN-Based CMOS-HEMTs with Double-2DEG Channels and Fin-Gated Multiple Nanochannels,included,Level A,full text
+W7201854497,10.1126/sciadv.aec4563,2026,Monolithically integrating polarization-doped InGaN p-FET and GaN n-FET for complementary logic circuitry,included,Level A,full text
+W3114607971,,2020,GaN electronics for high-temperature applications,known before,"yuan2022thesis: transistors, inverters, and ring oscillators from the same project",full text
+W3163997051,10.3390/mi12060617,2021,E/D-Mode GaN Inverter on a 150-mm Si Wafer Based on p-GaN Gate E-Mode HEMT Technology,known before,jia2021inverter,full text
+W4294643394,10.1109/led.2022.3204566,2022,GaN Ring Oscillators Operational at 500 °C Based on a GaN-on-Si Platform,known before,"yuan2022thesis: transistors, inverters, and ring oscillators from the same project",full text
+W4385223290,10.23919/vlsitechnologyandcir57934.2023.10185364,2023,Towards DTCO in High Temperature GaN-on-Si Technology: Arithmetic Logic Unit at 300 °C and CAD Framework up to 500 °C,known before,"yuan2022thesis: transistors, inverters, and ring oscillators from the same project",full text
+W4323519259,10.1109/jeds.2023.3253137,2023,High Temperature Operation of E-Mode and D-Mode AlGaN/GaN MIS-HEMTs With Recessed Gates,known before,lee2023mishemt,full text
+W4414471940,10.1063/5.0282818,2025,Stable high-temperature operation of E/D-mode tri-gate AlGaN/GaN MIS-HEMTs with digital recess technique for monolithic integration,known before,wang2025trigate,full text
+W3153880723,10.5075/epfl-thesis-7623,2021,Enhancement Mode Tri-gate GaN Power Devices and Logic Circuits,set aside,Section 5.4 is kept for a blind test. Section 5.3 repeats zhu2018nmos.,captions and part of the text
+W2257136242,10.14711/thesis-b1023222,2008,Enhancement/depletion-mode HEMT technology for III-nitride mixed-signal and RF applications,not read,The site refuses automated downloads,abstract
+W2293511465,10.14711/thesis-b1155577,2011,Integrated circuit applications of AlGaN/GaN HEMTs and rectifiers,not read,The site refuses automated downloads,abstract
+W2339145401,10.4071/hitec-tp16,2014,500 °C operation of AlGaN/GaN and AlInN/GaN Integrated Circuits,not read,The site refuses automated downloads,abstract
+W2744616124,10.7274/2f75r783t8k,2016,Gallium Nitride Field-Effect Transistors for Low-Power Applications,not read,The site refuses automated downloads,abstract
+W2923195585,10.7567/1347-4065/ab1313,2019,Monolithic integration design of GaN-based power chip including gate driver for high-temperature DC–DC converters,not read,The site refuses automated downloads,abstract
+W3169625041,,2020,Investigation of advanced GaN HEMTs for digital and high frequency applications,not read,The site refuses automated downloads,abstract
+W3042517697,10.1109/tcsii.2020.3010094,2020,Fully Integrated Digital GaN-Based LSK Demodulator for High-Temperature Applications,not read,The site refuses automated downloads,abstract
+W4321434392,10.14711/thesis-991012994406303412,2021,p-channel field-effect transistors on GaN-on-Si platform for power integration,not read,The site refuses automated downloads,abstract
+W4206616873,10.1109/access.2021.3132667,2021,Building Blocks for GaN Power Integration,not read,The site refuses automated downloads,abstract
+W4225667759,10.1109/iedm19574.2021.9720653,2021,SiN/in-situ-GaON Staggered Gate Stack on p-GaN for Enhanced Stability in Buried-Channel GaN p-FETs,not read,The site refuses automated downloads,abstract
+W4312051249,10.1109/led.2022.3218671,2022,GaN Memory Operational at 300 °C,not read,The site refuses automated downloads,abstract
+W4321499391,10.14711/thesis-991013106349903412,2022,GaN-based device technology advancement for power integration,not read,The site refuses automated downloads,abstract
+W4364302668,10.1109/jeds.2023.3265372,2023,Monolithic Dual-Gate E-Mode Device-Based NAND Logic Block for GaN MIS-HEMTs IC Platform,not read,The site refuses automated downloads,abstract
+W4399310795,10.1109/jeds.2024.3407098,2024,Investigation on the Dynamic Characteristics of Hydrogen Plasma Treated p-GaN HEMTs Circuit Using ASM-GaN Model,not read,The site refuses automated downloads,abstract
+W4410106704,10.1049/ell2.70272,2025,A Low‐Power GaN Shift Register in GaN Monolithic Technology,not read,The site refuses automated downloads,abstract
+W7154699385,10.1109/ted.2026.3683046,2026,Monolithic Integrated GaN Complementary Logic Circuits Using AlON/Al 2 O 3 Bilayer Gate Dielectric,not read,The site refuses automated downloads,abstract
+W7221083679,10.3390/electronics15204608,2026,"Monolithic Intrinsic-Capacitance Bootstrapped Inverter in E-Mode GaN-on-SOI: Design, Analysis, and Electro-Thermal Characterization",not read,The site refuses automated downloads,abstract
+W7154622379,10.1063/5.0319913,2026,Atomic layer etching-enabled interface engineering for reduced subthreshold swing and improved uniformity in p-channel GaN MOSFETs,not read,The site refuses automated downloads,abstract
+W7164304548,10.1109/ispsd64561.2026.11553969,2026,Design and Development of High-Current E-mode GaN p-FET and Complementary Logic Circuits on UID-GaN/AlGaN Platform,not read,The site refuses automated downloads,abstract
+W7125164198,10.1109/jeds.2026.3655330,2026,Monolithic Comparators on a Novel Platform of GaN-Based D/E-Mode HEMTs by LPCVD SiN x Passivation Compatible to Gate Dielectrics,not read,The site refuses automated downloads,abstract
+W7247775277,10.15002/00032590,2009,High-Temperature Operation of GaN-Based OPAMP on Silicon Substrate,excluded,"Another topic: transistors, light emitters, or amplifiers",abstract
+W2116597966,10.1109/asdam.2010.5666311,2010,GaN power electronics,excluded,Overview or analysis without its own measured logic circuit,abstract or full text
+W2586839654,10.14711/thesis-b1198661,2012,Fabrication technology and device simulation of enhancement-mode AlGaN/GaN transistors,excluded,"Another topic: transistors, light emitters, or amplifiers",abstract
+W2772400536,,2015,Threshold Voltage Engineering of GaN-based n-Channel and p-Channel Heterostructure Field Effect Transistors,excluded,"Another topic: transistors, light emitters, or amplifiers",abstract
+W3016704544,10.6094/unifr/13055,2017,GaN-Based Tri-Gate high electron mobility transistors,excluded,"Another topic: transistors, light emitters, or amplifiers",abstract
+W2976832551,10.53799/ajse.v17i1.3,2018,Design and Analysis of Logic Gates using GaN based Double Gate MOSFET (DG-MOS),excluded,Circuit or transistor only simulated,abstract or full text
+W4255695760,10.14711/thesis-991012637467903412,2018,Application-driven GaN power device characterization and power integrated circuit development,excluded,"Another topic: transistors, light emitters, or amplifiers",abstract
+W4248804753,10.14711/thesis-991012588465303412,2018,Integrated GaN devices for lighting and detection applications,excluded,"Another topic: transistors, light emitters, or amplifiers",abstract
+W2938320955,10.3390/s19081785,2019,A GaN-Based Wireless Monitoring System for High-Temperature Applications,excluded,Logic only simulated,full text
+W3006071289,10.1109/iedm19573.2019.8993569,2019,First Demonstration of a Self-Aligned GaN p-FET,excluded,Transistors without a logic circuit in the open text,abstract or full text
+W3181487944,10.5075/epfl-thesis-9652,2019,Tri-gate technologies for high-performance power GaN devices,excluded,"Another topic: transistors, light emitters, or amplifiers",abstract
+W3013554235,10.1088/1742-6596/1482/1/012031,2020,III-N heterostructures for monolithic integration of enhancement/depletion-mode high-electron-mobility transistors,excluded,Circuit or transistor only simulated,abstract or full text
+W4200090651,10.3390/app112412057,2021,Monolithic Si-Based AlGaN/GaN MIS-HEMTs Comparator and Its High Temperature Characteristics,excluded,"Analog circuit or resistor load, without a transistor-load logic inverter",abstract or full text
+W3159541847,10.1109/ted.2021.3075425,2021,Monolithic Comparator and Sawtooth Generator of AlGaN/GaN MIS-HEMTs With Threshold Voltage Modulation for High-Temperature Applications,excluded,"Analog circuit or resistor load, without a transistor-load logic inverter",abstract or full text
+W3095600934,10.1088/1674-4926/42/2/024103,2021,Integration of GaN analog building blocks on p-GaN wafers for GaN ICs,excluded,"Analog circuit or resistor load, without a transistor-load logic inverter",abstract or full text
+W3154232622,10.1016/j.rinp.2021.104209,2021,Investigation of normally-off GaN-based p-channel and n-channel heterojunction field-effect transistors for monolithic integration,excluded,Transistors without a logic circuit in the open text,abstract or full text
+W3214575328,10.1016/j.fmre.2021.09.015,2021,On the operating speed and energy efficiency of GaN-based monolithic complementary logic circuits for integrated power conversion systems,excluded,Overview or analysis without its own measured logic circuit,abstract or full text
+W4214659795,10.1109/jeds.2022.3149932,2022,GaN-Based GAA Vertical CMOS Inverter,excluded,Circuit or transistor only simulated,abstract or full text
+W4388616157,10.2172/2205455,2022,GaN HEMT Fabrication for Radiation-Hardened Sensing and Communications Electronics,excluded,Circuits only designed or simulated,full text
+W4388616618,10.2172/2205450,2022,"Radiation-Hardened GaN HEMT and Cell Design, Modeling, and Fabrication for Nuclear Instrumentation Applications",excluded,Circuits only designed or simulated,full text
+W4388575487,10.4071/001c.89940,2023,AlGaN High Electron Mobility Transistor for High Temperature Logic,excluded,Same work as another record in the list,full text
+W4382541907,10.1109/prime58259.2023.10161779,2023,Enhancement-mode p-GaN Comparators for power applications,excluded,Circuit or transistor only simulated,abstract or full text
+W4381894774,10.1109/tpel.2023.3288937,2023,A Supply Voltage Insensitive Two-Transistor Temperature Sensor With PTAT/CTAT Outputs Based on Monolithic GaN Integrated Circuits,excluded,"Analog circuit or resistor load, without a transistor-load logic inverter",abstract or full text
+W4386494604,10.1109/access.2023.3312726,2023,Normally-Off AlGaN/GaN HEMTs With a Low Reverse Conduction Turn-On Voltage,excluded,"Another topic: transistors, light emitters, or amplifiers",abstract
+W4415478129,10.2172/2999275,2024,Ultrawide Bandgap AlGaN Transistors for High Operating Temperature Electronics,excluded,Same work as another record in the list,full text
+W4391746534,10.3390/electronics13040729,2024,A Novel Enhancement-Mode Gallium Nitride p-Channel Metal Insulator Semiconductor Field-Effect Transistor with a Buried Back Gate for Gallium Nitride Single-Chip Complementary Logic Circuits,excluded,Circuit or transistor only simulated,abstract or full text
+W4405421407,10.1063/5.0231002,2024,P-type NiOX dielectric-based CMOS inverter logic gate using enhancement-mode GaN nMOS and diamond pMOS transistors,excluded,Another channel material in one transistor,abstract
+W4392808258,10.1063/5.0192613,2024,Integration of low-thermal-budget In2O3 NMOS inverter and GaN HEMT for power electronics,excluded,Another channel material in one transistor,abstract
+W4401625753,10.18522/2311-3103-2024-2-202-220,2024,CIRCUIT FEATURES OF HIGH-TEMPERATURE ANALOG MICROCIRCUITS ON GAN AND GAAS TRANSISTORS,excluded,"Another topic: transistors, light emitters, or amplifiers",abstract
+W4412470933,10.59277/romjist.2025.2.10,2025,GaN Bootstrapped Logic Gates Analytical Modeling and Design Insights,excluded,Circuit or transistor only simulated,abstract or full text
+W4414647436,10.1109/jeds.2025.3615938,2025,GaN/Si Hetero-Structure Integration of Complementary Logic Inverter for Power Conversion,excluded,Another channel material in one transistor,abstract
+W4417017936,10.34133/research.1058,2025,Native GaN/GaOx heterostructure platform for wafer-scale integration of high-performance complementary transistors,excluded,Another channel material in one transistor,abstract
+W4409306929,10.1016/j.pedc.2025.100089,2025,Monolithic integration of circuits in e-mode GaN HEMT technology,excluded,Overview or analysis without its own measured logic circuit,abstract or full text
+W7155639881,10.1021/acsomega.6c01803,2026,Novel Monolithic CAVET-HEMT Integration for Inverting-Switch Operation,excluded,Circuit or transistor only simulated,abstract or full text
+W7171654908,10.3390/mi17080913,2026,VTH-Adjustable p-Channel GaN Field-Effect Transistor with an Inserted n-GaN Layer,excluded,Circuit or transistor only simulated,abstract or full text
+W7161169557,10.1109/led.2026.3692775,2026,A Compact High-Linearity GaN Monolithically Integrated Multi-Loop Voltage Reference for Extreme Temperature Applications,excluded,"Analog circuit or resistor load, without a transistor-load logic inverter",abstract or full text
+W7154598058,10.60893/figshare.apl.c.8377246,2026,Atomic Layer Etching-Enabled Interface Engineering for Reduced Subthreshold Swing and Improved Uniformity in p-Channel GaN MOSFETs,excluded,Same work as another record in the list,abstract

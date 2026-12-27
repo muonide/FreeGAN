@@ -10,8 +10,8 @@
     {
       "source": "Crossref",
       "query": "GaN HEMT inverter enhancement depletion mode monolithic",
-      "records": 185,
-      "with_material_in_title": 177
+      "records": 200,
+      "with_material_in_title": 190
     },
     {
       "source": "Crossref",
@@ -29,7 +29,7 @@
       "source": "Crossref",
       "query": "GaN complementary logic inverter p-channel n-channel",
       "records": 200,
-      "with_material_in_title": 68
+      "with_material_in_title": 69
     },
     {
       "source": "Crossref",
@@ -58,7 +58,7 @@
     {
       "source": "Crossref",
       "query": "all, new records only",
-      "records": 660
+      "records": 668
     },
     {
       "source": "References",
@@ -70,9 +70,9 @@
       "source": "Citations",
       "seeds": 29,
       "records": 479,
-      "new": 350
+      "new": 349
     }
   ],
-  "unique_records": 4508,
-  "after_word_filter": 1749
+  "unique_records": 4515,
+  "after_word_filter": 1761
 }

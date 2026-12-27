@@ -173,8 +173,9 @@ def main():
     query = " AND ".join(terms(t) for t in (MATERIAL, DEVICE, CIRCUIT))
     works, count = openalex(f"title_and_abstract.search:{query}")
     add(works, "openalex")
-    log["steps"].append({"source": "OpenAlex", "query": query, "server_count": count,
-                         "records": len(works)})
+    log["steps"].append(
+        {"source": "OpenAlex", "query": query, "server_count": count, "records": len(works)}
+    )
 
     dois = []
     answers = several(
@@ -183,10 +184,18 @@ def main():
     )
     for query, answer in zip(CROSSREF_QUERIES, answers, strict=True):
         items = answer["message"]["items"]
-        new = [i["DOI"].lower() for i in items if PASS_MATERIAL.search(" ".join(i.get("title", [])))]
+        new = [
+            i["DOI"].lower() for i in items if PASS_MATERIAL.search(" ".join(i.get("title", [])))
+        ]
         dois += new
-        log["steps"].append({"source": "Crossref", "query": query, "records": len(items),
-                             "with_material_in_title": len(new)})
+        log["steps"].append(
+            {
+                "source": "Crossref",
+                "query": query,
+                "records": len(items),
+                "with_material_in_title": len(new),
+            }
+        )
     have = {w["doi"] for w in records.values()}
     missing = sorted({d for d in dois if d not in have and "," not in d and "|" not in d})
     new = add(by_ids("doi", missing), "crossref")
@@ -197,19 +206,38 @@ def main():
         works = by_ids("openalex", seeds)
         backward = sorted({r for w in works for r in w["references"]})
         new = add(by_ids("openalex", backward), "references")
-        log["steps"].append({"source": "References", "seeds": len(works),
-                             "records": len(backward), "new": new})
+        log["steps"].append(
+            {"source": "References", "seeds": len(works), "records": len(backward), "new": new}
+        )
         citing = [w for found, _ in several(openalex, [f"cites:{s}" for s in seeds]) for w in found]
         new = add(citing, "citations")
-        log["steps"].append({"source": "Citations", "seeds": len(works),
-                             "records": len({w["openalex"] for w in citing}), "new": new})
+        log["steps"].append(
+            {
+                "source": "Citations",
+                "seeds": len(works),
+                "records": len({w["openalex"] for w in citing}),
+                "new": new,
+            }
+        )
 
     kept = [w for w in records.values() if passes(w)]
     log["unique_records"] = len(records)
     log["after_word_filter"] = len(kept)
     args.cache.write_text(json.dumps(list(records.values())))
-    fields = ["openalex", "doi", "year", "title", "venue", "type", "language", "oa_status",
-              "oa_url", "license", "cited_by", "found_by"]
+    fields = [
+        "openalex",
+        "doi",
+        "year",
+        "title",
+        "venue",
+        "type",
+        "language",
+        "oa_status",
+        "oa_url",
+        "license",
+        "cited_by",
+        "found_by",
+    ]
     with open(HERE / "records.csv", "w", newline="") as file:
         writer = csv.DictWriter(file, fields, extrasaction="ignore")
         writer.writeheader()
