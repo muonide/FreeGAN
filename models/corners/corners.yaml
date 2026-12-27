@@ -1,0 +1,14 @@
+# Process corners of the v0.1 pair. make_corners.py reads this file.
+# The first letter of a corner is the e-mode switch, and the second letter is the d-mode load.
+# t = typical, f = fast (more current), s = slow (less current).
+
+# One standard deviation, from 192 e-mode HEMTs on a 1.2 cm sample: yuan2022thesis, Section 2.4.
+# The thesis gives 1.35 V +- 0.094 V and 490 mA/mm +- 40 mA/mm. We read "+-" as one standard
+# deviation. The spread of the d-mode device is not public, so it gets the same values.
+sigma_vth_V: 0.094
+sigma_id_max: 0.0816
+
+# A corner is this number of standard deviations from the typical device.
+sigmas: 3
+
+corners: [tt, ff, ss, fs, sf]

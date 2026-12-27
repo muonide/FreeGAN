@@ -1,0 +1,14 @@
+{
+  "t": {
+    "threshold_shift_V": 0.0,
+    "scale": 1.0
+  },
+  "f": {
+    "threshold_shift_V": -0.282,
+    "scale": 1.211
+  },
+  "s": {
+    "threshold_shift_V": 0.282,
+    "scale": 0.79
+  }
+}

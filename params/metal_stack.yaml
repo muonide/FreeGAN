@@ -1,0 +1,69 @@
+# Heights and permittivities for the wire extraction in tech/pex/. The height 0 is the surface of
+# the AlGaN barrier. Only metal1 and metal2 are here, because the other metals have no rules yet.
+- name: stack.gan
+  value: 4.0
+  unit: um
+  provenance: [epi.buffer.thickness.yuan2022thesis, epi.nucleation.thickness.jia2021inverter]
+  status: draft
+  conversion: "3.8 um of buffer and 0.2 um of AlN. The solver uses the permittivity of GaN for both."
+  notes: "Distance from the 2DEG to the silicon substrate."
+
+- name: stack.gate
+  value: 0.2
+  unit: um
+  provenance: [stack.metal1.yuan2022thesis]
+  status: draft
+  notes: "Assumed. The thesis does not give the thickness of the gate metal."
+
+- name: stack.ohmic
+  value: 0.2
+  unit: um
+  provenance: [stack.metal1.yuan2022thesis]
+  status: draft
+  notes: "Assumed. The thesis does not give the thickness after the anneal."
+
+- name: stack.oxide1
+  value: 0.5
+  unit: um
+  provenance: [stack.oxide.yuan2022thesis]
+  status: draft
+  notes: "From the AlGaN to the bottom of metal1. Use 0.3 um and 1 um as the limits."
+
+- name: stack.metal1
+  value: 0.23
+  unit: um
+  provenance: [stack.metal1.yuan2022thesis]
+  status: draft
+
+- name: stack.oxide2
+  value: 0.5
+  unit: um
+  provenance: [stack.oxide.yuan2022thesis]
+  status: draft
+  notes: "From the top of metal1 to the bottom of metal2. Use 0.3 um and 1 um as the limits."
+
+- name: stack.metal2
+  value: 0.32
+  unit: um
+  provenance: [stack.metal2.yuan2022thesis]
+  status: draft
+
+- name: stack.passivation
+  value: 0.5
+  unit: um
+  provenance: [stack.oxide.yuan2022thesis]
+  status: draft
+  notes: "Oxide above metal2. The published process does not show one."
+
+- name: stack.eps_gan
+  value: 10.0
+  unit: dimensionless
+  provenance: [stack.eps_gan.barker1973gan, stack.eps_gan_c.barker1973gan]
+  status: draft
+  notes: "Middle of the values along the layers and across them."
+
+- name: stack.eps_oxide
+  value: 4.2
+  unit: dimensionless
+  provenance: [stack.eps_oxide.yuan2022thesis]
+  status: draft
