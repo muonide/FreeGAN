@@ -81,6 +81,8 @@ All 61 cases are inside the limits.
 3. **Keep the 6.5 V supply within 5 %.** The highest gate voltage is only 0.17 V below the limit.
 4. **Do not overload the power transistor.** Too much current makes its drain voltage rise while the gate is high. The gate voltage then rises above the supply. A test with 0.5 A gave 7.3 V, with the highest supply.
 
+[The boost converter](../../examples/boost/README.md) is an example of its use.
+
 ## Run it
 
 Run these commands in the [FreeGaN container](../../docker/README.md), from the top of the repository:

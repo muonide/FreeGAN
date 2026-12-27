@@ -17,6 +17,7 @@
 - `models/run_cards.py` runs the fitted cards in ngspice and Xyce, with an inverter and a ring oscillator. With `--corners`, it runs the corners. CI does not run it yet.
 - `models/run_power.py` switches 50 V and 100 V with the card of the power transistor, in ngspice and Xyce. CI does not run it yet.
 - `power/run_driver.py` tests the layout of the gate driver and the power stage, and simulates three cases in ngspice and Xyce. Run it in the tool container.
+- `power/run_boost.py` tests the layout of the boost converter, and simulates its steady state: the typical case in ngspice and Xyce, and two extreme cases in ngspice. Run it in the tool container.
 - `models/run_mvsg.py` runs MVSG in ngspice and Xyce and compares the results. See `models/mvsg/README.md`.
 
 Phase 0 starts this directory. Later phases add golden tests for their own parts.
