@@ -23,12 +23,12 @@ ngspice -b examples/inverter/simulate.cir
 
 ```text
 output_high         =  5.00000e+00
-output_low          =  2.59734e-01
-switching_point     =  2.39162e+00
-supply_current      =  -1.40599e-03
+output_low          =  2.76211e-01
+switching_point     =  2.38738e+00
+supply_current      =  -1.40621e-03
 ```
 
-The low output is 0.26 V, not 0 V, because the load never turns off. For the same reason, the inverter draws 1.4 mA from the supply when its output is low. The sign is negative, because SPICE counts the current into the supply.
+The low output is 0.28 V, not 0 V, because the load never turns off. For the same reason, the inverter draws 1.4 mA from the supply when its output is low. The sign is negative, because SPICE counts the current into the supply.
 
 ## Change it
 

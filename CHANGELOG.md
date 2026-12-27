@@ -20,6 +20,7 @@ It has one path from end to end: published device curves, fitted models, and an 
 - Choose MVSG as the transistor model. Add its source, a build script, and a test in ngspice and Xyce.
 - Add five process corners of the v0.1 pair, for ngspice and Xyce.
 - Correct the temperature behavior of `hemt_e` and `hemt_d`. Both cards now use curves of their own design up to 300 °C, and the subthreshold swing follows the absolute temperature.
+- Correct the current of `hemt_e` at a low drain voltage. The output low of the inverter changes from 0.26 V to 0.28 V, and the cells have new timing files.
 - Add a prediction test against published circuits that the fit does not use, with the results of the first round for two GaN processes.
 - Add prediction test C, for a published flip-flop, a latch, and logic gates. Most of its values are outside the limits.
 - Add prediction test D, for inverters at 300 °C. It failed: 8 of 23 values are inside the limits.

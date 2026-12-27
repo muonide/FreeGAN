@@ -22,20 +22,20 @@ The simulation adds 255 and 0, and then the carry input changes. The carry must 
 
 | Corner | Temperature | Delay | Current at 5 V | Largest drop in one supply line |
 |---|---|---|---|---|
-| Typical | −40 °C | 5.3 ns | 56 mA | 0.06 V |
-| Typical | 25 °C | 8.2 ns | 36 mA | 0.04 V |
-| Typical | 150 °C | 15.9 ns | 18 mA | 0.02 V |
-| Fast | −40 °C | 3.8 ns | 91 mA | 0.09 V |
-| Slow | 150 °C | 28.1 ns | 9 mA | 0.01 V |
+| Typical | −40 °C | 5.2 ns | 57 mA | 0.06 V |
+| Typical | 25 °C | 8.1 ns | 36 mA | 0.04 V |
+| Typical | 150 °C | 15.6 ns | 18 mA | 0.02 V |
+| Fast | −40 °C | 3.6 ns | 93 mA | 0.09 V |
+| Slow | 150 °C | 28.4 ns | 9 mA | 0.01 V |
 | Weak switch, strong load | 150 °C | 12.3 ns | 32 mA | 0.03 V |
 
-The adder gives the correct result in all 13 cases. With the supply lines of the layout, the output low is 0.69 V or less.
+The adder gives the correct result in all 13 cases. With the supply lines of the layout, the output low is 0.74 V or less.
 
 These numbers are predictions. No one has made this circuit. In the model, the delay grows a little too fast with temperature, so the real delay at 150 °C is probably shorter. The [prediction tests](../../validation/README.md) explain this.
 
 ## The supply lines
 
-A GaN gate without a p-type transistor draws current all the time. The adder uses 177 mW at 25 °C, also when nothing changes. All of this current flows through the supply lines, so their resistance matters.
+A GaN gate without a p-type transistor draws current all the time. The adder uses 178 mW at 25 °C, also when nothing changes. All of this current flows through the supply lines, so their resistance matters.
 
 `yuan2022thesis`, Section 5.2, describes a published computer with 1,110 transistors that did not work because of this voltage drop. So the simulation has the resistance of each piece of the supply lines.
 
@@ -44,7 +44,7 @@ A GaN gate without a p-type transistor draws current all the time. The adder use
 | 20 µm, on both sides | Typical, 25 °C | 0.04 V | 0.04 V |
 | 5 µm, on both sides | Typical, 25 °C | 0.13 V | 0.13 V |
 | 5 µm, on one side | Typical, 25 °C | 0.26 V | 0.27 V |
-| 5 µm, on one side | Fast, −40 °C | 0.67 V | 0.69 V |
+| 5 µm, on one side | Fast, −40 °C | 0.68 V | 0.70 V |
 
 The layout has lines of 20 µm on both sides. With thin lines on one side, the adder still works, but the drop uses a large part of the noise margin. A larger block needs more metal.
 
@@ -65,13 +65,13 @@ OpenSTA adds the delays of the gates from the [timing file](../../libs/stdcell/R
 
 | Path, typical, 25 °C | OpenSTA | Simulation |
 |---|---|---|
-| Carry input to the last output, `s[7]` or `co` | 10.6 ns | 8.2 ns |
-| Longest path, from `b[0]` to `s[7]` | 11.7 ns | Not simulated |
+| Carry input to the last output, `s[7]` or `co` | 10.5 ns | 8.1 ns |
+| Longest path, from `b[0]` to `s[7]` | 11.6 ns | Not simulated |
 
-OpenSTA gives a delay that is 30 % longer. In the slow corner at 150 °C, it is 40 % longer, and in the fast corner at −40 °C 26 % longer. This is on the safe side. The input capacitance in the timing file is an average over a complete edge, and this causes at least a part of the difference.
+OpenSTA gives a delay that is 30 % longer. In the slow corner at 150 °C, it is 39 % longer, and in the fast corner at −40 °C 28 % longer. This is on the safe side. The input capacitance in the timing file is an average over a complete edge, and this causes at least a part of the difference.
 
 ## Limits
 
 - **The wires come from one row.** We extracted one bit with its wires, and used it eight times. The capacitance between two rows is not in the simulation, except for the carry wire.
 - **The signal wires have no resistance.** Only the supply lines have it.
-- **The simulation does not include self-heating of the block.** 177 mW on this small area can warm the chip.
+- **The simulation does not include self-heating of the block.** 178 mW on this small area can warm the chip.
