@@ -1,6 +1,8 @@
 config:
   MD013: false  # No line-length limit.
   MD060: false  # Tables do not need aligned pipes.
+  MD033:  # GitHub needs these for a drawing with a light and a dark version.
+    allowed_elements: [picture, source, img]
   MD041: false  # The PR and issue templates do not start with a title.
 globs: ["**/*.md"]
 ignores: ["CODE_OF_CONDUCT.md", "node_modules/**"]
