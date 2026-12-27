@@ -33,12 +33,12 @@ DEVICES = {
 
 
 def published(name, device, x):
-    """Return the curves of one device as {gate or drain voltage: array of (x, current)}."""
+    """Return the curves of one device at 25 °C as {fixed voltage: array of (x, current)}."""
     fixed = "vds_V" if x == "vgs_V" else "vgs_V"
     curves = {}
     with open(REPO / "data" / "curves" / name, encoding="utf-8", newline="") as file:
         for row in csv.DictReader(file):
-            if row["device_id"] == device:
+            if row["device_id"] == device and float(row["temp_C"]) == 25:
                 point = float(row[x]), float(row["id_A_per_m"])  # 1 A/m is 1 mA/mm.
                 curves.setdefault(float(row[fixed]), []).append(point)
     return {key: np.array(sorted(points)) for key, points in curves.items()}

@@ -1,0 +1,82 @@
+* area mit_latch 11233.6 um2
+* Extracted by the FreeGaN LVS deck
+
+* cell mit_latch
+* pin SUB
+* pin clk
+* pin d
+* pin gnd
+* pin q
+* pin vdd
+.SUBCKT mit_latch SUB clk d gnd q vdd
+* device instance net_1 r0 *1 140.7,24.6 HEMT_D
+X$1 vdd net_8 net_8 SUB hemt_d w=36u l=2u lgs=2u lgd=2u nf=3
+* device instance net_4 r0 *1 140.7,0 HEMT_E
+X$4 net_8 clk gnd SUB hemt_e w=108u l=2u lgs=2u lgd=2u nf=6
+* device instance net_10 r0 *1 100.5,24.6 HEMT_D
+X$10 vdd net_1 net_1 SUB hemt_d w=12u l=2u lgs=2u lgd=2u nf=1
+* device instance net_11 r0 *1 40.2,24.6 HEMT_D
+X$11 vdd net_3 net_3 SUB hemt_d w=12u l=2u lgs=2u lgd=2u nf=1
+* device instance net_12 r0 *1 120.6,24.6 HEMT_D
+X$12 vdd q q SUB hemt_d w=12u l=2u lgs=2u lgd=2u nf=1
+* device instance net_13 r0 *1 0,24.6 HEMT_D
+X$13 vdd net_7 net_7 SUB hemt_d w=12u l=2u lgs=2u lgd=2u nf=1
+* device instance net_14 r0 *1 80.4,0 HEMT_E
+X$14 net_10 net_1 gnd SUB hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
+* device instance net_16 r0 *1 120.6,0 HEMT_E
+X$16 q net_1 gnd SUB hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
+* device instance net_18 r0 *1 100.5,0 HEMT_E
+X$18 net_1 net_3 gnd SUB hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
+* device instance net_20 r0 *1 60.3,0 HEMT_E
+X$20 net_3 clk net_10 SUB hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
+* device instance net_22 r0 *1 40.2,0 HEMT_E
+X$22 net_3 net_8 net_9 SUB hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
+* device instance net_24 r0 *1 0,0 HEMT_E
+X$24 net_7 d gnd SUB hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
+* device instance net_26 r0 *1 20.1,0 HEMT_E
+X$26 net_9 net_7 gnd SUB hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
+* Wire capacitance from tech/pex/solve_capacitance.py
+C1 net_1 SUB 11.2f
+C2 net_10 SUB 10.43f
+C3 net_1 net_10 0.3734f
+C4 net_3 SUB 13.95f
+C5 net_1 net_3 0.7537f
+C6 net_10 net_3 2.5f
+C7 net_7 SUB 8.813f
+C8 net_8 SUB 24.88f
+C9 net_1 net_8 0.8592f
+C10 net_3 net_8 3.217f
+C11 net_9 SUB 10.37f
+C12 net_3 net_9 2.507f
+C13 net_7 net_9 0.4412f
+C14 net_8 net_9 2.036f
+C15 clk SUB 9.268f
+C16 net_1 clk 2.783f
+C17 net_10 clk 2.023f
+C18 net_3 clk 2.721f
+C19 net_8 clk 2.344f
+C20 d SUB 1.165f
+C21 net_7 d 0.2644f
+C22 gnd SUB 69.61f
+C23 net_1 gnd 11.56f
+C24 net_10 gnd 2.434f
+C25 net_3 gnd 5.352f
+C26 net_7 gnd 8.494f
+C27 net_8 gnd 14.76f
+C28 net_9 gnd 2.374f
+C29 clk gnd 13.04f
+C30 d gnd 3.755f
+C31 q SUB 6.785f
+C32 net_1 q 0.4904f
+C33 net_8 q 0.5213f
+C34 clk q 0.1852f
+C35 gnd q 4.147f
+C36 vdd SUB 39.48f
+C37 net_1 vdd 1f
+C38 net_10 vdd 0.02021f
+C39 net_3 vdd 0.9819f
+C40 net_7 vdd 0.9193f
+C41 net_8 vdd 2.163f
+C42 net_9 vdd 0.01133f
+C43 q vdd 0.9552f
+.ENDS mit_latch

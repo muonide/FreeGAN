@@ -86,3 +86,17 @@
   added_by: claude-code
   added_on: 2026-12-27
   notes: "Read from the abstract, not from the full paper."
+
+- id: stack.sheet_metal2.yuan2022thesis
+  quantity: Sheet resistance of a Ti/Au wire, 20 nm and 200 nm
+  value: 0.21
+  unit: ohm/sq
+  uncertainty: null
+  conditions: {}
+  source: yuan2022thesis
+  location: "Table 5.1"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-27
+  notes: "The same table gives 0.59 ohm/sq for 30 nm of Ni and 80 nm of Au."

@@ -24,13 +24,13 @@ The channel is the largest part. It is 2 µm long, so its sheet resistance is ab
 
 ## Question 4
 
-The RMS error covers all the points of all eight curves, and compares them with the largest current. Most points are in saturation, where the model fits well. The on-resistance uses only a few points of one curve, at a low VDS. An error of about 7 % in this slope adds little to the total.
+The RMS error covers all the points of all eight curves, and compares them with the largest current. Most points are in saturation, where the model fits well. The on-resistance uses only a few points of one curve, at a low VDS. An error of about 8 % in this slope adds little to the total.
 
 ## Question 5
 
-The change adds 2 × 0.46 = 0.92 Ω·mm, so the prediction is 6.7 + 0.9 = 7.6 Ω·mm. The simulation also gives 7.6 Ω·mm.
+The change adds 2 × 0.46 = 0.92 Ω·mm, so the prediction is 6.6 + 0.9 = 7.5 Ω·mm. The simulation also gives 7.5 Ω·mm.
 
-This value is closer to the measured 7.2 Ω·mm than the original card, but the total error rises from 1.2 % to 4.0 %. A better value for one result can make the complete fit worse.
+This value is closer to the measured 7.2 Ω·mm than the original card, but the total error rises from 1.1 % to 3.2 %. A better value for one result can make the complete fit worse.
 
 ## Question 6
 

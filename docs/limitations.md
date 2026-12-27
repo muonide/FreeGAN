@@ -24,20 +24,29 @@ The [development plan](plan/freegan_plan.pdf) has a gate at the end of each phas
 | Gate length, and both gate spacings | 2 µm each | The model accepts other values, but nobody has checked the results. The DRC deck gives a `FIT` warning. |
 | Drain voltage | 0 V to 5 V | Extrapolation |
 | Gate voltage | `hemt_e`: 0 V to 5 V. `hemt_d`: up to 1 V. | Extrapolation |
-| Temperature | 25 °C for both devices, and 150 °C for the current of an e-mode device | Extrapolation, see below |
+| Temperature | `hemt_e`: 25 °C to 300 °C. `hemt_d`: 25 °C, and the load current at 300 °C and 500 °C | Extrapolation, see below |
 
 ### Temperature
 
 - **No data below 25 °C.** No public source that we found has curves there. The specification goes down to −40 °C, so results between −40 °C and 25 °C are extrapolations.
-- **The d-mode trend is borrowed.** The current of `hemt_d` follows the d-mode device of another paper, and its threshold voltage follows an e-mode device.
-- **The subthreshold swing of `hemt_e` starts too high.** In the model, it rises from 153 mV/dec at 25 °C to 179 mV/dec at 150 °C. In the published curves of a similar device, it rises from 91 mV/dec to 140 mV/dec. Do not use the off current at a high temperature.
-- **Circuits at a high temperature are less certain.** In the [prediction test](../validation/README.md), the levels of published inverters of another process were correct at 25 °C, but the switching point moved too much up to 200 °C. In our process, the delay grows by 100 % from 25 °C to 150 °C in the model, and by 75 % in the measurement.
+- **The d-mode trend has little data.** Above 25 °C, only the current at a gate voltage of 0 V is published. This is the operating point of a load in the logic cells.
+- **The subthreshold swing of `hemt_e` starts too high.** In the model, it rises from 153 mV/dec at 25 °C to 223 mV/dec at 150 °C. In the published curves of a similar device, it rises from 91 mV/dec to 140 mV/dec. Do not use the off current at a high temperature.
+- **The current of `hemt_e` still falls a little too fast.** At 150 °C, it is 11 % to 17 % below three published trends that the fit does not use.
+- **Circuits at a high temperature are less certain.** From 25 °C to 150 °C, the delay grows by 96 % in the model, and by 75 % in the measurement. We found no published noise margins of this process between 25 °C and 300 °C.
+- **The published circuits and transistors do not agree at 300 °C.** The switching point of the published inverter is 0.4 V lower than the published transistor curves give. We do not know why, and no model of these curves can correct it.
+- **Do not use the kit above 150 °C.** At 300 °C, the model predicts the output low of published circuits, but not the switching point and the noise margins. [Test D](../validation/temperature.md) failed: only 8 of 23 values are inside the limits.
 
 ### Speed
 
 - **The capacitances are not measured.** No public source gives C-V data for the logic pair. The gate capacitance comes from the layer thicknesses, and the fringing capacitances are assumptions.
 - **The delay is uncertain.** The 7-stage ring oscillator with its wires gives 0.19 ns for each stage at 25 °C. The best published ring has 0.21 ns, and another ring of the same design has 0.31 ns. Thus the model is probably too fast for a typical chip. Other fringing capacitances, two or three times larger, give 0.22 ns and 0.25 ns.
-- **The wire extraction is small.** It finds the capacitance of the wires, but not their resistance. It covers only metal1 and metal2, and it is too slow for more than about ten inverters. [extraction.md](extraction.md) has the details.
+- **The wire extraction is small.** It finds the capacitance of the wires, but not their resistance. It covers only metal1 and metal2, and it is too slow for more than about 20 transistors. [extraction.md](extraction.md) has the details.
+
+### Logic cells
+
+- **Nobody has made these cells.** Their timing files have the errors of the models. In [test C](../validation/sequential.md), only 9 of 28 predictions for a published flip-flop, latch, and logic gates were inside the limits. Newer cards give 17 of 28, but that is not a blind test.
+- **There is no place and route.** The cells have timing files for synthesis and timing analysis, but no LEF file.
+- **The flip-flop time is not confirmed.** The model gives a setup time of 1 ns for the published flip-flop, and two measurements give 9 ns and 21 ns. We think that the pads and the wires of the test cause most of this.
 
 ### Effects that are missing
 

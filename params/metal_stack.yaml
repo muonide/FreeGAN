@@ -67,3 +67,17 @@
   unit: dimensionless
   provenance: [stack.eps_oxide.yuan2022thesis]
   status: draft
+
+- name: stack.sheet_metal1
+  value: 0.21
+  unit: ohm/sq
+  provenance: [stack.sheet_metal2.yuan2022thesis]
+  status: draft
+  notes: "Assumed equal to the measured Ti/Au value with the same 200 nm of gold. The nickel carries little current."
+
+- name: stack.sheet_metal2
+  value: 0.14
+  unit: ohm/sq
+  provenance: [stack.sheet_metal2.yuan2022thesis]
+  status: draft
+  conversion: "0.21 ohm/sq x 200 nm / 300 nm of gold = 0.14 ohm/sq"

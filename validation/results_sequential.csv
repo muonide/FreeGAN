@@ -1,0 +1,29 @@
+figure,quantity,condition,published,predicted,error,error_percent,limit,inside_limit,corner_min,corner_max,inside_corners
+4-6(e),setup_ns,25 C,9.0,1.047,-7.953,-88.4,2.7,False,0.672,1.867,False
+4-6(e),setup_ratio,100 C to 25 C,1.111,1.358,0.247,22.2,0.167,False,1.358,1.358,False
+4-6(e),setup_ratio,200 C to 25 C,1.333,1.851,0.518,38.8,0.2,False,1.851,1.851,False
+4-6(e),setup_ratio,300 C to 25 C,1.556,2.231,0.676,43.4,0.233,False,1.967,2.231,False
+xie 5(d),setup_ns,25 C,21.01,1.047,-19.963,-95.0,6.303,False,0.672,1.867,False
+xie 5(d),setup_ratio,100 C to 25 C,1.093,1.358,0.265,24.2,0.164,False,1.358,1.358,False
+xie 5(d),setup_ratio,200 C to 25 C,1.141,1.851,0.71,62.2,0.171,False,1.851,1.851,False
+xie 5(d),setup_ratio,300 C to 25 C,1.33,2.231,0.901,67.7,0.2,False,1.967,2.231,False
+xie 3(b),high_V,"nand y, A=0 B=0",4.926,5.0,0.074,1.5,0.25,True,4.999,5.0,False
+xie 3(b),high_V,"nand y, A=1 B=0",4.926,5.0,0.074,1.5,0.25,True,4.999,5.0,False
+xie 3(b),low_V,"nand y, A=1 B=1",0.417,1.449,1.032,247.7,0.1,False,0.751,4.071,False
+xie 3(b),high_V,"nand y, A=0 B=1",4.877,5.0,0.123,2.5,0.25,True,5.0,5.0,False
+xie 3(b),high_V,"nor y, A=0 B=0",4.951,4.999,0.048,1.0,0.25,True,4.999,4.999,False
+xie 3(b),low_V,"nor y, A=1 B=0",0.268,0.649,0.381,141.9,0.1,False,0.303,1.544,False
+xie 3(b),low_V,"nor y, A=1 B=1",0.195,0.397,0.202,103.5,0.1,False,0.217,0.791,False
+xie 3(b),low_V,"nor y, A=0 B=1",0.293,0.649,0.356,121.7,0.1,False,0.303,1.544,False
+xie 3(d),low_V,"alu y_xor, A=0 B=0",0.319,0.641,0.322,101.2,0.1,False,0.269,1.585,True
+xie 3(d),high_V,"alu y_xor, A=0 B=1",4.926,5.0,0.074,1.5,0.25,True,4.998,5.0,False
+xie 3(d),low_V,"alu y_xor, A=1 B=1",0.343,0.641,0.298,86.8,0.1,False,0.269,1.585,True
+xie 3(d),high_V,"alu y_xor, A=1 B=0",4.951,5.0,0.049,1.0,0.25,True,4.998,5.0,False
+xie 3(d),low_V,"alu y_gt, A=0 B=0",0.268,0.641,0.373,138.9,0.1,False,0.269,1.577,False
+xie 3(d),low_V,"alu y_gt, A=0 B=1",0.244,0.386,0.142,58.3,0.1,False,0.196,0.789,True
+xie 3(d),low_V,"alu y_gt, A=1 B=1",0.317,0.649,0.332,104.7,0.1,False,0.303,1.537,True
+xie 3(d),high_V,"alu y_gt, A=1 B=0",5.0,4.68,-0.32,-6.4,0.25,False,4.376,4.819,False
+4-6(c),high_V,"mit_latch q, stored 1",4.946,5.0,0.054,1.1,0.25,True,4.998,5.0,False
+4-6(c),low_V,"mit_latch q, stored 0",0.759,0.643,-0.116,-15.3,0.1,False,0.255,4.998,True
+4-6(c),high_V,"mit_dff q, stored 1",4.92,5.0,0.08,1.6,0.25,True,4.998,5.0,False
+4-6(c),low_V,"mit_dff q, stored 0",0.658,0.645,-0.013,-2.0,0.1,True,0.255,4.998,True

@@ -11,7 +11,7 @@ FreeGaN is an open, predictive process design kit (PDK) for gallium nitride on s
 | One e-mode and one d-mode HEMT for 5 V logic | 100 V and 650 V devices |
 | Model cards and five process corners for ngspice and Xyce | Trapping, mismatch, and the resistance of wires |
 | DRC, LVS, and Pcells for the two HEMTs | Rules for metal3, metal4, and the other devices |
-| One inverter and one ring oscillator | A cell library, and a digital design flow |
+| Eight logic cells with timing files, a ring oscillator, and an 8-bit adder | Place and route |
 
 ## Quick start
 
@@ -59,7 +59,7 @@ The first command draws the plot `build/lab_a/transfer_hemt_e.png`. The second c
 Steepest line                         1.78    1.75 V
 Steepest line, minus half of VDS      1.53    1.50 V
 Constant current, 0.01 mA/mm          1.26    1.27 V
-Constant current, 1 mA/mm             1.60    1.63 V
+Constant current, 1 mA/mm             1.60    1.64 V
 ```
 
 [Lab A](docs/labs/lab_a.md) explains why the four values differ.
@@ -72,8 +72,8 @@ ngspice -b examples/inverter/simulate.cir
 
 ```text
 output_high         =  5.00000e+00
-output_low          =  2.58281e-01
-switching_point     =  2.37665e+00
+output_low          =  2.59734e-01
+switching_point     =  2.39162e+00
 ```
 
 ### 5. Check the layout of the inverter
@@ -127,6 +127,7 @@ python tools/check_provenance.py
 pytest
 tests/smoke/run_smoke.sh
 tests/layout/run_layout_tests.py
+tests/stdcell/run_stdcell.py
 ```
 
 The first two also work outside the container, with Python 3.11 or later. Use a virtual environment, because some Linux systems do not let `pip` change the system Python:

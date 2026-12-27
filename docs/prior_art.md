@@ -45,7 +45,7 @@ The claim holds only when the repository is public.
 - **What we add to the MIT framework.** Our models use only published curves, all files are for open tools, and the rules and predictions of our [test](../validation/README.md) were saved before the comparison. We also extract the wires, and we give corners.
 - **GaN-PDK.** This repository calculates properties of a GaN chip from physical equations. It has no layout and no checks. It uses the name "GaN PDK" in public, so our claim must say what our kit contains.
 - **OpenPDK.** This work makes synthetic PDKs so that people can publish circuits. The idea is close to ours, but it covers only silicon and needs commercial tools.
-- **Intel.** A 2026 paper, `bader2026digital`, shows circuits with thousands of gates, made from standard cells, in a GaN and silicon process. A reader will compare our single inverter with it.
+- **Intel.** A 2026 paper, `bader2026digital`, shows circuits with thousands of gates, made from standard cells, in a GaN and silicon process. A reader will compare our eight cells and our 8-bit adder with it.
 
 ## What a journal paper needs
 

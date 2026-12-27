@@ -44,6 +44,16 @@ These circuits use `hemt_e` and `hemt_d`, 36/2 µm and 12/2 µm. We commit the p
 
 The prediction of the ring oscillator includes the wires of a FreeGaN layout. The layout of the published circuit is not public, so its wires can differ.
 
+## Test C: flip-flop, latch, and logic gates
+
+[sequential.md](sequential.md) has the rules and the results of a third test, for larger circuits of the FreeGaN process. It failed: only 9 of 28 values are inside the limits.
+
+## Round 2: temperature
+
+Tests A, B, and C showed that the cards of round 1 reacted too much to temperature. Round 2 has new cards, which use more transistor data. [temperature.md](temperature.md) has the rules and the results of test D, with inverters at 300 °C that we had not looked at. It failed: only 8 of 23 values are inside the limits. The output levels of the E/D inverter improve a lot, but the switching point and the noise margins stay wrong.
+
+The results on the rest of this page are those of round 1. `round2/` has the same tests with the new cards, as a regression check.
+
 ## How we measure
 
 - **Output high** and **output low** are the output voltages at an input of 0 V and of the supply voltage.
@@ -139,7 +149,7 @@ All rings have seven stages. The gain is the slope over steps of 0.05 V, for bot
 
 The delays of the 5-stage rings are in `data/curves/circuit_delay.csv`. We made no prediction for them.
 
-## Ideas for a second round
+## Ideas for a next round
 
 These facts came from the papers after the first comparison. They must not change round 1.
 

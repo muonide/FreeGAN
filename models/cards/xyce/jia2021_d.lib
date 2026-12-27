@@ -6,12 +6,12 @@
 Ymvsg_cmc_320 1 d g s b dt card w={w/nf} l={l} ngf={nf}
 Rdt dt 0 1e9
 .model card mvsg_cmc_320
-+ type=1 tnom=25 cg=0.0021 rsh=508.4 rcs=0.0006 cgrs=0.0044
++ type=1 tnom=25 cg=0.0021 rsh=511.4 rcs=0.0006 cgrs=0.0044
 + cgrd=0.0044 delta1rs=0 delta1rd=0 ndrd=0 vx0rs=200000 vx0rd=200000
 + betars=2 betard=2 flagpgan=0 igmod=0 vgsatqs=2 betarecs=2
-+ pg_param1=0.82 vto=-14.09 ss=0.6 delta1=0.0686 mu0=0.02 vx0=250000
-+ beta=5.253 mtheta=0.192 vtheta=0.0001024 epsilon=2.525 vzeta=70.99 vtzeta=0.006037
-+ rct1=-0.001793 rcd=0.0006 mu0rs=0.02 mu0rd=0.02 alpha=32.3077 cofsm0=1e-10
-+ cofdm0=1e-10 cofdsm0=1e-10 rth={0.0137/w} cth={1e-06*w} minc={1e-12*w} lgs={lgs}
-+ lgd={lgd}
++ pg_param1=0.82 rct1=-0.001845 rct2=0 vzeta=99.35 vjg=0.001 vto=-14.12
++ ss={0.6*(1+0.003354*(temp-25))} delta1=0.0661 mu0=0.02 vx0=250000 beta=4.782 mtheta=0.1916
++ vtheta=0.0001019 epsilon=2.52 vtzeta=0.00594 rcd=0.0006 mu0rs=0.02 mu0rd=0.02
++ alpha=32.3077 cofsm0=1e-10 cofdm0=1e-10 cofdsm0=1e-10 rth={0.0137/w} cth={1e-06*w}
++ minc={1e-12*w} lgs={lgs} lgd={lgd}
 .ends

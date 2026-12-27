@@ -41,3 +41,4 @@ stack.oxide,Thickness of the oxide between two metals,um,1,0.5,0.5,0.5,No source
 stack.eps_oxide,Relative permittivity of the oxide between two metals,dimensionless,1,4.2,4.2,4.2,This is an assumption. The unknown thickness of the oxide matters more.
 stack.eps_gan,Static relative permittivity of GaN along the layers,dimensionless,1,9.5,9.5,9.5,This is a constant of the material.
 stack.eps_gan_c,Static relative permittivity of GaN across the layers,dimensionless,1,10.4,10.4,10.4,This is a constant of the material.
+stack.sheet_metal2,"Sheet resistance of a Ti/Au wire, 20 nm and 200 nm",ohm/sq,1,0.21,0.21,0.21,This is the measured metal of the chosen process. The value scales with the thickness of the gold.

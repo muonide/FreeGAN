@@ -72,13 +72,14 @@ def measured(target):
 
 
 def at_temperature(card, temp):
-    """Replace tss, the temperature coefficient of the swing, by its effect on ss and alpha.
+    """Replace tss, the temperature coefficient of the swing, by its effect on ss.
 
-    MVSG 3.2.0 keeps ss constant over temperature, but the measured swing grows.
+    MVSG 3.2.0 keeps ss constant over temperature, but the swing of a transistor grows with the
+    thermal voltage. alpha stays constant, because MVSG multiplies it with the thermal voltage.
     """
     card = dict(card)
-    factor = 1 + card.pop("tss", 0) * (temp - card["tnom"])
-    return card | {"ss": card["ss"] * factor, "alpha": card["alpha"] * factor}
+    card["ss"] *= 1 + card.pop("tss", 0) * (temp - card["tnom"])
+    return card
 
 
 def model_line(card, temp, overrides):
@@ -363,7 +364,7 @@ def write_card(name, target, card, folder):
         # The swing follows the ambient temperature, not the self-heating.
         factor = f"*(1+{tss:.6g}*({temperature}-{card['tnom']:g}))"
         pairs = [
-            f"{k}={{{v:.6g}{factor}}}" if tss and k in ("ss", "alpha") else f"{k}={v:.6g}"
+            f"ss={{{v:.6g}{factor}}}" if tss and k == "ss" else f"{k}={v:.6g}"
             for k, v in card.items()
             if k not in scaled
         ] + widths
@@ -385,6 +386,14 @@ def write_card(name, target, card, folder):
         path.write_text("\n".join(lines), encoding="utf-8")
 
 
+# From cold to hot, for plots with one to five temperatures
+BLUE, TEAL, GOLD, ORANGE, RED = "#1f5fa8", "#1a9988", "#c49a00", "#e07020", "#b02020"
+COLORS = {
+    1: [BLUE], 2: [BLUE, RED], 3: [BLUE, GOLD, RED], 4: [BLUE, TEAL, GOLD, RED],
+    5: [BLUE, TEAL, GOLD, ORANGE, RED],
+}  # fmt: skip
+
+
 def plot(name, target, curves, values, path):
     import matplotlib
 
@@ -397,11 +406,13 @@ def plot(name, target, curves, values, path):
     panels += [(k, "log" if k == "gate" else "linear") for k in kinds if k != "transfer"]
     label = {"transfer": "$I_D$ (A/m)", "output": "$I_D$ (A/m)", "gate": "$|I_G|$ (A/m)",
              "cv": "$C_G$ (F/m²)"}  # fmt: skip
+    temps = sorted({c["temp"] for c in curves})
+    colors = dict(zip(temps, COLORS[len(temps)], strict=True))
     for ax, (kind, scale) in zip(axes, panels, strict=True):
         for c, got in zip(curves, values, strict=True):
             if c["kind"] != kind:
                 continue
-            color = "#c0392b" if c["temp"] > 100 else "#1f5fa8"
+            color = colors[c["temp"]]
             every = max(1, len(c["x"]) // 25)
             ax.plot(c["x"][::every], c["y"][::every], "o", ms=3, mfc="none", color=color)
             ax.plot(c["x"], np.abs(got), "-", lw=1.2, color=color)
@@ -409,9 +420,9 @@ def plot(name, target, curves, values, path):
         ax.set_xlabel("$V_{DS}$ (V)" if kind == "output" else "$V_{GS}$ (V)")
         ax.set_ylabel(label[kind])
         ax.grid(alpha=0.3)
-    temps = sorted({c["temp"] for c in curves})
-    names = {t: ("red" if t > 100 else "blue") + f" = {t:g} °C" for t in temps}
-    figure.suptitle(f"{name}: circles = paper, lines = MVSG, {', '.join(names.values())}")
+    handles = [plt.Line2D([], [], color=colors[t], label=f"{t:g} °C") for t in temps]
+    axes[0].legend(handles=handles, loc="lower right", fontsize=8)
+    figure.suptitle(f"{name}: circles = paper, lines = MVSG")
     figure.tight_layout()
     figure.savefig(path, dpi=110)
     plt.close(figure)

@@ -9,6 +9,9 @@
 - `layout/run_layout_tests.py` tests the DRC deck, the LVS deck, the Pcells, and the inverter. Run it in the tool container. `docs/design_rules.md` describes the rules.
 - `test_fit_summary.py` checks the errors of the model cards against the limits of Gate 2, and checks the corner files.
 - `test_compare_circuits.py` checks that the results of prediction test B match the stored predictions.
+- `test_compare_sequential.py` checks the same for prediction test C.
+- `test_stdcell.py` checks the logic of the cells and of the adder, without a circuit simulator.
+- `stdcell/run_stdcell.py` tests the layouts, the noise margins, and the timing files of the cells, and the layout and the simulation of the adder. Run it in the tool container.
 - `pex/run_pex.py` tests the wire extraction and the ring oscillator layout. Run it in the tool container.
 - `docs/run_docs.py` runs the commands of the quick start, Lab A, and the inverter example, and compares the output with the text. Run it in the tool container.
 - `models/run_cards.py` runs the fitted cards in ngspice and Xyce, with an inverter and a ring oscillator. With `--corners`, it runs the corners. CI does not run it yet.

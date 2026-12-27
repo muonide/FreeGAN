@@ -17,7 +17,7 @@ tech/pex/solve_capacitance.py build/cell.json build/cell.cir build/cell_wires.ci
 
 The result is the extracted netlist with a capacitor between each pair of nets. The net `SUB` is the silicon substrate. Connect it to ground.
 
-The inverter takes about 15 seconds, and the 7-stage ring oscillator takes about 5 minutes. A larger circuit needs a faster method.
+The inverter takes about 15 seconds, and the 7-stage ring oscillator takes about 5 minutes. A flip-flop with 20 transistors takes about 20 minutes. A larger circuit needs a faster method, or you can extract one part and use it many times, as in [the adder](../examples/adder/README.md).
 
 ## How it works
 
@@ -45,9 +45,9 @@ tech/pex/solve_capacitance.py build/cell.json build/cell.cir build/cell_wires.ci
 
 | Wires | Delay of one stage at 5 V and 25 °C |
 |---|---|
-| None | 0.166 ns |
-| Oxides of 0.3 µm | 0.196 ns |
-| Oxides of 0.5 µm, the typical value | 0.192 ns |
+| None | 0.167 ns |
+| Oxides of 0.3 µm | 0.197 ns |
+| Oxides of 0.5 µm, the typical value | 0.193 ns |
 | Oxides of 1 µm | 0.191 ns |
 
 The wires make the ring 16 % slower. The oxides matter little, because most of the capacitance goes through the 4 µm of GaN to the substrate, and not between two metals.
@@ -56,7 +56,7 @@ The wires make the ring 16 % slower. The oxides matter little, because most of t
 
 ## Limits
 
-- **No wire resistance.** The wires of these cells are short and wide. For example, 40 µm of metal1 at a width of 2 µm has about 2 Ω, and the on-resistance of the switch is about 190 Ω. Long wires need a resistance.
+- **No wire resistance.** The wires of these cells are short and wide. For example, 40 µm of metal1 at a width of 2 µm has about 2 Ω, and the on-resistance of the switch is about 190 Ω. Long wires need a resistance. The [adder](../examples/adder/README.md) adds it for its supply lines, in its own script.
 - **The oxide thickness is an assumption.** The cross-section in `xie2023dtco`, Fig. 1(b), shows about 0.4 µm to 0.5 µm of oxide between the ohmic metal and the metal above it. We read this by eye after we made the prediction, and it agrees with our 0.5 µm.
 - **The substrate is an ideal ground.** Real silicon has a resistance.
 - **Only metal1 and metal2.** The other metals have no design rules yet.

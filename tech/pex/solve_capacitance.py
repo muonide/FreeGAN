@@ -208,6 +208,8 @@ def main():
     text, count = re.subn(r"^\.ENDS", "\n".join([*lines, ".ENDS"]), text, flags=re.MULTILINE)
     if count != 1:
         raise SystemExit("the netlist must have one subcircuit")
+    # KLayout names a net without a label "$1". In a netlist for ngspice, "$" starts a comment.
+    text = re.sub(r"(?<=\s)\\?\$(?=\d)", "net_", text)
     args.output.write_text(text, encoding="utf-8")
     print(f"{len(lines) - 1} capacitors, {sum(found.values()) * 1e15:.1f} fF in total")
 

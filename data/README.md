@@ -16,12 +16,15 @@ This directory holds public data on the transistors that FreeGaN models. v0.1 co
 
 ## Curves
 
-Each row is one point. `device_id` points to `devices.csv`. The two circuit files have no `device_id`. Points with the same `curve_id` make one curve.
+Each row is one point. `device_id` points to `devices.csv`. The five circuit files have no `device_id`. Points with the same `curve_id` make one curve.
 
 | File | Content |
 |---|---|
 | `circuit_delay.csv` | Delay of one stage of ring oscillators, against supply voltage and temperature. Not for the model fit. |
+| `circuit_levels.csv` | Output levels and noise margins of inverters against supply voltage, at 300 °C. Not for the model fit. |
 | `circuit_transfer.csv` | Output voltage of an inverter against its input voltage. Not for the model fit. |
+| `circuit_setup.csv` | Setup time of flip-flops against temperature. Not for the model fit. |
+| `circuit_waveform.csv` | Output voltage of a latch, a flip-flop, and logic gates against time, at 300 °C. Not for the model fit. |
 | `dc_output.csv` | Drain current against drain voltage |
 | `dc_transfer.csv` | Drain current against gate voltage |
 | `gate_current.csv` | Absolute gate current against gate voltage |
@@ -29,6 +32,7 @@ Each row is one point. `device_id` points to `devices.csv`. The two circuit file
 | `off_state.csv` | Drain leakage against drain voltage |
 | `ron_vs_lgd.csv` | On-resistance against the gate-to-drain distance |
 | `self_heating.csv` | Temperature rise against power |
+| `temperature_trend.csv` | Current, threshold voltage, and on-resistance against temperature. The fit does not use them. They check the cards. |
 
 - Currents are per meter of gate width. 1 A/m is 1 mA/mm.
 - To get the capacitance per meter of gate width, multiply it by the gate length in meters.
@@ -43,13 +47,16 @@ Each row is one point. `device_id` points to `devices.csv`. The two circuit file
 | `zhai2025lowvoltage` | The text gives a threshold voltage of 1.6 V. That is the voltage at about 10 µA/mm. A line through the steep part of the curve gives 3.2 V. | `benchmark.csv` uses 3.2 V, because most of the other sources use a line. |
 | `yuan2022thesis`, Fig. 2-4 | The text gives threshold voltages of 1.4 V and −1 V. A line through the steep part of the curves gives 1.8 V and −0.8 V. If you subtract half the drain voltage, it gives 1.5 V and −1.0 V. | `benchmark.csv` uses the values from the text. |
 | `yuan2022thesis`, Fig. 2-4(a) | The text gives a subthreshold swing of 75 mV/dec. The curve gives 122 mV/dec. The curve in Fig. 2-5 gives 78 mV/dec. | All the curves are kept. |
-| `yuan2022thesis`, Fig. 2-5 | The device is not the one in Fig. 2-4. Its current is about 20 % lower. | It has its own `device_id`. |
+| `yuan2022thesis`, Fig. 2-5 | The device is not the one in Fig. 2-4. Its current is about 20 % lower, and falls to 0.40 at 150 °C. Three other measurements of the design give 0.57 to 0.65. | It has its own `device_id`, and the model fit does not use it. |
+| `xie2023dtco`, Fig. 4 | The caption gives widths of 36 µm and 12 µm. The currents agree with the thesis only for 100 µm and 33.3 µm. | The data use 100 µm and 33.3 µm. |
+| `yuan2022thesis`, Fig. 4-2 | At 300 °C, the switching point of the inverter is 0.4 V lower than the transistor curves give. | All the curves are kept. |
 | `yuan2022thesis`, Fig. 4-3 | Two panels give different ring oscillator delays for the same supply and temperature: 0.21 ns and 0.31 ns. They are different samples. `yuan2022ring` says that the first one is the best ring. | `benchmark.csv` uses 0.21 ns, with an uncertainty of 0.1 ns. `circuit_delay.csv` has both. |
 | `jia2021inverter`, Fig. 3(a) | The right panel has its own current ticks, without numbers. They differ from the left panel by about 12 %. | The tool uses the ticks of the right panel. They agree with the output curves. |
 | `jia2021inverter`, Fig. 3(b) | The transconductance axis does not agree with the current. | The curve is left out. |
 | `jia2021inverter`, Fig. 3(b) | The transfer and output curves of the d-mode device differ by about 2 V near pinch-off. | Both are kept. Do not fit both with one threshold voltage. |
 | `jia2021inverter`, Fig. 3(b) | The gate voltages of the d-mode output curves at 200 °C are not clear. | The curves are left out. |
 | `jia2021inverter`, Fig. 4 | The current axis for the d-mode gate has ticks without numbers. | The curve is left out. |
+| `yuan2022thesis`, Fig. 4-6(e), and `xie2023dtco`, Fig. 5(d) | They give 9 ns and 21 ns for the setup time of the same flip-flop at 25 °C. They are different samples. | `circuit_setup.csv` has both. |
 
 ## Update the data
 
@@ -60,6 +67,6 @@ pip install -r data/digitize/requirements.txt
 python data/digitize/digitize.py --check
 ```
 
-The tool downloads the papers from the PMC Open Access dataset and from the thesis server of MIT. Do not add papers or figures to this repository.
+The tool downloads the papers from the PMC Open Access dataset and from the thesis server of MIT. For `xie2023dtco`, save the PDF by hand, because the server sends it only to a browser. `digitize/settings.yaml` has the address and the file name. Do not add papers or figures to this repository.
 
 To get the derived values again, run `python data/derive_values.py`. After a change to `provenance/entries/`, run `python tools/make_benchmark.py`.

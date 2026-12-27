@@ -102,7 +102,12 @@ def main():
     def run(job):
         case, corner = job
         size = (float(case[k]) for k in ("beta_ratio", "vdd_V", "temp_C"))
-        return measure(*simulate(osdi, decks[corner], *size))
+        try:
+            return measure(*simulate(osdi, decks[corner], *size))
+        except ValueError:  # The strong switch of a corner can leak too much to make a logic level.
+            if corner == "tt":
+                raise
+            return dict.fromkeys(LIMITS, float("nan"))
 
     jobs = [(case, corner) for case in cases for corner in CORNERS]
     with ThreadPoolExecutor(os.cpu_count()) as pool:
@@ -114,13 +119,14 @@ def main():
             published = float(case[quantity])
             value = found[case["case"], "tt"][quantity]
             spread = [found[case["case"], corner][quantity] for corner in CORNERS]
+            low, high = np.nanmin(spread), np.nanmax(spread)
             limit = absolute if absolute else relative * published
             rows.append({
                 "case": case["case"], "quantity": quantity, "published": published,
                 "predicted": round(value, 3), "error": round(value - published, 3),
                 "limit": round(limit, 3), "inside_limit": abs(value - published) <= limit,
-                "corner_min": round(min(spread), 3), "corner_max": round(max(spread), 3),
-                "inside_corners": min(spread) <= published <= max(spread),
+                "corner_min": round(low, 3), "corner_max": round(high, 3),
+                "inside_corners": bool(low <= published <= high),
             })  # fmt: skip
     with open(args.out, "w", encoding="utf-8", newline="") as file:
         writer = csv.DictWriter(file, rows[0].keys(), lineterminator="\n")
