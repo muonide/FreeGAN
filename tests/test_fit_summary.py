@@ -37,7 +37,7 @@ def test_gate_2_limits(name):
 @pytest.mark.parametrize("name", CARDS)
 def test_card_has_the_fitted_values(name, simulator):
     text = (MODELS / "cards" / simulator / f"{name}.lib").read_text(encoding="utf-8")
-    # The card gives tss as a factor of ss and alpha: ss={0.1*(1+0.002*(temper-25))}
+    # The card gives tss as a factor of ss: ss={0.1*(1+0.002*(temper-25))}
     text = re.sub(r"\{([\d.e-]+)\*\(1\+([\d.e-]+)\*\(\w+-25\)\)\}", r"\1 tss=\2", text)
     card = dict(re.findall(r"(\w+)=([-+.\deE]+)(?=\s)", text))
     for parameter, value in SUMMARY[CARDS[name]]["free"].items():

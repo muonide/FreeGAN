@@ -72,13 +72,14 @@ def measured(target):
 
 
 def at_temperature(card, temp):
-    """Replace tss, the temperature coefficient of the swing, by its effect on ss and alpha.
+    """Replace tss, the temperature coefficient of the swing, by its effect on ss.
 
-    MVSG 3.2.0 keeps ss constant over temperature, but the measured swing grows.
+    MVSG 3.2.0 keeps ss constant over temperature, but the swing of a transistor grows with the
+    thermal voltage. alpha stays constant, because MVSG multiplies it with the thermal voltage.
     """
     card = dict(card)
-    factor = 1 + card.pop("tss", 0) * (temp - card["tnom"])
-    return card | {"ss": card["ss"] * factor, "alpha": card["alpha"] * factor}
+    card["ss"] *= 1 + card.pop("tss", 0) * (temp - card["tnom"])
+    return card
 
 
 def model_line(card, temp, overrides):
@@ -363,7 +364,7 @@ def write_card(name, target, card, folder):
         # The swing follows the ambient temperature, not the self-heating.
         factor = f"*(1+{tss:.6g}*({temperature}-{card['tnom']:g}))"
         pairs = [
-            f"{k}={{{v:.6g}{factor}}}" if tss and k in ("ss", "alpha") else f"{k}={v:.6g}"
+            f"ss={{{v:.6g}{factor}}}" if tss and k == "ss" else f"{k}={v:.6g}"
             for k, v in card.items()
             if k not in scaled
         ] + widths

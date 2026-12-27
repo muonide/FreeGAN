@@ -6,14 +6,14 @@
 N1 d g s b dt card w={w/nf} l={l} ngf={nf}
 Rdt dt 0 1e9
 .model card mvsg_cmc
-+ type=1 tnom=25 cg=0.0021 rsh=473.6 rcs=0.0006 cgrs=0.0044
++ type=1 tnom=25 cg=0.0021 rsh=467.4 rcs=0.0006 cgrs=0.0044
 + cgrd=0.0044 delta1rs=0 delta1rd=0 ndrd=0 vx0rs=200000 vx0rd=200000
 + betars=2 betard=2 flagpgan=0 igmod=1 vgsatqs=2 betarecs=2
-+ pg_param1=0.82 vto=0.7527 ss=0.1757 delta1=6.95e-10 mu0=0.08852 vx0=249900
-+ beta=2.344 mtheta=0.1966 vtheta=0.0005201 epsilon=2.561 vzeta=42.65 vtzeta=-0.001906
-+ rct1=0.008382 ijs=1 vjg=0.945 pg_params=0.2214 vgsats=6 fracs=0.2
-+ irecs=1e-12 pgsrecs=0.1408 rcd=0.0006 mu0rs=0.08852 mu0rd=0.08852 alpha=9.46077
-+ ijd=1 irecd=1e-12 pg_paramd=0.2214 pgsrecd=0.1408 vgsatd=6 fracd=0.2
-+ vgsatqd=2 betarecd=2 cofsm0=1e-10 cofdm0=1e-10 cofdsm0=1e-10 rth={0.0137/w}
-+ cth={1e-06*w} minc={1e-12*w} lgs={lgs} lgd={lgd}
++ pg_param1=0.82 rct1=0.009967 rct2=0 vzeta=46.36 vjg=0.945 vto=0.7586
++ ss={0.1725*(1+0.003354*(temper-25))} delta1=2.295e-10 mu0=0.08968 vx0=249800 beta=2.358 mtheta=0.2041
++ vtheta=0.0005046 epsilon=2.56 vtzeta=-0.00199 ijs=1 pg_params=0.2214 vgsats=6
++ fracs=0.2 irecs=1e-12 pgsrecs=0.1408 rcd=0.0006 mu0rs=0.08968 mu0rd=0.08968
++ alpha=9.28846 ijd=1 irecd=1e-12 pg_paramd=0.2214 pgsrecd=0.1408 vgsatd=6
++ fracd=0.2 vgsatqd=2 betarecd=2 cofsm0=1e-10 cofdm0=1e-10 cofdsm0=1e-10
++ rth={0.0137/w} cth={1e-06*w} minc={1e-12*w} lgs={lgs} lgd={lgd}
 .ends

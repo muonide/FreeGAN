@@ -10,11 +10,12 @@
 #
 # Units are SI. rth, cth, and minc are per meter of gate width (K*m/W, W*s/(K*m), F/m).
 
-# Temperature trend of the MIT e-mode device. No card comes from it, because it has no output curves.
-yuan2022_e2:
-  title: E-mode HEMT, transfer curves at 25 C and 150 C of yuan2022thesis, Fig. 2-5
-  card: false
+yuan2022_e:
+  title: E-mode HEMT of the v0.1 logic, typical, from the DC curves of yuan2022thesis
+  card: hemt_e
   length: 2.0e-6
+  floor: 1.0e-4  # The model has too much gate current at a low gate voltage. It hides lower currents.
+  gate_floor: 1.0e-3  # MVSG cannot follow the steep turn-on and the flat part together.
   fixed: &common
     type: 1
     tnom: 25
@@ -33,50 +34,24 @@ yuan2022_e2:
     betars: 2
     betard: 2
     flagpgan: 0  # C-V gives the series capacitance of p-GaN and barrier. It is part of cg.
-    igmod: 0  # No gate current curve for this device
+    igmod: 1
     vgsatqs: 2
     betarecs: 2
     pg_param1: 0.82
     rth: 0.0137
     cth: 1.0e-6
     minc: 1.0e-12
+    tss: 3.354e-3  # 1/(298.15 K). The swing grows with the thermal voltage.
+    # The next three values, and those of yuan2022_d, come from xie2023dtco, Table II.
+    # That table describes the authors' own MVSG model of this pair, from 25 C to 500 C.
+    rct1: 1.0e-3
+    rct2: 2.2e-5
+    vzeta: 1.0e+3
+    vjg: 1.0e-3  # No barrier: the measured forward gate current falls with the temperature.
   assumed: &assumed
     cofsm0: 1.0e-10
     cofdm0: 1.0e-10
     cofdsm0: 1.0e-10
-  free:
-    vto: [1.6, 0.3, 2.5]
-    ss: [0.1, 0.06, 0.35]
-    delta1: [0.01, 0, 0.2]
-    mu0: [0.10, 0.02, 0.2, log]
-    vx0: [8.0e+4, 1.5e+4, 2.5e+5, log]
-    beta: [1.8, 1, 6]
-    mtheta: [0.02, 1.0e-4, 1, log]
-    vtheta: [0.02, 1.0e-4, 1, log]
-    epsilon: [1.8, 0, 4]
-    vzeta: [0.01, 1.0e-4, 1.0e+2, log]
-    vtzeta: [-0.5e-3, -3.0e-3, 2.0e-3]
-    rct1: [0.001, -0.002, 0.01]
-    tss: [0.002, 0, 0.008]
-  curves:
-    transfer: [yuan2022_e2_tr_25C_vd3, yuan2022_e2_tr_150C_vd3]
-  threshold:
-    - [yuan2022_e2_tr_25C_vd3]
-    - [yuan2022_e2_tr_150C_vd3]
-
-yuan2022_e:
-  title: E-mode HEMT of the v0.1 logic, typical, from the DC curves of yuan2022thesis
-  card: hemt_e
-  length: 2.0e-6
-  floor: 1.0e-4  # The model has too much gate current at a low gate voltage. It hides lower currents.
-  gate_floor: 1.0e-3  # MVSG cannot follow the steep turn-on and the flat part together.
-  copy:
-    yuan2022_e2: [epsilon, vzeta, vtzeta, rct1, tss]
-  fixed:
-    <<: *common
-    igmod: 1
-    vjg: 0.25  # Sets the temperature trend of the gate current. Chosen to be near jia2021_e.
-  assumed: *assumed
   free:
     vto: [1.6, 0.3, 2.5]
     ss: [0.1, 0.06, 0.35]
@@ -92,8 +67,15 @@ yuan2022_e:
     fracs: [0.3, 0.2, 1]  # Below 0.2, the gate current falls at a high gate voltage.
     irecs: [1.0e-7, 1.0e-12, 1.0e-3, log]
     pgsrecs: [0.02, 0.001, 1, log]
+    epsilon: [1.8, 0.5, 3]
+    vtzeta: [1.0e-4, -2.0e-3, 2.0e-3]
   curves:
-    transfer: [yuan2022_e_tr_25C_vd0p5]
+    transfer:
+      - yuan2022_e_tr_25C_vd0p5
+      - yuan2022_e_tr_25C_vd3
+      - yuan2022_e_tr_100C_vd3
+      - yuan2022_e_tr_200C_vd3
+      - yuan2022_e_tr_300C_vd3
     output:
       - yuan2022_e_out_25C_vg2
       - yuan2022_e_out_25C_vg2p5
@@ -102,71 +84,29 @@ yuan2022_e:
       - yuan2022_e_out_25C_vg4
       - yuan2022_e_out_25C_vg4p5
       - yuan2022_e_out_25C_vg5
-    gate: [yuan2022_e_ig_25C]
+      - yuan2022_e_out_300C_vg3
+      - yuan2022_e_out_300C_vg4
+      - yuan2022_e_out_300C_vg5
+    gate: [yuan2022_e_ig_25C, yuan2022_e_ig_150C, yuan2022_e_ig_300C]
   threshold:
     - [yuan2022_e_tr_25C_vd0p5]
-
-# Temperature trend of the current of a d-mode device. No card comes from it, because its
-# threshold voltage and its gate differ from the d-mode device of v0.1.
-huang2018_d:
-  title: D-mode HEMT with an insulated gate, 25 C to 150 C, from huang2018vth
-  card: false
-  length: 2.0e-6
-  floor: 10
-  fixed:
-    <<: *common
-    cg: 2.3e-3  # No C-V data. 15 nm of Al2O3 on 20 nm of AlGaN.
-    igmod: 0
-    delta1: 0
-    lgs: 2.0e-6  # Assumed. The paper does not state the spacings.
-    lgd: 2.0e-6
-  free:
-    vto: [-4.0, -6, -2]
-    ss: [0.15, 0.06, 0.35]
-    mu0: [0.10, 0.02, 0.2, log]
-    vx0: [8.0e+4, 1.5e+4, 2.5e+5, log]
-    beta: [1.8, 1, 6]
-    mtheta: [0.02, 1.0e-4, 1, log]
-    vtheta: [0.02, 1.0e-4, 1, log]
-    rsh: [500, 250, 1500, log]
-    epsilon: [1.8, 0, 4]
-    vzeta: [0.01, 1.0e-4, 1.0e+2, log]
-    vtzeta: [1.0e-2, 0, 2.0e-2]
-    rct1: [0.001, -0.002, 0.01]
-  curves:
-    transfer:
-      - huang2018_d_tr_25C_vd1
-      - huang2018_d_tr_50C_vd1
-      - huang2018_d_tr_75C_vd1
-      - huang2018_d_tr_100C_vd1
-      - huang2018_d_tr_125C_vd1
-      - huang2018_d_tr_150C_vd1
-    output:
-      - huang2018_d_out_25C
-      - huang2018_d_out_50C
-      - huang2018_d_out_75C
-      - huang2018_d_out_100C
-      - huang2018_d_out_125C
-      - huang2018_d_out_150C
-  threshold:
-    - [huang2018_d_tr_25C_vd1]
-    - [huang2018_d_tr_150C_vd1]
 
 yuan2022_d:
   title: D-mode HEMT, typical, from the DC curves of yuan2022thesis
   card: hemt_d
   length: 2.0e-6
   floor: 1.0e-3  # Below this drain current, the paper shows the gate leakage.
-  copy:
-    huang2018_d: [epsilon, vzeta, rct1]
-    yuan2022_e2: [vtzeta, tss]  # The gate of huang2018_d has an insulator, which shifts its threshold.
   fixed:
     <<: *common
     cg: 5.2e-3  # No C-V data. A Schottky gate on 15 nm of AlGaN.
     igmod: 1
-    vjg: 1.0
+    vjg: 1.0e-3  # The load line up to 500 C shows no growing gate leakage.
     vgsats: 1
     fracs: 1
+    rct1: 6.0e-3  # This line and the next three: xie2023dtco, Table II
+    rct2: 3.6e-6
+    vzeta: 1.0e+3
+    vtzeta: -2.0e-4
   assumed: *assumed
   free:
     vto: [-0.9, -2.5, 0]
@@ -177,8 +117,9 @@ yuan2022_d:
     beta: [1.8, 1, 6]
     mtheta: [0.02, 1.0e-4, 1, log]
     vtheta: [0.02, 1.0e-4, 1, log]
-    ijs: [1.0e+3, 1.0e-6, 1.0e+14, log]
+    ijs: [1.0e-8, 1.0e-14, 1.0e+2, log]
     pg_params: [0.6, 0.1, 1, log]
+    epsilon: [2.3, 0.5, 3]
     irecs: [1.0e-7, 1.0e-12, 1.0e-3, log]
     pgsrecs: [0.02, 0.001, 1, log]
   curves:
@@ -188,6 +129,8 @@ yuan2022_d:
       - yuan2022_d_out_25C_vg0
       - yuan2022_d_out_25C_vg0p5
       - yuan2022_d_out_25C_vg1
+      - yuan2022_d_load_25C
+      - yuan2022_d_load_300C
     gate: [yuan2022_d_ig_25C]
   threshold:
     - [yuan2022_d_tr_25C_vd0p5]
@@ -197,6 +140,7 @@ jia2021_e:
   length: 1.8e-6
   fixed:
     <<: *common
+    rct2: 0
     cg: 2.1e-3  # No C-V data. Scaled from zhai2025_e by the layer thicknesses.
     lgs: 1.0e-6
     lgd: 5.0e-6
@@ -251,6 +195,7 @@ jia2021_d:
   floor: 10
   fixed:
     <<: *common
+    rct2: 0
     cg: 2.1e-3  # No C-V data. 20 nm of Al2O3 on 18 nm of AlGaN.
     lgs: 1.0e-6
     lgd: 5.0e-6
@@ -293,6 +238,7 @@ zhai2025_e:
     jia2021_e: [epsilon, vzeta, vtzeta, rct1]
   fixed: &zhai
     <<: *common
+    rct2: 0
     igmod: 1
     rsh: 591
     lgs: 0.5e-6  # Assumed. The paper does not state it.
