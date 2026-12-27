@@ -1,0 +1,78 @@
+* Extracted by the FreeGaN LVS deck
+
+* cell ring_oscillator
+* pin SUB
+* pin gnd
+* pin n0
+* pin n1
+* pin n2
+* pin n3
+* pin n4
+* pin n5
+* pin n6
+* pin vdd
+.SUBCKT ring_oscillator SUB gnd n0 n1 n2 n3 n4 n5 n6 vdd
+* device instance $1 r0 *1 4,24.6 HEMT_D
+X$1 vdd n1 n1 SUB hemt_d w=12u l=2u lgs=2u lgd=2u nf=1
+* device instance $2 r0 *1 24.7,24.6 HEMT_D
+X$2 vdd n2 n2 SUB hemt_d w=12u l=2u lgs=2u lgd=2u nf=1
+* device instance $3 r0 *1 45.4,24.6 HEMT_D
+X$3 vdd n3 n3 SUB hemt_d w=12u l=2u lgs=2u lgd=2u nf=1
+* device instance $4 r0 *1 66.1,24.6 HEMT_D
+X$4 vdd n4 n4 SUB hemt_d w=12u l=2u lgs=2u lgd=2u nf=1
+* device instance $5 r0 *1 86.8,24.6 HEMT_D
+X$5 vdd n5 n5 SUB hemt_d w=12u l=2u lgs=2u lgd=2u nf=1
+* device instance $6 r0 *1 107.5,24.6 HEMT_D
+X$6 vdd n6 n6 SUB hemt_d w=12u l=2u lgs=2u lgd=2u nf=1
+* device instance $7 r0 *1 128.2,24.6 HEMT_D
+X$7 vdd n0 n0 SUB hemt_d w=12u l=2u lgs=2u lgd=2u nf=1
+* device instance $8 r0 *1 0,0 HEMT_E
+X$8 n1 n0 gnd SUB hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
+* device instance $10 r0 *1 20.7,0 HEMT_E
+X$10 n2 n1 gnd SUB hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
+* device instance $12 r0 *1 41.4,0 HEMT_E
+X$12 n3 n2 gnd SUB hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
+* device instance $14 r0 *1 62.1,0 HEMT_E
+X$14 n4 n3 gnd SUB hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
+* device instance $16 r0 *1 82.8,0 HEMT_E
+X$16 n5 n4 gnd SUB hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
+* device instance $18 r0 *1 103.5,0 HEMT_E
+X$18 n6 n5 gnd SUB hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
+* device instance $20 r0 *1 124.2,0 HEMT_E
+X$20 n0 n6 gnd SUB hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
+* Wire capacitance from tech/pex/solve_capacitance.py
+C1 gnd SUB 48.24f
+C2 n0 SUB 15.58f
+C3 gnd n0 5.613f
+C4 n1 SUB 8.383f
+C5 gnd n1 5.406f
+C6 n0 n1 1.364f
+C7 n2 SUB 8.19f
+C8 gnd n2 5.367f
+C9 n0 n2 1.077f
+C10 n1 n2 0.3996f
+C11 n3 SUB 8.099f
+C12 gnd n3 5.292f
+C13 n0 n3 1.102f
+C14 n2 n3 0.4417f
+C15 n4 SUB 8.284f
+C16 gnd n4 5.709f
+C17 n0 n4 1.11f
+C18 n3 n4 0.4051f
+C19 n5 SUB 8.104f
+C20 gnd n5 5.289f
+C21 n0 n5 1.102f
+C22 n4 n5 0.447f
+C23 n6 SUB 8.226f
+C24 gnd n6 5.379f
+C25 n0 n6 1.507f
+C26 n5 n6 0.4013f
+C27 vdd SUB 24.69f
+C28 n0 vdd 0.9199f
+C29 n1 vdd 0.887f
+C30 n2 vdd 0.9183f
+C31 n3 vdd 0.8966f
+C32 n4 vdd 0.9077f
+C33 n5 vdd 0.8979f
+C34 n6 vdd 0.9062f
+.ENDS ring_oscillator

@@ -181,6 +181,10 @@ schematic(File.expand_path($schematic), RBA::NetlistSpiceReader.new(HemtReader.n
 tech_dir = File.expand_path("..", File.dirname(__FILE__))
 # %include ../load.rb
 
+# The wire extraction in tech/pex/ finds the shapes of each net by these names.
+{ "access" => access, "ohmic" => ohmic, "gate_e" => gate_e, "gate_d" => gate_d, "contact" => contact,
+  "metal1" => layers["metal1"], "via1" => via1, "metal2" => metal2 }.each { |text, layer| name(layer, text) }
+
 bulk = polygon_layer
 drain_ohmic = ohmic_on_active & drain_mark
 { "HEMT_E" => gate_e, "HEMT_D" => gate_d }.each do |name, gate|

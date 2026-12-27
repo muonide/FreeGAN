@@ -4,7 +4,8 @@
 The tool reads these types of figure:
 
 - vector: the PDF holds the curve as a line path. The tool reads the points of the path.
-- vector_markers: the PDF holds the points as round markers. The tool reads their centers.
+- vector_markers: the PDF holds the points as round markers or diamonds. The tool reads their
+  centers.
 - markers: the settings give the centers of the markers in an image.
 - raster: the PDF holds the curve as an image. The tool follows the curve by its color.
   A guide (a few rough points on the curve) tells it which curve to follow.
@@ -74,13 +75,13 @@ def vector_points(page, index):
 
 
 def marker_centers(page, curve):
-    """Return the centers of the round markers in a box of the page."""
+    """Return the centers of the round markers or diamonds in a box of the page."""
     left, top, right, bottom = curve["box"]
     centers = set()
     for drawing in page.get_drawings():
         box = drawing["rect"]
-        round_marker = drawing["type"] == "fs" and len(drawing["items"]) == 4
-        if not round_marker or abs(box.width - curve["size"]) > 0.3:
+        four_sides = drawing["type"] == curve.get("marker", "fs") and len(drawing["items"]) == 4
+        if not four_sides or abs(box.width - curve["size"]) > 0.3:
             continue
         x, y = (box.x0 + box.x1) / 2, (box.y0 + box.y1) / 2
         if left <= x <= right and top <= y <= bottom:

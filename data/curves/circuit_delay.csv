@@ -1,0 +1,17 @@
+curve_id,stages,vdd_V,temp_C,delay_ns
+yuan2022_ring7_vdd,7,4,25,0.175
+yuan2022_ring7_vdd,7,5,25,0.2064
+yuan2022_ring7_vdd,7,6,25,0.2107
+yuan2022_ring5_vdd,5,4,25,0.2104
+yuan2022_ring5_vdd,5,5,25,0.2252
+yuan2022_ring5_vdd,5,6,25,0.2299
+yuan2022_ring7_temp,7,5,24.96,0.309
+yuan2022_ring7_temp,7,5,150,0.5392
+yuan2022_ring7_temp,7,5,300,1.021
+yuan2022_ring7_temp,7,5,400,1.243
+yuan2022_ring7_temp,7,5,500,1.486
+yuan2022_ring5_temp,5,5,24.96,0.36
+yuan2022_ring5_temp,5,5,150,0.645
+yuan2022_ring5_temp,5,5,300,1.22
+yuan2022_ring5_temp,5,5,400,1.45
+yuan2022_ring5_temp,5,5,500,1.52

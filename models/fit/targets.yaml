@@ -57,6 +57,7 @@ yuan2022_e2:
     vzeta: [0.01, 1.0e-4, 1.0e+2, log]
     vtzeta: [-0.5e-3, -3.0e-3, 2.0e-3]
     rct1: [0.001, -0.002, 0.01]
+    tss: [0.002, 0, 0.008]
   curves:
     transfer: [yuan2022_e2_tr_25C_vd3, yuan2022_e2_tr_150C_vd3]
   threshold:
@@ -70,7 +71,7 @@ yuan2022_e:
   floor: 1.0e-4  # The model has too much gate current at a low gate voltage. It hides lower currents.
   gate_floor: 1.0e-3  # MVSG cannot follow the steep turn-on and the flat part together.
   copy:
-    yuan2022_e2: [epsilon, vzeta, vtzeta, rct1]
+    yuan2022_e2: [epsilon, vzeta, vtzeta, rct1, tss]
   fixed:
     <<: *common
     igmod: 1
@@ -105,13 +106,60 @@ yuan2022_e:
   threshold:
     - [yuan2022_e_tr_25C_vd0p5]
 
+# Temperature trend of the current of a d-mode device. No card comes from it, because its
+# threshold voltage and its gate differ from the d-mode device of v0.1.
+huang2018_d:
+  title: D-mode HEMT with an insulated gate, 25 C to 150 C, from huang2018vth
+  card: false
+  length: 2.0e-6
+  floor: 10
+  fixed:
+    <<: *common
+    cg: 2.3e-3  # No C-V data. 15 nm of Al2O3 on 20 nm of AlGaN.
+    igmod: 0
+    delta1: 0
+    lgs: 2.0e-6  # Assumed. The paper does not state the spacings.
+    lgd: 2.0e-6
+  free:
+    vto: [-4.0, -6, -2]
+    ss: [0.15, 0.06, 0.35]
+    mu0: [0.10, 0.02, 0.2, log]
+    vx0: [8.0e+4, 1.5e+4, 2.5e+5, log]
+    beta: [1.8, 1, 6]
+    mtheta: [0.02, 1.0e-4, 1, log]
+    vtheta: [0.02, 1.0e-4, 1, log]
+    rsh: [500, 250, 1500, log]
+    epsilon: [1.8, 0, 4]
+    vzeta: [0.01, 1.0e-4, 1.0e+2, log]
+    vtzeta: [1.0e-2, 0, 2.0e-2]
+    rct1: [0.001, -0.002, 0.01]
+  curves:
+    transfer:
+      - huang2018_d_tr_25C_vd1
+      - huang2018_d_tr_50C_vd1
+      - huang2018_d_tr_75C_vd1
+      - huang2018_d_tr_100C_vd1
+      - huang2018_d_tr_125C_vd1
+      - huang2018_d_tr_150C_vd1
+    output:
+      - huang2018_d_out_25C
+      - huang2018_d_out_50C
+      - huang2018_d_out_75C
+      - huang2018_d_out_100C
+      - huang2018_d_out_125C
+      - huang2018_d_out_150C
+  threshold:
+    - [huang2018_d_tr_25C_vd1]
+    - [huang2018_d_tr_150C_vd1]
+
 yuan2022_d:
   title: D-mode HEMT, typical, from the DC curves of yuan2022thesis
   card: hemt_d
   length: 2.0e-6
   floor: 1.0e-3  # Below this drain current, the paper shows the gate leakage.
   copy:
-    yuan2022_e2: [epsilon, vzeta, vtzeta, rct1]
+    huang2018_d: [epsilon, vzeta, rct1]
+    yuan2022_e2: [vtzeta, tss]  # The gate of huang2018_d has an insulator, which shifts its threshold.
   fixed:
     <<: *common
     cg: 5.2e-3  # No C-V data. A Schottky gate on 15 nm of AlGaN.
@@ -195,6 +243,47 @@ jia2021_e:
   threshold:
     - [jia2021_e_tr_25C_vd10]
     - [jia2021_e_tr_200C_vd10]
+
+# The load of the inverters in jia2021inverter. validation/ uses this card.
+jia2021_d:
+  title: D-mode HEMT, -14 V threshold, typical, from the DC curves of jia2021inverter
+  length: 1.5e-6
+  floor: 10
+  fixed:
+    <<: *common
+    cg: 2.1e-3  # No C-V data. 20 nm of Al2O3 on 18 nm of AlGaN.
+    lgs: 1.0e-6
+    lgd: 5.0e-6
+    igmod: 0
+    rcs: 6.0e-4
+    cgrs: 4.4e-3
+    cgrd: 4.4e-3
+  assumed: *assumed
+  free:
+    vto: [-13.5, -16, -10]
+    ss: [0.3, 0.06, 0.6]
+    delta1: [0.01, 0, 0.2]
+    mu0: [0.10, 0.02, 0.2, log]
+    vx0: [8.0e+4, 1.5e+4, 2.5e+5, log]
+    beta: [1.8, 1, 6]
+    mtheta: [0.02, 1.0e-4, 1, log]
+    vtheta: [0.02, 1.0e-4, 1, log]
+    rsh: [470, 320, 1500, log]
+    epsilon: [1.8, 0, 4]
+    vzeta: [0.01, 1.0e-4, 1.0e+2, log]
+    vtzeta: [8.0e-3, 0, 2.0e-2]
+    rct1: [0.001, -0.002, 0.01]
+  curves:  # The output curves below -4 V do not agree with the transfer curve.
+    transfer: [jia2021_d_tr_25C_vd10, jia2021_d_tr_200C_vd10]
+    output:
+      - jia2021_d_out_25C_vg2
+      - jia2021_d_out_25C_vg0
+      - jia2021_d_out_25C_vg0_low
+      - jia2021_d_out_25C_vgm2
+      - jia2021_d_out_25C_vgm4
+  threshold:
+    - [jia2021_d_tr_25C_vd10]
+    - [jia2021_d_tr_200C_vd10]
 
 zhai2025_e:
   title: E-mode HEMT, +2.2 V threshold, typical, from the pulsed curves of zhai2025lowvoltage

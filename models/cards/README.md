@@ -1,12 +1,13 @@
 # Model cards
 
-`models/fit/fit.py` makes these files. Do not edit them. [models/fit/README.md](../fit/README.md) gives the errors and the limits.
+`models/fit/fit.py` makes these files, and `models/corners/make_corners.py` makes `corners.lib`. Do not edit them. [models/fit/README.md](../fit/README.md) gives the errors and the limits.
 
 | Card | Device | Gate length | Threshold voltage | Use |
 |---|---|---|---|---|
 | `hemt_e` | E-mode HEMT, from `yuan2022_e` | 2 µm | 1.75 V | Logic of v0.1 |
 | `hemt_d` | D-mode HEMT, from `yuan2022_d` | 2 µm | −0.81 V | Logic of v0.1 |
-| `jia2021_e` | E-mode HEMT | 1.8 µm | 1.33 V | Comparison |
+| `jia2021_e` | E-mode HEMT | 1.8 µm | 1.33 V | Prediction test |
+| `jia2021_d` | D-mode HEMT | 1.5 µm | −13.60 V | Prediction test |
 | `zhai2025_e` | E-mode HEMT, from pulsed curves | 0.8 µm | 2.25 V | Comparison |
 
 All the cards are drafts for the typical corner. The threshold voltages come from a line through the steepest part of the transfer curve.

@@ -19,3 +19,10 @@ device.lg: This is the size of the chosen devices. Other devices are in data/dev
 device.lgs: These are the sizes that the design rules use. Other devices are in data/devices.csv.
 device.lgd: These are the sizes that the design rules use. Other devices are in data/devices.csv.
 device.w_min: This is the smallest width in the published circuits of the chosen process.
+# The groups below are inputs of the wire extraction, not device parameters.
+stack.metal1: This is the metal of the chosen process.
+stack.metal2: This is the metal of the chosen process.
+stack.oxide: No source gives the thickness for the chosen process. docs/extraction.md shows the effect of other values.
+stack.eps_oxide: This is an assumption. The unknown thickness of the oxide matters more.
+stack.eps_gan: This is a constant of the material.
+stack.eps_gan_c: This is a constant of the material.

@@ -1,0 +1,88 @@
+# Inputs of params/metal_stack.yaml.
+- id: stack.metal1.yuan2022thesis
+  quantity: Thickness of the first metal
+  value: 0.23
+  unit: um
+  uncertainty: null
+  conditions: {}
+  source: yuan2022thesis
+  location: "Section 2.2"
+  method: derived
+  derivation: "30 nm of Ni and 200 nm of Au"
+  added_by: claude-code
+  added_on: 2026-12-27
+  notes: ""
+
+- id: stack.metal2.yuan2022thesis
+  quantity: Thickness of the second metal
+  value: 0.32
+  unit: um
+  uncertainty: null
+  conditions: {}
+  source: yuan2022thesis
+  location: "Section 2.2"
+  method: derived
+  derivation: "20 nm of Ti and 300 nm of Au"
+  added_by: claude-code
+  added_on: 2026-12-27
+  notes: ""
+
+- id: stack.oxide.yuan2022thesis
+  quantity: Thickness of the oxide between two metals
+  value: 0.5
+  unit: um
+  uncertainty: 0.5
+  conditions: {}
+  source: yuan2022thesis
+  location: "Section 2.2"
+  method: estimated
+  derivation: >-
+    The thesis names a TEOS oxide but not its thickness. 0.5 um covers a metal of 0.23 um, and gives
+    a via of 0.5 um as much height as width.
+  added_by: claude-code
+  added_on: 2026-12-27
+  notes: "An assumption. docs/extraction.md shows how much it changes the result."
+
+- id: stack.eps_oxide.yuan2022thesis
+  quantity: Relative permittivity of the oxide between two metals
+  value: 4.2
+  unit: dimensionless
+  uncertainty: 0.4
+  conditions: {}
+  source: yuan2022thesis
+  location: "Section 2.2"
+  method: estimated
+  derivation: >-
+    The thesis names a TEOS oxide but not its permittivity. Deposited oxides are usually a little
+    above the 3.9 of thermal oxide.
+  added_by: claude-code
+  added_on: 2026-12-27
+  notes: "An assumption"
+
+- id: stack.eps_gan.barker1973gan
+  quantity: Static relative permittivity of GaN along the layers
+  value: 9.5
+  unit: dimensionless
+  uncertainty: null
+  conditions: {T: "300 K"}
+  source: barker1973gan
+  location: "Abstract"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-27
+  notes: "Read from the abstract, not from the full paper."
+
+- id: stack.eps_gan_c.barker1973gan
+  quantity: Static relative permittivity of GaN across the layers
+  value: 10.4
+  unit: dimensionless
+  uncertainty: null
+  conditions: {T: "300 K"}
+  source: barker1973gan
+  location: "Abstract"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-27
+  notes: "Read from the abstract, not from the full paper."

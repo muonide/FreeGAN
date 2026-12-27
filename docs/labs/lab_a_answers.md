@@ -30,7 +30,7 @@ The RMS error covers all the points of all eight curves, and compares them with 
 
 The change adds 2 × 0.46 = 0.92 Ω·mm, so the prediction is 6.7 + 0.9 = 7.6 Ω·mm. The simulation also gives 7.6 Ω·mm.
 
-This value is closer to the measured 7.2 Ω·mm than the original card, but the total error rises from 1.3 % to 4.0 %. A better value for one result can make the complete fit worse.
+This value is closer to the measured 7.2 Ω·mm than the original card, but the total error rises from 1.2 % to 4.0 %. A better value for one result can make the complete fit worse.
 
 ## Question 6
 
@@ -47,6 +47,6 @@ The gate connects to the source, so VGS is 0 V. The current is almost constant a
 Some possible answers:
 
 - Any result at −40 °C, because no data below 25 °C exist.
-- The off current or the subthreshold swing at a high temperature, because the model has the wrong trend.
+- The off current at a high temperature, because the model has too much gate current, and that hides the off current.
 - The delay of a circuit, because the capacitances are not measured.
 - Any result for another gate length or spacing, because the fit has only one size.

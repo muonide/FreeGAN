@@ -3,6 +3,7 @@
 This directory holds example designs and the scripts of the labs.
 
 - `inverter/` holds the first circuit, with its schematic, simulation, and layout.
+- `ring_oscillator/` holds a 7-stage ring oscillator, with its layout and its wires.
 - `lab_a/` holds the script of [Lab A](../docs/labs/lab_a.md).
 
 Later phases add an example for each part that they finish. Phase 9 completes the education material.

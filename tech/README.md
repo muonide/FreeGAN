@@ -1,6 +1,6 @@
 # Technology files
 
-This directory holds the layer map, the DRC deck, and the LVS deck for the v0.1 logic slice. Parasitic extraction comes later in Phase 3.
+This directory holds the layer map, the DRC deck, the LVS deck, and the wire extraction for the v0.1 logic slice.
 
 | File | Content |
 |---|---|
@@ -9,6 +9,7 @@ This directory holds the layer map, the DRC deck, and the LVS deck for the v0.1 
 | `load.rb` | The part that both decks share. It reads the layer map. |
 | `drc/freegan.drc` | The design rule check. [docs/design_rules.md](../docs/design_rules.md) explains the rules. |
 | `lvs/freegan.lvs` | The layout versus schematic check |
+| `pex/` | The extraction of the wire capacitance. [docs/extraction.md](../docs/extraction.md) explains it. |
 
 ## Check a layout
 

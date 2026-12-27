@@ -1,0 +1,10 @@
+case,source,location,beta_ratio,vdd_V,temp_C,voh_V,vol_V,vm_V,gain,nml_V,nmh_V
+a7p5,jia2021inverter,Table 1,7.5,3,25,3.0,0.17,1.30,5.5,0.76,1.53
+a15,jia2021inverter,Table 1,15,3,25,3.0,0.09,1.18,6.8,0.78,1.67
+a17,jia2021inverter,Table 1,17,3,25,3.0,0.07,1.17,6.9,0.79,1.70
+a28,jia2021inverter,Table 1,28,3,25,3.0,0.05,1.11,8.3,0.80,1.80
+a15_2V,jia2021inverter,Table 2,15,2,25,2.0,0.07,1.08,5.2,0.77,0.75
+a15_4V,jia2021inverter,Table 2,15,4,25,4.0,0.11,1.25,7.1,0.80,2.59
+a15_100C,jia2021inverter,Table 3,15,3,100,3.0,0.09,1.21,5.8,0.80,1.63
+a15_150C,jia2021inverter,Table 3,15,3,150,3.0,0.12,1.17,6.9,0.67,1.58
+a15_200C,jia2021inverter,Table 3,15,3,200,3.0,0.11,1.09,6.8,0.68,1.72

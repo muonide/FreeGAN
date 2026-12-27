@@ -20,7 +20,8 @@ def test_every_target_has_a_result():
 
 @pytest.mark.parametrize("simulator", ["ngspice", "xyce"])
 def test_no_card_without_a_target(simulator):
-    assert {path.stem for path in (MODELS / "cards" / simulator).glob("*.lib")} == set(CARDS)
+    files = {path.stem for path in (MODELS / "cards" / simulator).glob("*.lib")}
+    assert files == {*CARDS, "corners"}
 
 
 @pytest.mark.parametrize("name", CARDS)
@@ -36,6 +37,31 @@ def test_gate_2_limits(name):
 @pytest.mark.parametrize("name", CARDS)
 def test_card_has_the_fitted_values(name, simulator):
     text = (MODELS / "cards" / simulator / f"{name}.lib").read_text(encoding="utf-8")
+    # The card gives tss as a factor of ss and alpha: ss={0.1*(1+0.002*(temper-25))}
+    text = re.sub(r"\{([\d.e-]+)\*\(1\+([\d.e-]+)\*\(\w+-25\)\)\}", r"\1 tss=\2", text)
     card = dict(re.findall(r"(\w+)=([-+.\deE]+)(?=\s)", text))
     for parameter, value in SUMMARY[CARDS[name]]["free"].items():
         assert float(card[parameter]) == pytest.approx(value, rel=1e-3), parameter
+
+
+@pytest.mark.parametrize("simulator", ["ngspice", "xyce"])
+def test_corners(simulator):
+    """The typical corner has the fitted cards, and the other corners move the right way."""
+    folder = MODELS / "cards" / simulator
+    text = (folder / "corners.lib").read_text(encoding="utf-8")
+    sections = dict(re.findall(r"^\.lib (\w+)\n(.*?)^\.endl", text, re.MULTILINE | re.DOTALL))
+    assert list(sections) == ["tt", "ff", "ss", "fs", "sf"]
+    typical = [(folder / f"{name}.lib").read_text("utf-8") for name in ("hemt_e", "hemt_d")]
+    values = {}
+    for corner, section in sections.items():
+        assert section.count(".subckt") == 2
+        for name in ("vto", "mu0"):
+            values[corner, name] = [float(v) for v in re.findall(rf"\s{name}=(\S+)", section)]
+    assert values["tt", "vto"] == [float(re.search(r"\svto=(\S+)", t)[1]) for t in typical]
+    order = {"f": 1, "t": 0, "s": -1}
+    for corner in sections:
+        for device, letter in enumerate(corner):
+            shift = values[corner, "vto"][device] - values["tt", "vto"][device]
+            ratio = values[corner, "mu0"][device] / values["tt", "mu0"][device]
+            assert shift == pytest.approx(-order[letter] * 0.282, abs=1e-3)
+            assert (ratio > 1.05) - (ratio < 0.95) == order[letter]

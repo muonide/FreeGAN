@@ -1,4 +1,97 @@
 {
+  "huang2018_d": {
+    "at_limit": [
+      "mu0"
+    ],
+    "curves": {
+      "huang2018_d_out_100C": 0.2148,
+      "huang2018_d_out_125C": 0.2177,
+      "huang2018_d_out_150C": 0.2153,
+      "huang2018_d_out_25C": 0.236,
+      "huang2018_d_out_50C": 0.23,
+      "huang2018_d_out_75C": 0.2362,
+      "huang2018_d_tr_100C_vd1": 0.09577,
+      "huang2018_d_tr_125C_vd1": 0.0835,
+      "huang2018_d_tr_150C_vd1": 0.09674,
+      "huang2018_d_tr_25C_vd1": 0.0425,
+      "huang2018_d_tr_50C_vd1": 0.02553,
+      "huang2018_d_tr_75C_vd1": 0.04051
+    },
+    "cv_rms_percent": null,
+    "free": {
+      "beta": 5.753,
+      "epsilon": 1.594,
+      "mtheta": 0.03277,
+      "mu0": 0.02,
+      "rct1": 0.008275,
+      "rsh": 1047.0,
+      "ss": 0.2629,
+      "vtheta": 0.0003552,
+      "vto": -4.585,
+      "vtzeta": 0.007228,
+      "vx0": 235200.0,
+      "vzeta": 0.0001943
+    },
+    "gate_rms_decades": null,
+    "on_rms_percent": 19.09,
+    "subthreshold_rms_decades": 0.06939,
+    "threshold_V": {
+      "huang2018_d_tr_150C_vd1": [
+        -3.801,
+        -3.825
+      ],
+      "huang2018_d_tr_25C_vd1": [
+        -4.077,
+        -4.12
+      ]
+    }
+  },
+  "jia2021_d": {
+    "at_limit": [
+      "ss",
+      "mu0",
+      "vx0",
+      "vtheta"
+    ],
+    "curves": {
+      "jia2021_d_out_25C_vg0": 0.007737,
+      "jia2021_d_out_25C_vg0_low": 0.01408,
+      "jia2021_d_out_25C_vg2": 0.02792,
+      "jia2021_d_out_25C_vgm2": 0.005715,
+      "jia2021_d_out_25C_vgm4": 0.006194,
+      "jia2021_d_tr_200C_vd10": 0.1161,
+      "jia2021_d_tr_25C_vd10": 0.1963
+    },
+    "cv_rms_percent": null,
+    "free": {
+      "beta": 5.253,
+      "delta1": 0.0686,
+      "epsilon": 2.525,
+      "mtheta": 0.192,
+      "mu0": 0.02,
+      "rct1": -0.001793,
+      "rsh": 508.4,
+      "ss": 0.6,
+      "vtheta": 0.0001024,
+      "vto": -14.09,
+      "vtzeta": 0.006037,
+      "vx0": 250000.0,
+      "vzeta": 70.99
+    },
+    "gate_rms_decades": null,
+    "on_rms_percent": 4.307,
+    "subthreshold_rms_decades": 0.1306,
+    "threshold_V": {
+      "jia2021_d_tr_200C_vd10": [
+        -12.03,
+        -12.02
+      ],
+      "jia2021_d_tr_25C_vd10": [
+        -13.59,
+        -13.6
+      ]
+    }
+  },
   "jia2021_e": {
     "at_limit": [
       "delta1",
@@ -66,39 +159,38 @@
     "at_limit": [
       "vx0",
       "beta",
-      "mtheta",
       "vtheta"
     ],
     "curves": {
-      "yuan2022_d_ig_25C": 0.392,
-      "yuan2022_d_out_25C_vg0": 0.04774,
-      "yuan2022_d_out_25C_vg0p5": 0.06284,
-      "yuan2022_d_out_25C_vg1": 0.08694,
-      "yuan2022_d_out_25C_vgm0p5": 0.02776,
-      "yuan2022_d_tr_25C_vd0p5": 0.1069
+      "yuan2022_d_ig_25C": 0.3919,
+      "yuan2022_d_out_25C_vg0": 0.04328,
+      "yuan2022_d_out_25C_vg0p5": 0.04728,
+      "yuan2022_d_out_25C_vg1": 0.06217,
+      "yuan2022_d_out_25C_vgm0p5": 0.02384,
+      "yuan2022_d_tr_25C_vd0p5": 0.1051
     },
     "cv_rms_percent": null,
     "free": {
       "beta": 6.0,
-      "delta1": 0.02446,
-      "ijs": 1226000.0,
-      "irecs": 9.246e-07,
-      "mtheta": 0.0001001,
-      "mu0": 0.1368,
-      "pg_params": 0.3586,
-      "pgsrecs": 0.05385,
-      "ss": 0.1092,
+      "delta1": 0.02361,
+      "ijs": 1213000.0,
+      "irecs": 9.222e-07,
+      "mtheta": 0.0003712,
+      "mu0": 0.1339,
+      "pg_params": 0.3587,
+      "pgsrecs": 0.05389,
+      "ss": 0.1085,
       "vtheta": 0.0001,
-      "vto": -0.9608,
+      "vto": -0.9636,
       "vx0": 250000.0
     },
-    "gate_rms_decades": 0.392,
-    "on_rms_percent": 8.279,
-    "subthreshold_rms_decades": 0.1069,
+    "gate_rms_decades": 0.3919,
+    "on_rms_percent": 7.465,
+    "subthreshold_rms_decades": 0.1051,
     "threshold_V": {
       "yuan2022_d_tr_25C_vd0p5": [
         -0.79,
-        -0.8124
+        -0.8133
       ]
     }
   },
@@ -108,39 +200,39 @@
     ],
     "curves": {
       "yuan2022_e_ig_25C": 0.2168,
-      "yuan2022_e_out_25C_vg2": 0.04395,
-      "yuan2022_e_out_25C_vg2p5": 0.03052,
-      "yuan2022_e_out_25C_vg3": 0.02273,
-      "yuan2022_e_out_25C_vg3p5": 0.02104,
-      "yuan2022_e_out_25C_vg4": 0.02432,
-      "yuan2022_e_out_25C_vg4p5": 0.04523,
-      "yuan2022_e_out_25C_vg5": 0.06388,
-      "yuan2022_e_tr_25C_vd0p5": 0.08635
+      "yuan2022_e_out_25C_vg2": 0.04367,
+      "yuan2022_e_out_25C_vg2p5": 0.03041,
+      "yuan2022_e_out_25C_vg3": 0.02246,
+      "yuan2022_e_out_25C_vg3p5": 0.02083,
+      "yuan2022_e_out_25C_vg4": 0.02398,
+      "yuan2022_e_out_25C_vg4p5": 0.04458,
+      "yuan2022_e_out_25C_vg5": 0.06302,
+      "yuan2022_e_tr_25C_vd0p5": 0.08691
     },
     "cv_rms_percent": null,
     "free": {
-      "beta": 5.824,
-      "delta1": 0.02563,
+      "beta": 5.876,
+      "delta1": 0.02589,
       "fracs": 0.2,
-      "ijs": 0.0676,
-      "irecs": 1.075e-11,
-      "mtheta": 0.2411,
-      "mu0": 0.1168,
-      "pg_params": 0.1456,
-      "pgsrecs": 0.0133,
-      "ss": 0.1522,
-      "vgsats": 3.301,
-      "vtheta": 0.00158,
-      "vto": 1.565,
-      "vx0": 72310.0
+      "ijs": 0.06856,
+      "irecs": 5.991e-11,
+      "mtheta": 0.2457,
+      "mu0": 0.1175,
+      "pg_params": 0.1447,
+      "pgsrecs": 0.001553,
+      "ss": 0.1525,
+      "vgsats": 3.336,
+      "vtheta": 0.0007175,
+      "vto": 1.566,
+      "vx0": 71320.0
     },
     "gate_rms_decades": 0.2168,
-    "on_rms_percent": 3.951,
-    "subthreshold_rms_decades": 0.08635,
+    "on_rms_percent": 3.912,
+    "subthreshold_rms_decades": 0.08691,
     "threshold_V": {
       "yuan2022_e_tr_25C_vd0p5": [
         1.78,
-        1.745
+        1.746
       ]
     }
   },
@@ -155,35 +247,36 @@
       "rct1"
     ],
     "curves": {
-      "yuan2022_e2_tr_150C_vd3": 0.2313,
-      "yuan2022_e2_tr_25C_vd3": 0.2409
+      "yuan2022_e2_tr_150C_vd3": 0.06134,
+      "yuan2022_e2_tr_25C_vd3": 0.1164
     },
     "cv_rms_percent": null,
     "free": {
       "beta": 6.0,
-      "delta1": 2.376e-13,
-      "epsilon": 2.967,
-      "mtheta": 0.3685,
+      "delta1": 1.589e-12,
+      "epsilon": 2.752,
+      "mtheta": 0.3972,
       "mu0": 0.2,
       "rct1": 0.01,
-      "ss": 0.102,
+      "ss": 0.09109,
+      "tss": 0.002634,
       "vtheta": 0.0001,
-      "vto": 1.42,
-      "vtzeta": -0.0003602,
+      "vto": 1.407,
+      "vtzeta": 8.092e-05,
       "vx0": 250000.0,
       "vzeta": 100.0
     },
     "gate_rms_decades": null,
-    "on_rms_percent": 7.708,
-    "subthreshold_rms_decades": 0.2353,
+    "on_rms_percent": 7.757,
+    "subthreshold_rms_decades": 0.08791,
     "threshold_V": {
       "yuan2022_e2_tr_150C_vd3": [
         1.88,
-        1.781
+        1.812
       ],
       "yuan2022_e2_tr_25C_vd3": [
         1.798,
-        1.79
+        1.774
       ]
     }
   },

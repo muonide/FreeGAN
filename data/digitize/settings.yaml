@@ -4,6 +4,8 @@
 # y_scale converts the unit of the figure to the unit of the file. 1 mA/mm = 1 A/m.
 
 files:
+  circuit_delay.csv: [curve_id, stages, vdd_V, temp_C, delay_ns]
+  circuit_transfer.csv: [curve_id, vdd_V, temp_C, vin_V, vout_V]
   dc_output.csv: [device_id, curve_id, vgs_V, vds_V, id_A_per_m, temp_C, mode]
   dc_transfer.csv: [device_id, curve_id, vgs_V, vds_V, id_A_per_m, temp_C, mode]
   gate_current.csv: [device_id, curve_id, vgs_V, vds_V, ig_abs_A_per_m, temp_C]
@@ -170,6 +172,15 @@ papers:
               [[4, 243], [5, 272.5], [6, 302], [8, 343.3], [9.7, 367.8]]
             grid: [5, 9.75, 0.25]
             tolerance: 3
+          # Below 5 V, the curves at 0 V and 2 V merge. This follows the middle of both lines.
+          - id: jia2021_d_out_25C_vg0_low
+            set: {vgs_V: 0}
+            color: blue
+            guide:
+              [[1.5, 101], [2, 134.5], [2.5, 167], [3, 194.5], [3.5, 219.5], [4, 241.5],
+               [4.5, 258]]
+            grid: [1.5, 4.5, 0.25]
+            tolerance: 4
           - id: jia2021_d_out_25C_vgm2
             set: {vgs_V: -2}
             color: blue
@@ -812,3 +823,68 @@ papers:
           - id: yuan2022_e2_tr_300C_vd3
             drawing: 77
             set: {temp_C: 300}
+      # Round and diamond markers of the same panel. The box leaves out the legend.
+      - figure: "Fig. 4-3(b), delay of the best ring oscillators against supply voltage"
+        type: vector_markers
+        page: 106
+        file: circuit_delay.csv
+        x_ticks: [[185.46, 4], [266.4, 6]]
+        y_ticks: [[403.41, 0.1], [228.38, 0.25]]
+        x: vdd_V
+        y: delay_ns
+        y_scale: 1
+        set: {temp_C: 25}
+        curves:
+          - id: yuan2022_ring7_vdd
+            box: [180, 230, 280, 370]
+            size: 9.45
+            set: {stages: 7}
+          - id: yuan2022_ring5_vdd
+            box: [180, 230, 280, 370]
+            size: 9.45
+            marker: f
+            set: {stages: 5}
+      - figure: "Fig. 4-3(e), delay of two other ring oscillators against temperature"
+        type: vector_markers
+        page: 106
+        file: circuit_delay.csv
+        x_ticks: [[164.89, 0], [286.29, 600]]
+        y_ticks: [[578.23, 0], [477.06, 1.5]]
+        x: temp_C
+        y: delay_ns
+        y_scale: 1
+        set: {vdd_V: 5}
+        curves:
+          - id: yuan2022_ring7_temp
+            box: [166, 460, 280, 560]
+            size: 9.45
+            set: {stages: 7}
+          - id: yuan2022_ring5_temp
+            box: [166, 460, 280, 560]
+            size: 9.45
+            marker: f
+            skip: [[250, 270]]  # the marker in the legend
+            set: {stages: 5}
+      # Each pixel is a corner of the solid black line. They are 0.05 V apart up to 2.7 V. We read
+      # them by hand, because the line is almost vertical and touches the dashed line. Up to 1.4 V,
+      # the frame covers the line, so we read 5 V there.
+      - figure: "Fig. 3-7, transfer curve of the inverter, measured, 25 C"
+        type: markers
+        page: 95
+        file: circuit_transfer.csv
+        x_ticks: [[82.5, 0], [579.0, 5]]
+        y_ticks: [[443.7, 0], [40.3, 5]]
+        x: vin_V
+        y: vout_V
+        y_scale: 1
+        set: {vdd_V: 5, temp_C: 25}
+        curves:
+          - id: yuan2022_inverter_25C
+            pixels:
+              [[82.5, 40.3], [132.2, 40.3], [181.8, 40.3], [221.5, 40.3], [231.5, 41.0],
+               [236.4, 42.5], [241.4, 44.5], [246.3, 46.6], [251.3, 48.0], [256.3, 49.7],
+               [261.2, 52.7], [266.2, 56.5], [271.2, 61.1], [276.1, 66.4], [281.1, 73.1],
+               [286.1, 80.2], [291.0, 89.3], [296.0, 101.8], [301.0, 113.0], [305.9, 142.0],
+               [310.9, 329.5], [315.9, 386.5], [320.8, 393.9], [325.8, 397.1], [330.7, 398.7],
+               [335.7, 400.5], [340.7, 403.2], [345.6, 406.0], [350.6, 408.5], [360.5, 411.4],
+               [380.4, 414.4], [430.1, 417.7], [479.7, 418.3], [529.4, 417.8], [579.0, 416.9]]
