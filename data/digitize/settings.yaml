@@ -170,6 +170,15 @@ papers:
               [[4, 243], [5, 272.5], [6, 302], [8, 343.3], [9.7, 367.8]]
             grid: [5, 9.75, 0.25]
             tolerance: 3
+          # Below 5 V, the curves at 0 V and 2 V merge. This follows the middle of both lines.
+          - id: jia2021_d_out_25C_vg0_low
+            set: {vgs_V: 0}
+            color: blue
+            guide:
+              [[1.5, 101], [2, 134.5], [2.5, 167], [3, 194.5], [3.5, 219.5], [4, 241.5],
+               [4.5, 258]]
+            grid: [1.5, 4.5, 0.25]
+            tolerance: 4
           - id: jia2021_d_out_25C_vgm2
             set: {vgs_V: -2}
             color: blue
