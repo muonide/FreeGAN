@@ -42,6 +42,7 @@ X1 drain gate source bulk hemt_p w=70m nf=70
 ```
 
 - **Drive the gate with 6 V to 7 V, if you can.** The threshold voltage is 3.8 V. At 5 V, the on-resistance is 40 % higher, and a wide transistor carries much less current. The curves go up to a gate voltage of 7 V.
+- **Do not go above 7 V.** `millesimo2021tdgb` gives this value for p-GaN gates of the same laboratory, for a life of 10 years at 150 °C. No source gives a limit for the 100 V transistor itself.
 - **Use other settings in ngspice.** The absolute limits for logic are too small for the charge of a power transistor. `tests/models/run_power.py` has settings that work: `method=gear reltol=3e-4 abstol=1e-8 vntol=1e-5 chgtol=1e-13 gmin=1e-10`.
 
 `tests/models/run_power.py` switches 50 V and 100 V with a 70 mm transistor at −40 °C, 25 °C, and 150 °C. All 12 tests pass in both simulators, and the switching energies agree within 2 %. In ngspice, we also ran 108 cases with other widths, edges, and gate voltages. All of them finished.
@@ -76,8 +77,8 @@ The Pcell draws no field plates. The capacitances of the model come from a trans
 
 ## It does not come from the process of the logic pair
 
-The logic HEMTs come from another laboratory, with a threshold voltage of 1.4 V and a gate length of 2 µm. A chip that has `hemt_p` beside `hemt_e` and `hemt_d` is therefore an assumption of FreeGaN. No public source shows this combination. A gate driver from the 5 V logic transistors must also give enough gate voltage for `hemt_p`.
+The logic HEMTs come from another laboratory, with a threshold voltage of 1.4 V and a gate length of 2 µm. A chip that has `hemt_p` beside `hemt_e` and `hemt_d` is therefore an assumption of FreeGaN. No public source shows this combination. [The gate driver](../libs/power/README.md) in `libs/power/` uses the logic transistors with a supply of 6.5 V, because 5 V is not enough for `hemt_p`.
 
 ## Data that stay closed for a test
 
-Both papers have measured circuits. We have not used those results, so that the kit can predict them first: Figs. 12, 16, and 17 and Table IV of `yamashita2018driver`, and Figs. 9 and 11 of `you2019mvsg`. Do not fit the card to them.
+Both papers have measured circuits. We have not used those results, so that the kit can predict them first: Figs. 12, 16, and 17 and Table IV of `yamashita2018driver`, and Figs. 9 and 11 of `you2019mvsg`. Do not fit the card to them. [Prediction test F](../validation/gate_driver.md) has the rules for the comparison.

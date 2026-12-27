@@ -1,0 +1,7 @@
+# Draft limits of the 100 V power HEMT. docs/power_device.md describes the transistor.
+- name: rating.vgs_power_max
+  value: 7
+  unit: V
+  provenance: [rating.vgs_power.millesimo2021tdgb]
+  status: draft
+  notes: "From p-GaN gates of the same laboratory. No source gives a limit for the 100 V transistor itself."

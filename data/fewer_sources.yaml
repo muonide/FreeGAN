@@ -9,6 +9,7 @@ hemt_d.vth_tempco: The search found two papers with the d-mode threshold voltage
 access.vsat: It comes from a measured relation between velocity and sheet density. The search did not look for more.
 ring.delay: This is a circuit result for a check. It is not a device parameter.
 rating.vgs_max: This is a rating of one commercial part, not a device parameter.
+rating.vgs_min: This is a rating of one commercial part, not a device parameter.
 rating.vds_max: This is a rating of one commercial part, not a device parameter.
 # The groups below are inputs of the design rules, not device parameters. docs/design_rules.md uses them.
 litho.resolution: This is an estimate from a formula. Only the assumed lens and process change it.
@@ -34,3 +35,4 @@ hemt_p.lgs: This is the size of the chosen device.
 hemt_p.lgd: This is the size of the chosen device.
 hemt_p.lfp: This is the size of the chosen device.
 rating.vds_power: This is a rating of one commercial part, not a device parameter.
+rating.vgs_power: This is a limit for the gate driver. It comes from the laboratory of the chosen device.

@@ -35,6 +35,7 @@ thermal.rth,Thermal resistance times width on a Si substrate,K*mm/W,3,11,13.7,35
 ring.delay,Delay of one stage of an e-mode and d-mode ring oscillator,ns,1,0.206,0.206,0.206,This is a circuit result for a check. It is not a device parameter.
 rating.vgs_max,Largest gate voltage of a 15 V e-mode HEMT,V,1,6,6,6,"This is a rating of one commercial part, not a device parameter."
 rating.vds_max,Largest drain voltage of a 15 V e-mode HEMT,V,1,15,15,15,"This is a rating of one commercial part, not a device parameter."
+rating.vgs_min,Lowest gate voltage of a 15 V e-mode HEMT,V,1,-4,-4,-4,"This is a rating of one commercial part, not a device parameter."
 stack.metal1,Thickness of the first metal,um,1,0.23,0.23,0.23,This is the metal of the chosen process.
 stack.metal2,Thickness of the second metal,um,1,0.32,0.32,0.32,This is the metal of the chosen process.
 stack.oxide,Thickness of the oxide between two metals,um,1,0.5,0.5,0.5,No source gives the thickness for the chosen process. docs/extraction.md shows the effect of other values.
@@ -48,3 +49,4 @@ hemt_p.lgs,Gate-to-source distance of the 100 V e-mode HEMT,um,1,0.75,0.75,0.75,
 hemt_p.lgd,Gate-to-drain distance of the 100 V e-mode HEMT,um,1,4,4,4,This is the size of the chosen device.
 hemt_p.lfp,Field plate length of the 100 V e-mode HEMT,um,1,0.65,0.65,0.65,This is the size of the chosen device.
 rating.vds_power,Largest drain voltage of a 100 V e-mode HEMT,V,1,100,100,100,"This is a rating of one commercial part, not a device parameter."
+rating.vgs_power,Largest gate voltage of a p-GaN gate HEMT of imec,V,1,7,7,7,This is a limit for the gate driver. It comes from the laboratory of the chosen device.

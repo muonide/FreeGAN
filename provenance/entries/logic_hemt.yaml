@@ -796,3 +796,17 @@
   added_by: claude-code
   added_on: 2026-12-26
   notes: "A rating, not a measured limit."
+
+- id: rating.vgs_min.epc2040datasheet
+  quantity: Lowest gate voltage of a 15 V e-mode HEMT
+  value: -4
+  unit: V
+  uncertainty: null
+  conditions: {}
+  source: epc2040datasheet
+  location: "Table of maximum ratings"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-27
+  notes: "A rating, not a measured limit."

@@ -82,3 +82,20 @@
   added_by: claude-code
   added_on: 2026-12-27
   notes: "A rating, not a measured limit."
+
+- id: rating.vgs_power.millesimo2021tdgb
+  quantity: Largest gate voltage of a p-GaN gate HEMT of imec
+  value: 7
+  unit: V
+  uncertainty: null
+  conditions: {T: "150 degC"}
+  source: millesimo2021tdgb
+  location: "Section III, text before Section III.A"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-27
+  notes: >-
+    For a life of 10 years with 1 % of failures. The paper says at least 7 V, for two of its three
+    isolation processes. The third process has only about 4 V. The gate length is 0.8 um, and the
+    paper does not state the voltage class.
