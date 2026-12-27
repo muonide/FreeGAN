@@ -27,6 +27,7 @@ The transfer curve at 500 °C in Fig. 3-7 can be the same measurement as in Fig.
 ## What we knew before the test
 
 - We read only the captions, with their voltages hidden. So we know the topics, the sizes, and the largest temperature. We do not know the other temperatures or the supply voltages. The predictions therefore cover a grid.
+- **We saw three values by accident.** After we wrote these rules, a text search for section numbers printed one line of the caption of Fig. 4-2(a). At 300 °C, the E/D inverter has its largest gain at an input of 2.1 V. The E/E inverter has a largest gain of 2.7 at an input of 2.6 V. So the switching points of both inverters and the gain of the E/E inverter at 300 °C and the supply voltage of that figure are not blind. We report them, but we do not count them. We had not changed a card or made a prediction at that time.
 - An earlier session of this project read the text of the thesis, which can name some gains. It did not record a value from Fig. 4-2 in the repository.
 - **One value is not blind.** Test C showed the output low of a NOR at 300 °C and 5 V with one input high, 0.27 V and 0.29 V. That circuit is an E/D inverter with probably the same sizes. We report the output low and the swing of the E/D inverter at 300 °C and 5 V, but we do not count them.
 - The transistor data and these circuits come from one laboratory, so this is a test of the prediction from transistor to circuit. It is not a test with another process.
