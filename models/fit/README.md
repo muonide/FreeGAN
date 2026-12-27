@@ -32,7 +32,7 @@ The Gate 2 limits are 10 % for the drain current, 0.1 V for the threshold voltag
 
 | Target | Card | Curves | Drain current, RMS | Threshold voltage, paper | Threshold voltage, model | C-V, RMS |
 |---|---|---|---|---|---|---|
-| `yuan2022_e` | `hemt_e` | DC, 25 °C to 300 °C | 4.7 % | 1.78 V | 1.75 V | No data |
+| `yuan2022_e` | `hemt_e` | DC, 25 °C to 300 °C | 4.8 % | 1.78 V | 1.75 V | No data |
 | `yuan2022_d` | `hemt_d` | DC, 25 °C, and one curve at 300 °C | 8.0 % | −0.79 V | −0.81 V | No data |
 | `jia2021_e` | `jia2021_e` | DC, 25 °C and 200 °C | 6.5 % | 1.38 V and 1.17 V | 1.33 V and 1.18 V | No data |
 | `jia2021_d` | `jia2021_d` | DC, 25 °C and 200 °C | 4.2 % | −13.59 V and −12.03 V | −13.61 V and −12.03 V | No data |
@@ -42,7 +42,7 @@ The Gate 2 limits are 10 % for the drain current, 0.1 V for the threshold voltag
 All targets with a card meet the limits for which they have data. The capacitance check of Gate 2 is still open for the v0.1 pair.
 
 - The drain current error is relative. It covers all points above 5 % of the largest current of the device. Below this level, `summary.json` gives the error in decades.
-- The threshold voltage comes from a line through the steepest 0.6 V of the transfer curve. The thesis states 1.4 V and −1 V for its pair, which is another definition. The model parameters `vto` are 1.57 V and −0.96 V.
+- The threshold voltage comes from a line through the steepest 0.6 V of the transfer curve. The thesis states 1.4 V and −1 V for its pair, which is another definition. The model parameters `vto` are 1.58 V and −0.96 V.
 
 ## Temperature
 
@@ -59,8 +59,8 @@ The new values and their sources:
 
 | Parameter | Meaning | `hemt_e` | `hemt_d` | Source |
 |---|---|---|---|---|
-| `epsilon` | Fall of the mobility with temperature, as a power | 2.26 | 2.04 | The fit. Phonon scattering makes the mobility fall in this way. |
-| `vtzeta` | Shift of the threshold voltage | −0.09 mV/K | −0.2 mV/K | The fit, and Table II of `xie2023dtco` |
+| `epsilon` | Fall of the mobility with temperature, as a power | 2.12 | 2.04 | The fit. Phonon scattering makes the mobility fall in this way. |
+| `vtzeta` | Shift of the threshold voltage | +0.14 mV/K | −0.2 mV/K | The fit, and Table II of `xie2023dtco` |
 | `rct1`, `rct2` | Contact resistance | 1e-3, 2.2e-5 | 6e-3, 3.6e-6 | Table II of `xie2023dtco` |
 | `vzeta` | Velocity | 1000 | 1000 | Table II of `xie2023dtco` |
 | `tss` | Subthreshold swing | 1/298 K | 1/298 K | Physical law: the swing is proportional to the absolute temperature. |
@@ -71,15 +71,32 @@ The new values and their sources:
 
 | Quantity | Temperature | Error, old card | Error, new card |
 |---|---|---|---|
-| `hemt_e`, saturation current divided by its value at 25 °C | 150 °C | −27 % | −11 % |
+| `hemt_e`, saturation current divided by its value at 25 °C | 150 °C | −27 % | −12 % |
 | | 300 °C | −42 % | −16 % |
-| `hemt_e`, linear current divided by its value at 25 °C | 150 °C | −36 % | −16 % |
-| | 300 °C | −61 % | −25 % |
-| `hemt_e`, on-resistance | 200 °C | +317 % | −17 % |
-| | 300 °C | Negative in the model | −15 % |
+| `hemt_e`, linear current divided by its value at 25 °C | 150 °C | −36 % | −12 % |
+| | 300 °C | −61 % | −19 % |
+| `hemt_e`, on-resistance | 200 °C | +317 % | −16 % |
+| | 300 °C | Negative in the model | −16 % |
 | `hemt_d`, load current | 500 °C | Not calculated | +7 % |
 
-These errors are smaller than before, but they are not zero. The current of `hemt_e` still falls too fast in this comparison. The published curves of the same design do not agree with each other within these errors, so one card cannot follow all of them. The thesis also plots a threshold voltage that stays at 1.40 V to 1.46 V up to 300 °C. A line through the curves of the model gives a rise of 0.17 V. The thesis does not state its definition, so we do not know if this is an error.
+These errors are smaller than before, but they are not zero. The current of `hemt_e` still falls too fast in this comparison. The published curves of the same design do not agree with each other within these errors, so one card cannot follow all of them. The thesis also plots a threshold voltage that stays at 1.40 V to 1.46 V up to 300 °C. A line through the curves of the model gives a rise of 0.14 V. The thesis does not state its definition, so we do not know if this is an error.
+
+## Low drain voltage
+
+The switch of a logic gate works at a low drain voltage when its output is low. A published output curve has only about 5 of its 40 points below 0.5 V, so an earlier fit almost ignored this part. The card had 9 % too much current there on average, for gate voltages from 3 V to 5 V, and up to 41 % too much. As a result, the output low of the inverter was too low.
+
+For `hemt_e`, `targets.yaml` now has the key `linear: 0.5`. The points of an output curve below 0.5 V then have the same total weight as the points above it. The change uses transistor curves only, and no circuit result.
+
+| Quantity, at 25 °C | Old card | New card |
+|---|---|---|
+| Average error of the current below 0.5 V, for gate voltages from 3 V to 5 V | +9 % | +4 % |
+| Average error of the current above 0.5 V, for the same curves | 0 % | −2 % |
+| Total RMS error of the drain current | 4.7 % | 4.8 % |
+| Output low of the inverter at 5 V. The fit does not use it. | 0.26 V | 0.28 V |
+
+**The error does not go to zero, because the published curves do not agree with each other.** At gate voltages of 4.5 V and 5 V, the output curves reach zero current at 0.02 V to 0.03 V, not at 0 V. Below 0.3 V, the curve for 5 V is even below the curve for 4 V. The transfer curve of the same device at a drain voltage of 0.5 V does not show this offset, and has 9 % more current at 5 V. The offset probably comes from the measurement, and MVSG cannot reproduce it. A load line through the published output curves gives an output low of 0.32 V with the offset, and about 0.29 V without it.
+
+`hemt_d` does not use the key. Its fit becomes worse with it, and the load of a logic gate works in saturation.
 
 ## Circuit check
 
@@ -87,9 +104,9 @@ These errors are smaller than before, but they are not zero. The current of `hem
 
 | Temperature | Output low | Switching point | Noise margin, low | Noise margin, high | Delay of one stage |
 |---|---|---|---|---|---|
-| −40 °C | 0.26 V | 2.4 V | 1.7 V | 2.5 V | 0.11 ns |
-| 25 °C | 0.26 V | 2.4 V | 1.7 V | 2.4 V | 0.17 ns |
-| 150 °C | 0.28 V | 2.4 V | 1.7 V | 2.4 V | 0.33 ns |
+| −40 °C | 0.29 V | 2.4 V | 1.6 V | 2.5 V | 0.10 ns |
+| 25 °C | 0.28 V | 2.4 V | 1.7 V | 2.5 V | 0.16 ns |
+| 150 °C | 0.29 V | 2.4 V | 1.7 V | 2.4 V | 0.32 ns |
 
 The best published ring of this design has 0.21 ns at 25 °C, and another one has 0.31 ns. The fit does not use these values. The [prediction test](../../validation/README.md) compares them with a ring that includes its wires. The delay depends on the assumed fringing capacitances: 2e-10 F/m instead of 1e-10 F/m gives 0.19 ns, and 3e-10 F/m gives 0.22 ns.
 
@@ -128,7 +145,7 @@ The default integration method of ngspice stopped one ring oscillator, `jia2021_
 - **No data below 25 °C.** At −40 °C, the cards are extrapolations.
 - **Temperature.** `hemt_d` has one load curve above 25 °C, at a gate voltage of 0 V. Its other temperature values come from Table II of `xie2023dtco`. `zhai2025_e` takes its coefficients from `jia2021_e`.
 - **Width of the hot curves.** The caption of Fig. 4 in `xie2023dtco` gives widths of 36 µm and 12 µm. Its currents agree with the thesis only for widths of 100 µm and 33.3 µm, so we use these. The load current at 25 °C then agrees within 4 %.
-- **Low drain voltage.** Below about 0.5 V, the published curves of `hemt_e` start with a small slope. The model has a 25 % lower resistance there at 25 °C.
+- **Low drain voltage.** Below 0.5 V, `hemt_e` has 4 % too much current on average for gate voltages from 3 V to 5 V, and up to 30 % too much at a gate voltage of 5 V. [Low drain voltage](#low-drain-voltage) explains this.
 - **Capacitance.** Only `zhai2025_e` has C-V data. The other gate capacitances come from the layer thicknesses. The fringing capacitances of all the cards are assumptions.
 - **Gate current of `hemt_e`.** The fit covers currents above 1 µA/mm. At a lower gate voltage, the model has up to 10,000 times too much gate current. It is still small for the circuit, but it hides the off current. The temperature trend above 1 µA/mm comes from measured curves.
 - **Off current of `jia2021_e`.** It has no point below 6 mA/mm, so its swing and its leakage at 0 V are not reliable.

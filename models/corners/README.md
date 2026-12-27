@@ -28,8 +28,8 @@ For an inverter, `sf` gives the highest output low, and `ss` gives the longest d
 
 | Device | Threshold voltage | Scale of the mobility and velocity | Largest current of `hemt_e` |
 |---|---|---|---|
-| Fast | −0.28 V | 1.18 | +24 % |
-| Slow | +0.28 V | 0.81 | −24 % |
+| Fast | −0.28 V | 1.21 | +24 % |
+| Slow | +0.28 V | 0.79 | −24 % |
 
 The scale also divides the contact and sheet resistances. `make_corners.py` finds it so that the largest current changes by the wanted amount.
 

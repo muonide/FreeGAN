@@ -4,6 +4,7 @@
 # free:    [start, low limit, high limit], and log for a logarithmic scale
 # card:    the name of the card, or false for no card. The default is the name of the target.
 # copy:    values from the fit of another target
+# linear:  a drain voltage. The parts of an output curve below and above it get the same weight.
 # assumed: values that have no data. They go into the card, but the fit does not use them.
 # curves:  curve_id values from data/curves/
 # threshold: the curves for the threshold check. Curves in one list belong together.
@@ -16,6 +17,7 @@ yuan2022_e:
   length: 2.0e-6
   floor: 1.0e-4  # The model has too much gate current at a low gate voltage. It hides lower currents.
   gate_floor: 1.0e-3  # MVSG cannot follow the steep turn-on and the flat part together.
+  linear: 0.5  # The switch of a logic gate works here when its output is low.
   fixed: &common
     type: 1
     tnom: 25
