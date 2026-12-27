@@ -77,7 +77,7 @@ The specification uses the values from the text of the thesis, 1.4 V and −1 V.
 
 - The container is for x86-64 computers only.
 - We tested the quick start on Linux only.
-- No person outside the project has tested the quick start or Lab A. The plan asks for a student who completes Lab A without help.
+- No person outside the project has tested the quick start, Lab A, or Lab B. The plan asks for a student who completes Lab A without help.
 
 ## Help to close a gap
 
@@ -86,6 +86,6 @@ These gaps need something that is not in the kit:
 - public C-V data for a low-voltage e-mode or d-mode GaN HEMT.
 - public curves below 25 °C.
 - one device expert and one EDA expert, to review the [process specification](spec/process_spec.md).
-- people who do Lab A and tell us where they get stuck.
+- people who do Lab A or Lab B and tell us where they get stuck.
 
 Read [CONTRIBUTING.md](../CONTRIBUTING.md) first. FreeGaN accepts only public information.

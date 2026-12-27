@@ -213,4 +213,4 @@ The swing also rises, from 155 mV/dec to 223 mV/dec. In the published curves of 
 - A small total error does not mean that every part of the curve is correct.
 - A model is reliable only where data support it.
 
-Compare your answers with [the answers](lab_a_answers.md). Then continue with [the inverter](../../examples/inverter/README.md), which uses both transistors.
+Compare your answers with [the answers](lab_a_answers.md). Then continue with [Lab B](lab_b.md), which uses both transistors.
