@@ -9,11 +9,11 @@ Rdt dt 0 1e9
 + type=1 tnom=25 cg=0.002419 rsh=591 rcs=0.0004925 cgrs=0.0052
 + cgrd=0.0052 delta1rs=0 delta1rd=0 ndrd=0 vx0rs=200000 vx0rd=200000
 + betars=2 betard=2 flagpgan=0 igmod=1 vgsatqs=2 betarecs=2
-+ pg_param1=0.82 vjg=0.25 delta1=0.028 epsilon=2.561 vzeta=42.65 vtzeta=-0.001906
-+ rct1=0.008382 vto=2.002 ss=0.2321 mu0=0.1336 vx0=126000 beta=1.37
-+ mtheta=0.01739 vtheta=0.04364 ijs=4.41e-07 pg_params=0.1713 vgsats=2.212 fracs=0.2659
-+ irecs=1.002e-12 pgsrecs=0.1432 rcd=0.0004925 mu0rs=0.1336 mu0rd=0.1336 alpha=12.4977
-+ ijd=4.41e-07 irecd=1.002e-12 pg_paramd=0.1713 pgsrecd=0.1432 vgsatd=2.212 fracd=0.2659
-+ vgsatqd=2 betarecd=2 cofsm0=1e-10 cofdm0=1e-10 cofdsm0=1e-10 rth={0.0137/w}
-+ cth={1e-06*w} minc={1e-12*w} lgs={lgs} lgd={lgd}
++ pg_param1=0.82 rct1=0.009967 rct2=0 vzeta=46.36 vjg=0.25 delta1=0.028
++ epsilon=2.56 vtzeta=-0.00199 vto=2.002 ss={0.2321*(1+0.003354*(temper-25))} mu0=0.1336 vx0=126000
++ beta=1.37 mtheta=0.01739 vtheta=0.04364 ijs=4.41e-07 pg_params=0.1713 vgsats=2.212
++ fracs=0.2659 irecs=1.002e-12 pgsrecs=0.1432 rcd=0.0004925 mu0rs=0.1336 mu0rd=0.1336
++ alpha=12.4977 ijd=4.41e-07 irecd=1.002e-12 pg_paramd=0.1713 pgsrecd=0.1432 vgsatd=2.212
++ fracd=0.2659 vgsatqd=2 betarecd=2 cofsm0=1e-10 cofdm0=1e-10 cofdsm0=1e-10
++ rth={0.0137/w} cth={1e-06*w} minc={1e-12*w} lgs={lgs} lgd={lgd}
 .ends

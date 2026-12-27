@@ -29,10 +29,10 @@ GATES = {
 STORED = {"stored 1": (0.72, 1.15), "stored 0": (1.72, 2.13)}
 
 
-def setup_rows():
+def setup_rows(folder):
     predicted = {
         (r["corner"], int(r["temp_C"])): float(r["setup_ns"])
-        for r in read(HERE / "predicted_setup.csv")
+        for r in read(folder / "predicted_setup.csv")
         if r["wires"] == "yes" and r["setup_ns"] != "fails"
     }
     corners = sorted({corner for corner, _ in predicted})
@@ -64,9 +64,9 @@ def setup_rows():
     return rows
 
 
-def level_rows():
+def level_rows(folder):
     predicted = {}
-    for r in read(HERE / "predicted_levels.csv"):
+    for r in read(folder / "predicted_levels.csv"):
         if int(r["temp_C"]) == HOT:
             key = r["circuit"], r["output"], r["state"]
             predicted.setdefault(key, {})[r["corner"]] = float(r["volts"])
@@ -95,9 +95,10 @@ def main():
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
+    parser.add_argument("--predictions", type=Path, default=HERE, help="round2 for the new cards")
     parser.add_argument("--out", type=Path, default=HERE / "results_sequential.csv")
     args = parser.parse_args()
-    rows = setup_rows() + level_rows()
+    rows = setup_rows(args.predictions) + level_rows(args.predictions)
     with open(args.out, "w", encoding="utf-8", newline="") as file:
         writer = csv.DictWriter(file, rows[0].keys(), lineterminator="\n")
         writer.writeheader()

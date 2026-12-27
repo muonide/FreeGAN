@@ -5,6 +5,7 @@
 
 files:
   circuit_delay.csv: [curve_id, stages, vdd_V, temp_C, delay_ns]
+  circuit_levels.csv: [curve_id, load, quantity, vdd_V, temp_C, value_V]
   circuit_setup.csv: [curve_id, vdd_V, temp_C, setup_ns]
   circuit_transfer.csv: [curve_id, vdd_V, temp_C, vin_V, vout_V]
   circuit_waveform.csv: [curve_id, vdd_V, temp_C, time_ms, vout_V]
@@ -1022,6 +1023,87 @@ papers:
                [310.9, 329.5], [315.9, 386.5], [320.8, 393.9], [325.8, 397.1], [330.7, 398.7],
                [335.7, 400.5], [340.7, 403.2], [345.6, 406.0], [350.6, 408.5], [360.5, 411.4],
                [380.4, 414.4], [430.1, 417.7], [479.7, 418.3], [529.4, 417.8], [579.0, 416.9]]
+      - figure: "Fig. 4-2(a), transfer curves of the inverters with a d-mode and an e-mode load, 300 C"
+        type: vector
+        page: 104
+        file: circuit_transfer.csv
+        x_ticks: [[149.26, 0], [284.25, 5]]
+        y_ticks: [[314.0, 0], [189.0, 5]]
+        x: vin_V
+        y: vout_V
+        y_scale: 1
+        set: {vdd_V: 5, temp_C: 300}
+        curves:
+          - id: yuan2022_inverter_ED_300C
+            drawing: 191
+          - id: yuan2022_inverter_EE_300C
+            drawing: 192
+      - figure: "Fig. 4-2(d), transfer curves of an inverter with a d-mode load, up to 500 C"
+        type: vector
+        page: 104
+        file: circuit_transfer.csv
+        x_ticks: [[365.25, 0], [500.24, 5]]
+        y_ticks: [[506.1, 0], [383.38, 5]]
+        x: vin_V
+        y: vout_V
+        y_scale: 1
+        set: {vdd_V: 5}
+        curves:
+          - id: yuan2022_inverter2_ED_300C
+            drawing: 313
+            set: {temp_C: 300}
+          - id: yuan2022_inverter2_ED_400C
+            drawing: 314
+            set: {temp_C: 400}
+          - id: yuan2022_inverter2_ED_500C
+            drawing: 315
+            set: {temp_C: 500}
+      - figure: "Fig. 4-2(b), output levels of the inverters against the supply voltage, 300 C"
+        type: markers
+        page: 104
+        file: circuit_levels.csv
+        x_ticks: [[387.75, 4], [477.74, 6]]
+        y_ticks: [[302.06, 0], [186.36, 6]]
+        x: vdd_V
+        y: value_V
+        y_scale: 1
+        set: {temp_C: 300}
+        curves:
+          - id: yuan2022_ED_voh
+            set: {load: ED, quantity: voh_V}
+            pixels: [[387.75, 224.93], [432.74, 205.64], [477.74, 186.36]]
+          - id: yuan2022_ED_vol
+            set: {load: ED, quantity: vol_V}
+            pixels: [[387.75, 296.68], [432.74, 296.66], [477.74, 296.59]]
+          - id: yuan2022_EE_voh
+            set: {load: EE, quantity: voh_V}
+            pixels: [[387.75, 240.93], [432.74, 225.89], [477.74, 202.94]]
+          - id: yuan2022_EE_vol
+            set: {load: EE, quantity: vol_V}
+            pixels: [[387.75, 289.53], [432.74, 286.25], [477.74, 280.27]]
+      - figure: "Fig. 4-2(c), noise margins of the inverters against the supply voltage, 300 C"
+        type: markers
+        page: 104
+        file: circuit_levels.csv
+        x_ticks: [[171.76, 4], [261.75, 6]]
+        y_ticks: [[496.45, 0], [380.75, 6]]
+        x: vdd_V
+        y: value_V
+        y_scale: 1
+        set: {temp_C: 300}
+        curves:
+          - id: yuan2022_ED_nmh
+            set: {load: ED, quantity: nmh_V}
+            pixels: [[171.76, 460.01], [216.76, 440.72], [261.75, 421.44]]
+          - id: yuan2022_ED_nml
+            set: {load: ED, quantity: nml_V}
+            pixels: [[171.76, 472.52], [216.76, 472.54], [261.75, 472.62]]
+          - id: yuan2022_EE_nmh
+            set: {load: EE, quantity: nmh_V}
+            pixels: [[171.76, 483.15], [216.76, 474.28], [261.75, 454.99]]
+          - id: yuan2022_EE_nml
+            set: {load: EE, quantity: nml_V}
+            pixels: [[171.76, 489.7], [216.76, 492.98], [261.75, 496.45]]
       - figure: "Fig. 4-6(e), setup time of the flip-flop"
         type: vector_markers
         page: 113

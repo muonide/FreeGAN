@@ -45,11 +45,11 @@ def row(figure, quantity, condition, published, predicted, limit):
     }  # fmt: skip
 
 
-def rings():
+def rings(folder):
     """Compare the delays, and the ratios of two delays of one figure."""
     predicted = {
         (r["corner"], float(r["vdd_V"]), float(r["temp_C"])): float(r["delay_ns"])
-        for r in read(HERE / "predicted_rings.csv")
+        for r in read(folder / "predicted_rings.csv")
         if r["wires"] == "typical" and float(r["fringe_F_per_m"]) == 1e-10
     }
     rows = []
@@ -74,11 +74,12 @@ def rings():
     return rows
 
 
-def inverter():
+def inverter(folder):
     """Compare the transfer curve. Both curves use the input steps of the prediction, 0.05 V."""
-    table = read(HERE / "predicted_inverter.csv")
+    table = read(folder / "predicted_inverter.csv")
     vin = np.array([float(r["vin_V"]) for r in table])
     points = read(CURVES / "circuit_transfer.csv")
+    points = [r for r in points if r["curve_id"] == "yuan2022_inverter_25C"]
     x, y = (np.array([float(r[name]) for r in points]) for name in ("vin_V", "vout_V"))
     published = measure(vin, np.interp(vin, x, y))
     found = {c: measure(vin, np.array([float(r[f"vout_{c}_V"]) for r in table])) for c in CORNERS}
@@ -95,9 +96,10 @@ def main():
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
+    parser.add_argument("--predictions", type=Path, default=HERE, help="round2 for the new cards")
     parser.add_argument("--out", type=Path, default=HERE / "results_circuits.csv")
     args = parser.parse_args()
-    rows = rings() + inverter()
+    rows = rings(args.predictions) + inverter(args.predictions)
     with open(args.out, "w", encoding="utf-8", newline="") as file:
         writer = csv.DictWriter(file, rows[0].keys(), lineterminator="\n")
         writer.writeheader()
