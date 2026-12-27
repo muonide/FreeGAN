@@ -11,6 +11,7 @@ W4294643394,10.1109/led.2022.3204566,2022,GaN Ring Oscillators Operational at 50
 W4385223290,10.23919/vlsitechnologyandcir57934.2023.10185364,2023,Towards DTCO in High Temperature GaN-on-Si Technology: Arithmetic Logic Unit at 300 °C and CAD Framework up to 500 °C,known before,"yuan2022thesis: transistors, inverters, and ring oscillators from the same project",full text
 W4323519259,10.1109/jeds.2023.3253137,2023,High Temperature Operation of E-Mode and D-Mode AlGaN/GaN MIS-HEMTs With Recessed Gates,known before,lee2023mishemt,full text
 W4414471940,10.1063/5.0282818,2025,Stable high-temperature operation of E/D-mode tri-gate AlGaN/GaN MIS-HEMTs with digital recess technique for monolithic integration,known before,wang2025trigate,full text
+W4312051249,10.1109/led.2022.3218671,2022,GaN Memory Operational at 300 °C,known before,"yuan2022thesis: the same flip-flop, latch, and transistor statistics. No static curves of an inverter or of the load.",full text
 W3153880723,10.5075/epfl-thesis-7623,2021,Enhancement Mode Tri-gate GaN Power Devices and Logic Circuits,set aside,Section 5.4 is kept for a blind test. Section 5.3 repeats zhu2018nmos.,captions and part of the text
 W2257136242,10.14711/thesis-b1023222,2008,Enhancement/depletion-mode HEMT technology for III-nitride mixed-signal and RF applications,not read,The site refuses automated downloads,abstract
 W2293511465,10.14711/thesis-b1155577,2011,Integrated circuit applications of AlGaN/GaN HEMTs and rectifiers,not read,The site refuses automated downloads,abstract
@@ -22,7 +23,6 @@ W3042517697,10.1109/tcsii.2020.3010094,2020,Fully Integrated Digital GaN-Based L
 W4321434392,10.14711/thesis-991012994406303412,2021,p-channel field-effect transistors on GaN-on-Si platform for power integration,not read,The site refuses automated downloads,abstract
 W4206616873,10.1109/access.2021.3132667,2021,Building Blocks for GaN Power Integration,not read,The site refuses automated downloads,abstract
 W4225667759,10.1109/iedm19574.2021.9720653,2021,SiN/in-situ-GaON Staggered Gate Stack on p-GaN for Enhanced Stability in Buried-Channel GaN p-FETs,not read,The site refuses automated downloads,abstract
-W4312051249,10.1109/led.2022.3218671,2022,GaN Memory Operational at 300 °C,not read,The site refuses automated downloads,abstract
 W4321499391,10.14711/thesis-991013106349903412,2022,GaN-based device technology advancement for power integration,not read,The site refuses automated downloads,abstract
 W4364302668,10.1109/jeds.2023.3265372,2023,Monolithic Dual-Gate E-Mode Device-Based NAND Logic Block for GaN MIS-HEMTs IC Platform,not read,The site refuses automated downloads,abstract
 W4399310795,10.1109/jeds.2024.3407098,2024,Investigation on the Dynamic Characteristics of Hydrogen Plasma Treated p-GaN HEMTs Circuit Using ASM-GaN Model,not read,The site refuses automated downloads,abstract

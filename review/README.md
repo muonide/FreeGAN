@@ -77,12 +77,12 @@ The delay per stage agrees with the frequency and the number of stages in all fi
 | With an open copy, as OpenAlex reports it | 529 |
 | Selected by title and abstract, and checked ([screening.csv](screening.csv)) | 70 |
 | Included | 6 (2 of level A, 3 of level B, 1 of level C) |
-| Known before | 6 records of 4 sources |
+| Known before | 7 records of 4 sources |
 | Set aside | 1 |
-| Not read, because the site refuses automated downloads | 20 |
+| Not read, because the site refuses automated downloads | 19 |
 | Excluded | 37 |
 
-**Limits of the search.** One reader, an AI model, selected the papers, and nobody repeated the selection. Many excluded papers were judged from the abstract. The 20 papers that we could not read include theses and complementary logic papers that can change the result. Most early circuit papers have no open copy. OpenAlex does not know every copy on an author's own page.
+**Limits of the search.** One reader, an AI model, selected the papers, and nobody repeated the selection. Many excluded papers were judged from the abstract. The 19 papers that we could not read include theses and complementary logic papers that can change the result. Most early circuit papers have no open copy. OpenAlex does not know every copy on an author's own page.
 
 ## Files
 

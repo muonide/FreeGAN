@@ -21,3 +21,5 @@ zhu2018nmos,5,Noise margins from the levels in the text,,,V,agrees,Both margins 
 10.1109/led.2013.2297433,6,Delay per stage of 51 stages at 427.6 MHz,23,22.9,ps,agrees,Abstract only
 10.1063/1.4789868,6,Delay per stage of 17 stages at 201 MHz,146,146,ps,agrees,Abstract only
 epfl-thesis-7623 Section 5.3,6,Delay per stage of 59 stages at 3.27 MHz,2.59,2.59,ns,agrees,Text
+10.1109/led.2022.3218671,6,Clock frequency of the flip-flop at 25 C with a setup time of 9 ns,55,55.6,MHz,agrees,Text and 1/(2 x setup time); known before from yuan2022thesis
+10.1109/led.2022.3218671,6,Clock frequency of the flip-flop at 300 C with a setup time of 14 ns,36,35.7,MHz,agrees,Text and 1/(2 x setup time); known before from yuan2022thesis
