@@ -25,10 +25,14 @@ The values are for 1 mm of gate width at 25 °C. The last two rows use the on-re
 | On-resistance, 100 V, VGS = 7 V | 4.57 Ω·mm | 4.69 Ω·mm | `yamashita2018driver`. It does not state the gate voltage. |
 | On-resistance, 200 V, VGS = 7 V | 5.79 Ω·mm | 5.9 Ω·mm | `you2019mvsg`, Fig. 2(c) |
 | On-resistance, 100 V, VGS = 5 V | 6.39 Ω·mm | None found | |
+| On-resistance, 100 V, VGS = 7 V, newer process | 4.57 Ω·mm | 3.5 Ω·mm | `imec2025brochure` |
+| Input capacitance at 20 V, newer process | **1.74 pF/mm** | **0.52 pF/mm** | `imec2025brochure` |
 | On-resistance × output charge at 50 V | 338 mΩ·nC | 242 mΩ·nC | `epc2036datasheet`, typical values |
 | On-resistance × input capacitance at 50 V | 7.0 Ω·pF | 4.7 Ω·pF | `epc2036datasheet`, typical values |
 
 The commercial part is 1.4 and 1.5 times better in the last two rows. We think that this is credible, because the part is a finished product and the model describes a research process.
+
+The brochure describes a newer process of the same laboratory, without curves. Its input capacitance is only a third of the model value, which follows the curves of 2019. So the model probably needs more gate charge, and switches more slowly, than a modern transistor.
 
 ## How to use it
 
@@ -44,7 +48,7 @@ X1 drain gate source bulk hemt_p w=70m nf=70
 
 ## What it leaves out
 
-- **Trapping.** After a high drain voltage, the on-resistance of a real transistor is higher for some time. The model does not have this effect, so the conduction loss in a converter is too low.
+- **Trapping.** After a high drain voltage, the on-resistance of a real transistor is higher for some time. The model does not have this effect, so the conduction loss in a converter is too low. `imec2025brochure` states an increase below 25 %. Use this value as a margin.
 - **Breakdown.** The model accepts any drain voltage. 100 V is the published breakdown voltage of the transistor and not a safe rating, so keep a margin.
 - **Leakage at a high voltage.** No curve is available. Do not use the off current.
 - **Heat.** The self-heating uses the thermal resistance of the logic cards. A package and a wide transistor have other values.
