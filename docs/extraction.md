@@ -45,10 +45,10 @@ tech/pex/solve_capacitance.py build/cell.json build/cell.cir build/cell_wires.ci
 
 | Wires | Delay of one stage at 5 V and 25 °C |
 |---|---|
-| None | 0.167 ns |
-| Oxides of 0.3 µm | 0.197 ns |
-| Oxides of 0.5 µm, the typical value | 0.193 ns |
-| Oxides of 1 µm | 0.191 ns |
+| None | 0.164 ns |
+| Oxides of 0.3 µm | 0.194 ns |
+| Oxides of 0.5 µm, the typical value | 0.191 ns |
+| Oxides of 1 µm | 0.189 ns |
 
 The wires make the ring 16 % slower. The oxides matter little, because most of the capacitance goes through the 4 µm of GaN to the substrate, and not between two metals.
 

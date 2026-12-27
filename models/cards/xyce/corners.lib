@@ -14,11 +14,11 @@ Rdt dt 0 1e9
 + type=1 tnom=25 cg=0.0026 rsh=460 rcs=0.00046 cgrs=0.0052
 + cgrd=0.0052 delta1rs=0 delta1rd=0 ndrd=0 vx0rs=200000 vx0rd=200000
 + betars=2 betard=2 flagpgan=0 igmod=1 vgsatqs=2 betarecs=2
-+ pg_param1=0.82 rct1=0.001 rct2=2.2e-05 vzeta=1000 vjg=0.001 vto=1.565
-+ ss={0.1531*(1+0.003354*(temp-25))} delta1=0.03133 mu0=0.1084 vx0=60170 beta=6 mtheta=0.1925
-+ vtheta=0.002552 ijs=1.808e-05 pg_params=0.1864 vgsats=1.853 fracs=0.2 irecs=1e-12
-+ pgsrecs=0.001001 epsilon=2.264 vtzeta=-8.948e-05 rcd=0.00046 mu0rs=0.1084 mu0rd=0.1084
-+ alpha=8.24385 ijd=1.808e-05 irecd=1e-12 pg_paramd=0.1864 pgsrecd=0.001001 vgsatd=1.853
++ pg_param1=0.82 rct1=0.001 rct2=2.2e-05 vzeta=1000 vjg=0.001 vto=1.576
++ ss={0.1539*(1+0.003354*(temp-25))} delta1=0.03192 mu0=0.1182 vx0=77600 beta=6 mtheta=0.2903
++ vtheta=0.0001 ijs=1.685e-05 pg_params=0.1883 vgsats=1.875 fracs=0.2 irecs=1.004e-12
++ pgsrecs=0.001001 epsilon=2.115 vtzeta=0.0001383 rcd=0.00046 mu0rs=0.1182 mu0rd=0.1182
++ alpha=8.28692 ijd=1.685e-05 irecd=1.004e-12 pg_paramd=0.1883 pgsrecd=0.001001 vgsatd=1.875
 + fracd=0.2 vgsatqd=2 betarecd=2 cofsm0=1e-10 cofdm0=1e-10 cofdsm0=1e-10
 + rth={0.0137/w} cth={1e-06*w} minc={1e-12*w} lgs={lgs} lgd={lgd}
 .ends
@@ -52,14 +52,14 @@ Rdt dt 0 1e9
 Ymvsg_cmc_320 1 d g s b dt card w={w/nf} l={l} ngf={nf}
 Rdt dt 0 1e9
 .model card mvsg_cmc_320
-+ type=1 tnom=25 cg=0.0026 rsh=389.5 rcs=0.0003895 cgrs=0.0052
-+ cgrd=0.0052 delta1rs=0 delta1rd=0 ndrd=0 vx0rs=236200 vx0rd=236200
++ type=1 tnom=25 cg=0.0026 rsh=381.426 rcs=0.000381426 cgrs=0.0052
++ cgrd=0.0052 delta1rs=0 delta1rd=0 ndrd=0 vx0rs=241200 vx0rd=241200
 + betars=2 betard=2 flagpgan=0 igmod=1 vgsatqs=2 betarecs=2
-+ pg_param1=0.82 rct1=0.001 rct2=2.2e-05 vzeta=1000 vjg=0.001 vto=1.283
-+ ss={0.1531*(1+0.003354*(temp-25))} delta1=0.03133 mu0=0.12802 vx0=71060.8 beta=6 mtheta=0.1925
-+ vtheta=0.002552 ijs=1.808e-05 pg_params=0.1864 vgsats=1.853 fracs=0.2 irecs=1e-12
-+ pgsrecs=0.001001 epsilon=2.264 vtzeta=-8.948e-05 rcd=0.0003895 mu0rs=0.12802 mu0rd=0.12802
-+ alpha=8.24385 ijd=1.808e-05 irecd=1e-12 pg_paramd=0.1864 pgsrecd=0.001001 vgsatd=1.853
++ pg_param1=0.82 rct1=0.001 rct2=2.2e-05 vzeta=1000 vjg=0.001 vto=1.294
++ ss={0.1539*(1+0.003354*(temp-25))} delta1=0.03192 mu0=0.142549 vx0=93585.6 beta=6 mtheta=0.2903
++ vtheta=0.0001 ijs=1.685e-05 pg_params=0.1883 vgsats=1.875 fracs=0.2 irecs=1.004e-12
++ pgsrecs=0.001001 epsilon=2.115 vtzeta=0.0001383 rcd=0.000381426 mu0rs=0.142549 mu0rd=0.142549
++ alpha=8.28692 ijd=1.685e-05 irecd=1.004e-12 pg_paramd=0.1883 pgsrecd=0.001001 vgsatd=1.875
 + fracd=0.2 vgsatqd=2 betarecd=2 cofsm0=1e-10 cofdm0=1e-10 cofdsm0=1e-10
 + rth={0.0137/w} cth={1e-06*w} minc={1e-12*w} lgs={lgs} lgd={lgd}
 .ends
@@ -71,13 +71,13 @@ Rdt dt 0 1e9
 Ymvsg_cmc_320 1 d g s b dt card w={w/nf} l={l} ngf={nf}
 Rdt dt 0 1e9
 .model card mvsg_cmc_320
-+ type=1 tnom=25 cg=0.0052 rsh=389.5 rcs=0.0003895 cgrs=0.0052
-+ cgrd=0.0052 delta1rs=0 delta1rd=0 ndrd=0 vx0rs=236200 vx0rd=236200
++ type=1 tnom=25 cg=0.0052 rsh=381.426 rcs=0.000381426 cgrs=0.0052
++ cgrd=0.0052 delta1rs=0 delta1rd=0 ndrd=0 vx0rs=241200 vx0rd=241200
 + betars=2 betard=2 flagpgan=0 igmod=1 vgsatqs=2 betarecs=2
 + pg_param1=0.82 rct1=0.006 rct2=3.6e-06 vzeta=1000 vjg=0.001 vgsats=1
-+ fracs=1 vtzeta=-0.0002 vto=-1.2386 ss={0.1102*(1+0.003354*(temp-25))} delta1=0.02619 mu0=0.163687
-+ vx0=295250 beta=6 mtheta=0.0001027 vtheta=0.0001 ijs=1.551e-08 pg_params=0.3669
-+ epsilon=2.038 irecs=9.145e-07 pgsrecs=0.05399 rcd=0.0003895 mu0rs=0.163687 mu0rd=0.163687
++ fracs=1 vtzeta=-0.0002 vto=-1.2386 ss={0.1102*(1+0.003354*(temp-25))} delta1=0.02619 mu0=0.167152
++ vx0=301500 beta=6 mtheta=0.0001027 vtheta=0.0001 ijs=1.551e-08 pg_params=0.3669
++ epsilon=2.038 irecs=9.145e-07 pgsrecs=0.05399 rcd=0.000381426 mu0rs=0.167152 mu0rd=0.167152
 + alpha=5.93385 ijd=1.551e-08 irecd=9.145e-07 pg_paramd=0.3669 pgsrecd=0.05399 vgsatd=1
 + fracd=1 vgsatqd=2 betarecd=2 cofsm0=1e-10 cofdm0=1e-10 cofdsm0=1e-10
 + rth={0.0137/w} cth={1e-06*w} minc={1e-12*w} lgs={lgs} lgd={lgd}
@@ -93,14 +93,14 @@ Rdt dt 0 1e9
 Ymvsg_cmc_320 1 d g s b dt card w={w/nf} l={l} ngf={nf}
 Rdt dt 0 1e9
 .model card mvsg_cmc_320
-+ type=1 tnom=25 cg=0.0026 rsh=566.502 rcs=0.000566502 cgrs=0.0052
-+ cgrd=0.0052 delta1rs=0 delta1rd=0 ndrd=0 vx0rs=162400 vx0rd=162400
++ type=1 tnom=25 cg=0.0026 rsh=580.808 rcs=0.000580808 cgrs=0.0052
++ cgrd=0.0052 delta1rs=0 delta1rd=0 ndrd=0 vx0rs=158400 vx0rd=158400
 + betars=2 betard=2 flagpgan=0 igmod=1 vgsatqs=2 betarecs=2
-+ pg_param1=0.82 rct1=0.001 rct2=2.2e-05 vzeta=1000 vjg=0.001 vto=1.847
-+ ss={0.1531*(1+0.003354*(temp-25))} delta1=0.03133 mu0=0.0880208 vx0=48858 beta=6 mtheta=0.1925
-+ vtheta=0.002552 ijs=1.808e-05 pg_params=0.1864 vgsats=1.853 fracs=0.2 irecs=1e-12
-+ pgsrecs=0.001001 epsilon=2.264 vtzeta=-8.948e-05 rcd=0.000566502 mu0rs=0.0880208 mu0rd=0.0880208
-+ alpha=8.24385 ijd=1.808e-05 irecd=1e-12 pg_paramd=0.1864 pgsrecd=0.001001 vgsatd=1.853
++ pg_param1=0.82 rct1=0.001 rct2=2.2e-05 vzeta=1000 vjg=0.001 vto=1.858
++ ss={0.1539*(1+0.003354*(temp-25))} delta1=0.03192 mu0=0.0936144 vx0=61459.2 beta=6 mtheta=0.2903
++ vtheta=0.0001 ijs=1.685e-05 pg_params=0.1883 vgsats=1.875 fracs=0.2 irecs=1.004e-12
++ pgsrecs=0.001001 epsilon=2.115 vtzeta=0.0001383 rcd=0.000580808 mu0rs=0.0936144 mu0rd=0.0936144
++ alpha=8.28692 ijd=1.685e-05 irecd=1.004e-12 pg_paramd=0.1883 pgsrecd=0.001001 vgsatd=1.875
 + fracd=0.2 vgsatqd=2 betarecd=2 cofsm0=1e-10 cofdm0=1e-10 cofdsm0=1e-10
 + rth={0.0137/w} cth={1e-06*w} minc={1e-12*w} lgs={lgs} lgd={lgd}
 .ends
@@ -112,13 +112,13 @@ Rdt dt 0 1e9
 Ymvsg_cmc_320 1 d g s b dt card w={w/nf} l={l} ngf={nf}
 Rdt dt 0 1e9
 .model card mvsg_cmc_320
-+ type=1 tnom=25 cg=0.0052 rsh=566.502 rcs=0.000566502 cgrs=0.0052
-+ cgrd=0.0052 delta1rs=0 delta1rd=0 ndrd=0 vx0rs=162400 vx0rd=162400
++ type=1 tnom=25 cg=0.0052 rsh=580.808 rcs=0.000580808 cgrs=0.0052
++ cgrd=0.0052 delta1rs=0 delta1rd=0 ndrd=0 vx0rs=158400 vx0rd=158400
 + betars=2 betard=2 flagpgan=0 igmod=1 vgsatqs=2 betarecs=2
 + pg_param1=0.82 rct1=0.006 rct2=3.6e-06 vzeta=1000 vjg=0.001 vgsats=1
-+ fracs=1 vtzeta=-0.0002 vto=-0.6746 ss={0.1102*(1+0.003354*(temp-25))} delta1=0.02619 mu0=0.112543
-+ vx0=203000 beta=6 mtheta=0.0001027 vtheta=0.0001 ijs=1.551e-08 pg_params=0.3669
-+ epsilon=2.038 irecs=9.145e-07 pgsrecs=0.05399 rcd=0.000566502 mu0rs=0.112543 mu0rd=0.112543
++ fracs=1 vtzeta=-0.0002 vto=-0.6746 ss={0.1102*(1+0.003354*(temp-25))} delta1=0.02619 mu0=0.109771
++ vx0=198000 beta=6 mtheta=0.0001027 vtheta=0.0001 ijs=1.551e-08 pg_params=0.3669
++ epsilon=2.038 irecs=9.145e-07 pgsrecs=0.05399 rcd=0.000580808 mu0rs=0.109771 mu0rd=0.109771
 + alpha=5.93385 ijd=1.551e-08 irecd=9.145e-07 pg_paramd=0.3669 pgsrecd=0.05399 vgsatd=1
 + fracd=1 vgsatqd=2 betarecd=2 cofsm0=1e-10 cofdm0=1e-10 cofdsm0=1e-10
 + rth={0.0137/w} cth={1e-06*w} minc={1e-12*w} lgs={lgs} lgd={lgd}
@@ -134,14 +134,14 @@ Rdt dt 0 1e9
 Ymvsg_cmc_320 1 d g s b dt card w={w/nf} l={l} ngf={nf}
 Rdt dt 0 1e9
 .model card mvsg_cmc_320
-+ type=1 tnom=25 cg=0.0026 rsh=389.5 rcs=0.0003895 cgrs=0.0052
-+ cgrd=0.0052 delta1rs=0 delta1rd=0 ndrd=0 vx0rs=236200 vx0rd=236200
++ type=1 tnom=25 cg=0.0026 rsh=381.426 rcs=0.000381426 cgrs=0.0052
++ cgrd=0.0052 delta1rs=0 delta1rd=0 ndrd=0 vx0rs=241200 vx0rd=241200
 + betars=2 betard=2 flagpgan=0 igmod=1 vgsatqs=2 betarecs=2
-+ pg_param1=0.82 rct1=0.001 rct2=2.2e-05 vzeta=1000 vjg=0.001 vto=1.283
-+ ss={0.1531*(1+0.003354*(temp-25))} delta1=0.03133 mu0=0.12802 vx0=71060.8 beta=6 mtheta=0.1925
-+ vtheta=0.002552 ijs=1.808e-05 pg_params=0.1864 vgsats=1.853 fracs=0.2 irecs=1e-12
-+ pgsrecs=0.001001 epsilon=2.264 vtzeta=-8.948e-05 rcd=0.0003895 mu0rs=0.12802 mu0rd=0.12802
-+ alpha=8.24385 ijd=1.808e-05 irecd=1e-12 pg_paramd=0.1864 pgsrecd=0.001001 vgsatd=1.853
++ pg_param1=0.82 rct1=0.001 rct2=2.2e-05 vzeta=1000 vjg=0.001 vto=1.294
++ ss={0.1539*(1+0.003354*(temp-25))} delta1=0.03192 mu0=0.142549 vx0=93585.6 beta=6 mtheta=0.2903
++ vtheta=0.0001 ijs=1.685e-05 pg_params=0.1883 vgsats=1.875 fracs=0.2 irecs=1.004e-12
++ pgsrecs=0.001001 epsilon=2.115 vtzeta=0.0001383 rcd=0.000381426 mu0rs=0.142549 mu0rd=0.142549
++ alpha=8.28692 ijd=1.685e-05 irecd=1.004e-12 pg_paramd=0.1883 pgsrecd=0.001001 vgsatd=1.875
 + fracd=0.2 vgsatqd=2 betarecd=2 cofsm0=1e-10 cofdm0=1e-10 cofdsm0=1e-10
 + rth={0.0137/w} cth={1e-06*w} minc={1e-12*w} lgs={lgs} lgd={lgd}
 .ends
@@ -153,13 +153,13 @@ Rdt dt 0 1e9
 Ymvsg_cmc_320 1 d g s b dt card w={w/nf} l={l} ngf={nf}
 Rdt dt 0 1e9
 .model card mvsg_cmc_320
-+ type=1 tnom=25 cg=0.0052 rsh=566.502 rcs=0.000566502 cgrs=0.0052
-+ cgrd=0.0052 delta1rs=0 delta1rd=0 ndrd=0 vx0rs=162400 vx0rd=162400
++ type=1 tnom=25 cg=0.0052 rsh=580.808 rcs=0.000580808 cgrs=0.0052
++ cgrd=0.0052 delta1rs=0 delta1rd=0 ndrd=0 vx0rs=158400 vx0rd=158400
 + betars=2 betard=2 flagpgan=0 igmod=1 vgsatqs=2 betarecs=2
 + pg_param1=0.82 rct1=0.006 rct2=3.6e-06 vzeta=1000 vjg=0.001 vgsats=1
-+ fracs=1 vtzeta=-0.0002 vto=-0.6746 ss={0.1102*(1+0.003354*(temp-25))} delta1=0.02619 mu0=0.112543
-+ vx0=203000 beta=6 mtheta=0.0001027 vtheta=0.0001 ijs=1.551e-08 pg_params=0.3669
-+ epsilon=2.038 irecs=9.145e-07 pgsrecs=0.05399 rcd=0.000566502 mu0rs=0.112543 mu0rd=0.112543
++ fracs=1 vtzeta=-0.0002 vto=-0.6746 ss={0.1102*(1+0.003354*(temp-25))} delta1=0.02619 mu0=0.109771
++ vx0=198000 beta=6 mtheta=0.0001027 vtheta=0.0001 ijs=1.551e-08 pg_params=0.3669
++ epsilon=2.038 irecs=9.145e-07 pgsrecs=0.05399 rcd=0.000580808 mu0rs=0.109771 mu0rd=0.109771
 + alpha=5.93385 ijd=1.551e-08 irecd=9.145e-07 pg_paramd=0.3669 pgsrecd=0.05399 vgsatd=1
 + fracd=1 vgsatqd=2 betarecd=2 cofsm0=1e-10 cofdm0=1e-10 cofdsm0=1e-10
 + rth={0.0137/w} cth={1e-06*w} minc={1e-12*w} lgs={lgs} lgd={lgd}
@@ -175,14 +175,14 @@ Rdt dt 0 1e9
 Ymvsg_cmc_320 1 d g s b dt card w={w/nf} l={l} ngf={nf}
 Rdt dt 0 1e9
 .model card mvsg_cmc_320
-+ type=1 tnom=25 cg=0.0026 rsh=566.502 rcs=0.000566502 cgrs=0.0052
-+ cgrd=0.0052 delta1rs=0 delta1rd=0 ndrd=0 vx0rs=162400 vx0rd=162400
++ type=1 tnom=25 cg=0.0026 rsh=580.808 rcs=0.000580808 cgrs=0.0052
++ cgrd=0.0052 delta1rs=0 delta1rd=0 ndrd=0 vx0rs=158400 vx0rd=158400
 + betars=2 betard=2 flagpgan=0 igmod=1 vgsatqs=2 betarecs=2
-+ pg_param1=0.82 rct1=0.001 rct2=2.2e-05 vzeta=1000 vjg=0.001 vto=1.847
-+ ss={0.1531*(1+0.003354*(temp-25))} delta1=0.03133 mu0=0.0880208 vx0=48858 beta=6 mtheta=0.1925
-+ vtheta=0.002552 ijs=1.808e-05 pg_params=0.1864 vgsats=1.853 fracs=0.2 irecs=1e-12
-+ pgsrecs=0.001001 epsilon=2.264 vtzeta=-8.948e-05 rcd=0.000566502 mu0rs=0.0880208 mu0rd=0.0880208
-+ alpha=8.24385 ijd=1.808e-05 irecd=1e-12 pg_paramd=0.1864 pgsrecd=0.001001 vgsatd=1.853
++ pg_param1=0.82 rct1=0.001 rct2=2.2e-05 vzeta=1000 vjg=0.001 vto=1.858
++ ss={0.1539*(1+0.003354*(temp-25))} delta1=0.03192 mu0=0.0936144 vx0=61459.2 beta=6 mtheta=0.2903
++ vtheta=0.0001 ijs=1.685e-05 pg_params=0.1883 vgsats=1.875 fracs=0.2 irecs=1.004e-12
++ pgsrecs=0.001001 epsilon=2.115 vtzeta=0.0001383 rcd=0.000580808 mu0rs=0.0936144 mu0rd=0.0936144
++ alpha=8.28692 ijd=1.685e-05 irecd=1.004e-12 pg_paramd=0.1883 pgsrecd=0.001001 vgsatd=1.875
 + fracd=0.2 vgsatqd=2 betarecd=2 cofsm0=1e-10 cofdm0=1e-10 cofdsm0=1e-10
 + rth={0.0137/w} cth={1e-06*w} minc={1e-12*w} lgs={lgs} lgd={lgd}
 .ends
@@ -194,13 +194,13 @@ Rdt dt 0 1e9
 Ymvsg_cmc_320 1 d g s b dt card w={w/nf} l={l} ngf={nf}
 Rdt dt 0 1e9
 .model card mvsg_cmc_320
-+ type=1 tnom=25 cg=0.0052 rsh=389.5 rcs=0.0003895 cgrs=0.0052
-+ cgrd=0.0052 delta1rs=0 delta1rd=0 ndrd=0 vx0rs=236200 vx0rd=236200
++ type=1 tnom=25 cg=0.0052 rsh=381.426 rcs=0.000381426 cgrs=0.0052
++ cgrd=0.0052 delta1rs=0 delta1rd=0 ndrd=0 vx0rs=241200 vx0rd=241200
 + betars=2 betard=2 flagpgan=0 igmod=1 vgsatqs=2 betarecs=2
 + pg_param1=0.82 rct1=0.006 rct2=3.6e-06 vzeta=1000 vjg=0.001 vgsats=1
-+ fracs=1 vtzeta=-0.0002 vto=-1.2386 ss={0.1102*(1+0.003354*(temp-25))} delta1=0.02619 mu0=0.163687
-+ vx0=295250 beta=6 mtheta=0.0001027 vtheta=0.0001 ijs=1.551e-08 pg_params=0.3669
-+ epsilon=2.038 irecs=9.145e-07 pgsrecs=0.05399 rcd=0.0003895 mu0rs=0.163687 mu0rd=0.163687
++ fracs=1 vtzeta=-0.0002 vto=-1.2386 ss={0.1102*(1+0.003354*(temp-25))} delta1=0.02619 mu0=0.167152
++ vx0=301500 beta=6 mtheta=0.0001027 vtheta=0.0001 ijs=1.551e-08 pg_params=0.3669
++ epsilon=2.038 irecs=9.145e-07 pgsrecs=0.05399 rcd=0.000381426 mu0rs=0.167152 mu0rd=0.167152
 + alpha=5.93385 ijd=1.551e-08 irecd=9.145e-07 pg_paramd=0.3669 pgsrecd=0.05399 vgsatd=1
 + fracd=1 vgsatqd=2 betarecd=2 cofsm0=1e-10 cofdm0=1e-10 cofdsm0=1e-10
 + rth={0.0137/w} cth={1e-06*w} minc={1e-12*w} lgs={lgs} lgd={lgd}

@@ -61,11 +61,12 @@ def main():
     )
     parser.add_argument("build", type=Path, help="directory with mvsg.osdi")
     parser.add_argument("--round1", type=Path, help="directory with the two cards of round 1")
+    parser.add_argument("--name", default="round2", help="name of the present cards in the files")
     parser.add_argument("--out", type=Path, default=HERE)
     args = parser.parse_args()
     osdi = (args.build / "mvsg.osdi").resolve()
     os.environ["OMP_NUM_THREADS"] = "1"
-    sets = {"round2": CARDS} | ({"round1": args.round1} if args.round1 else {})
+    sets = {args.name: CARDS} | ({"round1": args.round1} if args.round1 else {})
     jobs = [(s, load, temp) for s in sets for load in LOADS for temp in TEMPERATURES]
     with ThreadPoolExecutor(os.cpu_count()) as pool:
         found = pool.map(lambda j: simulate(osdi, sets[j[0]], *j[1:]), jobs)

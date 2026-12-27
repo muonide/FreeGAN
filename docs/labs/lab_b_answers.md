@@ -16,7 +16,9 @@ The current is about 1.4 mA. At 5 V, this is about 7 mW. For 5,000 inverters wit
 
 ## Question 3
 
-The transistor curves give 0.32 V, and the measured inverter gives 0.33 V. They agree. The model gives 0.26 V. So the data are consistent here, and the error comes from the model. At a low VDS, its switch has a lower resistance than the measured one. In step 3 of Lab A, you saw the same error in the on-resistance.
+The transistor curves give 0.32 V, and the measured inverter gives 0.33 V. They agree. The model gives 0.28 V. So the inverter agrees with its transistors here, and the model is the one that differs.
+
+The model does not follow the measured curves of the switch exactly at a low VDS. The measured curve at 5 V reaches zero current at about 0.03 V, not at 0 V, and the model has no such offset. You saw this in question 4 of Lab A. The offset probably comes from the measurement, so a model without it is not simply wrong. This one explains most of the difference.
 
 ## Question 4
 
@@ -40,8 +42,8 @@ In one period, each node goes up once and goes down once. For each of these two 
 
 The 0.21 ns come from the fastest ring that the authors measured. A typical model should match a typical ring, not the best one. Another ring of the same design has 0.31 ns, and the model is 38 % too fast for it.
 
-A better sentence: "The typical model gives 0.19 ns, and the corners give 0.14 ns to 0.33 ns. Two measured rings of this design have 0.21 ns and 0.31 ns. So the typical model is probably too fast, and two rings are too few to say by how much."
+A better sentence: "The typical model gives 0.19 ns, and the corners give 0.13 ns to 0.34 ns. Two measured rings of this design have 0.21 ns and 0.31 ns. So the typical model is probably too fast, and two rings are too few to say by how much."
 
 ## Question 9
 
-No, in both cases. The simulation of `wrong.cir` works, and gives an output low of 0.52 V, as in step 3. Nothing tells you that the layout is different. DRC checks only the shapes against the design rules, and a load of 12 µm breaks no rule. Only LVS compares the two circuits.
+No, in both cases. The simulation of `wrong.cir` works, and gives an output low of 0.56 V, as in step 3. Nothing tells you that the layout is different. DRC checks only the shapes against the design rules, and a load of 12 µm breaks no rule. Only LVS compares the two circuits.

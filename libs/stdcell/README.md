@@ -29,16 +29,16 @@ All cells pass DRC and LVS.
 Each gate has d-mode loads that are always on, and e-mode switches that pull the output low against them. This has three effects:
 
 - **A gate draws current when its output is low.** An `inv_x1` then uses 3.5 mW at 25 °C.
-- **The output low is not 0 V.** It is 0.26 V at 25 °C, and up to 0.66 V in the worst corner.
+- **The output low is not 0 V.** It is 0.28 V at 25 °C, and up to 0.70 V in the worst corner.
 - **A NOR is better than a NAND.** The switches of a NAND are in series, so they must be wider. Use NOR where you can.
 
 ## Sizes
 
 The switch has a width of 18 µm and the load has 6 µm. This is the ratio of the published circuits in `yuan2022thesis`, at half the size. In a series stack, each switch has 36 µm.
 
-We doubled the stack because the published ratio gives a poor output low in the worst corner. With the same width for each switch, the output low of the NAND is 1.4 V in the corner `sf` at 150 °C, and a noise margin of 0.85 V remains. The doubled stack gives 0.66 V and 1.59 V.
+We doubled the stack because the published ratio gives a poor output low in the worst corner. With the same width for each switch, the output low of the NAND is 1.5 V in the corner `sf` at 150 °C, and a noise margin of 0.77 V remains. The doubled stack gives 0.70 V and 1.57 V.
 
-With these sizes, the smallest noise margins of all gates, corners, and temperatures are 1.06 V (low) and 1.51 V (high).
+With these sizes, the smallest noise margins of all gates, corners, and temperatures are 1.02 V (low) and 1.47 V (high).
 
 ## Use the timing files
 

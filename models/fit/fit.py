@@ -201,9 +201,29 @@ def rms(part):
     return float(np.sqrt(np.mean(np.concatenate([e for _, e in part]) ** 2))) if part else None
 
 
+def split_curves(target, curves, part):
+    """Give the two parts of an output curve the same weight.
+
+    The part at a low drain voltage has few points, but it sets the output low of a logic gate.
+    The key "linear" in targets.yaml is the drain voltage between the two parts.
+    """
+    if "linear" not in target:
+        return part
+    level, by_id, result = on_level(curves), {c["id"]: c for c in curves}, []
+    for name, e in part:
+        curve = by_id[name]
+        low = curve["x"][curve["y"] >= level] <= target["linear"]
+        if curve["kind"] == "output" and low.any() and not low.all():
+            result += [(name, e[low]), (name, e[~low])]
+        else:
+            result.append((name, e))
+    return result
+
+
 def residuals(target, curves, values):
     """Each curve has the same weight, whatever its number of points."""
     parts = errors(curves, values)
+    parts["on"] = split_curves(target, curves, parts["on"])
     out = []
     for key, part in parts.items():
         for _, e in part:

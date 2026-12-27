@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Test D: compare the saved predictions with the inverters of yuan2022thesis, Fig. 4-2.
 
-The script reads predicted_temperature.csv and two circuit files in data/curves/. It simulates
+The script reads the predictions and two circuit files in data/curves/. It simulates
 nothing. It writes results_temperature.csv, and prints which values are inside the limits of
 temperature.md.
 """
@@ -61,15 +61,17 @@ def published():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--predictions", type=Path, default=HERE / "predicted_temperature.csv")
     parser.add_argument("--out", type=Path, default=HERE / "results_temperature.csv")
     args = parser.parse_args()
     predicted = {}
-    for r in read(HERE / "predicted_temperature.csv"):
+    for r in read(args.predictions):
         r["swing_V"] = float(r["voh_V"]) - float(r["vol_V"])
         for quantity in LIMITS:
             key = r["load"], quantity, float(r["vdd_V"]), int(r["temp_C"])
             value = float(r[quantity]) if r[quantity] != "" else float("nan")
             predicted[r["cards"], *key] = value
+    names = sorted({key[0] for key in predicted})
     rows = []
     for key, (figure, value) in sorted(published().items(), key=lambda x: (x[0][3], x[0])):
         load, quantity, vdd, temp = key
@@ -82,7 +84,7 @@ def main():
             "counts": temp <= 300 and key[:3] not in KNOWN,
             "published": round(value, 3), "limit": round(limit, 3),
         }  # fmt: skip
-        for cards in ("round1", "round2"):
+        for cards in names:
             got = predicted[cards, *key]
             row[cards] = round(got, 3)
             row[f"{cards}_inside"] = bool(abs(got - value) <= limit)
@@ -94,7 +96,7 @@ def main():
     for r in rows:
         print(*r.values())
     part = [r for r in rows if r["counts"]]
-    for cards in ("round1", "round2"):
+    for cards in names:
         print(f"{cards}: {sum(r[f'{cards}_inside'] for r in part)} of {len(part)} inside")
 
 

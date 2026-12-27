@@ -75,11 +75,11 @@ examples/lab_b/lab_b.py inverter
 ```text
                        paper   model
 Output high             5.00    5.00 V
-Output low              0.33    0.26 V
+Output low              0.33    0.28 V
 Switching point         2.28    2.39 V
-Gain                      30      28
-Noise margin, low       1.51    1.69 V
-Noise margin, high      2.58    2.44 V
+Gain                      30      29
+Noise margin, low       1.51    1.67 V
+Noise margin, high      2.58    2.45 V
 ```
 
 ![Transfer curve of the inverter](inverter_transfer.png)
@@ -106,9 +106,9 @@ examples/lab_b/lab_b.py inverter --load 6
 
 ```text
                        model
-Output low              0.13 V
+Output low              0.14 V
 Switching point         2.11 V
-Noise margin, low       1.58 V
+Noise margin, low       1.57 V
 Noise margin, high      2.75 V
 ```
 
@@ -118,9 +118,9 @@ examples/lab_b/lab_b.py inverter --load 24
 
 ```text
                        model
-Output low              0.52 V
+Output low              0.56 V
 Switching point         2.84 V
-Noise margin, low       1.93 V
+Noise margin, low       1.90 V
 Noise margin, high      1.95 V
 ```
 
@@ -138,10 +138,10 @@ examples/lab_b/lab_b.py inverter --corner sf
 
 ```text
                        paper   model
-Output low              0.33    0.58 V
-Switching point         2.28    3.16 V
-Noise margin, low       1.51    2.05 V
-Noise margin, high      2.58    1.62 V
+Output low              0.33    0.64 V
+Switching point         2.28    3.21 V
+Noise margin, low       1.51    2.03 V
+Noise margin, high      2.58    1.57 V
 ```
 
 **Question 6.** Why is `sf` the worst corner for the output low, and not `ss`, where both transistors are weak?
@@ -155,8 +155,8 @@ examples/lab_b/lab_b.py ring
 ```
 
 ```text
-Period              2.71 ns
-Delay of one stage  0.193 ns
+Period              2.67 ns
+Delay of one stage  0.191 ns
 ```
 
 Open `build/lab_b/ring.png`. It shows two neighbors in the ring.
@@ -170,8 +170,8 @@ examples/lab_b/lab_b.py ring --wires no
 ```
 
 ```text
-Period              2.34 ns
-Delay of one stage  0.167 ns
+Period              2.31 ns
+Delay of one stage  0.165 ns
 ```
 
 So the wires make the ring about 16 % slower, although they are short.
@@ -192,7 +192,7 @@ examples/lab_b/lab_b.py ring --corner ss
 ```
 
 ```text
-Delay of one stage  0.332 ns
+Delay of one stage  0.336 ns
 ```
 
 ```bash
@@ -200,7 +200,7 @@ examples/lab_b/lab_b.py ring --corner ff
 ```
 
 ```text
-Delay of one stage  0.135 ns
+Delay of one stage  0.131 ns
 ```
 
 **Question 8.** A classmate writes: "The model gives 0.19 ns and the paper gives 0.21 ns, so the model is correct within 10 %." What is wrong with this sentence? Write a better one.
