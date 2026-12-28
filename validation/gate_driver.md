@@ -1,6 +1,6 @@
 # Prediction test F: published gate drivers
 
-**Status:** Not started. We wrote the rules on this page before anybody in this project opened the measured results.
+**Status:** In progress. We wrote the rules on this page before anybody in this project opened the measured results. The Git history shows the order.
 
 Two papers of one laboratory have measured circuits with a power transistor. The question is: **can `hemt_p` and the method of this kit predict them?**
 
@@ -27,6 +27,15 @@ Two papers of one laboratory have measured circuits with a power transistor. The
 5. Read the closed parts. After this step, change no card, no netlist, no prediction, and no limit.
 
 If we see a measured value too early, we write it here and do not count it.
+
+## Changes before the first look, 2026-12-28
+
+We read the descriptions of the circuits with `read_circuits.py`, which hides sentences about results. They showed that the rules above need four changes. We made them before we saw any measured value.
+
+1. **`yamashita2018driver` did not measure its integrated driver.** Its section on that circuit is a simulation of the authors. Figs. 16 and 17 and Table VI come from it, so they do not count. The measured circuit is a packaged power transistor of 150 mm with a commercial driver on a test board. It has a load resistor of 10.5 Ω at 50 V. This can test `hemt_p`, but not a gate driver of GaN transistors.
+2. **That transistor has a gate-to-drain distance of 6 µm.** It is the 200 V type and not the 100 V type. `hemt_p` takes this distance as a parameter, and its capacitances come from a 200 V transistor, so the test is still possible. The range of step 4 does not change.
+3. **Parts (a) and (b) of Fig. 9 in `you2019mvsg` are the schematic and the sizes.** Step 2 needs them. Only part (c) of Fig. 9 has the measured curves, and it stays closed.
+4. **Table IV of `yamashita2018driver` names the switching times and defines them.** We read these names and definitions with every number hidden. The values stay closed.
 
 ## Models
 

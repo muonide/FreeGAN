@@ -60,7 +60,7 @@ The results on the rest of this page are those of round 1. `round2/` has the sam
 
 ## Test F: published gate drivers
 
-[gate_driver.md](gate_driver.md) has the rules for a test of the 100 V transistor in published circuits. We have not started it, and nobody has opened the measured results.
+[gate_driver.md](gate_driver.md) has the rules for a test of the 100 V transistor in published circuits. The page also records what the papers measured, and what they only simulated.
 
 ## Round 4: low drain voltage
 
