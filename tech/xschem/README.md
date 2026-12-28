@@ -1,6 +1,6 @@
 # Schematic symbols
 
-`freegan/` holds a symbol for each transistor: `hemt_e`, `hemt_d`, and `hemt_p`. `xschemrc` holds the settings of [Xschem](https://xschem.sourceforge.io/stefan/index.html), the program that draws the schematics.
+`freegan/` holds a symbol for each device: the transistors `hemt_e`, `hemt_d`, and `hemt_p`, the resistor `res_2deg`, and the capacitor `cap_mim`. `xschemrc` holds the settings of [Xschem](https://xschem.sourceforge.io/stefan/index.html), the program that draws the schematics.
 
 ## Open the window
 
@@ -25,5 +25,7 @@ We tested the second command with a virtual X11 screen, not yet on a desktop. We
 5. Save the schematic. Its file name becomes the name of the subcircuit.
 
 The Netlist button writes the netlist to `build/`. [Your own cell](../../examples/follower/README.md) shows the command for it, and the next steps.
+
+The substrate terminal of the resistor and the capacitor is also on the right side. The top terminal of the capacitor is its top plate, on metal2.
 
 A solid channel in the symbol means that the transistor is on at 0 V. An interrupted channel means that it is off. Two lines at the drain mark the 100 V transistor.

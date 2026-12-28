@@ -387,6 +387,139 @@ def gate_contact_on_active(paint):
     paint.box("metal1", 4, 4, 6, 6)
 
 
+# --- Resistor, capacitor, and bond pad
+
+
+def resistor(paint, mark_right=12.3, length=8, width=5):
+    """Draw a resistor without contacts. The default values break no rule."""
+    right = length + 4
+    paint.box("active", 0, 0, right, width)
+    paint.box("resistor_mark", -0.3, -0.3, mark_right, width + 0.3)
+    paint.box("ohmic", -0.3, -0.3, 2, width + 0.3)
+    paint.box("ohmic", right - 2, -0.3, right + 0.3, width + 0.3)
+
+
+def capacitor(paint, size=10, enclosure=0.5, via_margin=0.5):
+    """Draw a capacitor with one via. The default values break no rule."""
+    paint.box("metal1", -enclosure, -2, size + 4, size + 2)
+    paint.box("mim_top", 0, 0, size, size)
+    paint.box("via1", via_margin, 2, via_margin + 0.5, 2.5)
+    paint.box("metal2", -0.5, 0, size, size)
+
+
+def pad(paint, x=0, size=80, enclosure=5):
+    paint.box("metal2", x - enclosure, -5, x + size + 5, 85)
+    paint.box("pad_opening", x, 0, x + size, 80)
+
+
+@breaks()
+def clean_resistor(paint):
+    resistor(paint)
+
+
+@breaks()
+def clean_capacitor(paint):
+    capacitor(paint)
+    paint.box("via1", 10.5, 2, 11, 2.5)
+    paint.box("metal2", 10.5 - 0.5, 1.5, 11.5, 3)
+
+
+@breaks()
+def clean_pads(paint):
+    pad(paint)
+    pad(paint, x=120)
+    paint.box("active", 0, 90, 5, 95)
+
+
+@breaks("RS.1")
+def small_resistor_marker(paint):
+    resistor(paint, mark_right=10)
+
+
+@breaks("RS.2", "HM.2")
+def gate_on_resistor(paint):
+    resistor(paint, mark_right=10.3, length=6, width=10)
+    paint.box("gate_e", 4, -1, 6, 11)
+
+
+@breaks("RS.3")
+def resistor_with_one_contact(paint):
+    paint.box("active", 0, 0, 12, 5)
+    paint.box("resistor_mark", 0, 0, 12, 5)
+    paint.box("ohmic", -0.3, -0.3, 2, 5.3)
+
+
+@breaks("RS.3")
+def bent_resistor(paint):
+    resistor(paint)
+    paint.box("active", 5, 0, 8, 9)
+    paint.box("resistor_mark", 5, 0, 8, 9)
+
+
+@breaks("MI.1")
+def small_capacitor(paint):
+    capacitor(paint, size=4.95)
+
+
+@breaks("MI.2")
+def close_capacitors(paint):
+    capacitor(paint)
+    paint.box("metal1", 0, 0, 30, 10)
+    paint.box("mim_top", 10.95, 0, 20, 10)
+
+
+@breaks("MI.3")
+def capacitor_near_metal1_edge(paint):
+    capacitor(paint, enclosure=0.45)
+
+
+@breaks("MI.4")
+def via_near_capacitor_edge(paint):
+    capacitor(paint, via_margin=0.45)
+
+
+@breaks("MI.5")
+def bottom_via_near_capacitor(paint):
+    capacitor(paint)
+    paint.box("via1", 10.45, 2, 10.95, 2.5)
+    paint.box("metal2", 10, 1.5, 11.5, 3)
+
+
+@breaks("MI.6")
+def bent_capacitor(paint):
+    capacitor(paint)
+    paint.box("metal1", 0, 0, 7, 20)
+    paint.box("mim_top", 0, 0, 6, 16)
+
+
+@breaks("PD.1")
+def small_pad(paint):
+    pad(paint, size=79.95)
+
+
+@breaks("PD.2")
+def pad_near_metal2_edge(paint):
+    pad(paint, enclosure=4.95)
+
+
+@breaks("PD.3")
+def close_pads(paint):
+    pad(paint)
+    pad(paint, x=119.95)
+
+
+@breaks("PD.4")
+def pad_near_active(paint):
+    pad(paint)
+    paint.box("active", 0, 89.95, 5, 95)
+
+
+@breaks("PD.4")
+def pad_on_active(paint):
+    pad(paint)
+    paint.box("active", 20, 20, 25, 25)
+
+
 # --- Metal and via
 
 

@@ -110,6 +110,11 @@ stack.eps_gan_c,Static relative permittivity of GaN across the layers,barker1973
 stack.sheet_metal2,"Sheet resistance of a Ti/Au wire, 20 nm and 200 nm",yuan2022thesis,0.21,,ohm/sq,,reported
 stack.gold_298k,Sheet resistance of 200 nm of pure gold at 298 K,matula1979resistivity,0.1128,,ohm/sq,T = 298 K,derived
 stack.gold_400k,Sheet resistance of 200 nm of pure gold at 400 K,matula1979resistivity,0.1554,,ohm/sq,T = 400 K,derived
+mim.density,Capacitance per area of a MIM capacitor with 400 nm of silicon nitride,demirtas2009mim,0.15,,fF/um2,,derived
+mim.thickness,Thickness of the silicon nitride of a MIM capacitor,demirtas2009mim,400,,nm,,reported
+mim.voltage,Operating voltage of a MIM capacitor with 400 nm of silicon nitride,demirtas2009mim,48,,V,T = 125 C,reported
+pad.wire,Diameter of the bond wire on the Ti/Au pads,yuan2022thesis,25.4,,um,,derived
+access.rsh_exponent,"Growth of the sheet resistance with the absolute temperature, as a power",wu2024algan,1.56,,dimensionless,T = 25 C to 200 C,derived
 hemt_p.ron,On-resistance times width of the 100 V e-mode HEMT,yamashita2018driver,4.69,,ohm*mm,T = RT,derived
 hemt_p.ron,On-resistance times width of the 100 V e-mode HEMT,imec2025brochure,3.5,,ohm*mm,T = 25 degC; VGS = 7 V,reported
 hemt_p.lg,Gate length of the 100 V e-mode HEMT,yamashita2018driver,1.3,,um,,reported

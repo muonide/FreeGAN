@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Test the Xschem symbols, and the voltage warnings of the ngspice cards.
 
-For each transistor, the script draws a small schematic with its symbol and makes a netlist.
+For each device, the script draws a small schematic with its symbol and makes a netlist.
 
-- Symbol: the netlist has the transistor with the right terminals and the sizes of the model fit.
-- Limits: ngspice prints no warning at the highest voltages, and a warning for each voltage that
-  is above them. The limits in the cards agree with params/ and the process specification.
+- Symbol: the netlist has the device with the right terminals. A transistor has the sizes of the
+  model fit.
+- Limits of the transistors: ngspice prints no warning at the highest voltages, and a warning for
+  each voltage that is above them. The limits in the cards agree with params/ and the process
+  specification.
 
 First compile the model with models/mvsg/build.sh. Run it in the tool container.
 """
@@ -36,19 +38,31 @@ def parameters():
     return {item["name"]: item["value"] for item in items}
 
 
-def netlist(device, folder):
-    """Draw a schematic with one transistor and its default sizes. Return the netlist file."""
-    pins = [
+def netlist(device, folder, pins=PINS):
+    """Draw a schematic with one device and its default sizes. Return the netlist file."""
+    ports = [
         f"C {{devices/iopin.sym}} {x} {y} 0 0 {{name=p{i} lab={name}}}"
-        for i, (name, (x, y)) in enumerate(PINS.items())
+        for i, (name, (x, y)) in enumerate(pins.items())
     ]
     symbol = f"C {{freegan/{device}.sym}} 0 0 0 0 {{name=X1}}"
-    lines = ["v {xschem version=3.4.8RC file_version=1.3}", symbol, *pins, ""]
+    lines = ["v {xschem version=3.4.8RC file_version=1.3}", symbol, *ports, ""]
     (folder / "one.sch").write_text("\n".join(lines), encoding="utf-8")
     command = ["xschem", "--rcfile", REPO / "tech/xschem/xschemrc", "--no_x", "--quit"]
     command += ["--netlist", "--netlist_path", folder, "--netlist_filename", "one.cir"]
     subprocess.run([*command, folder / "one.sch"], cwd=REPO, check=True, capture_output=True)
     return folder / "one.cir"
+
+
+def passive_symbols():
+    """Return {name: True if the netlist of the symbol is correct}."""
+    pins = {"p": (0, -40), "n": (0, 40), "b": (40, 0)}
+    results = {}
+    for device, sizes in (("res_2deg", "w=5u l=50u"), ("cap_mim", "w=20u l=20u")):
+        with tempfile.TemporaryDirectory() as folder:
+            text = netlist(device, Path(folder), pins).read_text(encoding="utf-8")
+        correct = f"\nX1 p n b {device} {sizes}\n" in text and "\n.subckt one p n b\n" in text
+        results[f"{device}: symbol"] = correct
+    return results
 
 
 def warnings(device, cell, vds, vgs, osdi, folder):
@@ -79,6 +93,9 @@ def main():
     osdi = (args.build / "mvsg.osdi").resolve()
     values = parameters()
     failures = 0
+    for name, passed in passive_symbols().items():
+        print(f"{'PASS' if passed else 'FAIL'}  {name}")
+        failures += not passed
     for device, (vds, name, sizes) in DEVICES.items():
         vgs = values[name]
         with tempfile.TemporaryDirectory() as temporary:

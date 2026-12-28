@@ -1,0 +1,5 @@
+* Low-pass filter with a resistor of 10 kilohm and a capacitor of 1 pF
+.subckt rc_filter in out gnd sub
+Xr in out sub res_2deg w=5u l=106.7u
+Xc out gnd sub cap_mim w=57.5u l=58u
+.ends

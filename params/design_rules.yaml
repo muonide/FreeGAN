@@ -314,3 +314,77 @@
   status: draft
   notes: >-
     The model hemt_p uses this gate-to-drain spacing.
+
+- name: drc.mi.1
+  value: 5.0
+  unit: um
+  provenance: [mim.thickness.demirtas2009mim]
+  status: draft
+  conversion: "25 times the assumed nitride of 0.2 um"
+  notes: >-
+    Assumed. A smaller plate has more error from its edges, which the model does not have.
+    The published plates are 10 um x 10 um or larger.
+
+- name: drc.mi.2
+  value: 1.0
+  unit: um
+  provenance: [litho.resolution.mack2007lithography]
+  status: draft
+  notes: >-
+    Two times the smallest feature. An assumption.
+
+- name: drc.mi.3
+  value: 0.5
+  unit: um
+  provenance: [litho.overlay.wang2021overlay]
+  status: draft
+  notes: >-
+    Overlay of 0.28 um between two layers, plus 0.2 um. The sum of 0.48 um is rounded up.
+
+- name: drc.mi.4
+  value: 0.5
+  unit: um
+  provenance: [litho.overlay.wang2021overlay]
+  status: draft
+  notes: >-
+    Same as MI.3.
+
+- name: drc.mi.5
+  value: 0.5
+  unit: um
+  provenance: [litho.overlay.wang2021overlay]
+  status: draft
+  notes: >-
+    Same as MI.3.
+
+- name: drc.pd.1
+  value: 80.0
+  unit: um
+  provenance: [pad.wire.yuan2022thesis]
+  status: draft
+  notes: >-
+    Assumed: a ball of three wire diameters, 3 x 25.4 um = 76 um, rounded up.
+
+- name: drc.pd.2
+  value: 5.0
+  unit: um
+  provenance: [pad.wire.yuan2022thesis]
+  status: draft
+  notes: >-
+    Assumed. The oxide must cover the edge of the metal.
+
+- name: drc.pd.3
+  value: 40.0
+  unit: um
+  provenance: [pad.wire.yuan2022thesis]
+  status: draft
+  notes: >-
+    Assumed: half of an opening, so that two wires do not touch.
+
+- name: drc.pd.4
+  value: 10.0
+  unit: um
+  provenance: [pad.wire.yuan2022thesis]
+  status: draft
+  notes: >-
+    Assumed. The force of the bond can damage a device under the pad or near it.

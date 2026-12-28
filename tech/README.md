@@ -29,13 +29,13 @@ The DRC deck prints `DRC: clean`, or each rule with its number of errors. It als
 
 The LVS deck prints `LVS: match` or `LVS: no match`. For `LVS: match`, three things must be correct:
 
-- The transistors, their sizes, and their connections are the same as in the schematic.
+- The devices, their sizes, and their connections are the same as in the schematic.
 - Each port of the schematic has a label with its name on the correct net. Capital letters do not matter.
-- No logic transistor connects to the drain of a `hemt_p`, because that net is for 100 V. This is an error even if the schematic has the same connection.
+- No logic transistor, resistor, or capacitor connects to the drain of a `hemt_p`, because that net is for 100 V. This is an error even if the schematic has the same connection.
 
 For the last two, the deck prints a line that starts with `LVS error`. It checks the labels of the top cell only. Both decks end with exit code 0 when they find an error, so a script must read the text.
 
-## Transistors in a netlist
+## Devices in a netlist
 
 LVS reads and writes each transistor as a subcircuit call:
 
@@ -50,5 +50,14 @@ X1 drain gate source bulk hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
 | `lgs` | Spacing from the gate to the source contact |
 | `lgd` | Spacing from the gate to the drain contact |
 | `nf` | Number of fingers |
+
+A resistor and a capacitor have two sizes and three terminals:
+
+```spice
+X2 one other bulk res_2deg w=5u l=50u
+X3 top bottom bulk cap_mim w=20u l=30u
+```
+
+The two ends of a resistor are equal. The plates of a capacitor are not: `metal1` is the bottom plate. A bond pad is not a device, so LVS sees only its metal.
 
 The model subcircuits must have the same names and parameters. The bulk is the silicon substrate of the whole chip, so a cell always has one net `SUB`.
