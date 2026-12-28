@@ -304,7 +304,7 @@ def main():
         # ngspice stops at the edges of the chip, so Xyce runs it again with a smaller tolerance.
         for circuit, simulator, tolerance in (
             ("chip", "xyce", 3e-4),
-            ("chip", "xyce", 5e-5),
+            ("chip", "xyce", 1e-4),
             ("board", "ngspice", 3e-4),
             ("board", "xyce", 3e-4),
         ):

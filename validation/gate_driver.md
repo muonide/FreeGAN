@@ -79,6 +79,23 @@ No measured time or voltage. These items came with the descriptions:
 - The statement that the driver chip permits duty cycles up to 91.4 %, which comes from a simulation of the authors.
 - The statement in `you2019mvsg` that the simulation reproduces its waveforms well.
 
+## Predictions, 2026-12-28
+
+All 77 cases are in [gate_driver/predicted.csv](gate_driver/predicted.csv). We committed them before the first look. An empty result (`nan`) means that the voltage does not reach the level in time. This is the counted prediction at three of the supplies:
+
+| Circuit | Supply | Highest gate voltage | Gate rise | Gate fall | Turn-on | Turn-off |
+|---|---|---|---|---|---|---|
+| chip | 6 V | 6.93 V | 9.0 ns | 1.1 ns | 6.7 ns | 3.8 ns |
+| chip | 7 V | 8.45 V | 6.5 ns | 0.7 ns | 4.3 ns | 3.8 ns |
+| chip | 8 V | 10.05 V | 5.6 ns | 0.5 ns | 3.7 ns | 3.8 ns |
+| board | 6 V | 6.00 V | 43.4 ns | 22.0 ns | 27.6 ns | 15.7 ns |
+| board | 7 V | 6.99 V | 36.9 ns | 22.8 ns | 20.4 ns | 16.7 ns |
+| board | 8 V | 7.98 V | 33.4 ns | 23.4 ns | 16.3 ns | 17.6 ns |
+
+- A time ends at the first crossing of its level. Near 5 V, the gate rise time of the board jumps from 12 ns to 50 ns, because a small bump sometimes crosses the 90 % level.
+- Xyce with a three times smaller tolerance gives the same values for the chip, and Xyce and ngspice agree within 0.2 % for the board (`--check`). ngspice stops at the edges of the chip, so we have no second simulator there.
+- [compare_gate_driver.py](compare_gate_driver.py) makes the comparison. We wrote it before the first look.
+
 ## Models
 
 - The power transistor is `hemt_p`. Its fit does not change.
