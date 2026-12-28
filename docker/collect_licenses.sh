@@ -73,7 +73,7 @@ collect magic "$github/rtimothyedwards/magic" "$(pin magic magic)"
 collect netgen "$github/rtimothyedwards/netgen" "$(pin netgen netgen)"
 collect ngspice "$github/danchitnis/ngspice-sf-mirror" "$(pin ngspice ngspice)"
 collect openroad "$github/The-OpenROAD-Project/OpenROAD" "$(pin openroad openroad)"
-inside opensta "$github/The-OpenROAD-Project/OpenSTA" openroad src/sta \
+inside opensta "$github/The-OpenROAD-Project/OpenSTA" openroad openroad/sta \
     "$github/The-OpenROAD-Project/OpenROAD"
 collect openvaf "$github/arpadbuermen/OpenVAF" "$(pin openvaf openvaf)"
 collect xschem "$github/StefanSchippers/xschem" "$(pin xschem xschem)"
