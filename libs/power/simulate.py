@@ -64,14 +64,14 @@ class Case:
 def all_cases():
     """Return the typical case and the extreme cases.
 
-    The slow power transistor has 0.28 V from the spread of the logic transistors, and 0.2 V
-    because the threshold voltage of the card is 0.2 V below the published curve.
+    The shift of -0.28 V is the spread of the logic transistors. With +0.57 V, the threshold
+    voltage of the power transistor is 2.9 V, the highest value in imec2025brochure.
     """
     cases = [Case()]
     for corner, temp, (supply, shift) in itertools.product(
         ("tt", "ff", "ss", "fs", "sf"),
         (-40, 25, 150),
-        itertools.product((1 - TOLERANCE, 1 + TOLERANCE), (-0.28, 0.48)),
+        itertools.product((1 - TOLERANCE, 1 + TOLERANCE), (-0.28, 0.57)),
     ):
         cases.append(Case(corner, temp, supply, shift))
     return cases

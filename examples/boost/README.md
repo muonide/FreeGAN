@@ -74,24 +74,24 @@ The inductor, the capacitor, and the rectifier are not on the chip. The inductor
 
 | Quantity | Limit | Typical | Range of all 64 cases |
 |---|---|---|---|
-| Output voltage | 44 V to 50 V | 47.3 V | 46.2 V to 49.9 V |
+| Output voltage | 44 V to 50 V | 47.3 V | 46.3 V to 49.8 V |
 | Ripple of the output | — | 0.09 V | 0.09 V |
-| Duty cycle | 0.48 to 0.52 | 0.50 | 0.49 to 0.51 |
+| Duty cycle | 0.48 to 0.52 | 0.50 | 0.50 to 0.51 |
 | Highest inductor current | 50 mA | 44 mA | 42 mA to 48 mA |
-| Highest drain voltage | 80 V | 48.2 V | 47.1 V to 50.8 V |
-| Drain voltage at the end of the on time | 1.5 V | 0.21 V | 0.14 V to 0.48 V |
-| Highest gate voltage | 7 V | 6.50 V | 6.17 V to 6.83 V |
+| Highest drain voltage | 80 V | 48.2 V | 47.2 V to 50.8 V |
+| Drain voltage at the end of the on time | 1.5 V | 0.24 V | 0.15 V to 0.57 V |
+| Highest gate voltage | 7 V | 6.51 V | 6.17 V to 6.83 V |
 | Gate voltage after the turn-off | 2.5 V | 0.21 V | 0.11 V to 0.46 V |
 | Efficiency with the logic and the driver | — | 92 % | 86 % to 94 % |
-| Efficiency without them | — | 97 % | 95 % to 97 % |
+| Efficiency without them | — | 96 % | 95 % to 97 % |
 
 The first 61 cases are the [conditions of the gate driver](../../libs/power/README.md#conditions): five corners, −40 °C to 150 °C, both supplies ± 5 %, and a shifted threshold voltage. The last three cases have the highest inductor current, with an input that is 5 % higher and an inductor that is 20 % smaller. The parts beside the chip always stay at 25 °C.
 
-At each turn-on, the switch also discharges the capacitances at the switch node. This gives a spike of 0.14 A for a few nanoseconds.
+At each turn-on, the switch also discharges the capacitances at the switch node. This gives a spike of 0.13 A for a few nanoseconds.
 
 ### Where the power goes
 
-The converter takes 896 mW from its three supplies, and 828 mW reach the load. The other 68 mW are lost:
+The converter takes 897 mW from its three supplies, and 828 mW reach the load. The other 69 mW are lost:
 
 ![Losses of the converter](losses.png)
 
@@ -112,11 +112,11 @@ At the start, the output capacitor is empty. If the full input comes at once, th
 | What happens | Highest inductor current | Highest output voltage | Result |
 |---|---|---|---|
 | The input rises in 2 ms | 49 mA | 47.5 V | Inside the limits |
-| The input rises in 0.2 ms | 98 mA | 49.7 V | Two times the current limit |
-| The input rises in 1 µs | 374 mA | 59.7 V | The switch cannot carry the current, and takes up to 12 W |
-| The input is on, and then `stop` goes low | 248 mA | 59.7 V | The same |
+| The input rises in 0.2 ms | 97 mA | 49.7 V | Two times the current limit |
+| The input rises in 1 µs | 362 mA | 57.9 V | The switch cannot carry the current, and takes up to 10 W |
+| The input is on, and then `stop` goes low | 217 mA | 57.2 V | The same |
 | The load is lost | 21 mA | 90 V after 2.3 ms, and still rising | Above 80 V after 1.6 ms |
-| The clock stops while the switch is on | 288 mA after 8 µs | 47.3 V | The switch stays on, and takes 11 W |
+| The clock stops while the switch is on | 242 mA after 6 µs | 47.3 V | The switch stays on, and takes 9 W |
 
 These cases use the typical transistors at 25 °C. `startup.py` leaves out the control logic, except in the last case.
 
@@ -156,7 +156,7 @@ tests/power/run_boost.py build/mvsg
 ## Limits of this design
 
 - **The model has no trapping.** After each blocking phase, a real GaN transistor has a higher on-resistance for some time. `imec2025brochure` states less than 25 %. Here this is less than 1 mW, because the loss of the switch while it is on is only 3 mW.
-- **The wires have no resistance.** Metal1 adds 9 % to 33 % to the on-resistance of the switch, see [power_device.md](../../docs/power_device.md#layout). This is also less than 1 mW.
+- **The wires have no resistance.** Metal1 adds 8 % to 30 % to the on-resistance of the switch, see [power_device.md](../../docs/power_device.md#layout). This is also less than 1 mW.
 - **The logic is probably too fast.** The [prediction tests](../../validation/README.md) show this. At 1 MHz it matters little, because each delay is a small part of a period.
 - **The losses in the core of the inductor are missing.** The data sheet gives no value for them. They can be as large as the loss in the winding, or larger.
 - **The logic pair and the power transistor come from two laboratories.** No public source shows both on one chip.

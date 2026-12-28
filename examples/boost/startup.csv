@@ -1,7 +1,7 @@
 case,event,coil_peak_mA,vout_max_V,vout_end_V,drain_max_V,drain_on_V,gate_max_V,above_80V_us
-ramp,Input rises in 2 ms,48.78,47.54,47.19,48.06,0.24,6.50,nan
-fast ramp,Input rises in 0.2 ms,97.60,49.69,47.09,50.22,0.53,6.50,nan
-step,Input rises in 1 us,374.25,59.72,48.07,60.28,50.16,6.52,nan
-late,Switching starts after the input,247.88,59.69,47.97,60.25,50.10,6.55,nan
-no load,The load is lost at 47 V,21.35,89.92,89.91,90.40,0.10,6.51,1573.64
-clock,The clock stops while the switch is on,288.25,47.30,46.96,47.58,47.58,6.65,nan
+ramp,Input rises in 2 ms,48.78,47.52,47.17,48.04,0.27,6.50,nan
+fast ramp,Input rises in 0.2 ms,97.03,49.67,47.08,50.20,0.56,6.50,nan
+step,Input rises in 1 us,362.02,57.91,48.08,58.46,51.94,6.51,nan
+late,Switching starts after the input,217.22,57.16,48.09,57.71,50.69,6.54,nan
+no load,The load is lost at 47 V,21.38,89.57,89.56,90.05,0.11,6.51,1585.64
+clock,The clock stops while the switch is on,242.38,47.30,46.74,47.40,47.40,6.60,nan

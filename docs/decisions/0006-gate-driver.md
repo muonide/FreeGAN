@@ -2,11 +2,11 @@
 
 ## Status
 
-Proposed, 2026-12-27.
+Proposed, 2026-12-27. The numbers are from the model card of 2026-12-28. The decision is the same as with the first card.
 
 ## Context
 
-The kit needs a gate driver for the 100 V transistor `hemt_p`, from the transistors of the 5 V logic. A student must be able to follow the circuit. The threshold voltage of `hemt_p` is 3.8 V, so 5 V leaves little margin.
+The kit needs a gate driver for the 100 V transistor `hemt_p`, from the transistors of the 5 V logic. A student must be able to follow the circuit. The threshold voltage of `hemt_p` is 2.3 V, and it can be up to 2.9 V. So 5 V leaves little margin.
 
 Three limits apply:
 
@@ -14,14 +14,14 @@ Three limits apply:
 - the gates of the logic transistors: −4 V to 6 V, from `epc2040datasheet`
 - the drains of the logic transistors: 15 V, from the process specification
 
-We simulated a 1 mm transistor at 50 V and 50 mA, without wires. The slowest case has slow transistors at 150 °C, supplies 5 % too low, and a threshold voltage of `hemt_p` that is 0.48 V too high.
+We simulated a 1 mm transistor at 50 V and 50 mA, without wires. The slowest case has slow transistors at 150 °C, supplies 5 % too low, and a threshold voltage of `hemt_p` that is 0.57 V too high.
 
 | Circuit | Supply | Drain voltage when on, typical | Slowest case | Delay to turn on, typical | Slowest case | Power when off, typical |
 |---|---|---|---|---|---|---|
-| Two inverters | 5 V | 0.50 V | **50 V, does not switch** | 4.9 ns | — | 24 mW |
-| Two inverters | 6 V | 0.39 V | 0.89 V | 4.4 ns | 19.5 ns | 28 mW |
-| Two inverters | 6.5 V | 0.36 V | 0.73 V | 4.4 ns | 17.8 ns | 30 mW |
-| With a follower | 6.5 V | 0.36 V | 0.74 V | 2.9 ns | 17.4 ns | 30 mW |
+| Two inverters | 5 V | 0.52 V | **50 V, does not switch** | 4.4 ns | — | 24 mW |
+| Two inverters | 6 V | 0.42 V | 1.00 V | 4.3 ns | 16.9 ns | 28 mW |
+| Two inverters | 6.5 V | 0.40 V | 0.86 V | 4.3 ns | 16.7 ns | 30 mW |
+| With a follower | 6.5 V | 0.40 V | 0.89 V | 2.7 ns | 13.9 ns | 30 mW |
 
 `libs/power/compare_options.py` makes this table. The follower is an e-mode transistor that pulls the output up. An inverter with the same supply drives its gate.
 
@@ -29,7 +29,7 @@ We simulated a 1 mm transistor at 50 V and 50 mA, without wires. The slowest cas
 
 - **The driver has its own supply of 6.5 V, ± 5 %.** With 5 V, the power transistor does not turn on in the slowest case. 6 V also works, but 6.5 V gives a lower on-resistance and more current. The highest supply, 6.83 V, is still below 7 V.
 - **The logic stays at 5 V.** The first stage has the 5 V supply, so no gate in the driver sees 6.5 V.
-- **The driver is two inverters.** The follower makes the typical delay 1.6 ns shorter, but the slowest delay stays almost the same. It stops one threshold voltage below the supply, close to the voltage at which `hemt_p` switches. It also puts −4.8 V between its gate and its source in the slowest case, beyond the limit of −4 V.
+- **The driver is two inverters.** The follower makes the typical delay 1.6 ns shorter, and the slowest delay 3 ns shorter. It stops one threshold voltage below the supply, close to the voltage at which `hemt_p` switches. But it puts −4.3 V between its gate and its source in the slowest case, beyond the limit of −4 V.
 
 ## Consequences
 

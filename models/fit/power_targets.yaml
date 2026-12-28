@@ -1,20 +1,26 @@
 # Settings of the 100 V power transistor. fit_power.py reads this file, and targets.yaml explains
 # the format of the first part. The logic of v0.1 does not depend on it.
 
-# Part 1: the gate region, from the curves of the low-voltage transistor
+# Part 1: the current, from the curves of a 200 V power transistor of 36 mm. The output curves at
+# 7 V in you2019mvsg and in imec2020ganic agree within 2 %, so both show the same transistor.
 gate_region:
-  title: E-mode HEMT of imec, low voltage, from the DC curves of you2019mvsg
+  title: E-mode power HEMT of imec, 200 V, from imec2020ganic and you2019mvsg
   card: false
   length: 1.3e-6
-  floor: 1.0
+  floor: 0.2
   gate_floor: 1.0e-6
+  linear: 1.2  # Most points of the output curves are above this drain voltage.
+  # Above 4 V, this curve has a series resistance of about 0.05 ohm that the output curves of the
+  # same transistor do not have. At a lower gate voltage, it does not matter.
+  transfer_max: 4
   fixed:
     type: 1
     tnom: 25
-    cg: 2.6e-3  # No C-V data. The gate layers are close to those of zhai2025_e.
-    rsh: 600  # Between the values of yamashita2018driver (500) and vudumula2023tcad (765)
+    # The gate charge in hirata2026gate has twice the slope above the threshold voltage. So the
+    # channel adds as much as the fringing capacitance at 0 V, 2.0e-9 F/m, over a gate of 1.3 um.
+    cg: 1.5e-3
     lgs: 0.75e-6  # From yamashita2018driver, for the transistors of the same process.
-    lgd: 1.5e-6
+    lgd: 6.0e-6
     cgrs: 5.2e-3
     cgrd: 5.2e-3
     delta1rs: 0
@@ -30,24 +36,30 @@ gate_region:
     betarecs: 2
     pg_param1: 0.82
     cth: 1.0e-6
-    rth: 0.008  # Estimated from the fall of the current at 7 V. This gate is only 6 um wide.
     rct1: 0
     rct2: 0
     tss: 3.354e-3
+    # The hot curves have one gate voltage, so they cannot give this value. The low-voltage
+    # transistor of you2019mvsg has a shift of 0.10 V between 25 degC and 150 degC.
+    vtzeta: 8.0e-4
+    mtheta: 0  # The curves show no fall of the mobility or the velocity with the gate voltage.
+    vtheta: 0
     minc: 1.0e-11  # The logic cards have 1.0e-12. With that, some runs at 100 V stop in ngspice.
   free:
-    vto: [3.0, 2, 4]
-    ss: [0.15, 0.08, 0.2]  # Fig. 4(b) shows about 0.2 V per decade above 1e-4 A/m.
-    delta1: [0.005, 0, 0.03]
+    vto: [2.2, 1.5, 3.2]
+    ss: [0.25, 0.08, 0.3]
+    delta1: [0.01, 0, 0.05]
     mu0: [0.10, 0.02, 0.25, log]
     vx0: [8.0e+4, 1.5e+4, 2.5e+5, log]
-    beta: [1.8, 1, 6]
-    mtheta: [0.02, 1.0e-4, 1, log]
-    vtheta: [0.02, 1.0e-4, 1, log]
+    beta: [2.5, 1, 6]
     rcs: [3.0e-4, 1.5e-4, 6.0e-4]  # Contacts below 0.15 ohm*mm are not credible.
-    epsilon: [1.8, 0.5, 3]
-    vzeta: [100, 0.01, 1.0e+3, log]
-    vtzeta: [1.0e-4, -3.0e-3, 3.0e-3]
+    # The published value is 500 (yamashita2018driver, Table II). With that, the current at 25 degC
+    # and a low drain voltage is 6 % too low, and the resistance rises too little with heat.
+    rsh: [500, 300, 765]
+    alpha: [30, 5, 130, log]  # The width of the change from weak to strong inversion
+    epsilon: [1.6, 0.5, 3]
+    vzeta: [2.0e-3, 1.0e-3, 1.0e+3, log]  # The lower limit is a fall of 9 % up to 150 degC.
+    rth: [0.03, 0.005, 0.1, log]  # From the fall of the current at a high power
     vjg: [0.3, 1.0e-3, 2]
     ijs: [1.0e-2, 1.0e-10, 1.0e+8, log]
     pg_params: [0.1, 0.01, 1, log]
@@ -55,26 +67,26 @@ gate_region:
     fracs: [0.3, 0.2, 1]
     irecs: [1.0e-7, 1.0e-12, 1.0e-3, log]
     pgsrecs: [0.02, 0.001, 1, log]
-  assumed:
-    rth: 0.0137  # The value of the logic cards, for a wide transistor
   curves:
-    transfer: [you2019_lv_tr_25C_vd1, you2019_lv_tr_75C_vd1, you2019_lv_tr_150C_vd1]
+    transfer: [imec2020_hv_tr_25C_vd0.1]
     output:
-      - you2019_lv_out_25C_vg4
-      - you2019_lv_out_25C_vg5
-      - you2019_lv_out_25C_vg6
-      - you2019_lv_out_25C_vg7
-      - you2019_lv_out_75C_vg7
-      - you2019_lv_out_150C_vg7
+      - imec2020_hv_out_25C_vg3
+      - imec2020_hv_out_25C_vg4
+      - imec2020_hv_out_25C_vg5
+      - imec2020_hv_out_25C_vg6
+      - you2019_hv_out_25C_vg7
+      - you2019_hv_out_50C_vg7
+      - you2019_hv_out_75C_vg7
+      - you2019_hv_out_100C_vg7
+      - you2019_hv_out_125C_vg7
+      - you2019_hv_out_150C_vg7
     gate: [you2019_hv_ig_25C, you2019_hv_ig_75C, you2019_hv_ig_150C]
   threshold:
-    - [you2019_lv_tr_25C_vd1]
-    - [you2019_lv_tr_150C_vd1]
+    - [imec2020_hv_tr_25C_vd0.1]
 
-# Part 2: the drain region, from the off-state capacitances of the 200 V transistor
+# Part 2: the drain region, from the off-state capacitances of the same transistor
 drain_region:
   curves: [you2019_hv_cgs, you2019_hv_cds, you2019_hv_cgd]
-  hot_curves: [25, 150]  # you2019_hv_out_*C_vg7. Only a check. The fit does not use them.
   lgd_200v: 6.0e-6
   lgd_100v: 4.0e-6  # yamashita2018driver, Table I
   # A field plate empties the channel below it at some drain voltage, and then the capacitances fall.

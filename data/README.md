@@ -28,6 +28,7 @@ Each row is one point. `device_id` points to `devices.csv`. The five circuit fil
 | `dc_output.csv` | Drain current against drain voltage |
 | `dc_transfer.csv` | Drain current against gate voltage |
 | `drain_cv.csv` | Capacitances between the terminals against drain voltage, at a gate voltage of 0 V, per meter of gate width |
+| `gate_charge.csv` | Gate charge of a complete transistor against gate voltage, in nC. The paper does not give the width. |
 | `gate_current.csv` | Absolute gate current against gate voltage |
 | `gate_cv.csv` | Gate capacitance against gate voltage, per gate area |
 | `off_state.csv` | Drain leakage against drain voltage |
@@ -63,7 +64,9 @@ Each row is one point. `device_id` points to `devices.csv`. The five circuit fil
 | `wang2025trigate`, Fig. 2(c) | A filled area hides the output curves below about 45 mA/mm. | These curves are left out. |
 | `you2019mvsg`, Fig. 4 | The caption gives a drain voltage of 0.1 V for the transfer curves. The label in the plot gives 1 V, and the output curves agree with 1 V. | The data use 1 V. |
 | `you2019mvsg`, Figs. 2(a) and 2(b) | These curves of the 200 V device give an on-resistance of 17 Ω·mm. Fig. 2(c) gives 5.9 Ω·mm for the same device. | The curves of Figs. 2(a) and 2(b) are left out. |
-| `you2019mvsg`, Figs. 2 and 4 | At a gate voltage of 7 V, the largest current per width of the 200 V device is about 34 % below that of the low-voltage device. | Both are kept. The model fit uses the low-voltage device. |
+| `you2019mvsg`, Figs. 2 and 4 | At a gate voltage of 7 V, the largest current per width of the 200 V device is about 34 % below that of the low-voltage device. | Both are kept. The model fit uses the 200 V device. |
+| `you2019mvsg`, Fig. 4 | The threshold voltage of the low-voltage device is about 3.8 V. Four other sources of imec give 2.1 V to 2.9 V for a power transistor. | The curves are kept. The model fit does not use them. |
+| `imec2020ganic`, page 2 | Above a gate voltage of 4 V, the transfer curve has a series resistance of about 0.05 Ω that the output curves do not have. | The model fit uses this curve only up to 4 V. |
 
 ## Update the data
 

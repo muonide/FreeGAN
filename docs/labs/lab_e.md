@@ -171,7 +171,7 @@ examples/lab_e/lab_e.py converter --losses
 Losses
   Logic                         25 mW
   Gate driver                   14 mW
-  Switch, at the edges          13 mW
+  Switch, at the edges          14 mW
   Switch, while it is on         3 mW
   Rectifier                     10 mW
   Winding of the inductor        3 mW
@@ -249,7 +249,7 @@ examples/lab_e/lab_e.py start --ramp 2
 
 ```text
 Highest inductor current       49 mA
-Highest output voltage       48.0 V
+Highest output voltage       47.9 V
 ```
 
 The driver of this kit is tested up to 50 mA. **Predict what happens** if the input rises ten times faster, and if somebody simply plugs it in, so that the input rises in 1 µs:
@@ -260,7 +260,7 @@ examples/lab_e/lab_e.py start --ramp 0.2
 
 ```text
 Highest inductor current       98 mA
-Highest output voltage       50.2 V
+Highest output voltage       50.1 V
 ```
 
 ```bash
@@ -268,8 +268,8 @@ examples/lab_e/lab_e.py start --ramp 0.001
 ```
 
 ```text
-Highest inductor current      381 mA
-Highest output voltage       62.6 V
+Highest inductor current      369 mA
+Highest output voltage       59.8 V
 ```
 
 Open `build/lab_e/start.png` after each command. The dashed line is the limit of 50 mA.
@@ -297,9 +297,9 @@ The output rises, and it does not stop. The transistor breaks down at 100 V, and
 
 | Case | Simple model | Real transistor model |
 |---|---|---|
-| Input rises in 2 ms | 49 mA, 48.0 V | 49 mA, 47.5 V |
-| Input rises in 0.2 ms | 98 mA, 50.2 V | 98 mA, 49.7 V |
-| Input rises in 1 µs | 381 mA, 62.6 V | 374 mA, 59.7 V |
+| Input rises in 2 ms | 49 mA, 47.9 V | 49 mA, 47.5 V |
+| Input rises in 0.2 ms | 98 mA, 50.1 V | 97 mA, 49.7 V |
+| Input rises in 1 µs | 369 mA, 59.8 V | 362 mA, 57.9 V |
 | The load is removed | Above 80 V after 1.5 ms | Above 80 V after 1.6 ms |
 
 A simple model is often good enough for a question like this. But you only know that after you compare it with a better one.

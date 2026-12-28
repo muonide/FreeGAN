@@ -27,11 +27,11 @@ The driver is two inverters. Each one has an e-mode switch at the bottom and a d
 
 ![Gate and drain voltage at the two edges](switching.png)
 
-At turn-on, the gate voltage stops at about 4.4 V for some time. This is the Miller plateau: all the current of the load now goes into the gate-to-drain capacitance, while the drain voltage falls.
+At turn-on, the gate voltage stops at about 3.9 V for some time. This is the Miller plateau: all the current of the load now goes into the gate-to-drain capacitance, while the drain voltage falls.
 
 ## Why the driver has its own supply
 
-The power transistor has a threshold voltage of 3.8 V. With a gate voltage of 5 V, it still works in the typical case. But in the slowest case, it cannot carry 50 mA, and its drain stays at 50 V. [Decision 0006](../../docs/decisions/0006-gate-driver.md) compares the supplies and the circuits.
+The power transistor has a threshold voltage of 2.3 V. With a gate voltage of 5 V, it still works in the typical case. But in the slowest case, it cannot carry 50 mA, and its drain stays at 50 V. [Decision 0006](../../docs/decisions/0006-gate-driver.md) compares the supplies and the circuits.
 
 The logic transistors stay inside their limits. Their gates see only the 5 V signals, and the gate limit is 6 V. Only their drains see 6.5 V, and the drain limit is 15 V.
 
@@ -44,10 +44,10 @@ The logic transistors stay inside their limits. Their gates see only the 5 V sig
 | Supplies | 5 V and 6.5 V, both ± 5 % |
 | Temperature | −40 °C to 150 °C |
 | Corners of the driver | `tt`, `ff`, `ss`, `fs`, and `sf` |
-| Threshold voltage of `hemt_p` | −0.28 V and +0.48 V from the card |
+| Threshold voltage of `hemt_p` | −0.28 V and +0.57 V from the card |
 | Inductance | 1 nH in each supply line and in the ground line, an assumption for a package |
 
-`hemt_p` has no corners yet. So we shift its threshold voltage by the spread of the logic transistors, 0.28 V. The upper side has 0.2 V more, because the threshold voltage of the card is 0.2 V below the published curve.
+`hemt_p` has no corners yet. So we shift its threshold voltage down by the spread of the logic transistors, 0.28 V. On the upper side, we use the highest value that the laboratory publishes, 2.9 V (`imec2025brochure`). This is 0.57 V above the card.
 
 ## Results
 
@@ -55,31 +55,32 @@ All 61 cases are inside the limits.
 
 | Quantity | Limit | Typical | Range of all cases |
 |---|---|---|---|
-| Highest gate voltage of `hemt_p` | 7 V | 6.50 V | 6.17 V to 6.83 V |
+| Highest gate voltage of `hemt_p` | 7 V | 6.51 V | 6.17 V to 6.83 V |
 | Lowest gate voltage of `hemt_p` | −4 V | 0.06 V | −0.02 V to 0.23 V |
-| Highest gate voltage in the driver | 6 V | 5.02 V | 4.76 V to 5.37 V |
-| Lowest gate voltage in the driver | −4 V | −0.99 V | −0.99 V to −0.82 V |
+| Highest gate voltage in the driver | 6 V | 5.02 V | 4.76 V to 5.34 V |
+| Lowest gate voltage in the driver | −4 V | −1.00 V | −1.00 V to −0.75 V |
 | Output low | 1 V | 0.11 V | 0.04 V to 0.26 V |
 | Supply minus output high | 0.05 V | 0.00 V | 0.00 V to 0.02 V |
-| Gate voltage while the drain rises by 50 V in 1 ns | 2.5 V | 1.24 V | 0.80 V to 2.33 V |
-| Drain voltage in the on state | 1.5 V | 0.36 V | 0.23 V to 0.79 V |
-| Delay to turn on | 40 ns | 4.5 ns | 2.0 ns to 18.2 ns |
-| Delay to turn off | 15 ns | 3.1 ns | 1.6 ns to 10.4 ns |
-| Fall time of the drain voltage | — | 2.6 ns | 1.0 ns to 12.2 ns |
+| Gate voltage while the drain rises by 50 V in 1 ns | 2.5 V | 1.24 V | 0.79 V to 2.24 V |
+| Drain voltage in the on state | 1.5 V | 0.40 V | 0.26 V to 0.91 V |
+| Delay to turn on | 40 ns | 4.4 ns | 2.0 ns to 17.0 ns |
+| Delay to turn off | 15 ns | 3.2 ns | 1.6 ns to 10.4 ns |
+| Fall time of the drain voltage | — | 2.5 ns | 1.0 ns to 11.3 ns |
 | Rise time of the drain voltage | — | 1.0 ns | 0.9 ns to 2.5 ns |
 | Power of the driver, switch off | — | 30 mW | 7 mW to 80 mW |
 | Power of the driver, switch on | — | 3.5 mW | 0.9 mW to 9.6 mW |
 
 - The 7 V limit comes from p-GaN gates of the laboratory that published the power transistor, for a life of 10 years at 150 °C (`millesimo2021tdgb`). The other gate limits are ratings of a commercial 15 V part (`epc2040datasheet`).
+- With the low threshold voltage, the gate can rise up to 0.1 V above the threshold voltage while the drain rises by 50 V in 1 ns. The transistor then lets through less than 2 % more charge than its capacitances alone. With a switch of 108 µm in stage 2, it was up to 58 % more.
 - The other limits are our choice. We made them after the first trials, so they are a check for later changes and not a prediction. The first complete design had a switch of 108 µm in stage 2. It failed the limit of 2.5 V in 30 of the 61 cases, with up to 4.4 V. The wider switch corrected this.
 - ngspice and Xyce agree in the typical case and in two extreme cases.
 
 ## Rules for its use
 
 1. **Switch the 5 V supply on first, and off last.** Without it, stage 1 cannot hold stage 2, and the output of the driver goes to 6.5 V. The power transistor then turns on, although the input is low.
-2. **Do not go above 50 mA.** In the slowest case, 100 mA already gives a drain voltage of 2.8 V in the on state.
+2. **Do not go above 50 mA.** In the slowest case, 100 mA already gives a drain voltage of 5.1 V in the on state.
 3. **Keep the 6.5 V supply within 5 %.** The highest gate voltage is only 0.17 V below the limit.
-4. **Do not overload the power transistor.** Too much current makes its drain voltage rise while the gate is high. The gate voltage then rises above the supply. A test with 0.5 A gave 7.3 V, with the highest supply.
+4. **Do not overload the power transistor.** Too much current makes its drain voltage rise while the gate is high. The gate voltage then rises above the supply. A test with 0.5 A gave 7.1 V, with the highest supply.
 
 [The boost converter](../../examples/boost/README.md) is an example of its use.
 
