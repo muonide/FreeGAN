@@ -112,11 +112,11 @@ At the start, the output capacitor is empty. If the full input comes at once, th
 | What happens | Highest inductor current | Highest output voltage | Result |
 |---|---|---|---|
 | The input rises in 2 ms | 49 mA | 47.5 V | Inside the limits |
-| The input rises in 0.2 ms | 98 mA | 49.7 V | Two times the current limit |
-| The input rises in 1 µs | 374 mA | 59.7 V | The switch cannot carry the current, and takes up to 12 W |
-| The input is on, and then `stop` goes low | 248 mA | 59.7 V | The same |
+| The input rises in 0.2 ms | 97 mA | 49.7 V | Two times the current limit |
+| The input rises in 1 µs | 362 mA | 57.9 V | The switch cannot carry the current, and takes up to 10 W |
+| The input is on, and then `stop` goes low | 217 mA | 57.2 V | The same |
 | The load is lost | 21 mA | 90 V after 2.3 ms, and still rising | Above 80 V after 1.6 ms |
-| The clock stops while the switch is on | 288 mA after 8 µs | 47.3 V | The switch stays on, and takes 11 W |
+| The clock stops while the switch is on | 242 mA after 6 µs | 47.3 V | The switch stays on, and takes 9 W |
 
 These cases use the typical transistors at 25 °C. `startup.py` leaves out the control logic, except in the last case.
 
