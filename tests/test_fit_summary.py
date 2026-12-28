@@ -21,7 +21,7 @@ def test_every_target_has_a_result():
 @pytest.mark.parametrize("simulator", ["ngspice", "xyce"])
 def test_no_card_without_a_target(simulator):
     files = {path.stem for path in (MODELS / "cards" / simulator).glob("*.lib")}
-    assert files == {*CARDS, "corners", "hemt_p"}
+    assert files == {*CARDS, "corners", "hemt_p", "passives"}
 
 
 @pytest.mark.parametrize("name", CARDS)

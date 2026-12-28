@@ -36,3 +36,9 @@ hemt_p.lgd: This is the size of the chosen device.
 hemt_p.lfp: This is the size of the chosen device.
 rating.vds_power: This is a rating of one commercial part, not a device parameter.
 rating.vgs_power: This is a limit for the gate driver. It comes from the laboratory of the chosen device.
+# The groups below are inputs of the passive devices and the pads.
+mim.density: The search found one open paper with a MIM capacitor of a GaN process.
+mim.thickness: This is the nitride of the one published capacitor.
+mim.voltage: This is the design voltage of the one published capacitor.
+pad.wire: This is the wire that the authors of the chosen process used.
+access.rsh_exponent: The search found one open paper with the sheet resistance at several temperatures.

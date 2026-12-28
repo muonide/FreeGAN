@@ -42,7 +42,7 @@ The [development plan](plan/freegan_plan.pdf) has a gate at the end of each phas
 
 - **The capacitances are not measured.** No public source gives C-V data for the logic pair. The gate capacitance comes from the layer thicknesses, and the fringing capacitances are assumptions.
 - **The delay is uncertain.** The 7-stage ring oscillator with its wires gives 0.19 ns for each stage at 25 °C. The best published ring has 0.21 ns, and another ring of the same design has 0.31 ns. Thus the model is probably too fast for a typical chip. Other fringing capacitances, two or three times larger, give 0.22 ns and 0.24 ns.
-- **The wire extraction is small.** It finds the capacitance of the wires, but not their resistance. It covers only metal1 and metal2, and it is too slow for more than about 20 transistors. [extraction.md](extraction.md) has the details.
+- **The wire extraction is small.** It finds the capacitance of the wires, but not their resistance. It covers only metal1 and metal2, and it is too slow for more than about 20 transistors. It does not support the resistor and the capacitor. [extraction.md](extraction.md) has the details.
 
 ### Logic cells
 
@@ -56,6 +56,13 @@ The [development plan](plan/freegan_plan.pdf) has a gate at the end of each phas
 - **Trapping.** The model has no dynamic on-resistance, and no shift of the threshold voltage under stress.
 - **Gate current.** Below 1 µA/mm, the model can have up to 10,000 times too much gate current. It then hides the real off current. At a gate voltage of 5 V and a drain voltage of 0.5 V, it has 3.4 mA/mm, and the published transistor has 1.5 mA/mm. So a gate that drives other gates uses a little too much power.
 - **Breakdown and reliability.** The model does not stop at the limits of the device, so a 5 V circuit with a supply of 60 V simulates to the end. In ngspice, `.option warn=1` prints a warning above the limits. It checks the drain and the gate against the source, without the sign, so it does not find a gate voltage between −4 V and −6 V. Xyce prints no warning. The specification sets 15 V for the drain, and a commercial part sets 6 V for the gate.
+
+### Resistor, capacitor, and bond pad
+
+- **Most of the values are assumptions.** [passives.md](passives.md) lists them. The kit has no measured resistor or capacitor of this process.
+- **The resistance changes a lot with temperature.** At 150 °C, the model gives about 2.1 times the value at 25 °C. The published value for another channel gives 1.7.
+- **There are no corners and no spread** for the resistor and the capacitor.
+- **The pads have no protection.** A static discharge can destroy a gate that connects to a pad.
 
 ### High voltage
 
@@ -77,7 +84,7 @@ At 400 V, with placeholder values, one of 18 switching tests of MVSG still fails
 ## Layout
 
 - **The design rules are estimates.** They come from a few public numbers, not from a fab. [design_rules.md](design_rules.md) gives the reason for each one.
-- **Only the inverter needs are covered.** There are rules for the two logic HEMTs, the 100 V HEMT, metal1, via1, and metal2. Metal3, metal4, the RDL, and the other devices have only layer numbers.
+- **Not all devices are covered.** There are rules for the two logic HEMTs, the 100 V HEMT, the resistor, the capacitor, the bond pad, metal1, via1, and metal2. Metal3, metal4, the RDL, and the other devices have only layer numbers.
 - **Some checks do not exist.** LVS finds a logic transistor on the drain net of a 100 V transistor, but no check follows a high voltage through a transistor that is on. The DRC deck does not check the current density, the metal density, or the oxide between two metals at a high voltage.
 
 ## Threshold voltages

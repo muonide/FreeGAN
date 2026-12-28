@@ -1,0 +1,48 @@
+# The resistor and the capacitor. models/cards/*/passives.lib has the same values, and a test
+# compares them. The sheet resistance and the contact resistance are in logic_hemt.yaml.
+- name: res_2deg.field_max
+  value: 0.1
+  unit: V/um
+  provenance: [access.rsh.yuan2022thesis]
+  status: draft
+  conversion: "0.1 V/um / 460 ohm/sq = 217 mA/mm"
+  notes: >-
+    Assumed. At this field the electrons have about 6 % of the highest velocity in the access region of hemt_e, so the resistance is still constant. At 460 ohm/sq it gives 217 mA/mm, near the 256 mA/mm of hemt_e at 5 V, so a higher field would also give much heat.
+
+- name: cap_mim.nitride
+  value: 200
+  unit: nm
+  provenance: [mim.thickness.demirtas2009mim]
+  status: draft
+  notes: >-
+    Assumed. The published capacitor has 400 nm. That does not fit into the 500 nm of oxide between metal1 and metal2 together with a top plate.
+
+- name: cap_mim.density
+  value: 0.3
+  unit: fF/um2
+  provenance: [mim.density.demirtas2009mim, mim.thickness.demirtas2009mim]
+  status: draft
+  conversion: >-
+    0.15 fF/um2 x 400 nm / 200 nm = 0.3 fF/um2
+  notes: >-
+    It depends on the assumed thickness.
+
+- name: cap_mim.v_max
+  value: 24
+  unit: V
+  provenance: [mim.voltage.demirtas2009mim, mim.thickness.demirtas2009mim]
+  status: draft
+  conversion: >-
+    The same field as in the published capacitor: 48 V x 200 nm / 400 nm = 24 V
+  notes: >-
+    It depends on the assumed thickness.
+
+- name: res_2deg.exponent
+  value: 2.115
+  unit: dimensionless
+  provenance: [access.rsh_exponent.wu2024algan]
+  status: draft
+  notes: >-
+    The sheet resistance grows with the absolute temperature to this power. The value is epsilon
+    of the hemt_e card, because both devices use the same 2DEG. The published value of 1.56 is
+    for another channel, so the resistance at 150 C is uncertain: 2.1 or 1.7 times the value at 25 C.

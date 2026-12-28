@@ -44,6 +44,9 @@ def main(lvsdb, output):
     # The channel is the active area between the access areas of the source and the drain.
     # The gate fingers of the Pcells run from bottom to top.
     for device in circuit.each_device():
+        name = device.device_class().name
+        if not name.startswith("HEMT"):
+            raise RuntimeError(f"The wire extraction does not support {name} yet")
         source = device.net_for_terminal("S").expanded_name()
         drain = device.net_for_terminal("D").expanded_name()
         if source == drain:

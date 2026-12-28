@@ -78,11 +78,44 @@ def make(device, folder):
     (folder / f"{device}.cir").write_text("\n".join([*netlist, ".ends", ""]), encoding="utf-8")
 
 
+def make_passive(device, limits, bars, folder):
+    """Do the same for the resistor or the capacitor."""
+    layout = pya.Layout()
+    layout.dbu = pcells.DBU
+    top = layout.create_cell(f"sweep_{device}")
+    sizes = [{"w": w, "l": l} for w in limits["w"] for l in limits["l"]]  # noqa: E741
+    generator = random.Random(SEED)
+    while len(sizes) < COUNT:
+        sizes.append({k: pcells.snap(generator.uniform(*ends)) for k, ends in limits.items()})
+    pins, lines = [], []
+    y = 0.0
+    for i, one in enumerate(sizes):
+        cell = layout.create_cell(device, "FreeGaN", one)
+        turn = pya.DTrans(i % 8, False, 0, 0) if i % 8 < 4 else pya.DTrans(i % 4, True, 0, 0)
+        outline = cell.dbbox().transformed(turn)
+        place = pya.DTrans(0, pcells.snap(y - outline.bottom)) * turn
+        top.insert(pya.DCellInstArray(cell, place))
+        y = pcells.snap(y + outline.height() + 5)
+        for terminal, box in bars(**one).items():
+            layer = "metal2_label" if (device, terminal) == ("cap_mim", "p") else "metal1_label"
+            center = place * box.center()
+            text = pya.DText(f"{terminal}{i}", pya.DTrans(center.x, center.y))
+            top.shapes(layout.layer(pcells.LAYERS[layer])).insert(text)
+        pins += [f"p{i}", f"n{i}"]
+        lines.append(f"X{i} p{i} n{i} sub {device} w={one['w']}u l={one['l']}u")
+    layout.write(str(folder / f"{device}.gds"))
+    ports = "\n".join(f"+ {pin}" for pin in [*pins, "sub"])
+    netlist = [f"* {len(lines)} sizes of {device}", f".subckt sweep_{device}", ports, *lines]
+    (folder / f"{device}.cir").write_text("\n".join([*netlist, ".ends", ""]), encoding="utf-8")
+
+
 def main(folder):
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
     for device in DEVICES:
         make(device, folder)
+    make_passive("res_2deg", pcells.RESISTOR_LIMITS, pcells.resistor_bars, folder)
+    make_passive("cap_mim", pcells.CAPACITOR_LIMITS, pcells.capacitor_bars, folder)
 
 
 main(globals()["folder"])

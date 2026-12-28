@@ -21,9 +21,13 @@ via1 = layers["via1"]
 metal2 = layers["metal2"]
 drain_mark = layers["drain_mark"]
 voltage_class = layers["voltage_class"]
+resistor_mark = layers["resistor_mark"]
+mim_top = layers["mim_top"]
+pad_opening = layers["pad_opening"]
 
 # Layers that both decks derive in the same way.
 gates = gate_e + gate_d
 channel = gates & active          # The 2DEG under a gate.
 access = active - gates           # The 2DEG beside a gate.
 ohmic_on_active = ohmic & active
+via1_on_mim = via1.interacting(mim_top)  # These vias end on the top plate, not on metal1.

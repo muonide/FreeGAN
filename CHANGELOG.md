@@ -45,6 +45,7 @@ It has one path from end to end: published device curves, fitted models, and an 
 - Add schematic symbols for Xschem, and add Xschem to the container.
 - Add voltage limits to the ngspice cards of the three HEMTs. `.option warn=1` prints a warning above them.
 - Correct the LVS deck. It accepted a layout with a missing label, or with the labels of two ports exchanged. It now also reports a logic transistor on the drain net of a 100 V transistor.
+- Add a resistor from the 2DEG, a MIM capacitor, and a bond pad, with their design rules, LVS, symbols, and an example. Most of their values are assumptions. [docs/passives.md](docs/passives.md) lists them.
 - Add a DC simulation of the inverter.
 - Add a 7-stage ring oscillator, and the extraction of the wire capacitance.
 - Add eight logic cells with noise margins, and with timing files for three corners.

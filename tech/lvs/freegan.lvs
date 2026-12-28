@@ -8,7 +8,12 @@
 #
 #   X1 drain gate source bulk hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
 #
-# w is the total gate width of all nf fingers. The bulk is the silicon substrate of the whole
+# w is the total gate width of all nf fingers. A resistor and a capacitor have three terminals:
+#
+#   X2 one other bulk res_2deg w=5u l=50u
+#   X3 top bottom bulk cap_mim w=20u l=30u
+#
+# The w of a capacitor is its shorter side. The bulk is the silicon substrate of the whole
 # chip. No drawn layer connects it, so it is always the net SUB.
 
 PARAMETERS = {
@@ -19,6 +24,12 @@ PARAMETERS = {
   "NF" => "Number of fingers"
 }
 TERMINALS = ["D", "G", "S", "B"]
+
+PASSIVES = {
+  "RES_2DEG" => { "W" => "Width in um", "L" => "Length between the contacts in um" },
+  "CAP_MIM" => { "W" => "Shorter side of the top plate in um", "L" => "Longer side in um" }
+}
+PASSIVE_TERMINALS = ["P", "N", "B"]
 
 # Make one transistor from two fingers that share all nets and have the same lengths.
 class FingerCombiner < RBA::GenericDeviceCombiner
@@ -44,6 +55,93 @@ class Hemt < RBA::DeviceClass
     # The layout grid is 0.05 um, so a difference of 0.001 um is only rounding.
     checks = PARAMETERS.keys.map { |p| RBA::EqualDeviceParameters.new(parameter_id(p), 0.001, 0) }
     self.equal_parameters = checks.reduce(:+)
+  end
+end
+
+# The resistor and the capacitor.
+class Passive < RBA::DeviceClass
+  def initialize(name)
+    super()
+    self.name = name
+    PASSIVE_TERMINALS.each { |t| add_terminal(RBA::DeviceTerminalDefinition.new(t, t)) }
+    PASSIVES[name].each { |p, text| add_parameter(RBA::DeviceParameterDefinition.new(p, text)) }
+    # The two ends of a resistor are equal. The plates of a capacitor are not.
+    equivalent_terminal_id(1, 0) if name == "RES_2DEG"
+    checks = PASSIVES[name].keys.map { |p| RBA::EqualDeviceParameters.new(parameter_id(p), 0.001, 0) }
+    self.equal_parameters = checks.reduce(:+)
+  end
+end
+
+# Find the resistors: one for each marked active area between two ohmic contacts.
+class ResistorExtractor < RBA::GenericDeviceExtractor
+  def initialize(name)
+    super()
+    self.name = name
+  end
+
+  def setup
+    ["body", "ohmic", "bulk"].each { |layer| define_layer(layer, layer) }
+    register_device_class(Passive.new(name))
+  end
+
+  def get_connectivity(_layout, indexes)
+    connectivity = RBA::Connectivity.new
+    connectivity.connect(indexes[0])
+    connectivity.connect(indexes[1])
+    connectivity.connect(indexes[0], indexes[1])
+    connectivity
+  end
+
+  def extract_devices(shapes)
+    shapes[0].merged.each do |polygon|
+      box = polygon.bbox
+      contacts = shapes[1].merged.interacting(RBA::Region.new(polygon)).each.to_a
+      unless polygon.is_box? && contacts.size == 2
+        error("The resistor is not a rectangle between two ohmic contacts", polygon)
+        next
+      end
+      one, two = contacts.map(&:bbox)
+      # The current flows from left to right, or from bottom to top.
+      flat = one.right <= box.left && two.left >= box.right || two.right <= box.left && one.left >= box.right
+      length, width = flat ? [box.width, box.height] : [box.height, box.width]
+      device = create_device
+      device.set_parameter("W", width * dbu)
+      device.set_parameter("L", length * dbu)
+      contacts.each_with_index { |contact, i| define_terminal(device, i, 1, contact) }
+      define_terminal(device, 2, 2, polygon)
+    end
+  end
+end
+
+# Find the capacitors: one for each top plate.
+class CapacitorExtractor < RBA::GenericDeviceExtractor
+  def initialize(name)
+    super()
+    self.name = name
+  end
+
+  def setup
+    ["top", "metal1", "bulk"].each { |layer| define_layer(layer, layer) }
+    register_device_class(Passive.new(name))
+  end
+
+  def get_connectivity(_layout, indexes)
+    connectivity = RBA::Connectivity.new
+    connectivity.connect(indexes[0])
+    connectivity
+  end
+
+  def extract_devices(shapes)
+    shapes[0].merged.each do |polygon|
+      next error("The top plate of the capacitor is not a rectangle", polygon) unless polygon.is_box?
+      device = create_device
+      width, length = [polygon.bbox.width, polygon.bbox.height].minmax
+      device.set_parameter("W", width * dbu)
+      device.set_parameter("L", length * dbu)
+      define_terminal(device, 0, 0, polygon)
+      define_terminal(device, 1, 1, polygon)
+      define_terminal(device, 2, 2, polygon)
+    end
   end
 end
 
@@ -135,39 +233,48 @@ class HemtExtractor < RBA::GenericDeviceExtractor
   end
 end
 
-# Read "X... hemt_e w=... " lines as transistors, not as calls of an unknown subcircuit.
-class HemtReader < RBA::NetlistSpiceReaderDelegate
+# Read "X... hemt_e w=... " lines as devices, not as calls of an unknown subcircuit.
+class DeviceReader < RBA::NetlistSpiceReaderDelegate
+  HEMTS = ["HEMT_E", "HEMT_D", "HEMT_P"]
+
   def wants_subcircuit(name)
-    ["HEMT_E", "HEMT_D", "HEMT_P"].include?(name.upcase)
+    HEMTS.include?(name.upcase) || PASSIVES.key?(name.upcase)
   end
 
   def element(circuit, letter, name, model, value, nets, parameters)
     return super unless letter == "X" && wants_subcircuit(model)
-    error("#{name}: a transistor needs 4 nodes") unless nets.size == 4
-    missing = PARAMETERS.keys - parameters.keys
+    hemt = HEMTS.include?(model.upcase)
+    terminals = hemt ? TERMINALS : PASSIVE_TERMINALS
+    sizes = hemt ? PARAMETERS : PASSIVES[model.upcase]
+    error("#{name}: #{model} needs #{terminals.size} nodes") unless nets.size == terminals.size
+    missing = sizes.keys - parameters.keys
     error("#{name}: missing #{missing.join(', ')}") unless missing.empty?
     device_class = circuit.netlist.device_class_by_name(model.upcase)
     unless device_class
-      device_class = Hemt.new(model.upcase)
+      device_class = hemt ? Hemt.new(model.upcase) : Passive.new(model.upcase)
       circuit.netlist.add(device_class)
     end
+    if model.upcase == "CAP_MIM"
+      parameters["W"], parameters["L"] = [parameters["W"], parameters["L"]].minmax
+    end
     device = circuit.create_device(device_class, name)
-    TERMINALS.zip(nets).each { |terminal, net| device.connect_terminal(terminal, net) }
-    PARAMETERS.each_key do |p|
+    terminals.zip(nets).each { |terminal, net| device.connect_terminal(terminal, net) }
+    sizes.each_key do |p|
       device.set_parameter(p, p == "NF" ? parameters[p] : parameters[p] * 1e6)
     end
     true
   end
 end
 
-# Write transistors in the same form, so that a simulator can read the extracted netlist.
-class HemtWriter < RBA::NetlistSpiceWriterDelegate
+# Write devices in the same form, so that a simulator can read the extracted netlist.
+class DeviceWriter < RBA::NetlistSpiceWriterDelegate
   def write_device(device)
-    nets = TERMINALS.map { |t| net_to_string(device.net_for_terminal(t)) }
-    sizes = PARAMETERS.keys.map do |p|
-      format("%s=%.6g%s", p.downcase, device.parameter(p), p == "NF" ? "" : "u")
+    device_class = device.device_class
+    nets = device_class.terminal_definitions.map { |t| net_to_string(device.net_for_terminal(t.id)) }
+    sizes = device_class.parameter_definitions.map do |p|
+      format("%s=%.6g%s", p.name.downcase, device.parameter(p.id), p.name == "NF" ? "" : "u")
     end
-    emit_line("X#{format_name(device.expanded_name)} #{nets.join(' ')} #{device.device_class.name.downcase} #{sizes.join(' ')}")
+    emit_line("X#{format_name(device.expanded_name)} #{nets.join(' ')} #{device_class.name.downcase} #{sizes.join(' ')}")
   end
 end
 
@@ -175,11 +282,16 @@ deep
 source($input) if $input
 # KLayout looks for a relative path beside the layout, so make each path absolute.
 $report ? report_lvs(File.expand_path($report)) : report_lvs
-target_netlist(File.expand_path($netlist), write_spice(HemtWriter.new, true), "Extracted by the FreeGaN LVS deck") if $netlist
-schematic(File.expand_path($schematic), RBA::NetlistSpiceReader.new(HemtReader.new))
+target_netlist(File.expand_path($netlist), write_spice(DeviceWriter.new, true), "Extracted by the FreeGaN LVS deck") if $netlist
+schematic(File.expand_path($schematic), RBA::NetlistSpiceReader.new(DeviceReader.new))
 
 tech_dir = File.expand_path("..", File.dirname(__FILE__))
 # %include ../load.rb
+
+# The body of a resistor does not connect its two contacts, so it is not part of the access area.
+resistor_body = (access & resistor_mark) - ohmic
+access -= resistor_body
+via1 -= via1_on_mim
 
 # The wire extraction in tech/pex/ finds the shapes of each net by these names.
 { "access" => access, "ohmic" => ohmic, "gate_e" => gate_e, "gate_d" => gate_d, "contact" => contact,
@@ -197,6 +309,9 @@ drain_ohmic = ohmic_on_active & drain_mark
   )
 end
 
+extract_devices(ResistorExtractor.new("RES_2DEG"), "body" => resistor_body, "ohmic" => ohmic_on_active, "bulk" => bulk)
+extract_devices(CapacitorExtractor.new("CAP_MIM"), "top" => mim_top, "metal1" => layers["metal1"], "bulk" => bulk)
+
 connect(access, ohmic_on_active)  # Two contacts on one active area connect if no gate is between them.
 connect(ohmic_on_active, ohmic)
 connect(ohmic, contact)
@@ -206,6 +321,8 @@ connect(contact, metal1)
 connect(metal1, layers["metal1_label"])
 connect(metal1, via1)
 connect(via1, metal2)
+connect(mim_top, via1_on_mim)
+connect(via1_on_mim, metal2)
 connect(metal2, layers["metal2_label"])
 connect_global(bulk, "SUB")
 
@@ -226,12 +343,12 @@ def label_errors(xref)
   errors.compact.sort
 end
 
-# A logic HEMT is for 15 V. It must not connect to the drain of a power HEMT, which is for 100 V.
+# A logic HEMT is for 15 V, and the resistor and the capacitor are for low voltages too. They must not connect to the drain of a power HEMT, which is for 100 V.
 def voltage_errors(netlist)
   netlist.flatten
   nets = netlist.each_circuit.flat_map { |circuit| circuit.each_net.to_a }
   errors = nets.flat_map do |net|
-    ends = net.each_terminal.map { |t| [t.device.device_class.name, TERMINALS[t.terminal_id]] }
+    ends = net.each_terminal.map { |t| [t.device.device_class.name, t.terminal_def.name] }
     next [] unless ends.include?(["HEMT_P", "D"])
     logic = ends.reject { |name, terminal| name == "HEMT_P" || terminal == "B" }
     logic.map { |name, terminal| "terminal #{terminal} of a #{name} is on the 100 V net #{net.expanded_name}" }

@@ -112,6 +112,32 @@ too_close_to_edge(gate_contact, gates, values["CO.4"]).output("CO.4", "Gate does
 contact.not_interacting(ohmic + gates).output("CO.5", "Contact has no ohmic metal or gate under it")
 (gate_contact.separation(active, values["CO.6"]).polygons + (gate_contact & active)).output("CO.6", "Gate contact is on the active area, or too close to it")
 
+# --- 2DEG resistor. resistor_mark marks its active area.
+
+resistor = active.interacting(resistor_mark)
+(resistor - resistor_mark).output("RS.1", "Resistor marker covers only a part of the active area")
+(gates & resistor).output("RS.2", "Gate on a resistor")
+resistor_body = resistor - ohmic
+# Without the RS.2 errors, so that each error has one ID.
+bad_shape = (resistor - resistor.rectangles) + resistor.not_interacting(ohmic_on_active, 2, 2) + resistor.not_interacting(resistor_body, 1, 1)
+bad_shape.not_interacting(gates).output("RS.3", "Resistor is not a rectangle with one ohmic contact at each end")
+
+# --- MIM capacitor. metal1 is its bottom plate.
+
+mim_top.width(values["MI.1"]).output("MI.1", "Top plate of the capacitor is too narrow")
+mim_top.space(values["MI.2"]).output("MI.2", "Top plates of capacitors are too close")
+too_close_to_edge(mim_top, metal1, values["MI.3"]).output("MI.3", "Metal1 does not enclose the top plate of the capacitor")
+too_close_to_edge(via1_on_mim, mim_top, values["MI.4"]).output("MI.4", "Top plate of the capacitor does not enclose the via")
+(via1 - via1_on_mim).separation(mim_top, values["MI.5"]).output("MI.5", "Via to metal1 is too close to a capacitor")
+(mim_top - mim_top.rectangles).output("MI.6", "Top plate of the capacitor is not a rectangle")
+
+# --- Bond pad
+
+pad_opening.width(values["PD.1"]).output("PD.1", "Pad opening is too small")
+too_close_to_edge(pad_opening, metal2, values["PD.2"]).output("PD.2", "Metal2 does not enclose the pad opening")
+pad_opening.space(values["PD.3"]).output("PD.3", "Pad openings are too close")
+(pad_opening.separation(active, values["PD.4"]).polygons + (pad_opening & active)).output("PD.4", "Pad opening is too close to an active area")
+
 # --- Metal
 
 metal1.width(values["M1.1"]).output("M1.1", "Metal1 is too narrow")

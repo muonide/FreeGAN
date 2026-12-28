@@ -92,6 +92,8 @@ jobs:
         run: |
           docker run --rm -v "$PWD:/work:ro" "$IMAGE" \
             bash -c "models/mvsg/build.sh /tmp/mvsg && tests/schematic/run_schematic.py /tmp/mvsg"
+      - name: Test the resistor and the capacitor
+        run: docker run --rm -v "$PWD:/work:ro" "$IMAGE" tests/models/run_passives.py
       - name: Test the standard cells and the adder
         run: |
           docker run --rm -v "$PWD:/work:ro" "$IMAGE" \

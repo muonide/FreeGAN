@@ -33,6 +33,14 @@
   <source>30/0@1</source>
  </properties>
  <properties>
+  <frame-color>#c49c94</frame-color>
+  <fill-color>#c49c94</fill-color>
+  <dither-pattern>I5</dither-pattern>
+  <visible>true</visible>
+  <name>mim_top</name>
+  <source>46/0@1</source>
+ </properties>
+ <properties>
   <frame-color>#333333</frame-color>
   <fill-color>#333333</fill-color>
   <dither-pattern>I0</dither-pattern>
@@ -81,6 +89,14 @@
   <source>53/10@1</source>
  </properties>
  <properties>
+  <frame-color>#ffbb78</frame-color>
+  <fill-color>#ffbb78</fill-color>
+  <dither-pattern>I5</dither-pattern>
+  <visible>true</visible>
+  <name>pad_opening</name>
+  <source>62/0@1</source>
+ </properties>
+ <properties>
   <frame-color>#e377c2</frame-color>
   <fill-color>#e377c2</fill-color>
   <dither-pattern>I1</dither-pattern>
@@ -95,6 +111,14 @@
   <visible>true</visible>
   <name>voltage_class</name>
   <source>91/0@1</source>
+ </properties>
+ <properties>
+  <frame-color>#aec7e8</frame-color>
+  <fill-color>#aec7e8</fill-color>
+  <dither-pattern>I1</dither-pattern>
+  <visible>true</visible>
+  <name>resistor_mark</name>
+  <source>94/0@1</source>
  </properties>
  <properties>
   <frame-color>#000000</frame-color>
@@ -145,14 +169,6 @@
   <source>45/0@1</source>
  </properties>
  <properties>
-  <frame-color>#c49c94</frame-color>
-  <fill-color>#c49c94</fill-color>
-  <dither-pattern>I5</dither-pattern>
-  <visible>false</visible>
-  <name>mim_top</name>
-  <source>46/0@1</source>
- </properties>
- <properties>
   <frame-color>#a6a6a6</frame-color>
   <fill-color>#a6a6a6</fill-color>
   <dither-pattern>I0</dither-pattern>
@@ -201,14 +217,6 @@
   <source>61/0@1</source>
  </properties>
  <properties>
-  <frame-color>#ffbb78</frame-color>
-  <fill-color>#ffbb78</fill-color>
-  <dither-pattern>I5</dither-pattern>
-  <visible>false</visible>
-  <name>pad_opening</name>
-  <source>62/0@1</source>
- </properties>
- <properties>
   <frame-color>#ff9896</frame-color>
   <fill-color>#ff9896</fill-color>
   <dither-pattern>I5</dither-pattern>
@@ -231,13 +239,5 @@
   <visible>false</visible>
   <name>diode_mark</name>
   <source>93/0@1</source>
- </properties>
- <properties>
-  <frame-color>#aec7e8</frame-color>
-  <fill-color>#aec7e8</fill-color>
-  <dither-pattern>I1</dither-pattern>
-  <visible>false</visible>
-  <name>resistor_mark</name>
-  <source>94/0@1</source>
  </properties>
 </layer-properties>

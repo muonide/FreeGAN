@@ -1,0 +1,24 @@
+* Resistor and capacitor of FreeGaN, typical. For ngspice.
+* The values are in params/passives.yaml, params/logic_hemt.yaml, and params/metal_stack.yaml.
+* tests/models/run_passives.py checks that they agree.
+
+* Resistor from the 2DEG. Nodes: the two ends, and the bulk. w is the width, and l is the
+* length between the contacts. The sheet resistance grows with temperature, as in hemt_e.
+.subckt res_2deg p n b w=5u l=50u
+.param rsh=460 rc=0.46m tref=298.15 exponent=2.115 csub=22.14u contact=2u
+Rbody p n r={rsh*l/w*pow((temper+273.15)/tref,exponent)+2*rc/w}
+Cp p b {csub*w*(l+2*contact)/2}
+Cn n b {csub*w*(l+2*contact)/2}
+Rvoltage p n 1e12 voltage_limit
+.model voltage_limit r (bv_max={0.1e6*l})
+.ends
+
+* MIM capacitor. Nodes: the top plate, the bottom plate, and the bulk. w and l are the sides
+* of the top plate. The bottom plate is larger, as in the Pcell.
+.subckt cap_mim p n b w=20u l=20u
+.param density=0.3m csub=17.06u
+Cplate p n {density*w*l}
+Csub n b {csub*(w+4u)*(l+2u)}
+Rvoltage p n 1e12 voltage_limit
+.model voltage_limit r (bv_max=24)
+.ends

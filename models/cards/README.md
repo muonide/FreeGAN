@@ -1,6 +1,6 @@
 # Model cards
 
-`models/fit/fit.py` makes these files, `models/fit/fit_power.py` makes `hemt_p`, and `models/corners/make_corners.py` makes `corners.lib`. Do not edit them. [models/fit/README.md](../fit/README.md) gives the errors and the limits.
+`models/fit/fit.py` makes the logic cards, `models/fit/fit_power.py` makes `hemt_p`, and `models/corners/make_corners.py` makes `corners.lib`. Do not edit these files. [models/fit/README.md](../fit/README.md) gives the errors and the limits.
 
 | Card | Device | Gate length | Threshold voltage | Use |
 |---|---|---|---|---|
@@ -10,6 +10,8 @@
 | `jia2021_d` | D-mode HEMT | 1.5 µm | −13.61 V | Prediction test |
 | `zhai2025_e` | E-mode HEMT, from pulsed curves | 0.8 µm | 2.25 V | Comparison |
 | `hemt_p` | E-mode power HEMT for 100 V, see [power_device.md](../../docs/power_device.md) | 1.3 µm | 3.79 V | Power switch |
+
+`passives.lib` holds the resistor `res_2deg` and the capacitor `cap_mim`. It is not a fit: its values come from `params/`, and `tests/models/run_passives.py` compares them. It does not need MVSG. [passives.md](../../docs/passives.md) explains it.
 
 All the cards are drafts for the typical corner. The threshold voltages come from a line through the steepest part of the transfer curve.
 

@@ -1,0 +1,70 @@
+# Inputs of params/passives.yaml.
+- id: mim.density.demirtas2009mim
+  quantity: Capacitance per area of a MIM capacitor with 400 nm of silicon nitride
+  value: 0.15
+  unit: fF/um2
+  uncertainty: null
+  conditions: {}
+  source: demirtas2009mim
+  location: "Section Fabrication"
+  method: derived
+  derivation: "The text prints 150 fF/um2. That needs a relative permittivity near 7000, so we read 150 pF/mm2, which gives 6.8."
+  added_by: claude-code
+  added_on: 2026-12-28
+  notes: "Read through a tool that extracts quotes, not from the PDF itself."
+
+- id: mim.thickness.demirtas2009mim
+  quantity: Thickness of the silicon nitride of a MIM capacitor
+  value: 400
+  unit: nm
+  uncertainty: null
+  conditions: {}
+  source: demirtas2009mim
+  location: "Section Fabrication"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-28
+  notes: "Read through a tool that extracts quotes, not from the PDF itself."
+
+- id: mim.voltage.demirtas2009mim
+  quantity: Operating voltage of a MIM capacitor with 400 nm of silicon nitride
+  value: 48
+  unit: V
+  uncertainty: null
+  conditions: {T: "125 C"}
+  source: demirtas2009mim
+  location: "Abstract"
+  method: reported
+  derivation: null
+  added_by: claude-code
+  added_on: 2026-12-28
+  notes: "The estimated lifetime at this voltage is 1.48e10 hours, for 10 um x 10 um. Read through a tool that extracts quotes, not from the PDF itself."
+
+- id: pad.wire.yuan2022thesis
+  quantity: Diameter of the bond wire on the Ti/Au pads
+  value: 25.4
+  unit: um
+  uncertainty: null
+  conditions: {}
+  source: yuan2022thesis
+  location: "Section 2.6, text about Fig. 2-18"
+  method: derived
+  derivation: "1 mil of gold wire"
+  added_by: claude-code
+  added_on: 2026-12-28
+  notes: "The pads are the second metal, 20 nm of Ti and 300 nm of Au."
+
+- id: access.rsh_exponent.wu2024algan
+  quantity: Growth of the sheet resistance with the absolute temperature, as a power
+  value: 1.56
+  unit: dimensionless
+  uncertainty: null
+  conditions: {T: "25 C to 200 C"}
+  source: wu2024algan
+  location: "Results, sheet resistance of the wafer"
+  method: derived
+  derivation: "ln(1945.7 / 947.0 ohm/sq) / ln(473.15 / 298.15 K) = 1.56"
+  added_by: claude-code
+  added_on: 2026-12-28
+  notes: "The channel is AlGaN, not GaN."
