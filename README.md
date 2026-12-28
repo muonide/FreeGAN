@@ -13,7 +13,7 @@ FreeGaN is an open, predictive process design kit (PDK) for gallium nitride on s
 | Model cards and five process corners for ngspice and Xyce | Trapping, mismatch, and the resistance of wires |
 | DRC, LVS, and Pcells for the three HEMTs | Rules for metal3, metal4, and the other devices |
 | Eight logic cells with timing files, a ring oscillator, and an 8-bit adder | Place and route |
-| A draft of a [gate driver](libs/power/README.md) with the 100 V HEMT on one chip | A power converter, and protection circuits |
+| A draft of a [gate driver](libs/power/README.md) with the 100 V HEMT on one chip, and a [boost converter](examples/boost/README.md) from 24 V to 47 V | A closed control loop, and protection circuits |
 
 ## Quick start
 
