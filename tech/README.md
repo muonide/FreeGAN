@@ -9,6 +9,7 @@ This directory holds the layer map, the DRC deck, the LVS deck, and the wire ext
 | `load.rb` | The part that both decks share. It reads the layer map. |
 | `drc/freegan.drc` | The design rule check. [docs/design_rules.md](../docs/design_rules.md) explains the rules. |
 | `lvs/freegan.lvs` | The layout versus schematic check |
+| `xschem/` | The schematic symbols. [xschem/README.md](xschem/README.md) explains them. |
 | `pex/` | The extraction of the wire capacitance. [docs/extraction.md](../docs/extraction.md) explains it. |
 
 ## Check a layout

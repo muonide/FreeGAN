@@ -88,6 +88,10 @@ jobs:
         run: |
           docker run --rm -v "$PWD:/work:ro" "$IMAGE" \
             bash -c "models/mvsg/build.sh /tmp/mvsg && tests/models/run_mvsg.py /tmp/mvsg"
+      - name: Test the schematic symbols and the voltage warnings
+        run: |
+          docker run --rm -v "$PWD:/work:ro" "$IMAGE" \
+            bash -c "models/mvsg/build.sh /tmp/mvsg && tests/schematic/run_schematic.py /tmp/mvsg"
       - name: Test the standard cells and the adder
         run: |
           docker run --rm -v "$PWD:/work:ro" "$IMAGE" \

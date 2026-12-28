@@ -189,7 +189,7 @@ The [design rules](docs/design_rules.md) give the process steps, and the smalles
 
 - **Learn:** do [Lab A](docs/labs/lab_a.md), device curves and parameter extraction. Then do [Lab B](docs/labs/lab_b.md), the inverter and the ring oscillator. [Labs C, D, and E](docs/labs/README.md) go from logic gates to a power converter that your own logic controls.
 - **Design your own cell:** follow [one new circuit](examples/follower/README.md) from the schematic to a checked layout.
-- **Draw in a window:** open the [Pcells](pcells/README.md) in KLayout.
+- **Draw in a window:** open the [schematic symbols](tech/xschem/README.md) in Xschem, and the [Pcells](pcells/README.md) in KLayout.
 - **Look up a rule or a source:** read the [design rules](docs/design_rules.md) and the [device data](docs/target_devices.md).
 - **Help:** read [CONTRIBUTING.md](CONTRIBUTING.md). The [limitations](docs/limitations.md) list the gaps that need work. Most of them need public data or a reviewer.
 

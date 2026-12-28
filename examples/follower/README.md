@@ -7,6 +7,7 @@ The circuit is a source follower. Its output follows the input, a few volts lowe
 | File | Content |
 |---|---|
 | `follower.cir` | The schematic, as a SPICE netlist |
+| `follower.sch` | The same schematic as a drawing, for Xschem |
 | `simulate.cir` | A DC simulation at 5 V |
 | `follower.py` | The script that draws the layout |
 
@@ -28,6 +29,25 @@ The order of the nets is drain, gate, source, and substrate. LVS needs all five 
 | `w` | Your choice. It is the total width of all fingers. | Your choice |
 | `nf` | `w` divided by the width of one finger | The same |
 
+### Or draw it
+
+[Xschem](../../tech/xschem/README.md) draws the schematic with the symbols of FreeGaN, and makes the netlist for you:
+
+![Schematic of the source follower](schematic.png)
+
+```bash
+xschem --rcfile tech/xschem/xschemrc --no_x --quit --netlist \
+  --netlist_path build --netlist_filename follower.cir examples/follower/follower.sch
+grep '^X' build/follower.cir
+```
+
+```text
+Xfollow vdd in out sub hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
+Xsink out gnd gnd sub hemt_d w=12u l=2u lgs=2u lgd=2u nf=1
+```
+
+This is the same circuit as `follower.cir`.
+
 ## 2. Simulate it
 
 ```bash
@@ -42,11 +62,23 @@ supply_current      =  -1.42526e-03
 
 The output at 5 V is only 2.6 V. The follower needs a gate voltage above its threshold voltage to carry the current of the sink, so the output always stays lower than the input.
 
-**The simulator does not warn you if a voltage is too high.** With a supply of 60 V and an input of 12 V, this circuit simulates without a message, but a real transistor would fail. Check these limits yourself:
+**Keep the line `.option warn=1` in your simulation.** The simulator does not stop if a voltage is too high for a real transistor. With this line, ngspice prints a warning. Try it with a supply of 60 V:
+
+```bash
+sed 's/^Vdd vdd 0 5/Vdd vdd 0 60/' examples/follower/simulate.cir > examples/follower/too_high.cir
+ngspice -b examples/follower/too_high.cir
+rm examples/follower/too_high.cir
+```
+
+```text
+Instance: r.x1.xfollow.rvds Model: x1.xfollow:vds_limit |Vr|=60 has exceeded Bv_max=15
+```
+
+The transistor is `xfollow`, `vds_limit` is its drain voltage, and `vgs_limit` is its gate voltage. ngspice stops after five warnings of one kind. Xyce does not check the limits. They are:
 
 | Limit | `hemt_e` and `hemt_d` | `hemt_p` |
 |---|---|---|
-| Drain to source | 15 V | Below 100 V, with a margin |
+| Drain to source | 15 V | 100 V. This is the breakdown voltage, so keep a margin. |
 | Gate to source | 6 V | 7 V |
 
 ## 3. Draw it

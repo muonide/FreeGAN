@@ -38,6 +38,7 @@ row Xyce "$(pin xyce)" Xyce -v
 row ADMS "from the pinned upstream image" admsXml --version
 row OpenVAF-reloaded "$(pin openvaf)" openvaf --version
 row KLayout "$(pin klayout)" klayout -v
+row Xschem "$(pin xschem)" xschem --version
 row Magic "$(pin magic)" magic --version
 row Netgen "$(pin netgen)" netgen -batch quit
 row Yosys "$(pin yosys)" yosys -V

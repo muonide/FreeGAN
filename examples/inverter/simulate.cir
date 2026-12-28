@@ -9,6 +9,8 @@ Vdd vdd 0 5
 Vin in 0 0
 X1 in out vdd 0 0 inverter
 .options temp=25 reltol=1e-4 method=gear
+* Warn if a voltage is above the limit of a transistor.
+.option warn=1
 
 .control
 pre_osdi build/mvsg/mvsg.osdi

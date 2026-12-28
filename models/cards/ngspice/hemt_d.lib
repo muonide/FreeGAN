@@ -5,6 +5,10 @@
 .subckt hemt_d d g s b w=10u l=2e-06 lgs=2e-06 lgd=2e-06 nf=1
 N1 d g s b dt card w={w/nf} l={l} ngf={nf}
 Rdt dt 0 1e9
+Rvds d s 1e12 vds_limit
+Rvgs g s 1e12 vgs_limit
+.model vds_limit r (bv_max=15)
+.model vgs_limit r (bv_max=6)
 .model card mvsg_cmc
 + type=1 tnom=25 cg=0.0052 rsh=460 rcs=0.00046 cgrs=0.0052
 + cgrd=0.0052 delta1rs=0 delta1rd=0 ndrd=0 vx0rs=200000 vx0rd=200000
