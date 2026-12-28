@@ -13,7 +13,8 @@
 - `test_stdcell.py` checks the logic of the cells and of the adder, without a circuit simulator.
 - `stdcell/run_stdcell.py` tests the layouts, the noise margins, and the timing files of the cells, and the layout and the simulation of the adder. Run it in the tool container.
 - `pex/run_pex.py` tests the wire extraction and the ring oscillator layout. Run it in the tool container.
-- `docs/run_docs.py` runs the commands of the quick start, Labs A to E, and the inverter example, and compares the output with the text. `--only lab_d` runs the quick start and one lab. Run it in the tool container.
+- `schematic/run_schematic.py` tests the Xschem symbols, and the voltage warnings of the ngspice cards. Run it in the tool container, after `models/mvsg/build.sh`.
+- `docs/run_docs.py` runs the commands of the quick start, Labs A to E, the inverter example, and the guide to your own cell, and compares the output with the text. `--only lab_d` runs the quick start and one lab. Run it in the tool container.
 - `models/run_cards.py` runs the fitted cards in ngspice and Xyce, with an inverter and a ring oscillator. With `--corners`, it runs the corners. CI does not run it yet.
 - `models/run_power.py` switches 50 V and 100 V with the card of the power transistor, in ngspice and Xyce. CI does not run it yet.
 - `power/run_driver.py` tests the layout of the gate driver and the power stage, and simulates three cases in ngspice and Xyce. Run it in the tool container.

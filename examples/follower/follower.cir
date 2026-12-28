@@ -1,0 +1,6 @@
+* Source follower for 5 V: e-mode switch and d-mode current sink
+* The gate of the sink connects to its source, so the sink is always on.
+.subckt follower in out vdd gnd sub
+Xfollow vdd in out sub hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
+Xsink out gnd gnd sub hemt_d w=12u l=2u lgs=2u lgd=2u nf=1
+.ends

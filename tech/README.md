@@ -9,6 +9,7 @@ This directory holds the layer map, the DRC deck, the LVS deck, and the wire ext
 | `load.rb` | The part that both decks share. It reads the layer map. |
 | `drc/freegan.drc` | The design rule check. [docs/design_rules.md](../docs/design_rules.md) explains the rules. |
 | `lvs/freegan.lvs` | The layout versus schematic check |
+| `xschem/` | The schematic symbols. [xschem/README.md](xschem/README.md) explains them. |
 | `pex/` | The extraction of the wire capacitance. [docs/extraction.md](../docs/extraction.md) explains it. |
 
 ## Check a layout
@@ -26,7 +27,13 @@ klayout -b -r tech/lvs/freegan.lvs -rd input=examples/inverter/inverter.gds \
 
 The DRC deck prints `DRC: clean`, or each rule with its number of errors. It also writes a report. Open the layout and the report in the KLayout window with Tools > Marker Browser to see where each error is. A rule that starts with `FIT` is a warning: the layout is legal, but the models are not fitted there.
 
-The LVS deck prints `LVS: match` or `LVS: no match`.
+The LVS deck prints `LVS: match` or `LVS: no match`. For `LVS: match`, three things must be correct:
+
+- The transistors, their sizes, and their connections are the same as in the schematic.
+- Each port of the schematic has a label with its name on the correct net. Capital letters do not matter.
+- No logic transistor connects to the drain of a `hemt_p`, because that net is for 100 V. This is an error even if the schematic has the same connection.
+
+For the last two, the deck prints a line that starts with `LVS error`. It checks the labels of the top cell only. Both decks end with exit code 0 when they find an error, so a script must read the text.
 
 ## Transistors in a netlist
 

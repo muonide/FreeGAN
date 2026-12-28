@@ -68,14 +68,18 @@ def drc(layout, folder):
     return rules, found
 
 
-def lvs(layout, netlist, folder, name):
-    """Return True if the layout and the netlist match."""
-    text = klayout(
+def lvs_text(layout, netlist, folder, name):
+    """Return the lines that the LVS deck prints."""
+    return klayout(
         REPO / "tech" / "lvs" / "freegan.lvs",
         input=layout, schematic=netlist,
         report=folder / f"{name}.lvsdb", netlist=folder / f"{name}_extracted.cir",
-    )  # fmt: skip
-    return "LVS: match" in text.splitlines()
+    ).splitlines()  # fmt: skip
+
+
+def lvs(layout, netlist, folder, name):
+    """Return True if the layout and the netlist match."""
+    return "LVS: match" in lvs_text(layout, netlist, folder, name)
 
 
 def expect(actual, expected):
@@ -134,6 +138,25 @@ def lvs_tests(folder):
     for name in ("inverter_with_short", "inverter_with_open"):
         tests[f"lvs: {name}"] = lambda name=name: expect(
             lvs(folder / f"{name}.gds", NETLIST, folder, name), False
+        )
+    # The connections match in these layouts, so the deck must say what is wrong.
+    port = "LVS error: the net of port"
+    high_voltage = folder / "logic_on_high_voltage.cir"
+    for name, netlist, errors in (
+        ("inverter_with_exchanged_labels", NETLIST,
+         [f"{port} IN has the label VDD in the layout",
+          f"{port} VDD has the label IN in the layout"]),
+        ("inverter_without_a_label", NETLIST, [f"{port} OUT has no label in the layout"]),
+        ("logic_on_high_voltage", high_voltage,
+         ["LVS error: terminal D of a HEMT_E is on the 100 V net d"]),
+    ):  # fmt: skip
+        tests[f"lvs: {name}"] = lambda name=name, netlist=netlist, errors=errors: expect(
+            [
+                line
+                for line in lvs_text(folder / f"{name}.gds", netlist, folder, name)
+                if line.startswith("LVS")
+            ],
+            [*errors, "LVS: no match"],
         )
     for name, (old, new) in WRONG_NETLISTS.items():
         text = NETLIST.read_text(encoding="utf-8")

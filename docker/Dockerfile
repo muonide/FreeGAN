@@ -37,6 +37,7 @@ COPY --from=upstream /foss/tools/netgen /foss/tools/netgen
 COPY --from=upstream /foss/tools/ngspice /foss/tools/ngspice
 COPY --from=upstream /foss/tools/openroad /foss/tools/openroad
 COPY --from=upstream /foss/tools/openvaf /foss/tools/openvaf
+COPY --from=upstream /foss/tools/xschem /foss/tools/xschem
 COPY --from=upstream /foss/tools/xyce /foss/tools/xyce
 COPY --from=upstream /foss/tools/yosys /foss/tools/yosys
 # ADMS translates Verilog-A to C++ for Xyce. buildxyceplugin calls it.
@@ -47,7 +48,7 @@ RUN mkdir /foss/tools/bin \
     && cd /foss/tools/bin \
     && ln -s ../klayout/klayout ../klayout/strm* ../magic/bin/magic ../netgen/bin/netgen \
         ../ngspice/bin/ngspice ../openroad/bin/openroad ../openroad/bin/sta \
-        ../openvaf/bin/openvaf ../openvaf/bin/openvaf-r ../xyce/bin/Xyce \
+        ../openvaf/bin/openvaf ../openvaf/bin/openvaf-r ../xschem/bin/xschem ../xyce/bin/Xyce \
         ../xyce/bin/buildxyceplugin ../yosys/bin/yosys . \
     && echo /foss/tools/klayout > /etc/ld.so.conf.d/klayout.conf \
     && ldconfig

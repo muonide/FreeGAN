@@ -23,7 +23,7 @@ REPO = Path(__file__).resolve().parents[2]
 # The tests in the README run in their own CI steps.
 DOCUMENTS = [("README.md", "## Run the tests"), ("docs/labs/lab_a.md", None)]
 DOCUMENTS += [(f"docs/labs/lab_{letter}.md", None) for letter in "bcde"]
-DOCUMENTS += [("examples/inverter/README.md", None)]
+DOCUMENTS += [("examples/inverter/README.md", None), ("examples/follower/README.md", None)]
 OUTSIDE = ("docker ", "git clone")
 NUMBER = re.compile(r"[-+−]?\d+(?:\.\d+)?(?:e[-+]\d+)?")
 

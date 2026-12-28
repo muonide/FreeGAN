@@ -209,6 +209,40 @@ connect(via1, metal2)
 connect(metal2, layers["metal2_label"])
 connect_global(bulk, "SUB")
 
+# KLayout compares the connections, not the names of the ports. So without this check, a layout
+# with the labels of the input and the supply exchanged would match.
+def label_errors(xref)
+  pair = xref.each_circuit_pair.find { |p| p.second && p.second.name.casecmp?(source.cell_name) }
+  errors = xref.each_net_pair(pair).map do |nets|
+    next unless nets.first && nets.second && nets.second.pin_count > 0
+    port = nets.second.name.upcase
+    labels = nets.first.name.upcase.split(",")
+    if labels.empty?
+      "the net of port #{port} has no label in the layout"
+    elsif labels != [port]
+      "the net of port #{port} has the label #{labels.join(' and ')} in the layout"
+    end
+  end
+  errors.compact.sort
+end
+
+# A logic HEMT is for 15 V. It must not connect to the drain of a power HEMT, which is for 100 V.
+def voltage_errors(netlist)
+  netlist.flatten
+  nets = netlist.each_circuit.flat_map { |circuit| circuit.each_net.to_a }
+  errors = nets.flat_map do |net|
+    ends = net.each_terminal.map { |t| [t.device.device_class.name, TERMINALS[t.terminal_id]] }
+    next [] unless ends.include?(["HEMT_P", "D"])
+    logic = ends.reject { |name, terminal| name == "HEMT_P" || terminal == "B" }
+    logic.map { |name, terminal| "terminal #{terminal} of a #{name} is on the 100 V net #{net.expanded_name}" }
+  end
+  errors.uniq.sort
+end
+
 align
+too_high = voltage_errors(netlist.dup)
 netlist.simplify
-puts "LVS: #{compare ? 'match' : 'no match'}"
+match = compare
+problems = too_high + (match ? label_errors(lvs_data.xref) : [])
+problems.each { |problem| puts "LVS error: #{problem}" }
+puts "LVS: #{match && problems.empty? ? 'match' : 'no match'}"

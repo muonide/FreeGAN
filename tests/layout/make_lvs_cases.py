@@ -40,6 +40,58 @@ def inverter_with_open():
     return layout
 
 
+def rename_labels(names):
+    """The inverter with other labels. A new name of None removes the label."""
+    layout = new_layout()
+    shapes = draw_inverter(layout).shapes(layout.layer(pcells.LAYERS["metal1_label"]))
+    for shape in list(shapes.each()):
+        new = names.get(shape.text_string, shape.text_string)
+        if new is None:
+            shapes.erase(shape)
+        else:
+            shape.text_string = new
+    return layout
+
+
+def inverter_with_exchanged_labels():
+    """The input has the label of the supply, and the supply has the label of the input."""
+    return rename_labels({"in": "vdd", "vdd": "in"})
+
+
+def inverter_without_a_label():
+    return rename_labels({"out": None})
+
+
+def logic_on_high_voltage():
+    """A metal2 wire connects the drain of a logic HEMT to the drain of a power HEMT."""
+    layout = new_layout()
+    cell = layout.create_cell("logic_on_high_voltage")
+    paint = pcells.Painter(cell)
+    labels = cell.shapes(layout.layer(pcells.LAYERS["metal1_label"]))
+    logic = {"wf": 18.0, "nf": 2, "l": 2.0, "lgs": 2.0, "lgd": 2.0, "wbar": 2.0}
+    power = {"wf": 20.0, "nf": 2, "l": 1.3, "lgs": 0.75, "lgd": 4.0, "wbar": 5.0}
+    drains = []
+    for device, sizes, x, names in (
+        ("hemt_e", logic, 0.0, {"d": "d", "g": "g1", "s": "s1"}),
+        ("hemt_p", power, 60.0, {"g": "g2", "s": "s2"}),
+    ):
+        variant = layout.create_cell(device, "FreeGaN", sizes)
+        cell.insert(pya.DCellInstArray(variant, pya.DTrans(x, 0.0)))
+        bars = pcells.metal_bars(**sizes, power=device == "hemt_p")
+        bars = {terminal: bar.moved(x, 0.0) for terminal, bar in bars.items()}
+        for terminal, name in names.items():
+            center = bars[terminal].center()
+            labels.insert(pya.DText(name, pya.DTrans(center.x, center.y)))
+        d = bars["d"]
+        paint.holes("via1", d.left + 0.5, d.bottom + 0.5, d.right - 0.5, d.top - 0.5)
+        drains.append(d)
+    left, right = drains
+    paint.box("metal2", left.left, left.bottom, 50, left.top)
+    paint.box("metal2", 48, left.bottom, 50, right.top)
+    paint.box("metal2", 48, right.bottom, right.right, right.top)
+    return layout
+
+
 def metal2_drain():
     """A d-mode HEMT with four fingers. Its drain goes to metal2, and its label is there."""
     layout = new_layout()
@@ -75,12 +127,23 @@ def power():
 def main(folder):
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
-    for function in (inverter_with_short, inverter_with_open, metal2_drain, power):
+    for function in (
+        inverter_with_short, inverter_with_open, inverter_with_exchanged_labels,
+        inverter_without_a_label, logic_on_high_voltage, metal2_drain, power,
+    ):  # fmt: skip
         function().write(str(folder / f"{function.__name__}.gds"))
     (folder / "metal2_drain.cir").write_text(
         "* Four fingers with the drain on metal2\n"
         ".subckt metal2_drain d g s sub\n"
         "X1 d g s sub hemt_d w=32u l=2u lgs=2u lgd=3u nf=4\n"
+        ".ends\n",
+        encoding="utf-8",
+    )
+    (folder / "logic_on_high_voltage.cir").write_text(
+        "* The connections are the same as in the layout, but they are not safe\n"
+        ".subckt logic_on_high_voltage d g1 s1 g2 s2 sub\n"
+        "X1 d g1 s1 sub hemt_e w=36u l=2u lgs=2u lgd=2u nf=2\n"
+        "X2 d g2 s2 sub hemt_p w=40u l=1.3u lgs=0.75u lgd=4u nf=2\n"
         ".ends\n",
         encoding="utf-8",
     )

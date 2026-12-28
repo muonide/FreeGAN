@@ -17,6 +17,8 @@ It has one path from end to end: published device curves, fitted models, and an 
 - Add Lab D, the gate driver and the switching losses.
 - Add Lab E, the boost converter, with control logic that the student designs.
 - Add the limitations page.
+- Add a guide to [your own cell](examples/follower/README.md), and explain how to open the KLayout window.
+- Show the results of the prediction tests in the main README.
 - Add a drawing of the layer stack and the layer tables to the main README.
 - Extend the prior-art check to GaN power kits and to teaching material.
 
@@ -40,6 +42,9 @@ It has one path from end to end: published device curves, fitted models, and an 
 
 - Add the layer map, the DRC and LVS decks, the Pcells of the two logic HEMTs, and an inverter layout.
 - Add the Pcell of the 100 V power HEMT, with its design rules and its LVS check.
+- Add schematic symbols for Xschem, and add Xschem to the container.
+- Add voltage limits to the ngspice cards of the three HEMTs. `.option warn=1` prints a warning above them.
+- Correct the LVS deck. It accepted a layout with a missing label, or with the labels of two ports exchanged. It now also reports a logic transistor on the drain net of a 100 V transistor.
 - Add a DC simulation of the inverter.
 - Add a 7-stage ring oscillator, and the extraction of the wire capacitance.
 - Add eight logic cells with noise margins, and with timing files for three corners.

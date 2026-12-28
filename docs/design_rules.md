@@ -153,4 +153,4 @@ These rules are warnings. The layout is legal, but the simulation is not reliabl
 - **Current density.** The deck does not check if a wire is wide enough for its current.
 - **Metal density.** There are no fill rules yet.
 - **Other devices.** The layer map reserves numbers for field plates, resistors, capacitors, the Schottky diode, the RDL, and the bond pads. They have no rules.
-- **Higher voltages.** The HV rules find the drain metal only through its contact. They do not follow the net through more than one via, and they do not check the oxide between metal1 and metal2. There is no rule above 100 V.
+- **Higher voltages.** The HV rules find the drain metal only through its contact. They do not follow the net through more than one via. LVS follows it, and reports a logic transistor on this net. The rules do not check the oxide between metal1 and metal2. There is no rule above 100 V.

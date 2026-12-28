@@ -368,6 +368,27 @@ def summarize(target, card, curves, at_limit, osdi):
     return result, values
 
 
+# The highest drain voltage and gate voltage of each card, in V. ngspice can warn above them.
+# docs/spec/process_spec.md and params/ give the reasons.
+RATINGS = {"hemt_e": (15, 6), "hemt_d": (15, 6), "hemt_p": (100, 7)}
+
+
+def rating_lines(name):
+    """Return two resistors that carry almost no current, with a voltage limit in ngspice.
+
+    ngspice checks the limits only with ".option warn=1". Xyce has no such check.
+    """
+    if name not in RATINGS:
+        return []
+    vds, vgs = RATINGS[name]
+    return [
+        "Rvds d s 1e12 vds_limit",
+        "Rvgs g s 1e12 vgs_limit",
+        f".model vds_limit r (bv_max={vds})",
+        f".model vgs_limit r (bv_max={vgs})",
+    ]
+
+
 def write_card(name, target, card, folder):
     """Write the card as a subcircuit, once for ngspice and once for Xyce."""
     scaled = ("rth", "cth", "minc", "lgs", "lgd")
@@ -396,6 +417,7 @@ def write_card(name, target, card, folder):
             f".subckt {name} d g s b w=10u {size}",
             f"{device} d g s b dt card w={{w/nf}} l={{l}} ngf={{nf}}",
             "Rdt dt 0 1e9",
+            *(rating_lines(name) if simulator == "ngspice" else []),
             f".model card {module}",
             *["+ " + " ".join(pairs[i : i + 6]) for i in range(0, len(pairs), 6)],
             ".ends",

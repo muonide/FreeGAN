@@ -55,7 +55,7 @@ The [development plan](plan/freegan_plan.pdf) has a gate at the end of each phas
 - **Spread.** The corners come from one small sample of e-mode devices. The spread of the d-mode device is an assumption. There are no models for the mismatch between two transistors on one chip.
 - **Trapping.** The model has no dynamic on-resistance, and no shift of the threshold voltage under stress.
 - **Gate current.** Below 1 µA/mm, the model can have up to 10,000 times too much gate current. It then hides the real off current. At a gate voltage of 5 V and a drain voltage of 0.5 V, it has 3.4 mA/mm, and the published transistor has 1.5 mA/mm. So a gate that drives other gates uses a little too much power.
-- **Breakdown and reliability.** The model does not stop at the limits of the device. The specification sets 15 V for the drain, and a commercial part sets 6 V for the gate.
+- **Breakdown and reliability.** The model does not stop at the limits of the device, so a 5 V circuit with a supply of 60 V simulates to the end. In ngspice, `.option warn=1` prints a warning above the limits. It checks the drain and the gate against the source, without the sign, so it does not find a gate voltage between −4 V and −6 V. Xyce prints no warning. The specification sets 15 V for the drain, and a commercial part sets 6 V for the gate.
 
 ### High voltage
 
@@ -78,7 +78,7 @@ At 400 V, with placeholder values, one of 18 switching tests of MVSG still fails
 
 - **The design rules are estimates.** They come from a few public numbers, not from a fab. [design_rules.md](design_rules.md) gives the reason for each one.
 - **Only the inverter needs are covered.** There are rules for the two logic HEMTs, the 100 V HEMT, metal1, via1, and metal2. Metal3, metal4, the RDL, and the other devices have only layer numbers.
-- **Some checks do not exist.** The DRC deck does not check the current density, the metal density, or the oxide between two metals at a high voltage.
+- **Some checks do not exist.** LVS finds a logic transistor on the drain net of a 100 V transistor, but no check follows a high voltage through a transistor that is on. The DRC deck does not check the current density, the metal density, or the oxide between two metals at a high voltage.
 
 ## Threshold voltages
 

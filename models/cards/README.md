@@ -22,4 +22,6 @@ X1 drain gate source bulk hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
 
 `w` is the total gate width, and `nf` is the number of fingers. The defaults of `l`, `lgs`, and `lgd` are the sizes of the fitted device. Other values are extrapolations.
 
+In ngspice, add `.option warn=1` to get a warning above these voltages: 15 V at the drain and 6 V at the gate for `hemt_e` and `hemt_d`, and 100 V and 7 V for `hemt_p`. Two resistors of 1 TΩ in each card do this check. The other cards and the Xyce cards do not have it.
+
 Load the model first: `pre_osdi mvsg.osdi` in ngspice, or `Xyce -plugin mvsg.so`. Use `reltol=1e-4` and `method=gear` in ngspice, and `method=gear` in Xyce. `hemt_p` needs other settings in ngspice, see [power_device.md](../../docs/power_device.md#how-to-use-it).

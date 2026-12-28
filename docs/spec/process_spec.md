@@ -25,7 +25,7 @@ Every item is **FIXED** or **OPEN**. Change a FIXED item only with a decision re
 | Compact model | MVSG_CMC, see [decision 0003](../decisions/0003-compact-model.md) | FIXED |
 | Operating temperature | −40 °C to 150 °C | FIXED |
 | Logic supply voltage | 5 V | FIXED |
-| Max gate voltage | TBD from public e-mode data | OPEN |
+| Max gate voltage | Draft: 6 V for the logic HEMTs, and 7 V for the 100 V HEMT | OPEN |
 
 ## Items Phase 1 needs
 
@@ -58,8 +58,9 @@ These items do not block the v0.1 preview. The closing phases are a proposal.
 | Item | When it closes |
 |---|---|
 | Higher voltage classes (values) | Phase 1, task 1.4, before the power devices |
-| Epi stack thicknesses | Phase 1, task 1.3 |
-| Max gate voltage | Phase 1, from the public e-mode data of task 1.1 |
+| Epi stack thicknesses | Phase 1, task 1.3. [Target devices](../target_devices.md#layers) has the draft values. |
+| SiN film on the AlGaN | Not decided. The epi stack lists it, but the process steps, the models, and the wire extraction do not have it. |
+| Max gate voltage | Phase 1, from the public e-mode data of task 1.1. The draft for logic is the rating of a commercial part, `rating.vgs_max` in `params/logic_hemt.yaml`. The draft for 100 V is in [power_device.md](../power_device.md#how-to-use-it). |
 | Field plate layers | Phase 3 |
 | Logic style | Phase 5 |
 | 3D bond pitch | Phase 8 |
