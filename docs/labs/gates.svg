@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 350" width="720" height="350" font-family="Helvetica, Arial, sans-serif">
+<title>Circuits of the NOR gate and the NAND gate</title>
+<rect width="720" height="350" fill="#fff"/>
+<text x="40" y="34" text-anchor="start" font-size="18" fill="#222" font-weight="bold">NOR</text>
+<circle cx="170" cy="30" r="5" fill="#fff" stroke="#222" stroke-width="2.5"/>
+<text x="184" y="35" text-anchor="start" font-size="15" fill="#222">5 V</text>
+<polyline points="170,35 170,50" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="170,50 170,65 150,65" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="170,110 170,95 150,95" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="150,58 150,102" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="142,62 142,98" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="142,80 126,80" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="126,80 126,110 170,110" stroke="#222" stroke-width="2.5" fill="none"/>
+<circle cx="170" cy="110" r="4.5" fill="#222"/>
+<text x="186" y="84" text-anchor="start" font-size="15" fill="#222">Load, 6 µm</text>
+<circle cx="170" cy="130" r="4.5" fill="#222"/>
+<polyline points="170,110 170,130 280,130" stroke="#222" stroke-width="2.5" fill="none"/>
+<circle cx="285" cy="130" r="5" fill="#fff" stroke="#222" stroke-width="2.5"/>
+<text x="285" y="120" text-anchor="middle" font-size="15" fill="#222">y</text>
+<polyline points="110,150 110,130 230,130" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="230,130 230,150" stroke="#222" stroke-width="2.5" fill="none"/>
+<circle cx="230" cy="130" r="4.5" fill="#222"/>
+<polyline points="110,150 110,165 90,165" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="110,210 110,195 90,195" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="90,158 90,202" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="82,162 82,198" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="82,180 66,180" stroke="#222" stroke-width="2.5" fill="none"/>
+<circle cx="61" cy="180" r="5" fill="#fff" stroke="#222" stroke-width="2.5"/>
+<text x="48" y="185" text-anchor="end" font-size="15" fill="#222">a</text>
+<polyline points="110,210 110,240" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="230,150 230,165 210,165" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="230,210 230,195 210,195" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="210,158 210,202" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="202,162 202,198" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="202,180 186,180" stroke="#222" stroke-width="2.5" fill="none"/>
+<circle cx="181" cy="180" r="5" fill="#fff" stroke="#222" stroke-width="2.5"/>
+<text x="168" y="185" text-anchor="end" font-size="15" fill="#222">b</text>
+<polyline points="230,210 230,240" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="110,240 230,240" stroke="#222" stroke-width="2.5" fill="none"/>
+<circle cx="170" cy="240" r="4.5" fill="#222"/>
+<polyline points="170,240 170,300" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="156,300 184,300" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="161,306 179,306" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="166,312 174,312" stroke="#222" stroke-width="2.5" fill="none"/>
+<text x="250" y="185" text-anchor="start" font-size="15" fill="#222">Switches</text>
+<text x="410" y="34" text-anchor="start" font-size="18" fill="#222" font-weight="bold">NAND</text>
+<circle cx="540" cy="30" r="5" fill="#fff" stroke="#222" stroke-width="2.5"/>
+<text x="554" y="35" text-anchor="start" font-size="15" fill="#222">5 V</text>
+<polyline points="540,35 540,50" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="540,50 540,65 520,65" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="540,110 540,95 520,95" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="520,58 520,102" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="512,62 512,98" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="512,80 496,80" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="496,80 496,110 540,110" stroke="#222" stroke-width="2.5" fill="none"/>
+<circle cx="540" cy="110" r="4.5" fill="#222"/>
+<text x="556" y="84" text-anchor="start" font-size="15" fill="#222">Load, 6 µm</text>
+<circle cx="540" cy="130" r="4.5" fill="#222"/>
+<polyline points="540,110 540,130 650,130" stroke="#222" stroke-width="2.5" fill="none"/>
+<circle cx="655" cy="130" r="5" fill="#fff" stroke="#222" stroke-width="2.5"/>
+<text x="655" y="120" text-anchor="middle" font-size="15" fill="#222">y</text>
+<polyline points="540,130 540,150" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="540,150 540,165 520,165" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="540,210 540,195 520,195" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="520,158 520,202" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="512,162 512,198" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="512,180 496,180" stroke="#222" stroke-width="2.5" fill="none"/>
+<circle cx="491" cy="180" r="5" fill="#fff" stroke="#222" stroke-width="2.5"/>
+<text x="478" y="185" text-anchor="end" font-size="15" fill="#222">b</text>
+<text x="556" y="185" text-anchor="start" font-size="15" fill="#222">Switch</text>
+<polyline points="540,210 540,225" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="540,225 540,240 520,240" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="540,285 540,270 520,270" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="520,233 520,277" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="512,237 512,273" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="512,255 496,255" stroke="#222" stroke-width="2.5" fill="none"/>
+<circle cx="491" cy="255" r="5" fill="#fff" stroke="#222" stroke-width="2.5"/>
+<text x="478" y="260" text-anchor="end" font-size="15" fill="#222">a</text>
+<text x="556" y="260" text-anchor="start" font-size="15" fill="#222">Switch</text>
+<polyline points="540,285 540,300" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="526,300 554,300" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="531,306 549,306" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="536,312 544,312" stroke="#222" stroke-width="2.5" fill="none"/>
+</svg>

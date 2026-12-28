@@ -1,0 +1,14 @@
+* Lab E: the control logic of the boost converter. Replace each ??? with the name of a net.
+* The nets are clk, stop, pwm, q, and d. You can use a net more than once.
+.subckt control clk stop pwm vdd gnd sub
+
+* Flip-flop. Its pins are: d clk q
+Xff ??? clk q vdd gnd sub dff_x1
+
+* Inverter. Its pins are: a y
+Xinv ??? ??? vdd gnd sub inv_x1
+
+* NOR gate. Its pins are: a b y
+Xnor ??? ??? ??? vdd gnd sub nor2_x1
+
+.ends

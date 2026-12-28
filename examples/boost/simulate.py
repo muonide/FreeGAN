@@ -87,15 +87,16 @@ def all_cases():
     return cases
 
 
-def chip(case, clock=None, stop="0"):
+def chip(case, clock=None, stop="0", control=None):
     """Return the lines of the chip with its supplies. ngspice reads the name gnd as node 0, so the
-    ground is vss."""
+    ground is vss. control can hold the netlist of another control logic, as in Lab E."""
     high = VDD * case.supply
     clock = clock or f"PULSE(0 {high:g} {FIRST}n 2n 2n {PERIOD / 4 - 2}n {PERIOD / 2}n)"
     return [
         f".lib {CARDS}/NAME/corners.lib {case.corner}",
         f".include {CARDS}/NAME/hemt_p.lib",
-        *(f".include {path}" for path in WIRES),
+        control or f".include {WIRES[0]}",
+        f".include {WIRES[1]}",
         f"Vvdd vdd0 0 {high:g}",
         f"Vvdr vdr0 0 {VDR * case.supply:g}",
         f"Lvdd vdd0 vdd {PIN}n",
@@ -130,17 +131,19 @@ def power_path(case, load=LOAD, vin=None):
     ]
 
 
-def start_from(current, voltage, case):
+def start_from(current, voltage, case, state=None):
     """Return the lines that start the converter at this inductor current and output voltage.
 
     A current source beside the inductor that steps up is the same as an initial current. The
-    flip-flop starts with q high, so that the first clock edge turns the switch on.
+    flip-flop starts with q high, so that the first clock edge turns the switch on. Another
+    control logic needs its own state, a line with ".ic".
     """
     high = VDD * case.supply
     at = FIRST + PERIOD / 20
     return [
         f"Istart coil2 switch PWL(0 0 {at}n 0 {at + 1}n {current:g})",
-        f".ic V(vout)={voltage:g} V(Xcontrol.q)={high:g} V(Xcontrol.q2)=0 V(Xcontrol.m2)={high:g}",
+        f".ic V(vout)={voltage:g}",
+        state or f".ic V(Xcontrol.q)={high:g} V(Xcontrol.q2)=0 V(Xcontrol.m2)={high:g}",
     ]
 
 
@@ -207,7 +210,7 @@ def averaged(case):
     return matrix, np.linalg.solve(matrix, -source)
 
 
-def steady_state(simulator, build, case):
+def steady_state(simulator, build, case, control=None, state=None):
     """Return the waves of one period in the steady state, and the distance that is left."""
     matrix, (current, voltage) = averaged(case)
     # After one period, a deviation x becomes A x. So the deviation is the change / (A - 1).
@@ -216,7 +219,8 @@ def steady_state(simulator, build, case):
     # The state of the averaged converter is the mean current. The switch starts at the lowest one.
     current -= VIN * case.vin * 0.25 * PERIOD * 1e-9 / (INDUCTOR * case.inductor)
     for _ in range(5):
-        lines = [*chip(case), *power_path(case), *start_from(current, voltage, case)]
+        lines = [*chip(case, control=control), *power_path(case)]
+        lines += start_from(current, voltage, case, state)
         waves = run(simulator, build, lines, case.temp_C)
         at = [
             np.array([np.interp(t, waves["time"], waves[k]) for k in ("i_coil", "vout")])

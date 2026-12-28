@@ -54,7 +54,7 @@ The [development plan](plan/freegan_plan.pdf) has a gate at the end of each phas
 
 - **Spread.** The corners come from one small sample of e-mode devices. The spread of the d-mode device is an assumption. There are no models for the mismatch between two transistors on one chip.
 - **Trapping.** The model has no dynamic on-resistance, and no shift of the threshold voltage under stress.
-- **Gate current.** Below 1 µA/mm, the model can have up to 10,000 times too much gate current. It then hides the real off current.
+- **Gate current.** Below 1 µA/mm, the model can have up to 10,000 times too much gate current. It then hides the real off current. At a gate voltage of 5 V and a drain voltage of 0.5 V, it has 3.4 mA/mm, and the published transistor has 1.5 mA/mm. So a gate that drives other gates uses a little too much power.
 - **Breakdown and reliability.** The model does not stop at the limits of the device. The specification sets 15 V for the drain, and a commercial part sets 6 V for the gate.
 
 ### High voltage
@@ -88,7 +88,7 @@ The specification uses the values from the text of the thesis, 1.4 V and −1 V.
 
 - The container is for x86-64 computers only.
 - We tested the quick start on Linux only.
-- No person outside the project has tested the quick start, Lab A, or Lab B. The plan asks for a student who completes Lab A without help.
+- No person outside the project has tested the quick start, or a lab. The plan asks for a student who completes Lab A without help.
 
 ## Help to close a gap
 
@@ -97,6 +97,6 @@ These gaps need something that is not in the kit:
 - public C-V data for a low-voltage e-mode or d-mode GaN HEMT.
 - public curves below 25 °C.
 - one device expert and one EDA expert, to review the [process specification](spec/process_spec.md).
-- people who do Lab A or Lab B and tell us where they get stuck.
+- people who do a lab and tell us where they get stuck.
 
 Read [CONTRIBUTING.md](../CONTRIBUTING.md) first. FreeGaN accepts only public information.
