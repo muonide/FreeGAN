@@ -1,0 +1,13 @@
+* Lab E: the control logic of the boost converter, the answer to step 2.
+.subckt control clk stop pwm vdd gnd sub
+
+* Flip-flop. Its pins are: d clk q
+Xff d clk q vdd gnd sub dff_x1
+
+* Inverter. Its pins are: a y
+Xinv q d vdd gnd sub inv_x1
+
+* NOR gate. Its pins are: a b y
+Xnor q stop pwm vdd gnd sub nor2_x1
+
+.ends

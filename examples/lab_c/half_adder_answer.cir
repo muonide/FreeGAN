@@ -1,0 +1,16 @@
+* Lab C: a half adder from inverters and NOR gates, the answer to step 6.
+.subckt half_adder a b s co vdd gnd sub
+
+* Two inverters. Their pins are: input, output
+Xna a na vdd gnd sub inv_x1
+Xnb b nb vdd gnd sub inv_x1
+
+* Three NOR gates. Their pins are: input, input, output
+* none is high if no input is high.
+Xnone a b none vdd gnd sub nor2_x1
+* co is high if both inputs are high.
+Xco na nb co vdd gnd sub nor2_x1
+* s is high if exactly one input is high.
+Xs none co s vdd gnd sub nor2_x1
+
+.ends

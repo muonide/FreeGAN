@@ -1,0 +1,17 @@
+* Lab C: a half adder from inverters and NOR gates. Replace each ??? with the name of a net.
+* The nets are a, b, na, nb, none, co, and s. You can use a net more than once.
+.subckt half_adder a b s co vdd gnd sub
+
+* Two inverters. Their pins are: input, output
+Xna a na vdd gnd sub inv_x1
+Xnb b nb vdd gnd sub inv_x1
+
+* Three NOR gates. Their pins are: input, input, output
+* none is high if no input is high.
+Xnone a b none vdd gnd sub nor2_x1
+* co is high if both inputs are high.
+Xco ??? ??? co vdd gnd sub nor2_x1
+* s is high if exactly one input is high.
+Xs ??? ??? s vdd gnd sub nor2_x1
+
+.ends
