@@ -28,7 +28,7 @@ from simulate import Case, check, problems  # noqa: E402
 
 LAYOUT, SCHEMATIC = POWER / "gate_driver.gds", POWER / "gate_driver.cir"
 # The typical case, the slowest one, and one of those with the highest output low.
-CASES = [Case(), Case("ss", 150, 0.95, 0.48), Case("sf", 150, 0.95, -0.28)]
+CASES = [Case(), Case("ss", 150, 0.95, 0.57), Case("sf", 150, 0.95, -0.28)]
 
 
 def files(folder):

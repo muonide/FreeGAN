@@ -29,7 +29,7 @@ stack.eps_oxide: This is an assumption. The unknown thickness of the oxide matte
 stack.eps_gan: This is a constant of the material.
 stack.eps_gan_c: This is a constant of the material.
 # The groups below are for the 100 V power transistor. docs/power_device.md uses them.
-hemt_p.ron: This is the only paper found that gives the on-resistance, the width, and the distances of one 100 V device.
+hemt_p.ron: No other public source was found that gives the on-resistance and the width of a 100 V device of imec.
 hemt_p.lg: This is the size of the chosen device.
 hemt_p.lgs: This is the size of the chosen device.
 hemt_p.lgd: This is the size of the chosen device.

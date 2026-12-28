@@ -27,7 +27,7 @@ Run each command in the container, from the top of the repository. Open the plot
 
 | | `hemt_e`, the logic switch | `hemt_p`, the power transistor |
 |---|---|---|
-| Threshold voltage | 1.3 V to 1.8 V, see Lab A | 3.8 V |
+| Threshold voltage | 1.3 V to 1.8 V, see Lab A | 2.3 V |
 | Width in this lab | 18 µm | 1000 µm |
 | Highest drain voltage | 15 V | 100 V |
 
@@ -47,18 +47,18 @@ All results come from simulations. Nobody has made this chip.
 
 First, give both stages the size of a normal logic gate: a load of 6 µm, a switch of 18 µm, and 5 V.
 
-The gate of `hemt_p` needs a charge of about 12 pC until the drain voltage has fallen to half. The load of stage 2 brings this charge. In Lab C, you saw its power: 3.5 mW at 5 V.
+The gate of `hemt_p` needs a charge of about 10 pC until the drain voltage has fallen to half. The load of stage 2 brings this charge. In Lab C, you saw its power: 3.5 mW at 5 V.
 
-**Before you run the command,** calculate the current of the load from this power. Then calculate the time to bring 12 pC. Remember that current is charge per time: 1 mA is 1 pC per ns.
+**Before you run the command,** calculate the current of the load from this power. Then calculate the time to bring 10 pC. Remember that current is charge per time: 1 mA is 1 pC per ns.
 
 ```bash
 examples/lab_d/lab_d.py edges --switch 18 --load 6 --supply 5
 ```
 
 ```text
-Delay to turn on                   19.02 ns
-Fall time of the drain             19.67 ns
-Drain voltage when on               0.45 V
+Delay to turn on                   16.11 ns
+Fall time of the drain             15.86 ns
+Drain voltage when on               0.49 V
 Power of the driver, off            3.84 mW
 ```
 
@@ -75,18 +75,18 @@ examples/lab_d/lab_d.py edges
 ```
 
 ```text
-Delay to turn on                    4.41 ns
-Delay to turn off                   2.97 ns
-Fall time of the drain              2.63 ns
-Drain voltage when on               0.36 V
-Highest gate voltage                6.50 V
+Delay to turn on                    4.30 ns
+Delay to turn off                   2.99 ns
+Fall time of the drain              2.48 ns
+Drain voltage when on               0.40 V
+Highest gate voltage                6.51 V
 Power of the driver, off           29.88 mW
 Power of the driver, on             3.53 mW
 ```
 
 ![Input, gate, and drain at both edges](driver_edges.png)
 
-Look at the blue line at the turn-on. The gate voltage rises, stops for some time at about 4.4 V, and rises again. The flat part is the Miller plateau. During this time, the drain voltage falls.
+Look at the blue line at the turn-on. The gate voltage rises, stops for some time at about 3.9 V, and rises again. The flat part is the Miller plateau. During this time, the drain voltage falls.
 
 **Question 1.** The load is six times wider. Why is the delay not six times shorter?
 
@@ -103,13 +103,13 @@ examples/lab_d/lab_d.py edges --supply 5
 ```
 
 ```text
-Delay to turn on                    4.88 ns
-Drain voltage when on               0.50 V
+Delay to turn on                    4.36 ns
+Drain voltage when on               0.52 V
 ```
 
 This looks fine. **Before you continue,** think of Labs B and C. What do you test next?
 
-The option `--slowest` takes a slow chip at 150 °C. Its supplies are 5 % too low, and `hemt_p` has a threshold voltage that is 0.48 V higher.
+The option `--slowest` takes a slow chip at 150 °C. Its supplies are 5 % too low, and `hemt_p` has a threshold voltage that is 0.57 V higher. It is then 2.9 V, the highest value that the laboratory publishes.
 
 ```bash
 examples/lab_d/lab_d.py edges --supply 5 --slowest
@@ -117,7 +117,7 @@ examples/lab_d/lab_d.py edges --supply 5 --slowest
 
 ```text
 Delay to turn on                    does not switch
-Drain voltage when on              50.36 V
+Drain voltage when on              50.33 V
 ```
 
 ```bash
@@ -125,8 +125,8 @@ examples/lab_d/lab_d.py edges --slowest
 ```
 
 ```text
-Delay to turn on                   17.82 ns
-Drain voltage when on               0.73 V
+Delay to turn on                   16.67 ns
+Drain voltage when on               0.86 V
 ```
 
 With 5 V, the power transistor of this chip never turns on completely. With 6.5 V, it does.
@@ -152,11 +152,11 @@ The fast ripple at the turn-off comes from the inductance of the wires. Its posi
 Now read the terminal:
 
 ```text
-Energy of the turn-on               5.25 nJ
-Energy of the turn-off              1.83 nJ
-Energy of both edges                7.07 nJ
-  Edges                             7.07 mW
-  While it is on                   10.69 mW
+Energy of the turn-on               5.86 nJ
+Energy of the turn-off              1.85 nJ
+Energy of both edges                7.71 nJ
+  Edges                             7.71 mW
+  While it is on                   11.90 mW
   Driver                           16.70 mW
 ```
 
@@ -169,8 +169,8 @@ examples/lab_d/lab_d.py energy --load 18
 ```
 
 ```text
-Energy of both edges               10.64 nJ
-  Driver                            9.96 mW
+Energy of both edges               11.54 nJ
+  Driver                            9.97 mW
 ```
 
 ```bash
@@ -178,7 +178,7 @@ examples/lab_d/lab_d.py energy --load 72
 ```
 
 ```text
-Energy of both edges                5.22 nJ
+Energy of both edges                5.71 nJ
   Driver                           30.19 mW
 ```
 
@@ -189,7 +189,7 @@ A strong driver makes the edges cheaper, but it uses more power itself.
 | Load of stage 2 | Edges + driver at 1 MHz | Edges + driver at 10 MHz |
 |---|---|---|
 | 18 µm | | |
-| 36 µm | 7.1 + 16.7 = 23.8 mW | |
+| 36 µm | 7.7 + 16.7 = 24.4 mW | |
 | 72 µm | | |
 
 **Question 6.** The part "while it is on" does not change with the frequency. How can you make it smaller, and what gets worse then?
@@ -203,9 +203,9 @@ examples/lab_d/lab_d.py edges --switch 108
 ```
 
 ```text
-Delay to turn on                    3.79 ns
-Delay to turn off                   2.55 ns
-Drain voltage when on               0.36 V
+Delay to turn on                    3.67 ns
+Delay to turn off                   2.56 ns
+Drain voltage when on               0.40 V
 ```
 
 This driver is smaller, and it is even faster than the driver of the kit. **What could be wrong with it?** Think about it before you continue.
@@ -225,7 +225,7 @@ examples/lab_d/lab_d.py hold --switch 108
 ```
 
 ```text
-Highest gate voltage                2.36 V
+Highest gate voltage                2.24 V
 ```
 
 Open `build/lab_d/hold.png` to see the gate voltage. Now test both drivers on the slowest chip:
@@ -235,7 +235,7 @@ examples/lab_d/lab_d.py hold --slowest
 ```
 
 ```text
-Highest gate voltage                2.06 V
+Highest gate voltage                2.03 V
 ```
 
 ```bash
@@ -243,12 +243,12 @@ examples/lab_d/lab_d.py hold --switch 108 --slowest
 ```
 
 ```text
-Highest gate voltage                3.71 V
+Highest gate voltage                3.31 V
 ```
 
 **Question 7.** What pushes the gate up, and why does a wide switch help?
 
-**Question 8.** The threshold voltage of `hemt_p` is 3.8 V in the typical case, and can be 0.28 V lower. Is the driver with 108 µm safe? What happens in a power circuit if it is not?
+**Question 8.** The threshold voltage of `hemt_p` is 2.3 V in the typical case, and the test of the kit also uses a value that is 0.28 V lower. Is the driver with 108 µm safe? What happens in a power circuit if it is not?
 
 This is a true story. The first driver of this kit had a switch of 108 µm, and it failed this test in 30 of 61 cases.
 
@@ -283,7 +283,7 @@ The power transistor is fully on, although the input is low.
 - **Trapping.** After a real GaN transistor blocks a high voltage, its on-resistance is higher for some time. The model does not have this effect, so its losses are too low.
 - **Speed.** The model of the logic transistors is probably too fast. The switching times of `hemt_p` are not confirmed either.
 - **Protection.** Nothing on this chip checks the supplies, the current, or the temperature.
-- **Wires.** This lab leaves out the wires of the driver. With them, the delay to turn on is 4.49 ns.
+- **Wires.** This lab leaves out the wires of the driver. With them, the delay to turn on is 4.35 ns.
 
 The [limitations](../limitations.md#high-voltage) have more details.
 

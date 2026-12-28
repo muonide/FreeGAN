@@ -51,6 +51,14 @@ This part is an explanation after the first look. **It is not a prediction, and 
 
 **What this means for the kit:** do not trust the switching times of `hemt_p` in a real package within 30 %. The closest match, for the turn-on of the chip, is only two values.
 
+### The card changed after this test
+
+On 2026-12-28, `hemt_p` got a new card, see [power_device.md](../docs/power_device.md#why-the-card-changed-on-2026-12-28). The main reason is not this test. The old threshold voltage came from a transistor that is not typical. We did not fit the new card to these circuits.
+
+- This page and all its files keep the old card, which is in [gate_driver/card_test_f/](gate_driver/card_test_f/). So the scripts still give the committed numbers.
+- The new card is much closer to the transistor of the board. At 5 V on the drain and 3 V to 5 V on the gate, its current is 3 % to 16 % too high. The old card gave almost no current at 3 V to 3.5 V. The new fit does not use these curves.
+- We did not repeat the test with the new card. The results are open now, so a second run cannot be a prediction.
+
 ## Sources
 
 | Source | Closed until step 5 |

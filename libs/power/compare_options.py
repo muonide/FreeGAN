@@ -19,7 +19,7 @@ from pathlib import Path
 import numpy as np
 from simulate import HERE, TOLERANCE, VDR, Case, measure, pulse_test, run
 
-SLOW = Case("ss", 150, 1 - TOLERANCE, 0.48)
+SLOW = Case("ss", 150, 1 - TOLERANCE, 0.57)
 FIRST = [("n1", "in", "vss", "e", 18), ("vdd", "n1", "n1", "d", 6)]
 INVERTERS = [*FIRST, ("out", "n1", "vss", "e", 288), ("vdr", "out", "out", "d", 36)]
 FOLLOWER = [

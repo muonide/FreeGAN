@@ -13,3 +13,5 @@ wang2025_e,wang2025trigate,e-mode,Si,2,3,5,100,23,0.25,18 nm Al2O3 on fins of 56
 wang2025_d,wang2025trigate,d-mode,Si,2,3,5,100,23,0.25,18 nm Al2O3 on fins of 125 nm,not stated,25,0.05,7,"substrate connection; W is the footprint"
 you2019_lv,you2019mvsg,e-mode,SOI or poly-AlN,1.3,0.75 (yamashita2018driver),1.5,6,,,p-GaN,yes,25 to 150,0.03,2,"layers, sweep direction, substrate connection"
 you2019_hv,you2019mvsg,e-mode,SOI or poly-AlN,1.3,0.75 (yamashita2018driver),6,36000,,,p-GaN,yes,25 to 150,0.03,2,"layers, sweep direction, substrate connection; 200 V device"
+imec2020_hv,imec2020ganic,e-mode,SOI,1.3 (yamashita2018driver),0.75 (yamashita2018driver),6 (you2019mvsg),36000,,,p-GaN,yes,25,0.05,2,"layers, sweep direction, substrate connection; 200 V device, and its output curve at 7 V agrees with you2019_hv within 2 %"
+hirata2026_hv,hirata2026gate,e-mode,SOI,,,,,,,p-GaN (Schottky),not stated,25,0.03,2,"W, distances, layers; 100 V device"

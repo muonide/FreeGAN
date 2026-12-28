@@ -61,6 +61,9 @@ def measured(target):
         for curve, (row, xs, ys) in read_curves(name, x, y, ids).items():
             floor = target.get("gate_floor", 0) if kind == "gate" else target.get("floor", 1e-5)
             fixed = float(row[bias] or 0) if bias else 0.0
+            if kind == "transfer":
+                use = xs <= target.get("transfer_max", np.inf)
+                xs, ys = xs[use], ys[use]
             result.append(
                 {"id": curve, "kind": kind, "temp": float(row["temp_C"]), "bias": fixed,
                  "x": xs, "y": ys, "floor": floor}
@@ -275,7 +278,7 @@ def make_card(target, names, x):
     # MVSG derives the access resistance from rsh only if these mobilities agree.
     card["mu0rs"] = card["mu0rd"] = card["mu0"]
     # The MVSG source asks for this ratio of alpha to ss.
-    card["alpha"] = 3.5 * card["ss"] / 0.065
+    card.setdefault("alpha", 3.5 * card["ss"] / 0.065)
     if not card["igmod"]:
         return card
     card["ijd"], card["irecd"] = card["ijs"], card["irecs"]
@@ -311,7 +314,7 @@ def search(target, curves, osdi, pool, starts, seed):
 
     def values(u):
         x = low + u * (high - low)
-        return np.where(logs, 10.0**x, x)
+        return np.where(logs, 10.0 ** np.where(logs, x, 0), x)
 
     def residual(u):
         try:
@@ -428,11 +431,11 @@ def write_card(name, target, card, folder):
         path.write_text("\n".join(lines), encoding="utf-8")
 
 
-# From cold to hot, for plots with one to five temperatures
+# From cold to hot, for plots with one to six temperatures
 BLUE, TEAL, GOLD, ORANGE, RED = "#1f5fa8", "#1a9988", "#c49a00", "#e07020", "#b02020"
 COLORS = {
     1: [BLUE], 2: [BLUE, RED], 3: [BLUE, GOLD, RED], 4: [BLUE, TEAL, GOLD, RED],
-    5: [BLUE, TEAL, GOLD, ORANGE, RED],
+    5: [BLUE, TEAL, GOLD, ORANGE, RED], 6: [BLUE, "#3f8fd0", TEAL, GOLD, ORANGE, RED],
 }  # fmt: skip
 
 

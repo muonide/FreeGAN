@@ -48,10 +48,11 @@ mim.thickness,Thickness of the silicon nitride of a MIM capacitor,nm,1,400,400,4
 mim.voltage,Operating voltage of a MIM capacitor with 400 nm of silicon nitride,V,1,48,48,48,This is the design voltage of the one published capacitor.
 pad.wire,Diameter of the bond wire on the Ti/Au pads,um,1,25.4,25.4,25.4,This is the wire that the authors of the chosen process used.
 access.rsh_exponent,"Growth of the sheet resistance with the absolute temperature, as a power",dimensionless,1,1.56,1.56,1.56,The search found one open paper with the sheet resistance at several temperatures.
-hemt_p.ron,On-resistance times width of the 100 V e-mode HEMT,ohm*mm,1,4.69,4.69,4.69,"This is the only paper found that gives the on-resistance, the width, and the distances of one 100 V device."
+hemt_p.ron,On-resistance times width of the 100 V e-mode HEMT,ohm*mm,2,3.5,4.095,4.69,No other public source was found that gives the on-resistance and the width of a 100 V device of imec.
 hemt_p.lg,Gate length of the 100 V e-mode HEMT,um,1,1.3,1.3,1.3,This is the size of the chosen device.
 hemt_p.lgs,Gate-to-source distance of the 100 V e-mode HEMT,um,1,0.75,0.75,0.75,This is the size of the chosen device.
 hemt_p.lgd,Gate-to-drain distance of the 100 V e-mode HEMT,um,1,4,4,4,This is the size of the chosen device.
 hemt_p.lfp,Field plate length of the 100 V e-mode HEMT,um,1,0.65,0.65,0.65,This is the size of the chosen device.
 rating.vds_power,Largest drain voltage of a 100 V e-mode HEMT,V,1,100,100,100,"This is a rating of one commercial part, not a device parameter."
 rating.vgs_power,Largest gate voltage of a p-GaN gate HEMT of imec,V,1,7,7,7,This is a limit for the gate driver. It comes from the laboratory of the chosen device.
+hemt_p.vth,Threshold voltage of an e-mode power HEMT of imec,V,3,2.3,2.35,2.5,

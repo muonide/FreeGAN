@@ -37,6 +37,8 @@ def card_values(name, simulator):
     text = (MODELS / "cards" / simulator / f"{name}.lib").read_text(encoding="utf-8")
     # The card gives tss as a factor of ss: ss={0.1*(1+0.002*(temper-25))}
     text = re.sub(r"\{([\d.e-]+)\*\(1\+([\d.e-]+)\*\(\w+-25\)\)\}", r"\1 tss=\2", text)
+    # The thermal resistance is for each meter of width: rth={0.03/w}
+    text = re.sub(r"\{([\d.e-]+)/w\}", r"\1", text)
     return dict(re.findall(r"(\w+)=([-+.\deE]+)(?=\s)", text))
 
 
@@ -50,13 +52,20 @@ def test_card_has_the_fitted_values(name, simulator):
 
 @pytest.mark.parametrize("simulator", ["ngspice", "xyce"])
 def test_power_card(simulator):
-    """hemt_p meets the limits of Gate 2, except the one for the threshold voltage."""
+    """hemt_p meets the limits of Gate 2, and agrees with published values outside its fit."""
     result = json.loads((MODELS / "fit" / "power" / "summary.json").read_text(encoding="utf-8"))
     gate, drain = result["gate_region"], result["drain_region"]
     assert gate["on_rms_percent"] <= 10
+    for measured, simulated in gate["threshold_V"].values():
+        assert abs(simulated - measured) <= 0.1
     assert max(drain["rms_percent"].values()) <= 15
     # The published on-resistance of the 100 V transistor. The fit does not use it.
-    assert result["checks"]["100v"]["ron_ohm_mm_vgs7_25C"] == pytest.approx(4.69, rel=0.1)
+    ron = [result["checks"]["100v"][f"ron_ohm_mm_vgs7_{temp}C"] for temp in (25, 150)]
+    assert ron[0] == pytest.approx(4.69, rel=0.1)
+    assert ron[1] / ron[0] == pytest.approx(1.94, rel=0.1)
+    # The transistor that yamashita2018driver tested
+    for published, simulated in result["checks"]["id_A_150mm_5V"].values():
+        assert simulated == pytest.approx(published, rel=0.2)
     card = card_values("hemt_p", simulator)
     for parameter, value in (gate["free"] | drain["free"]).items():
         assert float(card[parameter]) == pytest.approx(value, rel=1e-3), parameter

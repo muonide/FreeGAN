@@ -18,7 +18,7 @@ import numpy as np
 from scipy.optimize import least_squares
 
 HERE = Path(__file__).resolve().parent
-CARD = HERE.parent / "models" / "cards" / "ngspice" / "hemt_p.lib"
+CARD = HERE / "gate_driver" / "card_test_f" / "ngspice" / "hemt_p.lib"  # As it was in test F
 WIDTH, LGD = 150, 6  # mm and um
 START = {"vto": 3.452, "vx0": 63360.0, "mu0": 0.1041, "series": 1e-3}
 

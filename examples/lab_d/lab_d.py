@@ -28,7 +28,7 @@ from simulate import OFF_EDGE, Case, hold_test, measure, pulse_test, run  # noqa
 ON, OFF = 400, 500  # ns, when the input of the driver starts to change
 EDGE = 40  # ns, longer than each edge
 BLUE, GREEN, RED = "#1f5fa8", "#1e8449", "#c0392b"
-SLOWEST = Case("ss", 150, 0.95, 0.48)  # Slow chip, hot, low supplies, high threshold voltage
+SLOWEST = Case("ss", 150, 0.95, 0.57)  # Slow chip, hot, low supplies, high threshold voltage
 
 
 def driver(args):

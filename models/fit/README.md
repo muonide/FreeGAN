@@ -168,31 +168,31 @@ A value of 1e-16 F on a 10 µm device is the same as 1e-11 F for each meter. It 
 
 ## The 100 V power transistor
 
-`fit_power.py` makes the card `hemt_p` in about one minute. [docs/power_device.md](../../docs/power_device.md) gives the sources, the checks, and the limits.
+`fit_power.py` makes the card `hemt_p` in about two minutes. [docs/power_device.md](../../docs/power_device.md) gives the sources, the checks, and the limits.
 
-1. It fits the current of a low-voltage transistor, with the method of `fit.py`.
-2. It fits the capacitances of a 200 V transistor from the same laboratory. This step keeps the values of step 1.
+1. It fits the current of a 200 V transistor, with the method of `fit.py`.
+2. It fits the capacitances of the same transistor. This step keeps the values of step 1.
 3. It sets the drain length to 4 µm, the value of the published 100 V transistor.
 
 | Quantity | Error, RMS | Limit of Gate 2 |
 |---|---|---|
-| Drain current of the low-voltage transistor, 25 °C to 150 °C | 7.1 % | 10 % |
-| Threshold voltage at 25 °C and 150 °C | **−0.20 V** and −0.04 V | 0.1 V |
-| Gate-to-source capacitance of the 200 V transistor | 1.8 % | 15 % |
-| Drain-to-source capacitance of the 200 V transistor | 7.9 % | 15 % |
-| Gate-to-drain capacitance of the 200 V transistor | 6.6 % | 15 % |
-| Drain current of the 200 V transistor at 25 °C, not fitted | 9.6 % | 10 % |
-| Drain current of the 200 V transistor at 150 °C, not fitted | **27.9 %** | 10 % |
+| Drain current of the output curves, 25 °C to 150 °C | 2.9 % | 10 % |
+| Threshold voltage at 25 °C | −0.03 V | 0.1 V |
+| Gate-to-source capacitance | 1.7 % | 15 % |
+| Drain-to-source capacitance | 8.0 % | 15 % |
+| Gate-to-drain capacitance | 6.9 % | 15 % |
 
-The threshold voltage misses its limit. The published transfer curve rises in a straighter line than the model can follow.
+The first row counts the points of the output curves above 14 mA/mm. The transfer curve has a drain voltage of only 0.1 V, so all of its currents are smaller. Its error is 0.22 decades, mostly below the threshold voltage, where the published current falls more slowly than that of the model.
 
-These values are assumptions, because no source gives them:
+Some values need an explanation:
 
-- `cg` comes from the layers of `zhai2025_e`. The curves of the low-voltage transistor do not include a capacitance.
-- `rsh` is 600 Ω/sq, between two published values. It sets the on-resistance of the drain region. For the 100 V transistor, 500 Ω/sq to 765 Ω/sq gives 4.1 Ω·mm to 5.4 Ω·mm.
-- `rth` and `cth` come from the logic cards.
+- `cg` comes from a measured gate charge. The slope of the charge is two times larger above the threshold voltage than below it (`hirata2026gate`). We assume that this ratio is the same for the 200 V transistor.
+- `rsh` is free, and the fit gives 369 Ω/sq. The published values are 500 Ω/sq and 600 Ω/sq. With 500 Ω/sq, the current at 25 °C and a low drain voltage is 6 % too low, and the on-resistance rises by a factor of only 1.7 up to 150 °C. So `rsh` is an effective value: the curves show how much resistance changes with the gate voltage, but not where the rest of it is.
+- `alpha` is free here. `fit.py` links it to `ss` for the logic cards.
+- `rth` comes from the fall of the current at a high power. `cth` comes from the logic cards.
+- `vtzeta` comes from the low-voltage transistor of `you2019mvsg`, because the hot curves have only one gate voltage.
 
-Six parameters stop at a limit: `ss`, `delta1`, `mtheta`, `rcs`, `irecs`, and `pgsrecs`. The limit of `rcs` is the lowest contact resistance that we think is credible. Without it, the fit moves resistance from the contact to the channel.
+Five parameters stop at a limit: `ss`, `rcs`, `vzeta`, `irecs`, and `pgsrecs`. The limits of `ss` and `rcs` are our choice of the largest credible value.
 
 `minc` is 1e-11 F for each meter of width, ten times the value of the logic cards. With the lower value, 7 of 108 switching runs stopped in ngspice.
 
