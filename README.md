@@ -6,6 +6,19 @@ FreeGaN is an open, predictive process design kit (PDK) for gallium nitride on s
 
 **Version 0.1.0-preview.1. This is a preview, not a release.** It has one path from end to end: published device curves, fitted transistor models, and an inverter layout that passes DRC and LVS. No phase gate of the plan has passed yet. Read the [limitations](docs/limitations.md) before you use a result.
 
+**"Predictive" does not mean accurate.** It means that the kit describes a process that nobody runs, as other predictive PDKs do. We test the models against published circuits that the fit does not use, and most of these tests failed:
+
+| [Test](validation/README.md) | Values inside the limits |
+|---|---|
+| A, inverters of another process, 25 °C to 200 °C | 33 of 45 |
+| B, inverter and ring oscillators of the FreeGaN process | 11 of 13 |
+| C, flip-flop, latch, and logic gates | 9 of 28 |
+| D, inverters at 300 °C | 8 of 23 |
+| E, inverters of two other processes | 9 of 50 |
+| F, the 100 V transistor in two gate driver circuits | 3 of 7 |
+
+These are the first results of each test. Later models do better in test C, but they are not a blind test. Use the kit to learn, and to compare designs with each other. Do not use it to promise the performance of a real chip.
+
 | The preview has | It does not have yet |
 |---|---|
 | One e-mode and one d-mode HEMT for 5 V logic | 650 V devices |
@@ -175,7 +188,8 @@ The [design rules](docs/design_rules.md) give the process steps, and the smalles
 ## Next steps
 
 - **Learn:** do [Lab A](docs/labs/lab_a.md), device curves and parameter extraction. Then do [Lab B](docs/labs/lab_b.md), the inverter and the ring oscillator. [Labs C, D, and E](docs/labs/README.md) go from logic gates to a power converter that your own logic controls.
-- **Draw a transistor:** use the [Pcells](pcells/README.md).
+- **Design your own cell:** follow [one new circuit](examples/follower/README.md) from the schematic to a checked layout.
+- **Draw in a window:** open the [Pcells](pcells/README.md) in KLayout.
 - **Look up a rule or a source:** read the [design rules](docs/design_rules.md) and the [device data](docs/target_devices.md).
 - **Help:** read [CONTRIBUTING.md](CONTRIBUTING.md). The [limitations](docs/limitations.md) list the gaps that need work. Most of them need public data or a reviewer.
 

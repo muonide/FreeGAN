@@ -2,13 +2,39 @@
 
 `freegan_pcells.py` holds the parameterized layouts of the two logic HEMTs, `hemt_e` and `hemt_d`, and of the 100 V power HEMT, `hemt_p`. Phase 4 adds the other devices.
 
-Open the library in the KLayout window:
+A script can place them, as in [your own cell](../examples/follower/README.md). You can also place them in the KLayout window.
+
+## Open the KLayout window
+
+The tool container has no screen. If you start the window in the container of the quick start, the command prints nothing and never ends. Use one of these ways instead.
+
+**Linux:** give the container your screen. Run these commands on your computer, from the top of the repository:
+
+```bash
+xhost "+si:localuser:$(id -un)"
+docker run --rm -it --user "$(id -u):$(id -g)" -v "$PWD:/work" \
+  -e DISPLAY -e QT_QPA_PLATFORM=xcb -v /tmp/.X11-unix:/tmp/.X11-unix \
+  "ghcr.io/muonide/freegan-tools:$(docker/image_tag.sh)" \
+  klayout -e -l tech/freegan.lyp -rm pcells/freegan_pcells.py
+```
+
+We tested the second command with a virtual X11 screen, not yet on a desktop.
+
+**macOS and Windows:** install [KLayout](https://www.klayout.de/build.html), version 0.30.14, as in the container. Then start it from the top of the repository. We have not tested this yet.
 
 ```bash
 klayout -e -l tech/freegan.lyp -rm pcells/freegan_pcells.py
 ```
 
-Then use Edit > Instance, and choose the library `FreeGaN`.
+To place a transistor:
+
+1. Use File > New Layout, and give the top cell the name of your subcircuit.
+2. Use Edit > Instance, and choose the library `FreeGaN`.
+3. Choose `hemt_e`, `hemt_d`, or `hemt_p`, and set its sizes.
+
+If you see only empty boxes, use Display > Full Hierarchy. Save the layout as a GDS file in `build/`, and then [check it](../tech/README.md#check-a-layout) in the container.
+
+## Sizes
 
 | Parameter | Meaning | Range for logic | Range of `hemt_p` |
 |---|---|---|---|
