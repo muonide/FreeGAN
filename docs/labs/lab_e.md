@@ -181,7 +181,9 @@ Efficiency                    92.4 %
 
 The efficiency is the power to the load, divided by all the power that goes in.
 
-The logic and the driver together cause more than half of the loss, although no power for the load goes through them.
+The loss at the edges is the least certain number here, because measurements do not confirm the switching times of `hemt_p`. A real chip can have a clearly different value.
+
+In this simulation, the logic and the driver together cause more than half of the loss, although no power for the load goes through them.
 
 **Question 5.** The logic has the largest loss of all. Use the rule from Lab C: about how many outputs of its gates are low at the same time?
 

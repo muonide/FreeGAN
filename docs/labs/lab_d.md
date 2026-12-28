@@ -41,6 +41,8 @@ The inductor at 50 V keeps its current flowing. When `hemt_p` is off, the curren
 
 All results come from simulations. Nobody has made this chip.
 
+**Do not trust the switching times and energies as real values.** Measurements of real circuits do not confirm them. A real transistor can switch much faster or more slowly. Use the numbers to compare one design with another, and to learn what causes a change.
+
 ## Step 1: Can the logic do it alone?
 
 First, give both stages the size of a normal logic gate: a load of 6 µm, a switch of 18 µm, and 5 V.
@@ -278,8 +280,8 @@ The power transistor is fully on, although the input is low.
 
 ## What this simulation leaves out
 
-- **Trapping.** After a real GaN transistor blocks a high voltage, its on-resistance is higher for some time. The model does not have this effect, so the real losses are higher.
-- **Speed.** The model of the logic transistors is probably too fast, so the real delays are longer.
+- **Trapping.** After a real GaN transistor blocks a high voltage, its on-resistance is higher for some time. The model does not have this effect, so its losses are too low.
+- **Speed.** The model of the logic transistors is probably too fast. The switching times of `hemt_p` are not confirmed either.
 - **Protection.** Nothing on this chip checks the supplies, the current, or the temperature.
 - **Wires.** This lab leaves out the wires of the driver. With them, the delay to turn on is 4.49 ns.
 
