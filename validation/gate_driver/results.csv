@@ -1,0 +1,39 @@
+circuit,note,threshold_shift_V,quantity,measured,predicted,error_percent,limit_percent,inside
+chip,,-0.28,VGS_peak_V,10.5,10.52,0,10,yes
+chip,,-0.28,ton_ns,3.8,3.58,-6,30,yes
+chip,,0,VGS_peak_V,10.5,10.37,-1,10,yes
+chip,,0,ton_ns,3.8,3.63,-4,30,yes
+chip,,0.48,VGS_peak_V,10.5,10.13,-4,10,yes
+chip,,0.48,ton_ns,3.8,3.63,-4,30,yes
+chip,package 0.9 nF,0,VGS_peak_V,10.5,13.82,32,10,no
+chip,package 0.9 nF,0,ton_ns,3.8,2.65,-30,30,no
+board,,-0.28,VGS_peak_V,6.9,5.77,-16,10,no
+board,,-0.28,tr_GS_ns,5.2,43.50,737,30,no
+board,,-0.28,tf_GS_ns,7,23.05,229,30,no
+board,,-0.28,ton_ns,26.4,27.25,3,30,yes
+board,,-0.28,toff_ns,49,16.70,-66,30,no
+board,,0,VGS_peak_V,6.9,5.77,-16,10,no
+board,,0,tr_GS_ns,5.2,46.22,789,30,no
+board,,0,tf_GS_ns,7,21.82,212,30,no
+board,,0,ton_ns,26.4,30.58,16,30,yes
+board,,0,toff_ns,49,15.43,-69,30,no
+board,,0.48,VGS_peak_V,6.9,5.77,-16,10,no
+board,,0.48,tr_GS_ns,5.2,10.88,109,30,no
+board,,0.48,tf_GS_ns,7,19.99,186,30,no
+board,,0.48,ton_ns,26.4,39.25,49,30,no
+board,,0.48,toff_ns,49,13.55,-72,30,no
+board,package 0.9 nF,0,VGS_peak_V,6.9,5.78,-16,10,no
+board,package 0.9 nF,0,tr_GS_ns,5.2,8.94,72,30,no
+board,package 0.9 nF,0,tf_GS_ns,7,20.07,187,30,no
+board,package 0.9 nF,0,ton_ns,26.4,34.73,32,30,no
+board,package 0.9 nF,0,toff_ns,49,36.85,-25,30,yes
+board,card of the tested transistor,0,VGS_peak_V,6.9,5.77,-16,10,no
+board,card of the tested transistor,0,tr_GS_ns,5.2,40.36,676,30,no
+board,card of the tested transistor,0,tf_GS_ns,7,28.04,301,30,no
+board,card of the tested transistor,0,ton_ns,26.4,22.83,-14,30,yes
+board,card of the tested transistor,0,toff_ns,49,22.36,-54,30,no
+board,card of the tested transistor package 0.9 nF,0,VGS_peak_V,6.9,5.77,-16,10,no
+board,card of the tested transistor package 0.9 nF,0,tr_GS_ns,5.2,41.19,692,30,no
+board,card of the tested transistor package 0.9 nF,0,tf_GS_ns,7,27.04,286,30,no
+board,card of the tested transistor package 0.9 nF,0,ton_ns,26.4,26.75,1,30,yes
+board,card of the tested transistor package 0.9 nF,0,toff_ns,49,41.47,-15,30,yes

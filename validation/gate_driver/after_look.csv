@@ -1,0 +1,4 @@
+circuit,supply_V,threshold_shift_V,note,VGS_high_V,VGS_peak_V,tr_GS_ns,tf_GS_ns,ton_ns,toff_ns
+board,5.78,0,"package 0.9 pF, fast driver",5.78,5.78,5.94,20.94,25.11,14.55
+board,5.78,0,"package 0.9 nF, fast driver",5.78,6.97,5.02,19.44,29.15,36.22
+board,5.78,0,"package 0.9 nF, fast driver, card of the tested transistor",5.78,6.10,4.15,26.39,22.41,40.83

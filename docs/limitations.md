@@ -64,6 +64,7 @@ There is one power device, `hemt_p` for 100 V. It has a model card and a layout 
 - **It is a combination.** Its current comes from a low-voltage transistor, and its capacitances come from a 200 V transistor of the same laboratory. Only its on-resistance is checked against a published 100 V transistor.
 - **The threshold voltage is 0.2 V too low** compared with the published curve. The limit of Gate 2 is 0.1 V.
 - **The current is too low in saturation for the 200 V transistor**, by up to 16 % at 25 °C and 33 % at 150 °C.
+- **Its switching times are not confirmed.** In [test F](../validation/gate_driver.md), only 3 of 7 predictions for two published circuits were inside the limits. The packages and the driver of these circuits are not fully published, and this caused part of the errors.
 - **It has no trapping.** The losses of a converter are too low.
 - **The [gate driver](../libs/power/README.md) has little margin.** Its highest gate voltage is 0.17 V below the limit, and it works only up to 50 mA for a 1 mm transistor. It needs the 5 V supply before the 6.5 V supply.
 - **The [boost converter](../examples/boost/README.md) has no control loop and no protection.** It needs a slow start and a load. Without a load, its output rises above the limit of the transistor. Its simulation leaves out the losses in the core of the inductor.
