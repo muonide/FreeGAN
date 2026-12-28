@@ -15,6 +15,7 @@ It has one path from end to end: published device curves, fitted models, and an 
 - Add Lab B, the inverter and the ring oscillator.
 - Add the limitations page.
 - Add a drawing of the layer stack and the layer tables to the main README.
+- Extend the prior-art check to GaN power kits and to teaching material.
 
 ### Devices and data
 
