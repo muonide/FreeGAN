@@ -6,8 +6,9 @@ also in yamashita2018driver (Figs. 14 and 15, Tables I, III, and V).
 board: the packaged 150 mm transistor with a commercial driver of yamashita2018driver (Fig. 11).
 
 The papers do not state the gate supply, so the script predicts every value for a range of supplies.
-gate_driver.md has all assumptions. The script writes gate_driver/predicted.csv. Run it in the tool
-container, after models/mvsg/build.sh.
+gate_driver.md has all assumptions. The script writes gate_driver/predicted.csv. With --chip-supply
+it writes predicted_at_supply.csv, and with --after-look it writes after_look.csv. Run it in the
+tool container, after models/mvsg/build.sh.
 """
 
 import argparse
@@ -189,7 +190,7 @@ def board(simulator, case):
     ]
 
 
-def run(simulator, build, case, tolerances=(3e-4, 2e-4, 1e-3, 1e-4)):
+def run(simulator, build, case, tolerances=(3e-4, 2e-4, 1e-3, 1e-4, 5e-4, 2e-3)):
     """Simulate, and return the time in ns, the gate voltage, and the drain voltage."""
     lines = {"chip": chip, "board": board}[case.circuit](simulator, case)
     # The test points of the chip are inside the package. Those of the board are at its pins.
@@ -197,7 +198,7 @@ def run(simulator, build, case, tolerances=(3e-4, 2e-4, 1e-3, 1e-4)):
     build = build.resolve()
     stop = FIRST + 2 * PERIOD[case.circuit]
     log = ""
-    for step, reltol in zip((0.1, 0.06, 0.05, 0.15), tolerances, strict=False):
+    for step, reltol in zip((0.1, 0.06, 0.05, 0.15, 0.08, 0.1), tolerances, strict=False):
         with tempfile.TemporaryDirectory() as folder:
             table = Path(folder, "out.txt")
             tran = f"tran 0.05n {stop}n 0 {step}n"
@@ -298,6 +299,8 @@ def main():
     parser.add_argument("build", type=Path, help="directory with mvsg.osdi and mvsg.so")
     parser.add_argument("--jobs", type=int, default=4)
     parser.add_argument("--check", action="store_true", help="only compare two ways to simulate")
+    parser.add_argument("--chip-supply", type=float, help="only predict the chip at this supply")
+    parser.add_argument("--after-look", action="store_true", help="explain the errors of the board")
     args = parser.parse_args()
 
     if args.check:
@@ -320,10 +323,21 @@ def main():
         print(case, {name: round(value, 2) for name, value in found.items()}, flush=True)
         return found
 
-    cases = all_cases()
+    name, cases = "predicted.csv", all_cases()
+    if args.chip_supply:
+        name = "predicted_at_supply.csv"
+        cases = [Case("chip", args.chip_supply, shift) for shift in SHIFTS]
+        cases.append(replace(cases[0], note=PRINTED, cds="0.9n"))
+    if args.after_look:
+        # Not a prediction. The driver has fast output edges, about 1 ns.
+        name, cases = "after_look.csv", []
+        for cds, tested in (("0.9p", False), ("0.9n", False), ("0.9n", True)):
+            note = "package 0.9 " + ("nF" if cds == "0.9n" else "pF") + ", fast driver"
+            note += ", card of the tested transistor" * tested
+            cases.append(Case("board", 5.78, note=note, tested=tested, cds=cds, slow=0.1))
     with ThreadPoolExecutor(args.jobs) as pool:
         results = list(pool.map(predict, cases))
-    with open(HERE / "gate_driver" / "predicted.csv", "w", newline="", encoding="utf-8") as file:
+    with open(HERE / "gate_driver" / name, "w", newline="", encoding="utf-8") as file:
         writer = csv.writer(file, lineterminator="\n")
         writer.writerow(["circuit", "supply_V", "threshold_shift_V", "note", *RESULTS])
         for case, found in zip(cases, results, strict=True):

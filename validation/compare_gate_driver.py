@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Compare the predictions of test F with the measured values, by the rules in gate_driver.md.
 
-It reads gate_driver/predicted.csv and gate_driver/measured.csv, and writes gate_driver/results.csv.
+It reads the predictions and gate_driver/measured.csv, and writes the result of every value.
 """
 
+import argparse
 import csv
 from pathlib import Path
 
@@ -33,7 +34,12 @@ def at_supply(rows, high, name):
 
 
 def main():
-    predicted, results = read("predicted.csv"), []
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    parser.add_argument("--out", type=Path, default=HERE / "results.csv")
+    args = parser.parse_args()
+    predicted, results = read("predicted.csv") + read("predicted_at_supply.csv"), []
     for row in read("measured.csv"):
         circuit, high = row["circuit"], float(row["VGS_high_V"])
         for note in ("", PRINTED, CARD, f"{CARD} {PRINTED}"):
@@ -51,7 +57,7 @@ def main():
                         [circuit, note, f"{shift:g}", name, f"{measured:g}", f"{value:.2f}"]
                         + [f"{error:.0f}", limit, "yes" if abs(error) <= limit else "no"]
                     )
-    with open(HERE / "results.csv", "w", newline="", encoding="utf-8") as file:
+    with open(args.out, "w", newline="", encoding="utf-8") as file:
         writer = csv.writer(file, lineterminator="\n")
         writer.writerow(HEADER)
         writer.writerows(results)

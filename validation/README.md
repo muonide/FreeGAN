@@ -60,7 +60,7 @@ The results on the rest of this page are those of round 1. `round2/` has the sam
 
 ## Test F: published gate drivers
 
-[gate_driver.md](gate_driver.md) has the rules for a test of the 100 V transistor in published circuits. The page also records what the papers measured, and what they only simulated.
+[gate_driver.md](gate_driver.md) has the rules and the results of a test of the 100 V transistor in two published circuits. We committed the predictions before we opened the measured results. It failed: 3 of 7 values are inside the limits. For a GaN driver chip, the peak gate voltage and the turn-on time are within 4 %, but the turn-off time is too long. For a packaged transistor, 4 of 5 values are outside, mostly because of two wrong assumptions about the test board.
 
 ## Round 4: low drain voltage
 

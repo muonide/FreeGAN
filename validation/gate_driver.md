@@ -1,8 +1,55 @@
 # Prediction test F: published gate drivers
 
-**Status:** In progress. We wrote the rules on this page before anybody in this project opened the measured results. The Git history shows the order.
+**Status:** Done. **The test failed: 3 of 7 values are inside the limits.** We wrote the rules on this page before anybody in this project opened the measured results. The Git history shows the order.
 
 Two papers of one laboratory have measured circuits with a power transistor. The question is: **can `hemt_p` and the method of this kit predict them?**
+
+## Result, 2026-12-28
+
+**The test failed: 3 of 7 counted values are inside the limits, and it needs 80 %.** We opened the closed parts after commit `0f0093e`, which has the predictions. We changed no card, no netlist, no prediction, and no limit after that. [gate_driver/results.csv](gate_driver/results.csv) has every comparison.
+
+| Circuit | Value | Measured | Predicted | Error | Inside |
+|---|---|---|---|---|---|
+| chip | Highest gate voltage | 10.5 V | 10.4 V | −1 % | yes |
+| chip | Turn-on time | 3.8 ns | 3.6 ns | −4 % | yes |
+| board | Highest gate voltage | 6.9 V | 5.8 V | −16 % | no |
+| board | Gate rise time | 5.2 ns | 46 ns | +789 % | no |
+| board | Gate fall time | 7.0 ns | 22 ns | +212 % | no |
+| board | Turn-on time | 26.4 ns | 30.6 ns | +16 % | yes |
+| board | Turn-off time | 49.0 ns | 15.4 ns | −69 % | no |
+
+- **By paper:** 2 of 2 for the chip, and 1 of 5 for the board.
+- **The average error is 158 %.** For the four times in Table IV, it is 271 %, and the simulation of the authors has 12.1 %. The authors fitted their model to the tested transistor itself.
+- **With the printed 0.9 nF, only 1 of 7 values is inside.** With the card of the tested transistor, the board has 1 of 5 inside with 0.9 pF, and 2 of 5 with 0.9 nF.
+- **The threshold voltage does not explain the errors.** 3 of 7 values are inside if it is 0.28 V lower, and 2 of 7 if it is 0.48 V higher.
+
+### Three values that the figure cannot give
+
+The curves of the chip have one point for each nanosecond, so a time has an error of about 0.5 ns. By our rule, that is too coarse for three values of the chip. **Two of them would clearly fail**, so the result of the chip looks better than it is:
+
+| Value | Measured, ± 0.5 ns | Predicted |
+|---|---|---|
+| Gate rise time | 1.3 ns | 5.5 ns |
+| Gate fall time | 1 ns or less | 0.5 ns |
+| Turn-off time | 1.6 ns | 3.8 ns |
+
+### How we read the measurements
+
+- The four times of the board are in Table IV. We also read them from the curves of Fig. 12, and the two agree within 4 %. The highest gate voltage is from the second pulse of Fig. 12. The first pulse has 6.5 V.
+- We read the chip from Fig. 9(c) of `you2019mvsg`. The turn-on time is the mean of two edges (3.7 ns and 3.8 ns).
+- The steady gate voltage of the chip is 8.17 V, just above our range. As the rules say, we ran the same netlist at 8.2 V ([predicted_at_supply.csv](gate_driver/predicted_at_supply.csv)). One run needed two more solver tolerances to finish.
+
+### What we learned
+
+This part is an explanation after the first look. **It is not a prediction, and it changes no result.**
+
+- **Two of our own assumptions were wrong for the board.** We took the rise time in the datasheet of the MAX5048 as the speed of its output, but the measured gate rises much faster. We also took 0.9 nF for a misprint. The measured drain rises slowly, as it does with 0.9 nF.
+- **With those two corrections, 4 of 5 values of the board are inside.** The highest gate voltage is 7.0 V, the rise time 5.0 ns, the turn-on time 29 ns, and the turn-off time 36 ns ([after_look.csv](gate_driver/after_look.csv)). We chose the corrections with the answer in hand, so this does not show that the kit can predict.
+- **The gate still falls too slowly**, in 19 ns and not in 7 ns. We do not know why. A possible reason is too much gate charge in `hemt_p` at a low drain voltage.
+- **0.9 nF is wrong for the chip.** Its drain rises by 100 V in about 2 ns, which is impossible with 0.9 nF and 4 A. So the chip was probably not in the package of Table III, as we had assumed.
+- **A paper must state its gate supply, its load, its package, and its driver.** Without them, a test like this checks the assumptions as much as the transistor.
+
+**What this means for the kit:** do not trust the switching times of `hemt_p` in a real package within 30 %. The closest match, for the turn-on of the chip, is only two values.
 
 ## Sources
 

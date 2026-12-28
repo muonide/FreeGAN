@@ -27,6 +27,7 @@ It has one path from end to end: published device curves, fitted models, and an 
 - Add prediction test C, for a published flip-flop, a latch, and logic gates. Most of its values are outside the limits.
 - Add prediction test D, for inverters at 300 °C. It failed: 8 of 23 values are inside the limits.
 - Add prediction test E, for the inverters of two other published processes. It failed: 9 of 50 values are inside the limits. The published transistor curves miss the same inverters without any model.
+- Add prediction test F, for the 100 V transistor in two published circuits. It failed: 3 of 7 values are inside the limits.
 - Add the transistor and inverter curves of `lee2023mishemt` and `wang2025trigate`.
 - Add `hemt_p`, a draft model card of a 100 V e-mode power HEMT, with its public data, its fit, and a switching test in ngspice and Xyce.
 - Add a repeatable model fit, and draft model cards for the e-mode and d-mode logic HEMTs.
@@ -41,7 +42,6 @@ It has one path from end to end: published device curves, fitted models, and an 
 - Add an 8-bit adder of 216 transistors, with the resistance of its supply lines.
 - Add a gate driver for the 100 V HEMT, with both on one layout, and a check in 61 cases.
 - Add a boost converter from 24 V to 47 V for a load of 0.8 W, with its logic, the gate driver, and the 100 V HEMT on one layout. It has a check in 64 cases, and simulations of its start.
-- Add the rules of prediction test F, for published gate drivers. The test has not started.
 - The DRC deck prints its result. Both decks accept a relative path for the report.
 
 ### Foundation

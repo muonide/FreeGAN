@@ -79,6 +79,8 @@ The Pcell draws no field plates. The capacitances of the model come from a trans
 
 The logic HEMTs come from another laboratory, with a threshold voltage of 1.4 V and a gate length of 2 µm. A chip that has `hemt_p` beside `hemt_e` and `hemt_d` is therefore an assumption of FreeGaN. No public source shows this combination. [The gate driver](../libs/power/README.md) in `libs/power/` uses the logic transistors with a supply of 6.5 V, because 5 V is not enough for `hemt_p`. [The boost converter](../examples/boost/README.md) adds the control logic.
 
-## Data that stay closed for a test
+## Test against published circuits
 
-Both papers have measured circuits. We have not used those results, so that the kit can predict them first: Figs. 12, 16, and 17 and Table IV of `yamashita2018driver`, and Figs. 9 and 11 of `you2019mvsg`. Do not fit the card to them. [Prediction test F](../validation/gate_driver.md) has the rules for the comparison.
+Both papers have measured circuits. The fit does not use them, so the kit could predict them first. [Prediction test F](../validation/gate_driver.md) failed: 3 of 7 values are inside the limits. Do not fit the card to these circuits, because the test then loses its meaning.
+
+Fig. 11 of `you2019mvsg` is still unopened. It is a half-bridge, and the paper does not give the sizes of its transistors.
