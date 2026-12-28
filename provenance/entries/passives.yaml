@@ -8,7 +8,9 @@
   source: demirtas2009mim
   location: "Section Fabrication"
   method: derived
-  derivation: "The text prints 150 fF/um2. That needs a relative permittivity near 7000, so we read 150 pF/mm2, which gives 6.8."
+  derivation: >-
+    The text prints 150 fF/um2. That needs a relative permittivity near 7000, so we read 150
+    pF/mm2, which gives 6.8.
   added_by: claude-code
   added_on: 2026-12-28
   notes: "Read through a tool that extracts quotes, not from the PDF itself."
@@ -39,7 +41,9 @@
   derivation: null
   added_by: claude-code
   added_on: 2026-12-28
-  notes: "The estimated lifetime at this voltage is 1.48e10 hours, for 10 um x 10 um. Read through a tool that extracts quotes, not from the PDF itself."
+  notes: >-
+    The estimated lifetime at this voltage is 1.48e10 hours, for 10 um x 10 um. Read through
+    a tool that extracts quotes, not from the PDF itself.
 
 - id: pad.wire.yuan2022thesis
   quantity: Diameter of the bond wire on the Ti/Au pads

@@ -7,7 +7,9 @@
   status: draft
   conversion: "0.1 V/um / 460 ohm/sq = 217 mA/mm"
   notes: >-
-    Assumed. At this field the electrons have about 6 % of the highest velocity in the access region of hemt_e, so the resistance is still constant. At 460 ohm/sq it gives 217 mA/mm, near the 256 mA/mm of hemt_e at 5 V, so a higher field would also give much heat.
+    Assumed. At this field the electrons have about 6 % of the highest velocity in the
+    access region of hemt_e, so the resistance is still constant. At 460 ohm/sq it gives 217
+    mA/mm, near the 256 mA/mm of hemt_e at 5 V, so a higher field would also give much heat.
 
 - name: cap_mim.nitride
   value: 200
@@ -15,7 +17,8 @@
   provenance: [mim.thickness.demirtas2009mim]
   status: draft
   notes: >-
-    Assumed. The published capacitor has 400 nm. That does not fit into the 500 nm of oxide between metal1 and metal2 together with a top plate.
+    Assumed. The published capacitor has 400 nm. That does not fit into the 500 nm of oxide
+    between metal1 and metal2 together with a top plate.
 
 - name: cap_mim.density
   value: 0.3
@@ -45,4 +48,5 @@
   notes: >-
     The sheet resistance grows with the absolute temperature to this power. The value is epsilon
     of the hemt_e card, because both devices use the same 2DEG. The published value of 1.56 is
-    for another channel, so the resistance at 150 C is uncertain: 2.1 or 1.7 times the value at 25 C.
+    for another channel, so the resistance at 150 C is uncertain: 2.1 or 1.7 times the value
+    at 25 C.

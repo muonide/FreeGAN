@@ -322,7 +322,8 @@
   status: draft
   conversion: "25 times the assumed nitride of 0.2 um"
   notes: >-
-    Assumed. A smaller plate has more error from its edges, which the model does not have. The published plates are 10 um x 10 um or larger.
+    Assumed. A smaller plate has more error from its edges, which the model does not have.
+    The published plates are 10 um x 10 um or larger.
 
 - name: drc.mi.2
   value: 1.0
