@@ -14,7 +14,7 @@ Keep all three limits in the claim:
 
 - **"Openly licensed."** Closed GaN power kits exist, and a university can get at least one of them after it signs an agreement.
 - **The list of parts.** Open GaN transistor models exist, and a public repository already uses the name "GaN-PDK".
-- **"As a draft."** The model of the power transistor joins data from different transistors. It has no corners, and no test against a published circuit yet.
+- **"As a draft."** The model of the power transistor joins data from different transistors. It has no corners. It failed its only [test against published circuits](../validation/gate_driver.md): 3 of 7 values were inside the limits.
 
 The claim holds only when the repository is public.
 
@@ -48,7 +48,7 @@ The claim holds only when the repository is public.
 
 | Work | Device | Open to all | Transistor models | DRC and LVS | Extraction | Corners | Tools |
 |---|---|---|---|---|---|---|---|
-| FreeGaN 0.1 preview | GaN HEMT logic, and a draft 100 V transistor | Planned | Yes. Only the logic models are checked against circuits. | Yes | Wire capacitance | Logic only | Open source |
+| FreeGaN 0.1 preview | GaN HEMT logic, and a draft 100 V transistor | Planned | Yes. The logic models and the power model are checked against circuits. Many of their predictions fail. | Yes | Wire capacitance | Logic only | Open source |
 | MIT framework, `xie2023dtco` | GaN HEMT logic | No files mentioned. It prints 12 parameters for each device. | Yes, checked against circuits | Not mentioned | Named as a need, not done | Not mentioned | Cadence Virtuoso |
 | `mahim2026rules` | GaN HEMT circuits | Code only. The PDK is under an NDA. | Not released | Not stated | Not stated | Not stated | Open source |
 | imec GaN-IC, `li2019ganonsoi` | GaN HEMT power ICs | No, it needs a [license agreement](https://europractice-ic.com/wp-content/uploads/2022/09/imec-GaN-EUROPRACTICE-v3-2023-09-08.pdf) | Yes | Yes ("verification") | Not stated | Not stated | Not stated |
