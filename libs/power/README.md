@@ -10,6 +10,7 @@ A gate driver from the transistors of the logic, with the [100 V transistor](../
 | `gate_driver.gds`, `gate_driver.cir` | The cells `gate_driver` and `power_stage` |
 | `extract.py`, `gate_driver_wires.cir` | The wire capacitance of the driver |
 | `simulate.py`, `results.csv` | The check against the limits, in 61 cases |
+| `metal.py`, `hemt_p_wires.cir` | The resistance of the metal in the power transistor |
 | `compare_options.py`, `options.csv` | The other supplies and circuits that we tried |
 | `plot.py`, `switching.png` | The picture of the two edges |
 
@@ -57,18 +58,18 @@ All 61 cases are inside the limits.
 |---|---|---|---|
 | Highest gate voltage of `hemt_p` | 7 V | 6.51 V | 6.17 V to 6.83 V |
 | Lowest gate voltage of `hemt_p` | −4 V | 0.06 V | −0.02 V to 0.23 V |
-| Highest gate voltage in the driver | 6 V | 5.02 V | 4.76 V to 5.34 V |
-| Lowest gate voltage in the driver | −4 V | −1.00 V | −1.00 V to −0.75 V |
+| Highest gate voltage in the driver | 6 V | 5.02 V | 4.76 V to 5.33 V |
+| Lowest gate voltage in the driver | −4 V | −0.93 V | −0.94 V to −0.68 V |
 | Output low | 1 V | 0.11 V | 0.04 V to 0.26 V |
 | Supply minus output high | 0.05 V | 0.00 V | 0.00 V to 0.02 V |
-| Gate voltage while the drain rises by 50 V in 1 ns | 2.5 V | 1.24 V | 0.79 V to 2.24 V |
-| Drain voltage in the on state | 1.5 V | 0.40 V | 0.26 V to 0.91 V |
-| Delay to turn on | 40 ns | 4.4 ns | 2.0 ns to 17.0 ns |
-| Delay to turn off | 15 ns | 3.2 ns | 1.6 ns to 10.4 ns |
-| Fall time of the drain voltage | — | 2.5 ns | 1.0 ns to 11.3 ns |
+| Gate voltage while the drain rises by 50 V in 1 ns | 2.5 V | 1.22 V | 0.78 V to 2.21 V |
+| Drain voltage in the on state | 1.5 V | 0.47 V | 0.32 V to 1.01 V |
+| Delay to turn on | 40 ns | 4.4 ns | 2.1 ns to 17.0 ns |
+| Delay to turn off | 15 ns | 3.2 ns | 1.6 ns to 10.3 ns |
+| Fall time of the drain voltage | — | 2.5 ns | 1.0 ns to 11.4 ns |
 | Rise time of the drain voltage | — | 1.0 ns | 0.9 ns to 2.5 ns |
 | Power of the driver, switch off | — | 30 mW | 7 mW to 80 mW |
-| Power of the driver, switch on | — | 3.5 mW | 0.9 mW to 9.6 mW |
+| Power of the driver, switch on | — | 3.5 mW | 0.8 mW to 9.6 mW |
 
 - The 7 V limit comes from p-GaN gates of the laboratory that published the power transistor, for a life of 10 years at 150 °C (`millesimo2021tdgb`). The other gate limits are ratings of a commercial 15 V part (`epc2040datasheet`).
 - With the low threshold voltage, the gate can rise up to 0.1 V above the threshold voltage while the drain rises by 50 V in 1 ns. The transistor then lets through less than 2 % more charge than its capacitances alone. With a switch of 108 µm in stage 2, it was up to 58 % more.
@@ -78,9 +79,10 @@ All 61 cases are inside the limits.
 ## Rules for its use
 
 1. **Switch the 5 V supply on first, and off last.** Without it, stage 1 cannot hold stage 2, and the output of the driver goes to 6.5 V. The power transistor then turns on, although the input is low.
-2. **Do not go above 50 mA.** In the slowest case, 100 mA already gives a drain voltage of 5.1 V in the on state.
-3. **Keep the 6.5 V supply within 5 %.** The highest gate voltage is only 0.17 V below the limit.
-4. **Do not overload the power transistor.** Too much current makes its drain voltage rise while the gate is high. The gate voltage then rises above the supply. A test with 0.5 A gave 7.1 V, with the highest supply.
+2. **Do not go above 50 mA.** In the slowest case, 100 mA is too much for the power transistor: its drain voltage stays at 15 V in the on state.
+3. **Connect the ground at the right end of the source bar, with a wide wire.** The driver has a ground line that is only 5 µm wide. If the current of the power transistor goes through it to the left end of the cell, it adds about 8 Ω. This is more than the transistor itself.
+4. **Keep the 6.5 V supply within 5 %.** The highest gate voltage is only 0.17 V below the limit.
+5. **Do not overload the power transistor.** Too much current makes its drain voltage rise while the gate is high. The gate voltage then rises above the supply. A test with 0.5 A gave 7.1 V, with the highest supply.
 
 [The boost converter](../../examples/boost/README.md) is an example of its use.
 
@@ -99,6 +101,7 @@ After a change of a size in `gate_driver.py`, run these commands too:
 
 ```bash
 klayout -b -r libs/power/gate_driver.py
+libs/power/metal.py
 libs/power/extract.py
 tests/power/run_driver.py build/mvsg
 ```
@@ -110,6 +113,6 @@ tests/power/run_driver.py build/mvsg
 - **The model has no trapping.** A real power transistor has a higher on-resistance after it blocks a high voltage.
 - **Some of the range is an extrapolation.** The cards of the logic transistors come from curves up to a drain voltage of 5 V, and nothing comes from curves below 25 °C.
 - **It uses static power.** The load of stage 2 is always on. At 6.5 V, it takes about 27 mW of the 30 mW in the off state.
-- **The wires have no resistance.** The gate line of the power transistor and its fingers add a delay that the simulation does not have.
+- **Some wires have no resistance.** The simulation has the metal of the source and the drain of the power transistor, see [power_device.md](../../docs/power_device.md#layout). The gate line and the gate fingers add a delay that it does not have.
 - **It is for about 1 mm.** Metal1 is too thin for a much wider transistor. For a wider one, the kit first needs rules for the thick upper metals. Then make both transistors of stage 2 wider by the same factor.
 - **There is no protection.** The driver does not check its supplies, the current, or the temperature.

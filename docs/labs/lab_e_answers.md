@@ -6,7 +6,7 @@ Try the questions of [Lab E](lab_e.md) first.
 
 | Value | Calculation | Result | Simulation in step 4 |
 |---|---|---|---|
-| Output voltage | 24 V ÷ (1 − 0.5) | 48 V | 47.3 V |
+| Output voltage | 24 V ÷ (1 − 0.5) | 48 V | 47.2 V |
 | Power to the load | (48 V)² ÷ 2700 Ω | 0.85 W | 0.83 W |
 | Mean inductor current | 0.85 W ÷ 24 V | 36 mA | 35.7 mA |
 | Rise of the inductor current | 24 V × 0.5 µs ÷ 680 µH | 18 mA | |
@@ -41,7 +41,7 @@ The rectifier takes about 0.5 V while it carries the current. The on-resistance 
 
 The load is a resistor, so its power is Vout² ÷ R. Half of the voltage gives a quarter of the power.
 
-The formula gives 24 V for an input of 12 V, and the simulation gives 23.5 V. The missing 0.5 V is a larger part of 24 V than 0.7 V is of 48 V. The voltage over the rectifier stays almost the same, so a converter with a low voltage loses a larger part of its power there.
+The formula gives 24 V for an input of 12 V, and the simulation gives 23.5 V. The missing 0.5 V is a larger part of 24 V than 0.8 V is of 48 V. The voltage over the rectifier stays almost the same, so a converter with a low voltage loses a larger part of its power there.
 
 ## Question 5
 
@@ -53,10 +53,10 @@ This is a good estimate. The flip-flop, the inverter, and the NOR gate have eigh
 
 | Part | Now | Ten times the power |
 |---|---|---|
-| Load | 828 mW | 8280 mW |
+| Load | 827 mW | 8270 mW |
 | Logic | 25 mW | 25 mW |
-| All other losses | 42 mW | 423 mW |
-| Efficiency | 92.4 % | 8280 ÷ (8280 + 25 + 423) = 94.9 % |
+| All other losses | 44 mW | 440 mW |
+| Efficiency | 92.2 % | 8270 ÷ (8270 + 25 + 440) = 94.7 % |
 
 The logic has the same cost for a small and a large converter. So it hurts a small converter most. This is why the logic on a GaN chip is as small as possible, and why many products put the complex control on a silicon chip.
 

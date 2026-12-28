@@ -69,17 +69,24 @@ X1 drain gate source bulk hemt_p w=70m nf=70
 
 The Pcell `hemt_p` in `pcells/freegan_pcells.py` draws the transistor. The marker `voltage_class` makes it a power HEMT for the DRC and LVS decks. [design_rules.md](design_rules.md#power-transistors) has the rules.
 
-**The metal wires add a lot of resistance.** The simulation does not include it. Only metal1 has a thickness in the kit that a power transistor can use now, 0.21 Ω/sq. We calculated the network of the fingers and the bars with this value:
+**The metal wires add a lot of resistance.** The model card ends at the contacts, so it does not include them. Only metal1 has a thickness in the kit that a power transistor can use now, 0.21 Ω/sq. `libs/power/metal.py --table` calculates the network of the fingers and the bars with this value. All these transistors have 20 fingers and bars of 20 µm:
 
-| Finger width | Fingers | Total width | Bar width | On-resistance from the model | Added by metal1 |
+| Finger width | Total width | On-resistance from the model | Both bars with a wide connection | Source bar at one end | Both bars at one end |
 |---|---|---|---|---|---|
-| 25 µm | 20 | 0.5 mm | 20 µm | 10.2 Ω | 3 % to 13 % |
-| 50 µm | 20 | 1 mm | 20 µm | 5.1 Ω | 8 % to 30 % |
-| 100 µm | 20 | 2 mm | 20 µm | 2.5 Ω | 30 % to 71 % |
+| 25 µm | 0.5 mm | 10.2 Ω | + 3 % | + 8 % | + 13 % |
+| 50 µm | 1 mm | 5.1 Ω | + 9 % | + 19 % | + 29 % |
+| 100 µm | 2 mm | 2.55 Ω | + 31 % | + 51 % | + 70 % |
 
-The first number is for a wide connection along both bars. The second one is for a connection at one end of each bar.
+A wide connection goes along the complete bar, for example a bond pad on the bar.
 
 So this layout is good for a transistor of about 1 mm. The published 70 mm transistor needs the thick upper metals. They have layer numbers, but no rules yet.
+
+**The circuit simulations include the metal of the 1 mm transistor.** The subcircuit `hemt_p_wires` in `libs/power/hemt_p_wires.cir` has the transistor, 0.24 Ω in the drain, and 0.76 Ω in the source. These values are for the [power stage](../libs/power/README.md): the source current leaves at one end of its bar, and the drain has a wide connection. The [gate driver](../libs/power/README.md), the [boost converter](../examples/boost/README.md), and Labs D and E use it. The model card alone, `hemt_p.lib`, still has no metal. For another size or connection, change `libs/power/metal.py`.
+
+- **Two resistors are enough.** We compared them with a transistor in 60 parts, with the metal between the parts. The currents agree within 1 %, from 0.3 V to 5 V at the drain.
+- **The source part matters more.** Its voltage also lowers the gate voltage inside the transistor.
+- **The metal gets worse with heat.** Pure gold has 38 % more resistance at 127 °C than at 25 °C (`matula1979resistivity`). The measured film has twice the resistance of pure gold. We assume that defects cause the difference, and that their part stays constant. The film then has 20 % more at 127 °C.
+- **This can count some metal twice.** The published on-resistance comes from complete transistors with their own thick metal, and no source gives its share. So the total here is rather too high than too low.
 
 The Pcell draws no field plates. The capacitances of the model come from a transistor with field plates.
 

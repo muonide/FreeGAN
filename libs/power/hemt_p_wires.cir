@@ -1,0 +1,8 @@
+* The power transistor of the power stage with its metal1. Made by metal.py. Do not edit
+* this file. Include hemt_p.lib too.
+.subckt hemt_p_wires d g s b
+Xpower dx g sx b hemt_p w=1000u nf=20
+Rdrain d dx metal1 R=0.236
+Rsource sx s metal1 R=0.755
+.model metal1 r (tc1=0.00201 tnom=25)
+.ends

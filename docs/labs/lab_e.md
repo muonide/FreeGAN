@@ -133,18 +133,18 @@ examples/lab_e/lab_e.py converter
 ```
 
 ```text
-Output voltage                47.3 V
+Output voltage                47.2 V
 Mean inductor current         35.7 mA
 Highest inductor current      43.8 mA
-Highest drain voltage         48.2 V
-Power to the load              828 mW
+Highest drain voltage         48.1 V
+Power to the load              827 mW
 ```
 
 A real converter needs hundreds of periods until each period is like the one before. The script starts close to this state, so it needs only a few.
 
 Open `build/lab_e/converter.png`, and find the two steps from the background. The plot leaves out short spikes of the current at the edges.
 
-**Question 3.** Compare the simulation with your values from step 1. The output voltage is 0.7 V lower. Name two parts that take some of this voltage.
+**Question 3.** Compare the simulation with your values from step 1. The output voltage is 0.8 V lower. Name two parts that take some of this voltage.
 
 **Before you run the next command,** predict the output voltage for an input of 12 V.
 
@@ -172,11 +172,11 @@ Losses
   Logic                         25 mW
   Gate driver                   14 mW
   Switch, at the edges          14 mW
-  Switch, while it is on         3 mW
+  Switch, while it is on         4 mW
   Rectifier                     10 mW
   Winding of the inductor        3 mW
-  Sum                           68 mW
-Efficiency                    92.4 %
+  Sum                           69 mW
+Efficiency                    92.2 %
 ```
 
 The efficiency is the power to the load, divided by all the power that goes in.
@@ -259,7 +259,7 @@ examples/lab_e/lab_e.py start --ramp 0.2
 ```
 
 ```text
-Highest inductor current       98 mA
+Highest inductor current       96 mA
 Highest output voltage       50.1 V
 ```
 
@@ -269,7 +269,7 @@ examples/lab_e/lab_e.py start --ramp 0.001
 
 ```text
 Highest inductor current      369 mA
-Highest output voltage       59.8 V
+Highest output voltage       59.5 V
 ```
 
 Open `build/lab_e/start.png` after each command. The dashed line is the limit of 50 mA.
@@ -283,7 +283,7 @@ examples/lab_e/lab_e.py start --no-load
 ```
 
 ```text
-Highest output voltage       95.6 V
+Highest output voltage       95.5 V
 Above 80 V after              1.5 ms
 ```
 
@@ -299,7 +299,7 @@ The output rises, and it does not stop. The transistor breaks down at 100 V, and
 |---|---|---|
 | Input rises in 2 ms | 49 mA, 47.9 V | 49 mA, 47.5 V |
 | Input rises in 0.2 ms | 98 mA, 50.1 V | 97 mA, 49.7 V |
-| Input rises in 1 µs | 369 mA, 59.8 V | 362 mA, 57.9 V |
+| Input rises in 1 µs | 369 mA, 59.5 V | 362 mA, 57.9 V |
 | The load is removed | Above 80 V after 1.5 ms | Above 80 V after 1.6 ms |
 
 A simple model is often good enough for a question like this. But you only know that after you compare it with a better one.

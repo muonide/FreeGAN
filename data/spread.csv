@@ -43,6 +43,8 @@ stack.eps_oxide,Relative permittivity of the oxide between two metals,dimensionl
 stack.eps_gan,Static relative permittivity of GaN along the layers,dimensionless,1,9.5,9.5,9.5,This is a constant of the material.
 stack.eps_gan_c,Static relative permittivity of GaN across the layers,dimensionless,1,10.4,10.4,10.4,This is a constant of the material.
 stack.sheet_metal2,"Sheet resistance of a Ti/Au wire, 20 nm and 200 nm",ohm/sq,1,0.21,0.21,0.21,This is the measured metal of the chosen process. The value scales with the thickness of the gold.
+stack.gold_298k,Sheet resistance of 200 nm of pure gold at 298 K,ohm/sq,1,0.1128,0.1128,0.1128,This is a constant of the material.
+stack.gold_400k,Sheet resistance of 200 nm of pure gold at 400 K,ohm/sq,1,0.1554,0.1554,0.1554,This is a constant of the material.
 hemt_p.ron,On-resistance times width of the 100 V e-mode HEMT,ohm*mm,2,3.5,4.095,4.69,No other public source was found that gives the on-resistance and the width of a 100 V device of imec.
 hemt_p.lg,Gate length of the 100 V e-mode HEMT,um,1,1.3,1.3,1.3,This is the size of the chosen device.
 hemt_p.lgs,Gate-to-source distance of the 100 V e-mode HEMT,um,1,0.75,0.75,0.75,This is the size of the chosen device.

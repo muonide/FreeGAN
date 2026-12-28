@@ -26,7 +26,11 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 CARDS = REPO / "models" / "cards"
-WIRES = (HERE / "control_wires.cir", REPO / "libs" / "power" / "gate_driver_wires.cir")
+WIRES = (
+    HERE / "control_wires.cir",
+    REPO / "libs" / "power" / "gate_driver_wires.cir",
+    REPO / "libs" / "power" / "hemt_p_wires.cir",
+)
 
 VIN, VDD, VDR = 24.0, 5.0, 6.5  # V: the input, the logic supply, and the driver supply
 PERIOD = 1000.0  # ns, two periods of the clock
@@ -95,6 +99,7 @@ def chip(case, clock=None, stop="0", control=None):
     return [
         f".lib {CARDS}/NAME/corners.lib {case.corner}",
         f".include {CARDS}/NAME/hemt_p.lib",
+        f".include {WIRES[2]}",
         control or f".include {WIRES[0]}",
         f".include {WIRES[1]}",
         f"Vvdd vdd0 0 {high:g}",
@@ -107,7 +112,7 @@ def chip(case, clock=None, stop="0", control=None):
         "Xcontrol clk stop pwm vdd vss 0 control",
         "Xdriver pwm gate vdd vdr vss 0 gate_driver",
         f"Vshift gate shifted {case.vth_shift_V:g}",
-        "Xpower d shifted vss 0 hemt_p w=1000u nf=20",
+        "Xpower d shifted vss 0 hemt_p_wires",
         "Vdrain drain d 0",
         f"Ldrain switch drain {PIN}n",
     ]

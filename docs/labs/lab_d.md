@@ -56,9 +56,9 @@ examples/lab_d/lab_d.py edges --switch 18 --load 6 --supply 5
 ```
 
 ```text
-Delay to turn on                   16.11 ns
-Fall time of the drain             15.86 ns
-Drain voltage when on               0.49 V
+Delay to turn on                   16.13 ns
+Fall time of the drain             15.94 ns
+Drain voltage when on               0.56 V
 Power of the driver, off            3.84 mW
 ```
 
@@ -76,12 +76,12 @@ examples/lab_d/lab_d.py edges
 
 ```text
 Delay to turn on                    4.30 ns
-Delay to turn off                   2.99 ns
-Fall time of the drain              2.48 ns
-Drain voltage when on               0.40 V
+Delay to turn off                   2.98 ns
+Fall time of the drain              2.49 ns
+Drain voltage when on               0.47 V
 Highest gate voltage                6.51 V
 Power of the driver, off           29.88 mW
-Power of the driver, on             3.53 mW
+Power of the driver, on             3.52 mW
 ```
 
 ![Input, gate, and drain at both edges](driver_edges.png)
@@ -103,8 +103,8 @@ examples/lab_d/lab_d.py edges --supply 5
 ```
 
 ```text
-Delay to turn on                    4.36 ns
-Drain voltage when on               0.52 V
+Delay to turn on                    4.38 ns
+Drain voltage when on               0.60 V
 ```
 
 This looks fine. **Before you continue,** think of Labs B and C. What do you test next?
@@ -117,7 +117,7 @@ examples/lab_d/lab_d.py edges --supply 5 --slowest
 
 ```text
 Delay to turn on                    does not switch
-Drain voltage when on              50.33 V
+Drain voltage when on              50.32 V
 ```
 
 ```bash
@@ -125,8 +125,8 @@ examples/lab_d/lab_d.py edges --slowest
 ```
 
 ```text
-Delay to turn on                   16.67 ns
-Drain voltage when on               0.86 V
+Delay to turn on                   16.70 ns
+Drain voltage when on               0.96 V
 ```
 
 With 5 V, the power transistor of this chip never turns on completely. With 6.5 V, it does.
@@ -152,11 +152,11 @@ The fast ripple at the turn-off comes from the inductance of the wires. Its posi
 Now read the terminal:
 
 ```text
-Energy of the turn-on               5.86 nJ
-Energy of the turn-off              1.85 nJ
-Energy of both edges                7.71 nJ
-  Edges                             7.71 mW
-  While it is on                   11.90 mW
+Energy of the turn-on               5.97 nJ
+Energy of the turn-off              1.87 nJ
+Energy of both edges                7.83 nJ
+  Edges                             7.83 mW
+  While it is on                   14.08 mW
   Driver                           16.70 mW
 ```
 
@@ -169,8 +169,8 @@ examples/lab_d/lab_d.py energy --load 18
 ```
 
 ```text
-Energy of both edges               11.54 nJ
-  Driver                            9.97 mW
+Energy of both edges               11.64 nJ
+  Driver                            9.96 mW
 ```
 
 ```bash
@@ -178,7 +178,7 @@ examples/lab_d/lab_d.py energy --load 72
 ```
 
 ```text
-Energy of both edges                5.71 nJ
+Energy of both edges                5.84 nJ
   Driver                           30.19 mW
 ```
 
@@ -189,7 +189,7 @@ A strong driver makes the edges cheaper, but it uses more power itself.
 | Load of stage 2 | Edges + driver at 1 MHz | Edges + driver at 10 MHz |
 |---|---|---|
 | 18 µm | | |
-| 36 µm | 7.7 + 16.7 = 24.4 mW | |
+| 36 µm | 7.8 + 16.7 = 24.5 mW | |
 | 72 µm | | |
 
 **Question 6.** The part "while it is on" does not change with the frequency. How can you make it smaller, and what gets worse then?
@@ -203,9 +203,9 @@ examples/lab_d/lab_d.py edges --switch 108
 ```
 
 ```text
-Delay to turn on                    3.67 ns
-Delay to turn off                   2.56 ns
-Drain voltage when on               0.40 V
+Delay to turn on                    3.68 ns
+Delay to turn off                   2.55 ns
+Drain voltage when on               0.47 V
 ```
 
 This driver is smaller, and it is even faster than the driver of the kit. **What could be wrong with it?** Think about it before you continue.
@@ -217,7 +217,7 @@ examples/lab_d/lab_d.py hold
 ```
 
 ```text
-Highest gate voltage                1.23 V
+Highest gate voltage                1.21 V
 ```
 
 ```bash
@@ -225,7 +225,7 @@ examples/lab_d/lab_d.py hold --switch 108
 ```
 
 ```text
-Highest gate voltage                2.24 V
+Highest gate voltage                2.23 V
 ```
 
 Open `build/lab_d/hold.png` to see the gate voltage. Now test both drivers on the slowest chip:
@@ -235,7 +235,7 @@ examples/lab_d/lab_d.py hold --slowest
 ```
 
 ```text
-Highest gate voltage                2.03 V
+Highest gate voltage                2.00 V
 ```
 
 ```bash
@@ -243,7 +243,7 @@ examples/lab_d/lab_d.py hold --switch 108 --slowest
 ```
 
 ```text
-Highest gate voltage                3.31 V
+Highest gate voltage                3.30 V
 ```
 
 **Question 7.** What pushes the gate up, and why does a wide switch help?
@@ -283,7 +283,7 @@ The power transistor is fully on, although the input is low.
 - **Trapping.** After a real GaN transistor blocks a high voltage, its on-resistance is higher for some time. The model does not have this effect, so its losses are too low.
 - **Speed.** The model of the logic transistors is probably too fast. The switching times of `hemt_p` are not confirmed either.
 - **Protection.** Nothing on this chip checks the supplies, the current, or the temperature.
-- **Wires.** This lab leaves out the wires of the driver. With them, the delay to turn on is 4.35 ns.
+- **Wires.** This lab leaves out the wires of the driver. With them, the delay to turn on is 4.36 ns. The metal of `hemt_p` is included. It adds 0.07 V to the drain voltage in the on state.
 
 The [limitations](../limitations.md#high-voltage) have more details.
 

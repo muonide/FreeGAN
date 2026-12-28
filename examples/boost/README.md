@@ -28,7 +28,7 @@ In the steady state, the current must fall as much as it rises. The switch is on
 24 V × D = (Vout − 24 V) × (1 − D),  so  Vout = 24 V / (1 − D)
 ```
 
-With D = 0.5, this is 48 V. The simulation gives 47.3 V, because the rectifier, the switch, and the winding of the inductor take a part of the voltage.
+With D = 0.5, this is 48 V. The simulation gives 47.2 V, because the rectifier, the switch, and the winding of the inductor take a part of the voltage.
 
 ## The control logic
 
@@ -74,12 +74,12 @@ The inductor, the capacitor, and the rectifier are not on the chip. The inductor
 
 | Quantity | Limit | Typical | Range of all 64 cases |
 |---|---|---|---|
-| Output voltage | 44 V to 50 V | 47.3 V | 46.3 V to 49.8 V |
+| Output voltage | 44 V to 50 V | 47.2 V | 46.3 V to 49.8 V |
 | Ripple of the output | — | 0.09 V | 0.09 V |
 | Duty cycle | 0.48 to 0.52 | 0.50 | 0.50 to 0.51 |
 | Highest inductor current | 50 mA | 44 mA | 42 mA to 48 mA |
-| Highest drain voltage | 80 V | 48.2 V | 47.2 V to 50.8 V |
-| Drain voltage at the end of the on time | 1.5 V | 0.24 V | 0.15 V to 0.57 V |
+| Highest drain voltage | 80 V | 48.1 V | 47.1 V to 50.7 V |
+| Drain voltage at the end of the on time | 1.5 V | 0.28 V | 0.19 V to 0.63 V |
 | Highest gate voltage | 7 V | 6.51 V | 6.17 V to 6.83 V |
 | Gate voltage after the turn-off | 2.5 V | 0.21 V | 0.11 V to 0.46 V |
 | Efficiency with the logic and the driver | — | 92 % | 86 % to 94 % |
@@ -91,7 +91,7 @@ At each turn-on, the switch also discharges the capacitances at the switch node.
 
 ### Where the power goes
 
-The converter takes 897 mW from its three supplies, and 828 mW reach the load. The other 69 mW are lost:
+The converter takes 896 mW from its three supplies, and 826 mW reach the load. The other 70 mW are lost:
 
 ![Losses of the converter](losses.png)
 
@@ -155,8 +155,8 @@ tests/power/run_boost.py build/mvsg
 
 ## Limits of this design
 
-- **The model has no trapping.** After each blocking phase, a real GaN transistor has a higher on-resistance for some time. `imec2025brochure` states less than 25 %. Here this is less than 1 mW, because the loss of the switch while it is on is only 3 mW.
-- **The wires have no resistance.** Metal1 adds 8 % to 30 % to the on-resistance of the switch, see [power_device.md](../../docs/power_device.md#layout). This is also less than 1 mW.
+- **The model has no trapping.** After each blocking phase, a real GaN transistor has a higher on-resistance for some time. `imec2025brochure` states less than 25 %. Here this is less than 1 mW, because the loss of the switch while it is on is only 4 mW.
+- **Only the switch has metal with resistance.** Metal1 adds 19 % to its on-resistance, see [power_device.md](../../docs/power_device.md#layout). The other wires have no resistance. Connect the ground of the switch at the right end of its source bar. The label `gnd` is at the left end of the chip, and the 5 µm wide line between them would add about 19 Ω.
 - **The logic is probably too fast.** The [prediction tests](../../validation/README.md) show this. At 1 MHz it matters little, because each delay is a small part of a period.
 - **The losses in the core of the inductor are missing.** The data sheet gives no value for them. They can be as large as the loss in the winding, or larger.
 - **The logic pair and the power transistor come from two laboratories.** No public source shows both on one chip.

@@ -75,6 +75,17 @@
   status: draft
   notes: "Assumed equal to the measured Ti/Au value with the same 200 nm of gold. The nickel carries little current."
 
+- name: stack.sheet_metal1_400k
+  value: 0.253
+  unit: ohm/sq
+  provenance:
+    [stack.sheet_metal2.yuan2022thesis, stack.gold_298k.matula1979resistivity, stack.gold_400k.matula1979resistivity]
+  status: draft
+  conversion: "0.21 ohm/sq + 0.1554 ohm/sq - 0.1128 ohm/sq = 0.253 ohm/sq"
+  notes: >-
+    At 400 K, which is 127 degC. The measured film has twice the resistance of pure gold. We assume
+    that defects cause the difference, and that their part does not change with the temperature.
+
 - name: stack.sheet_metal2
   value: 0.14
   unit: ohm/sq

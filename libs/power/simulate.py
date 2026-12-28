@@ -108,6 +108,7 @@ def stage(case, driver, vdr):
     return [
         f".lib {CARDS}/NAME/corners.lib {case.corner}",
         f".include {CARDS}/NAME/hemt_p.lib",
+        f".include {HERE}/hemt_p_wires.cir",
         driver,
         f"Vvdd vdd0 0 {VDD * case.supply:g}",
         f"Vvdr vdr0 0 {vdr * case.supply:g}",
@@ -117,7 +118,7 @@ def stage(case, driver, vdr):
         "Xdriver in out vdd vdr vss 0 gate_driver",
         f"Vshift out gate {case.shift:g}",
         "Vsense drain d 0",
-        "Xpower d gate vss 0 hemt_p w=1000u nf=20",
+        "Xpower d gate vss 0 hemt_p_wires",
     ]
 
 

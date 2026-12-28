@@ -100,3 +100,35 @@
   added_by: claude-code
   added_on: 2026-12-27
   notes: "The same table gives 0.59 ohm/sq for 30 nm of Ni and 80 nm of Au."
+
+- id: stack.gold_298k.matula1979resistivity
+  quantity: Sheet resistance of 200 nm of pure gold at 298 K
+  value: 0.1128
+  unit: ohm/sq
+  uncertainty: null
+  conditions: {T: "298 K"}
+  source: matula1979resistivity
+  location: "Table 5"
+  method: derived
+  derivation: "2.255e-8 ohm*m / 200 nm"
+  added_by: claude-code
+  added_on: 2026-12-28
+  notes: >-
+    The resistivity comes from two online tables, of Wikipedia (CRC Handbook) and of KnowledgeDoor.
+    We did not read Table 5 itself.
+
+- id: stack.gold_400k.matula1979resistivity
+  quantity: Sheet resistance of 200 nm of pure gold at 400 K
+  value: 0.1554
+  unit: ohm/sq
+  uncertainty: null
+  conditions: {T: "400 K"}
+  source: matula1979resistivity
+  location: "Table 5"
+  method: derived
+  derivation: "3.107e-8 ohm*m / 200 nm"
+  added_by: claude-code
+  added_on: 2026-12-28
+  notes: >-
+    The resistivity comes from two online tables, of Wikipedia (CRC Handbook) and of KnowledgeDoor.
+    We did not read Table 5 itself.
