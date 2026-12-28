@@ -240,4 +240,4 @@ X$2 out in gnd SUB hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
 - A simulation and a measurement can agree for the wrong reason. Always look for a second comparison.
 - One measured chip is not a typical chip.
 
-Compare your answers with [the answers](lab_b_answers.md). To see how well the kit predicts other published circuits, read the [prediction tests](../../validation/README.md). Most of them failed, and they say why.
+Compare your answers with [the answers](lab_b_answers.md). Then continue with [Lab C](lab_c.md), which adds a second switch to the inverter. To see how well the kit predicts other published circuits, read the [prediction tests](../../validation/README.md). Most of them failed, and they say why.

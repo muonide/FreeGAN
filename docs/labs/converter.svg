@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" font-family="Helvetica, Arial, sans-serif">
+<title>Circuit of the boost converter with a box for your control logic</title>
+<rect width="900" height="400" fill="#fff"/>
+<rect x="30" y="170" width="560" height="205" rx="6" fill="#eef4fc" stroke="#257de0" stroke-width="2.5"/>
+<text x="46" y="362" text-anchor="start" font-size="16" fill="#1b5fae" font-weight="bold">On the chip</text>
+<circle cx="60" cy="60" r="5" fill="#fff" stroke="#222" stroke-width="2.5"/>
+<text x="60" y="42" text-anchor="middle" font-size="15" fill="#222">24 V</text>
+<polyline points="65,60 330,60" stroke="#222" stroke-width="2.5" fill="none"/>
+<path d="M330,60 a12,12 0 0 1 24,0 a12,12 0 0 1 24,0 a12,12 0 0 1 24,0 a12,12 0 0 1 24,0 " stroke="#222" stroke-width="2.5" fill="none"/>
+<text x="378" y="34" text-anchor="middle" font-size="15" fill="#222">Inductor, 680 µH</text>
+<polyline points="426,60 620,60" stroke="#222" stroke-width="2.5" fill="none"/>
+<polygon points="620,47 620,73 644,60" fill="#222"/>
+<polyline points="644,47 644,73" stroke="#222" stroke-width="2.5" fill="none"/>
+<text x="632" y="34" text-anchor="middle" font-size="15" fill="#222">Rectifier</text>
+<polyline points="644,60 845,60" stroke="#222" stroke-width="2.5" fill="none"/>
+<circle cx="850" cy="60" r="5" fill="#fff" stroke="#222" stroke-width="2.5"/>
+<text x="850" y="42" text-anchor="middle" font-size="15" fill="#222">Output</text>
+<circle cx="530" cy="60" r="4.5" fill="#222"/>
+<text x="530" y="42" text-anchor="middle" font-size="13" fill="#52514e">Switch node</text>
+<polyline points="530,60 530,230" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="530,230 530,245 510,245" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="530,290 530,275 510,275" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="510,238 510,282" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="502,242 502,278" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="502,260 486,260" stroke="#222" stroke-width="2.5" fill="none"/>
+<text x="510" y="220" text-anchor="end" font-size="15" fill="#222">hemt_p</text>
+<polyline points="530,290 530,315" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="516,315 544,315" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="521,321 539,321" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="526,327 534,327" stroke="#222" stroke-width="2.5" fill="none"/>
+<rect x="100" y="225" width="170" height="90" rx="6" fill="#eaf7ee" stroke="#1e8449" stroke-width="2.5"/>
+<text x="185" y="265" text-anchor="middle" font-size="17" fill="#222" font-weight="bold">Your logic</text>
+<text x="185" y="288" text-anchor="middle" font-size="13" fill="#222">flip-flop, inverter, NOR</text>
+<rect x="350" y="230" width="90" height="60" rx="6" fill="#fff" stroke="#222" stroke-width="2.5"/>
+<text x="395" y="265" text-anchor="middle" font-size="15" fill="#222">Driver</text>
+<circle cx="14" cy="250" r="5" fill="#fff" stroke="#222" stroke-width="2.5"/>
+<polyline points="19,250 100,250" stroke="#222" stroke-width="2.5" fill="none"/>
+<text x="60" y="241" text-anchor="middle" font-size="15" fill="#222">clk</text>
+<circle cx="14" cy="290" r="5" fill="#fff" stroke="#222" stroke-width="2.5"/>
+<polyline points="19,290 100,290" stroke="#222" stroke-width="2.5" fill="none"/>
+<text x="60" y="281" text-anchor="middle" font-size="15" fill="#222">stop</text>
+<polyline points="270,260 350,260" stroke="#222" stroke-width="2.5" fill="none"/>
+<text x="310" y="250" text-anchor="middle" font-size="15" fill="#222">pwm</text>
+<polyline points="440,260 486,260" stroke="#222" stroke-width="2.5" fill="none"/>
+<text x="464" y="250" text-anchor="middle" font-size="13" fill="#222">gate</text>
+<circle cx="700" cy="60" r="4.5" fill="#222"/>
+<polyline points="700,60 700,120" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="682,120 718,120" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="682,130 718,130" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="700,130 700,180" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="686,180 714,180" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="691,186 709,186" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="696,192 704,192" stroke="#222" stroke-width="2.5" fill="none"/>
+<text x="675" y="130" text-anchor="end" font-size="15" fill="#222">100 nF</text>
+<circle cx="790" cy="60" r="4.5" fill="#222"/>
+<polyline points="790,60 790,100" stroke="#222" stroke-width="2.5" fill="none"/>
+<rect x="779" y="100" width="22" height="50" fill="#fff" stroke="#222" stroke-width="2.5"/>
+<polyline points="790,150 790,180" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="776,180 804,180" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="781,186 799,186" stroke="#222" stroke-width="2.5" fill="none"/>
+<polyline points="786,192 794,192" stroke="#222" stroke-width="2.5" fill="none"/>
+<text x="808" y="122" text-anchor="start" font-size="15" fill="#222">Load,</text>
+<text x="808" y="140" text-anchor="start" font-size="15" fill="#222">2.7 kΩ</text>
+</svg>

@@ -13,6 +13,9 @@ It has one path from end to end: published device curves, fitted models, and an 
 - Add a quick start, from a clean checkout to the checked inverter.
 - Add Lab A, device curves and parameter extraction.
 - Add Lab B, the inverter and the ring oscillator.
+- Add Lab C, the NAND and NOR gates, with a half adder that the student connects.
+- Add Lab D, the gate driver and the switching losses.
+- Add Lab E, the boost converter, with control logic that the student designs.
 - Add the limitations page.
 - Add a drawing of the layer stack and the layer tables to the main README.
 
