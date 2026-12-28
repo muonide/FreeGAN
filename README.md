@@ -201,7 +201,9 @@ The [design rules](docs/design_rules.md) give the process steps, and the smalles
 | `models/mvsg/`, except `build.sh`, `make_variants.py`, and `README.md` | Educational Community License 2.0, see [models/mvsg/LICENSE](models/mvsg/LICENSE) |
 | All other paths | Apache License 2.0, see [LICENSE](LICENSE) |
 
-The tools in the container keep their own licenses.
+The data files hold numbers that we read from published papers, data sheets, and one thesis. The licenses above cover our files. They do not cover the publications, which keep their own copyright and terms. [data/README.md](data/README.md#sources-and-rights) has the details.
+
+The tools in the container keep their own licenses. [docker/README.md](docker/README.md#licenses-of-the-tools) says where to find them.
 
 ## The no-NDA rule
 

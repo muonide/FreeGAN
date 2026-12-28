@@ -72,7 +72,7 @@ We wrote this section after we read the transistor figures, and before we read a
 | `wang2025_e` | E-mode, 25 °C and 200 °C | 10 % |
 | `wang2025_d` | D-mode, 25 °C | 28 % |
 
-- **Both papers disagree with themselves.** At the same bias and 25 °C, their output curves and transfer curves give different currents. `data/README.md` has the details. No card can follow both, and this causes most of the larger errors.
+- **In both papers, the output curves and the transfer curves differ.** At the same bias and 25 °C, they give different currents. This does not prove that a result is wrong: different samples, heat, trapped charge, or our own reading can also cause it. `data/README.md` has the details. No card can follow both, and this causes most of the larger errors.
 - **Cards for 350 °C and 400 °C.** The paper of Lee reports a change of the material above 300 °C, and the threshold voltage jumps. A model with a linear trend cannot follow it, so these two temperatures have their own cards. They use only transistor curves of that temperature.
 - **D-mode transistor of Wang.** The paper has no hot curve of it, so the inverters above 25 °C do not count. For the separate table, the card takes the temperature trend of the e-mode transistor.
 
