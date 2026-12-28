@@ -18,6 +18,7 @@ It has one path from end to end: published device curves, fitted models, and an 
 - Add Lab E, the boost converter, with control logic that the student designs.
 - Add the limitations page.
 - Add a drawing of the layer stack and the layer tables to the main README.
+- Extend the prior-art check to GaN power kits and to teaching material.
 
 ### Devices and data
 
