@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
 """Make the card of the 100 V power transistor, hemt_p.
 
-No public source has the curves of a 100 V transistor with a known layout. So this script fits two
-other transistors of the same process, and joins the results:
+No public source has the curves of a 100 V transistor with a known layout. So this script fits a
+200 V transistor of the same process, and shortens its drain region:
 
-1. The gate region comes from the current of the low-voltage transistor. fit.py does this fit.
-2. The capacitances of the drain region, with its field plates, come from the 200 V transistor.
+1. The gate region comes from the current of the 200 V transistor. fit.py does this fit.
+2. The capacitances of the drain region, with its field plates, come from the same transistor.
 3. hemt_p has both, with the drain length of the published 100 V transistor.
+4. The published values of other transistors are checks. The fit does not use them.
 
 The settings are in power_targets.yaml. First compile the model with models/mvsg/build.sh.
 """
 
 import argparse
+import csv
 import json
 import os
 import subprocess
@@ -27,7 +29,8 @@ from scipy.optimize import least_squares
 HERE = Path(__file__).resolve().parent
 CAPACITANCES = ("cgs", "cds", "cgd")
 CARD = "hemt_p"
-TITLE = "100 V e-mode power HEMT, typical, from the curves of you2019mvsg"
+TESTED = HERE.parents[1] / "validation" / "gate_driver" / "tested_transistor.csv"
+TITLE = "100 V e-mode power HEMT, typical, from the curves of a 200 V transistor"
 
 
 def with_drain(card, lgd, values):
@@ -68,18 +71,61 @@ def capacitances(card, length, voltages, osdi):
     return np.array([ciss - crss, coss - crss, crss]).T
 
 
-def currents(card, length, vgs, voltages, osdi, temp=25):
-    """Return the drain current in A/m at each drain voltage."""
+def currents(card, length, vgs, vds, osdi, temp=25):
+    """Return the drain current in A/m. One of the two voltages is a list."""
     lines, device = model(card, length, temp)
-    lines += [f"Vg g 0 {vgs}", "Vd d 0 0", f"N1 d g 0 0 t {device}", "Rt t 0 1e9"]
-    stop = max(voltages)
-    table = run(lines, [(f"dc Vd 0 {stop:g} {stop / 500:g}", ["i(Vd)"])], osdi, temp)[0]
-    return np.interp(voltages, table[:, 0], -table[:, 1] / fit.WIDTH)
+    lines += [f"Vg g 0 {np.max(vgs)}", f"Vd d 0 {np.max(vds)}"]
+    lines += [f"N1 d g 0 0 t {device}", "Rt t 0 1e9"]
+    source, x = ("Vg", vgs) if np.ndim(vgs) else ("Vd", vds)
+    stop = max(x)
+    table = run(lines, [(f"dc {source} 0 {stop:g} {stop / 500:g}", ["i(Vd)"])], osdi, temp)[0]
+    return np.interp(x, table[:, 0], -table[:, 1] / fit.WIDTH)
 
 
 def on_resistance(card, length, vgs, osdi, temp=25):
     """Return the on-resistance in ohm*mm at a drain voltage of 0.1 V."""
     return 0.1 / float(currents(card, length, vgs, [0.1], osdi, temp)[0]) * 1e3
+
+
+def threshold(card, length, osdi, temp=25):
+    """Return the threshold voltage at the largest transconductance and a drain voltage of 0.1 V."""
+    x = np.arange(0.5, 6, 0.05)
+    return fit.threshold(x, currents(card, length, x, 0.1, osdi, temp))
+
+
+def small_current_threshold(card, length, osdi):
+    """Return the gate voltage at 10 uA/mm, for a drain voltage of 0.1 V."""
+    x = np.arange(0.5, 4, 0.01)
+    current = np.maximum.accumulate(currents(card, length, x, 0.1, osdi))
+    return float(np.interp(np.log(1e-2), np.log(np.maximum(current, 1e-9)), x))
+
+
+def tested_transistor(card, length, osdi):
+    """Return the published and the simulated current of another transistor, in A at 5 V."""
+    width = 0.15  # m. The curves are in yamashita2018driver, Fig. 8.
+    with open(TESTED, encoding="utf-8") as file:
+        rows = [[float(x) for x in row.values()] for row in csv.DictReader(file)]
+    x, paper = np.array([(vgs, current) for vds, vgs, current in rows if vds == 5]).T
+    found = currents(card, length, x, 5, osdi) * width
+    return {f"vgs{v:g}": [a, float(b)] for v, a, b in zip(x, paper, found, strict=True)}
+
+
+def gate_charge(card, length, voltages, vds, osdi):
+    """Return the gate charge in C/m at each gate voltage, from the current of a slow ramp."""
+    lines, device = model(card | {"igmod": 0}, length)
+    stop = max(voltages)
+    lines += [f"Vg g 0 pwl(0 0 1u {stop:g})", f"Vd d 0 {vds}", f"N1 d g 0 0 t {device}"]
+    lines += ["Rt t 0 1e9"]
+    table = run(lines, [("tran 1n 1u 0 1n", ["i(Vg)"])], osdi)[0]
+    time, current = table[:, 0], -table[:, 1] / fit.WIDTH
+    charge = np.concatenate([[0], np.cumsum(np.diff(time) * (current[1:] + current[:-1]) / 2)])
+    return np.interp(voltages, time * stop / 1e-6, charge)
+
+
+def slope_ratio(x, y):
+    """Return the slope of a gate charge curve above 3 V, divided by the slope below 2 V."""
+    low, high = x < 2, x > 3
+    return float(np.polyfit(x[high], y[high], 1)[0] / np.polyfit(x[low], y[low], 1)[0])
 
 
 def fit_drain(card, length, drain, osdi, pool):
@@ -118,7 +164,7 @@ def fit_drain(card, length, drain, osdi, pool):
     return final, at_limit, voltages, target, found
 
 
-def plot(voltages, target, found, hot, path):
+def plot(voltages, target, found, charge, path):
     import matplotlib
 
     matplotlib.use("Agg")
@@ -133,15 +179,18 @@ def plot(voltages, target, found, hot, path):
         left.semilogy(voltages, found[:, i] * 1e9, "-", lw=1.2, color=color, label=label)
     left.set_xlabel("$V_{DS}$ (V)")
     left.set_ylabel("Capacitance (pF/mm)")
-    for (temp, x, paper, got), color in zip(hot, (fit.BLUE, fit.RED), strict=True):
-        right.plot(x[::3], paper[::3], "o", ms=3, mfc="none", color=color)
-        right.plot(x, got, "-", lw=1.2, color=color, label=f"{temp} °C, not fitted")
-    right.set_xlabel("$V_{DS}$ (V)")
-    right.set_ylabel("$I_D$ (A/m) at $V_{GS}$ = 7 V")
+    # The paper does not give the width, so both curves are divided by their value at 2 V.
+    x, paper, got = charge
+    right.plot(x, paper / np.interp(2, x, paper), "o", ms=3, mfc="none", color=fit.BLUE)
+    right.plot(x, got / np.interp(2, x, got), "-", lw=1.2, color=fit.BLUE)
+    right.set_xlabel("$V_{GS}$ (V)")
+    right.set_ylabel("Gate charge / its value at 2 V")
+    left.legend(fontsize=8)
     for ax in (left, right):
         ax.grid(alpha=0.3)
-        ax.legend(fontsize=8)
-    figure.suptitle("200 V transistor: circles = paper, lines = MVSG")
+    left.set_title("200 V transistor, $V_{GS}$ = 0 V", fontsize=10)
+    right.set_title("100 V transistor, $V_{DS}$ = 0 V", fontsize=10)
+    figure.suptitle("Circles = paper, lines = MVSG")
     figure.tight_layout()
     figure.savefig(path, dpi=110)
     plt.close(figure)
@@ -175,28 +224,19 @@ def main():
         else:
             gate, curves, at_limit = fit.fit(target, osdi, pool, starts=2, seed=1)
             report, values = fit.summarize(target, gate, curves, at_limit, osdi)
-            fit.plot("low-voltage transistor", target, curves, values, args.out / "gate_region.png")
+            fit.plot("200 V transistor", target, curves, values, args.out / "gate_region.png")
             result = {"gate_region": report}
             summary.write_text(json.dumps(result, indent=2) + "\n")
-        gate |= target["assumed"]
         final, at_limit, voltages, paper, found = fit_drain(gate, length, drain, osdi, pool)
 
     card_200v = with_drain(gate, drain["lgd_200v"], final)
     card_100v = with_drain(gate, drain["lgd_100v"], final)
-    hot = []
-    for temp in drain["hot_curves"]:
-        name = f"you2019_hv_out_{temp}C_vg7"
-        _, x, y = fit.read_curves("dc_output.csv", "vds_V", "id_A_per_m", [name])[name]
-        hot.append((temp, x, y, currents(card_200v, length, 7, x, osdi, temp)))
     errors = found / paper - 1
     result["drain_region"] = {
         "free": final,
         "at_limit": at_limit,
         "rms_percent": {
             n: 100 * float(np.sqrt(np.mean(errors[:, i] ** 2))) for i, n in enumerate(CAPACITANCES)
-        },
-        "output_200v_rms_percent": {
-            str(t): 100 * float(np.sqrt(np.mean((got / y - 1) ** 2))) for t, _, y, got in hot
         },
     }
     checks = {}
@@ -206,6 +246,7 @@ def main():
             for vgs in (5, 7)
             for temp in (25, 150)
         }
+        checks[name] |= {f"vth_V_{t}C": threshold(card, length, osdi, t) for t in (25, 150)}
         for v, row in zip((20, 50), capacitances(card, length, [20, 50], osdi), strict=True):
             checks[name] |= {
                 f"{n}_pF_mm_{v}V": 1e9 * c for n, c in zip(CAPACITANCES, row, strict=True)
@@ -213,11 +254,19 @@ def main():
         x = np.linspace(0, 50, 101)
         rows = capacitances(card, length, x, osdi)
         checks[name]["qoss_pC_mm_50V"] = 1e9 * float(np.trapezoid(rows[:, 1] + rows[:, 2], x))
+    checks["200v"]["vth_V_10uA_mm"] = small_current_threshold(card_200v, length, osdi)
+    checks["id_A_150mm_5V"] = tested_transistor(card_200v, length, osdi)
+    name = "hirata2026_hv_qg_short"
+    _, x, measured = fit.read_curves("gate_charge.csv", "vgs_V", "qg_nC", [name])[name]
+    charge = x, measured, gate_charge(card_100v, length, x, 0, osdi)
+    result["gate_charge_slope_ratio"] = {
+        "published": slope_ratio(x, measured), "100v": slope_ratio(x, charge[2])
+    }  # fmt: skip
     result["checks"] = checks
     result = json.loads(json.dumps(result), parse_float=lambda s: float(f"{float(s):.4g}"))
     summary.write_text(json.dumps(result, indent=2, sort_keys=False) + "\n")
     print(json.dumps(result["drain_region"] | result["checks"], indent=1))
-    plot(voltages, paper, found, hot, args.out / "drain_region.png")
+    plot(voltages, paper, found, charge, args.out / "drain_region.png")
     fit.write_card(CARD, {"title": TITLE, "length": length}, card_100v, args.cards)
     for path in args.cards.glob(f"*/{CARD}.lib"):
         text = path.read_text(encoding="utf-8")

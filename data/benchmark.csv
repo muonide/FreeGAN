@@ -109,9 +109,13 @@ stack.eps_gan,Static relative permittivity of GaN along the layers,barker1973gan
 stack.eps_gan_c,Static relative permittivity of GaN across the layers,barker1973gan,10.4,,dimensionless,T = 300 K,reported
 stack.sheet_metal2,"Sheet resistance of a Ti/Au wire, 20 nm and 200 nm",yuan2022thesis,0.21,,ohm/sq,,reported
 hemt_p.ron,On-resistance times width of the 100 V e-mode HEMT,yamashita2018driver,4.69,,ohm*mm,T = RT,derived
+hemt_p.ron,On-resistance times width of the 100 V e-mode HEMT,imec2025brochure,3.5,,ohm*mm,T = 25 degC; VGS = 7 V,reported
 hemt_p.lg,Gate length of the 100 V e-mode HEMT,yamashita2018driver,1.3,,um,,reported
 hemt_p.lgs,Gate-to-source distance of the 100 V e-mode HEMT,yamashita2018driver,0.75,,um,,reported
 hemt_p.lgd,Gate-to-drain distance of the 100 V e-mode HEMT,yamashita2018driver,4,,um,,reported
 hemt_p.lfp,Field plate length of the 100 V e-mode HEMT,yamashita2018driver,0.65,,um,,reported
 rating.vds_power,Largest drain voltage of a 100 V e-mode HEMT,epc2036datasheet,100,,V,,reported
 rating.vgs_power,Largest gate voltage of a p-GaN gate HEMT of imec,millesimo2021tdgb,7,,V,T = 150 degC,reported
+hemt_p.vth,Threshold voltage of an e-mode power HEMT of imec,imec2020ganic,2.3,,V,T = 25 degC; VDS = 0.1 V; criterion = maximum gm,reported
+hemt_p.vth,Threshold voltage of an e-mode power HEMT of imec,imec2025brochure,2.5,0.4,V,criterion = maximum gm,reported
+hemt_p.vth,Threshold voltage of an e-mode power HEMT of imec,hirata2026gate,2.35,,V,T = RT,reported

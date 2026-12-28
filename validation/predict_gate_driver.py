@@ -24,7 +24,7 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-CARDS = HERE.parent / "models" / "cards"
+CARDS = HERE / "gate_driver" / "card_test_f"  # hemt_p as it was in test F
 PRINTED = "package 0.9 nF"
 FRINGE = ("cofsm0", "cofdsm0", "cofdsm", "cofdm0", "cofdm")
 

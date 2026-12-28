@@ -30,7 +30,7 @@ from simulate import Case, averaged, check, problems  # noqa: E402
 
 LAYOUT, SCHEMATIC = BOOST / "boost.gds", BOOST / "boost.cir"
 TYPICAL = Case()
-EXTREME = (Case("ff", -40, 1.05, -0.28, 1.05, 0.8), Case("ss", 150, 0.95, 0.48, 1.05, 0.8))
+EXTREME = (Case("ff", -40, 1.05, -0.28, 1.05, 0.8), Case("ss", 150, 0.95, 0.57, 1.05, 0.8))
 
 
 def files(folder):
