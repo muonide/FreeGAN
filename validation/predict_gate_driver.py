@@ -45,7 +45,7 @@ class Case:
     shift: float = 0.0
     note: str = ""  # What differs from the main prediction
     tested: bool = False  # The board has the card of the transistor that was tested
-    amplitude: float = 5.0  # V, of the input signals of the chip
+    amplitude: float = 0.0  # V, of the input signals of the chip. 0 means the supply.
     edge: float = 3.0  # ns, of the input signals of the chip, from 0 % to 100 %
     fringe: bool = False  # The driver transistors have the field-plate capacitances of hemt_p
     cds: str = "0.9p"  # Of the package. The paper prints 0.9 nF, see gate_driver.md
@@ -146,8 +146,8 @@ def chip(simulator, case):
         "Dbs vdd vdd2 schottky",
         "Cbs vdd2 gp 50n",
         # The power transistor is on while the low-side input is high and the high-side one is low.
-        f"Vsl sl 0 {signal(period, False, case.amplitude, case.edge)}",
-        f"Vsh sh gp {signal(period, True, case.amplitude, case.edge)}",
+        f"Vsl sl 0 {signal(period, False, case.amplitude or case.supply, case.edge)}",
+        f"Vsh sh gp {signal(period, True, case.amplitude or case.supply, case.edge)}",
         "Rload bus r1 25",
         "Lload r1 dp 9n",  # 4 nH of the load, and 5 nH of the wire
     ]
@@ -277,7 +277,7 @@ def all_cases():
     cases += [replace(case, note=(case.note + " " + PRINTED).strip()) for case in printed]
     base = Case("chip", 6)
     cases += [
-        replace(base, note="input amplitude 6 V", amplitude=6),
+        replace(base, note="input amplitude 5 V", amplitude=5),
         replace(base, note="input edges 1 ns", edge=1),
         replace(base, note="input edges 6 ns", edge=6),
         replace(base, note="driver transistors with field plates", fringe=True),

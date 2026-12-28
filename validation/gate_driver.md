@@ -55,7 +55,7 @@ The papers do not state everything that a simulation needs. We made these choice
 Other assumptions:
 
 - The chip has a load of 25 Ω (100 V and 4 A). It has the package, the wires, and the parasitic components of Figs. 14 and 15 in `yamashita2018driver`, which describes the same chip.
-- The input signals of the chip have 5 V and edges of 3 ns. The duty cycle is 50 %. The bootstrap diode has a forward voltage of about 0.3 V.
+- The input signals of the chip have the gate supply as their high level, because `yamashita2018driver` says that the driver needs only one supply. Their edges are 3 ns. The duty cycle is 50 %. The bootstrap diode has a forward voltage of about 0.3 V.
 - The voltages of the chip are those inside the package. The voltages of the board are those at the pins.
 - The board has pulses of 200 ns, so that the gate voltage settles.
 - The MAX5048 has a pull-up of 2.2 Ω, a pull-down of 0.3 Ω, and output edges that give the rise and fall times of its datasheet with 1 nF.
@@ -67,6 +67,8 @@ The script also changes the most important assumptions one at a time, to show th
 **The transistor of the board is not like `hemt_p`.** Its paper shows its curves in Fig. 8, which is not a circuit result. At 3.5 V on the gate and 5 V on the drain, it carries 6.3 A, and `hemt_p` with the same size carries 0.4 A. [fit_tested_transistor.py](fit_tested_transistor.py) compares all points, and it makes a second card with a difference of 6.3 %. The counted prediction uses `hemt_p`, as the rules say. The prediction with the second card shows how much of the error comes from the transistor.
 
 **One circuit stays closed.** Fig. 11 of `you2019mvsg` is a half-bridge without transistor sizes, so nobody can predict it. We do not open it.
+
+**We changed one assumption after our own first simulation, still before the first look.** The input signals had 5 V at first. Then the driver chip turned itself on and off again for supplies of 7.5 V and 8 V: the inductance of the source lead lifts the source by more than 2 V, and 5 V are no longer enough for the first stage. A driver with that fault would not have been published. A prediction with 5 V at a supply of 6 V stays in the list of effects.
 
 ### What we saw too early
 
