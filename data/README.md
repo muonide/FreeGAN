@@ -42,6 +42,16 @@ Each row is one point. `device_id` points to `devices.csv`. The five circuit fil
 - An empty field means that the paper does not give the value.
 - `devices.csv` gives the reading error. It does not include the error of the measurement in the paper.
 
+## Sources and rights
+
+The points in `curves/`, in `review/curves.csv`, and in the circuit files of `validation/` are our readings of published graphs and tables. `provenance/sources.bib` names each publication.
+
+- **Our files:** the readings, the tables, and the scripts have the license of this repository.
+- **The publications:** their text and figures keep the copyright and the terms of their owners. Some are open access, and others are not. The license of this repository gives you no rights to them.
+- **If you use a curve,** cite the publication that it comes from, and not only FreeGaN.
+
+This repository has no copies of papers or of their figures.
+
 ## Known problems in the papers
 
 | Source | Problem | What the data do |
