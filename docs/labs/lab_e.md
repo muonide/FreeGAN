@@ -298,8 +298,8 @@ The output rises, and it does not stop. The transistor breaks down at 100 V, and
 | Case | Simple model | Real transistor model |
 |---|---|---|
 | Input rises in 2 ms | 49 mA, 47.9 V | 49 mA, 47.5 V |
-| Input rises in 0.2 ms | 98 mA, 50.1 V | 97 mA, 49.7 V |
-| Input rises in 1 µs | 369 mA, 59.5 V | 362 mA, 57.9 V |
+| Input rises in 0.2 ms | 96 mA, 50.1 V | 96 mA, 49.6 V |
+| Input rises in 1 µs | 369 mA, 59.5 V | 359 mA, 55.9 V |
 | The load is removed | Above 80 V after 1.5 ms | Above 80 V after 1.6 ms |
 
 A simple model is often good enough for a question like this. But you only know that after you compare it with a better one.

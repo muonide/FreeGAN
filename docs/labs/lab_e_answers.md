@@ -82,6 +82,6 @@ A real converter measures its output voltage, and stops the switch when the volt
 
 ## Question 10
 
-The flip-flop waits for the next rising edge of the clock, which never comes. So `pwm` stays high, and the switch stays on. The inductor now lies between 24 V and the ground all the time. Its current rises by 24 V ÷ 680 µH = 35 mA in each microsecond. After some microseconds, it is far above 50 mA, and only the transistor limits it. In the simulation of the kit, it reaches 242 mA after 6 µs, and the transistor turns 9 W into heat.
+The flip-flop waits for the next rising edge of the clock, which never comes. So `pwm` stays high, and the switch stays on. The inductor now lies between 24 V and the ground all the time. Its current rises by 24 V ÷ 680 µH = 35 mA in each microsecond. After some microseconds, it is far above 50 mA, and only the transistor limits it. In the simulation of the kit, it reaches 229 mA after 6 µs, and the transistor turns 8 W into heat.
 
 If `stop` goes high in time, `pwm` goes low, and the switch turns off. This is why the signal is important. But somebody, or some circuit, must notice the problem first.
