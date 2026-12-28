@@ -203,8 +203,8 @@ def converter(args):
     }  # fmt: skip
     print("Losses")
     for name, key in parts.items():
-        print(f"  {name:25}{found[key]:7.1f} mW")
-    print(f"  {'Sum':25}{sum(found[key] for key in parts.values()):7.1f} mW")
+        print(f"  {name:25}{found[key]:7.0f} mW")
+    print(f"  {'Sum':25}{sum(found[key] for key in parts.values()):7.0f} mW")
     print(f"Efficiency                 {found['efficiency_%']:7.1f} %")
 
 

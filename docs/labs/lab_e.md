@@ -169,13 +169,13 @@ examples/lab_e/lab_e.py converter --losses
 
 ```text
 Losses
-  Logic                       25.3 mW
-  Gate driver                 13.7 mW
-  Switch, at the edges        13.2 mW
-  Switch, while it is on       2.8 mW
-  Rectifier                    9.7 mW
-  Winding of the inductor      2.9 mW
-  Sum                         67.6 mW
+  Logic                         25 mW
+  Gate driver                   14 mW
+  Switch, at the edges          13 mW
+  Switch, while it is on         3 mW
+  Rectifier                     10 mW
+  Winding of the inductor        3 mW
+  Sum                           68 mW
 Efficiency                    92.4 %
 ```
 
