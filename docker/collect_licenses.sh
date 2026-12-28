@@ -20,31 +20,43 @@ pin() {
     awk -v name="$2" '$1 == name { print $2 }' "$tools/$1/SOURCES"
 }
 
-# Copy the license files from the top directory of a repository, at one release or commit.
-# Without a match, the build stops here. The files stay in $work/NAME for submodule().
+# Copy the license files from one directory of a fetched repository, and add a row to the list.
+# Without a match, the build stops here.
+save() {
+    local name=$1 url=$2 ref=$3 repo=$4 commit=$5 dir=$6 files file
+    files=$(git -C "$work/$repo" ls-tree "$commit:$dir" | awk '$2 == "blob"' | cut -f 2 \
+        | grep -iE '^(licen[cs]e|copying|copyright|notice)' || true)
+    [ -n "$files" ] || { echo "$name has no license file at $ref in /$dir" >&2; exit 1; }
+    mkdir -p "$out/$name"
+    while read -r file; do
+        git -C "$work/$repo" show "$commit:${dir:+$dir/}$file" > "$out/$name/$file"
+    done <<< "$files"
+    echo "| $name | <$url> | \`$ref\` | \`$commit\` |" >> "$out/SOURCES.md"
+}
+
+# Fetch a repository at one release or commit, and save its license files.
 collect() {
-    local name=$1 url=$2 ref=$3 commit files file
+    local name=$1 url=$2 ref=$3
     [ -n "$ref" ] || { echo "$name has no recorded release or commit" >&2; exit 1; }
     git init --quiet --bare "$work/$name"
     git -C "$work/$name" remote add origin "$url"
     # blob:none skips the content of the files. Git then gets only the files that we read.
     git -C "$work/$name" fetch --quiet --depth 1 --filter=blob:none origin "$ref"
-    commit=$(git -C "$work/$name" rev-parse 'FETCH_HEAD^{commit}')
-    files=$(git -C "$work/$name" ls-tree "$commit" | awk '$2 == "blob"' | cut -f 2 \
-        | grep -iE '^(licen[cs]e|copying|copyright|notice)' || true)
-    [ -n "$files" ] || { echo "$name has no license file at $ref" >&2; exit 1; }
-    mkdir -p "$out/$name"
-    while read -r file; do
-        git -C "$work/$name" show "$commit:$file" > "$out/$name/$file"
-    done <<< "$files"
-    echo "| $name | <$url> | \`$ref\` | \`$commit\` |" >> "$out/SOURCES.md"
+    save "$name" "$url" "$ref" "$name" "$(git -C "$work/$name" rev-parse 'FETCH_HEAD^{commit}')" ""
 }
 
-# Do the same for a submodule, at the commit that its parent repository uses.
-submodule() {
-    local name=$1 url=$2 parent=$3 path=$4
-    collect "$name" "$url" \
-        "$(git -C "$work/$parent" ls-tree FETCH_HEAD "$path" | awk '$2 == "commit" { print $3 }')"
+# Do the same for a tool inside another repository: a submodule at URL, or a normal directory.
+inside() {
+    local name=$1 url=$2 parent=$3 path=$4 parent_url=$5 commit type object
+    commit=$(git -C "$work/$parent" rev-parse 'FETCH_HEAD^{commit}')
+    read -r _ type object _ <<< "$(git -C "$work/$parent" ls-tree "$commit" "$path")"
+    case $type in
+        commit) collect "$name" "$url" "$object" ;;
+        tree) save "$name" "$parent_url" "/$path" "$parent" "$commit" "$path" ;;
+        *) echo "$name is not at $path in $parent. That directory has:" >&2
+           git -C "$work/$parent" ls-tree --name-only "$commit" "$(dirname "$path")/" >&2
+           exit 1 ;;
+    esac
 }
 
 cat > "$out/SOURCES.md" << 'EOF'
@@ -52,7 +64,7 @@ cat > "$out/SOURCES.md" << 'EOF'
 
 The container build writes this file. The directory of each tool holds its license files.
 
-| Tool | Source | Release or commit | Full commit |
+| Tool | Source | Release, commit, or directory | Full commit |
 |---|---|---|---|
 EOF
 github=${SOURCE_HOST:-https://github.com}
@@ -61,13 +73,14 @@ collect magic "$github/rtimothyedwards/magic" "$(pin magic magic)"
 collect netgen "$github/rtimothyedwards/netgen" "$(pin netgen netgen)"
 collect ngspice "$github/danchitnis/ngspice-sf-mirror" "$(pin ngspice ngspice)"
 collect openroad "$github/The-OpenROAD-Project/OpenROAD" "$(pin openroad openroad)"
-submodule opensta "$github/The-OpenROAD-Project/OpenSTA" openroad src/sta
+inside opensta "$github/The-OpenROAD-Project/OpenSTA" openroad src/sta \
+    "$github/The-OpenROAD-Project/OpenROAD"
 collect openvaf "$github/arpadbuermen/OpenVAF" "$(pin openvaf openvaf)"
 collect xschem "$github/StefanSchippers/xschem" "$(pin xschem xschem)"
 collect xyce "$github/Xyce/Xyce" "$(pin xyce xyce)"
 collect trilinos "$github/trilinos/Trilinos" "$(pin xyce trilinos)"
 collect yosys "$github/YosysHQ/yosys" "$(pin yosys yosys)"
-submodule abc "$github/YosysHQ/abc" yosys abc
+inside abc "$github/YosysHQ/abc" yosys abc "$github/YosysHQ/yosys"
 collect eqy "$github/YosysHQ/eqy" "$(pin yosys yosys-eqy)"
 collect mcy "$github/YosysHQ/mcy" "$(pin yosys yosys-mcy)"
 collect sby "$github/YosysHQ/sby" "$(pin yosys yosys-sby)"
