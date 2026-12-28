@@ -31,4 +31,4 @@ The tag of our image is a hash of the files that define it. A changed image alwa
 - The Ubuntu base image is pinned by digest, but the Ubuntu packages are not. A later rebuild can get newer library packages. The published image does not change.
 - We must update all tools together, because they come from one upstream release.
 - The image is for x86-64 only. Upstream also has an Arm image, so we can add Arm later.
-- The image contains programs under other licenses, for example the GPL. Check the duties for binary distribution before the image becomes public.
+- The image contains programs under other licenses, for example the GPL. The image has their license texts and links to their source code in `/foss/licenses/`. `docker/README.md` lists what is still missing. Check the duties for binary distribution before the image becomes public.

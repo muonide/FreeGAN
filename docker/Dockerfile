@@ -64,6 +64,10 @@ RUN python3 -m venv /opt/venv \
 COPY docker/write_tool_versions.sh /tmp/write_tool_versions.sh
 RUN bash /tmp/write_tool_versions.sh > /foss/TOOL_VERSIONS.md
 
+# Add the license texts of the tools, and links to their source code.
+COPY docker/collect_licenses.sh /tmp/collect_licenses.sh
+RUN bash /tmp/collect_licenses.sh /foss/licenses
+
 # The container can run as any user. Give each user a place for the settings of the tools.
 RUN mkdir -m 1777 /home/work
 ENV HOME=/home/work

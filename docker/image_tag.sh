@@ -9,4 +9,4 @@ if [ "${1:-}" = "--help" ]; then
 fi
 
 cd "$(dirname "$0")/.."
-cat docker/Dockerfile docker/write_tool_versions.sh requirements.txt | sha256sum | cut -c 1-12
+cat docker/Dockerfile docker/collect_licenses.sh docker/write_tool_versions.sh requirements.txt | sha256sum | cut -c 1-12
