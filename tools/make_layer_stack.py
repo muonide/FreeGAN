@@ -2,7 +2,8 @@
 """Draw the layer stack, and write the layer tables of the main README.
 
 The names, GDS numbers, colors, and purposes come from tech/layermap.csv. The thicknesses come from
-params/metal_stack.yaml and params/logic_hemt.yaml. Change a value there, and then run this script.
+metal_stack.yaml, logic_hemt.yaml, and passives.yaml in params/. Change a value there, and then run
+this script.
 """
 
 import argparse
@@ -186,7 +187,8 @@ def read_thicknesses():
     for path in sorted((REPO / "provenance" / "entries").glob("*.yaml")):
         entries |= {entry["id"]: entry for entry in read_yaml(path.relative_to(REPO))}
     result = {}
-    for row in read_yaml("params/metal_stack.yaml") + read_yaml("params/logic_hemt.yaml"):
+    files = ("metal_stack", "logic_hemt", "passives")
+    for row in [row for name in files for row in read_yaml(f"params/{name}.yaml")]:
         if row["unit"] not in ("um", "nm"):
             continue
         sources = [entries[name] for name in row["provenance"]]
@@ -223,10 +225,14 @@ def make_tables(layers):
         "metal1": t["stack.metal1"],
         "via1": "Metal, through the oxide",
         "metal2": t["stack.metal2"],
+        "mim_top": f"Metal, on {t['cap_mim.nitride']} of silicon nitride",
+        "pad_opening": "Hole in the oxide above metal2",
     }
     films = [
         ("Oxide above metal2", t["stack.passivation"], "Protects the chip"),
         ("Oxide between metal1 and metal2", t["stack.oxide2"], "Insulates the wires"),
+        ("Silicon nitride of a capacitor", t["cap_mim.nitride"],
+         "Lies only between metal1 and mim_top"),
         ("Oxide below metal1", t["stack.oxide1"], "Insulates the wires from the transistors"),
         ("AlGaN barrier", t["epi.algan.thickness"], "Creates the 2DEG in the GaN below it"),
         ("GaN channel and buffer", t["gan"], "The channel carries the current. "

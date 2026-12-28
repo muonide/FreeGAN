@@ -24,7 +24,8 @@ These are the first results of each test. Later models do better in test C, but 
 | One e-mode and one d-mode HEMT for 5 V logic | 650 V devices |
 | A draft of a [100 V power HEMT](docs/power_device.md) | Its corners, trapping, and thick metal |
 | Model cards and five process corners for ngspice and Xyce | Trapping, mismatch, and the resistance of wires |
-| DRC, LVS, and Pcells for the three HEMTs | Rules for metal3, metal4, and the other devices |
+| DRC, LVS, and Pcells for the three HEMTs | Rules for metal3, metal4, and the Schottky diode |
+| A [resistor, a capacitor, and a bond pad](docs/passives.md), mostly with assumed values | Measured values, their corners, and protection against static discharge |
 | Eight logic cells with timing files, a ring oscillator, and an 8-bit adder | Place and route |
 | A draft of a [gate driver](libs/power/README.md) with the 100 V HEMT on one chip, and a [boost converter](examples/boost/README.md) from 24 V to 47 V | A closed control loop, and protection circuits |
 
@@ -131,14 +132,17 @@ The drawing is not to scale: the GaN is some micrometers thick, and the AlGaN on
 | `gate_e` | 20 | E-mode gate: gate metal and the p-GaN under it, etched with one mask | Tungsten, 0.2 µm (assumed), on 80 nm of p-GaN |
 | `gate_d` | 21 | D-mode gate: Schottky metal on the AlGaN barrier | Schottky metal, 0.2 µm (assumed) |
 | `ohmic` | 30 | Ohmic metal of the source and the drain | Metal, 0.2 µm (assumed) |
+| `mim_top` | 46 | Top plate of the MIM capacitor, on a thin nitride on metal1 | Metal, on 200 nm (assumed) of silicon nitride |
 | `contact` | 50 | Contact from metal1 to ohmic metal or gate metal | Metal, through the oxide |
 | `metal1` | 51 | First metal | 0.23 µm: 30 nm of Ni and 200 nm of Au |
 | `metal1_label` | 51/10 | Net names on metal1 | — |
 | `via1` | 52 | Via from metal1 to metal2 | Metal, through the oxide |
 | `metal2` | 53 | Second metal | 0.32 µm: 20 nm of Ti and 300 nm of Au |
 | `metal2_label` | 53/10 | Net names on metal2 | — |
+| `pad_opening` | 62 | Opening in the top passivation | Hole in the oxide above metal2 |
 | `drain_mark` | 90 | Marker: this ohmic contact is a drain | — |
 | `voltage_class` | 91 | Marker: the transistors here are for 100 V | — |
+| `resistor_mark` | 94 | Marker: this active area is a resistor | — |
 | `boundary` | 99 | Outline of a cell | — |
 
 ### Films that you do not draw
@@ -149,6 +153,7 @@ The table goes from the top to the bottom. The mesa etch removes the AlGaN outsi
 | --- | --- | --- |
 | Oxide above metal2 | 0.5 µm (assumed) | Protects the chip |
 | Oxide between metal1 and metal2 | 0.5 µm (assumed) | Insulates the wires |
+| Silicon nitride of a capacitor | 200 nm (assumed) | Lies only between metal1 and mim_top |
 | Oxide below metal1 | 0.5 µm (assumed) | Insulates the wires from the transistors |
 | AlGaN barrier | 15 nm | Creates the 2DEG in the GaN below it |
 | GaN channel and buffer | 3.8 µm | The channel carries the current. The buffer separates it from the silicon. |
@@ -166,18 +171,15 @@ These layers have a GDS number, but no design rules. DRC reports an error if you
 | `field_plate_2` | 41 | Second field plate |
 | `field_plate_3` | 42 | Third field plate |
 | `thin_film_resistor` | 45 | Thin-film resistor |
-| `mim_top` | 46 | Top plate of the MIM capacitor |
 | `via2` | 54 | Via from metal2 to metal3 |
 | `metal3` | 55 | Third metal |
 | `via3` | 56 | Via from metal3 to metal4 |
 | `metal4` | 57 | Fourth metal |
 | `via_rdl` | 60 | Via from the top metal to the RDL |
 | `rdl` | 61 | Thick redistribution layer |
-| `pad_opening` | 62 | Opening in the top passivation |
 | `bond_pad` | 63 | Pad for 3D bonding |
 | `no_fill` | 92 | Marker: no metal fill here |
 | `diode_mark` | 93 | Marker: Schottky barrier diode |
-| `resistor_mark` | 94 | Marker: resistor |
 
 <!-- layer tables: end -->
 

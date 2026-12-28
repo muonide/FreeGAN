@@ -2,7 +2,7 @@
 
 **Status:** Draft for the v0.1 logic slice.
 
-These rules are for the two logic HEMTs, the 100 V power HEMT, metal1, via1, and metal2. They belong to a predictive process. They are not the rules of a real fab.
+These rules are for the two logic HEMTs, the 100 V power HEMT, the resistor, the capacitor, the bond pad, metal1, via1, and metal2. They belong to a predictive process. They are not the rules of a real fab.
 
 `tech/drc/freegan.drc` checks the rules. `params/design_rules.yaml` holds the values, with the source and the reason of each one. A test checks that the deck, this page, and the parameter file agree.
 
@@ -17,7 +17,9 @@ The steps follow the published process of the two transistors, `yuan2022thesis`,
 | 3 | `ohmic` | Metal makes the source and drain contacts to the 2DEG. An 800 °C anneal follows. |
 | 4 | `gate_d` | A Schottky metal lies directly on the AlGaN barrier. |
 | 5 | `contact`, `metal1` | An oxide, contacts to the ohmic metal and the gates, and the first metal. |
-| 6 | `via1`, `metal2` | An oxide, vias, and the second metal. |
+| 6 | `mim_top` | For capacitors only: a thin silicon nitride and a top plate on `metal1`. This step is an assumption. |
+| 7 | `via1`, `metal2` | An oxide, vias, and the second metal. |
+| 8 | `pad_opening` | An oxide on top, with holes for the bond wires. |
 
 FreeGaN differs from the published process in two points:
 
@@ -26,7 +28,7 @@ FreeGaN differs from the published process in two points:
 
 The gate layer makes the difference between the two transistors. A `gate_e` line on `active` is an e-mode HEMT. A `gate_d` line on `active` is a d-mode HEMT. No other marker is necessary for logic. The marker `voltage_class` makes an e-mode HEMT a power HEMT, `hemt_p`. The published power HEMT also has another threshold voltage. The layers do not show how a process makes both on one chip.
 
-The drain needs a marker, `drain_mark`, because the source and the drain look the same.
+A resistor needs the marker `resistor_mark`, because it is an `active` area without a gate. The drain needs a marker, `drain_mark`, because the source and the drain look the same.
 
 ## Where the values come from
 
@@ -38,6 +40,7 @@ No public source gives a complete set of design rules for GaN logic. FreeGaN der
 | Overlay limit between two layers | 0.2 µm | GaAs production, `wang2021overlay` |
 | Transfer length of the ohmic contact | 1 µm | Contact and sheet resistance, `yuan2022thesis` |
 | Field that isolation can hold | 90 V/µm | Implanted gap, `lo2010isolation` |
+| Bond wire | 25.4 µm of gold | `yuan2022thesis` |
 | Smallest gate spacings in public devices | 1.0 µm and 1.5 µm | `jia2021inverter`, `zhai2025lowvoltage` |
 
 The smallest line is an estimate. It depends on an assumed lens (NA = 0.5) and process (k1 = 0.6).
@@ -109,6 +112,26 @@ The marker `voltage_class` makes a transistor a `hemt_p` for 100 V. GO.1 and GO.
 | HV.5 | Smallest space from the `active` area of a power transistor to other `active` areas | 13.5 |
 | HV.6 | Smallest space from the drain metal of a power transistor to other metal on the same layer, and from its `metal1` to a gate | 4.0 |
 
+### Resistor, capacitor, and bond pad
+
+No public source gives these rules. Most of the values are assumptions. `params/design_rules.yaml` gives the reason for each one.
+
+| ID | Rule | Value |
+|---|---|---|
+| RS.1 | `resistor_mark` covers each `active` area completely, or does not touch it. | — |
+| RS.2 | There is no gate on a resistor. | — |
+| RS.3 | A resistor is a rectangle with one `ohmic` contact at each end. | — |
+| MI.1 | Smallest width of `mim_top` | 5.0 |
+| MI.2 | Smallest space between `mim_top` shapes | 1.0 |
+| MI.3 | Smallest enclosure of `mim_top` by `metal1` | 0.5 |
+| MI.4 | Smallest enclosure of `via1` by `mim_top` | 0.5 |
+| MI.5 | Smallest space from a `via1` that is not on `mim_top` to `mim_top` | 0.5 |
+| MI.6 | `mim_top` is a rectangle. | — |
+| PD.1 | Smallest width of `pad_opening` | 80.0 |
+| PD.2 | Smallest enclosure of `pad_opening` by `metal2` | 5.0 |
+| PD.3 | Smallest space between `pad_opening` shapes | 40.0 |
+| PD.4 | Smallest space from `pad_opening` to `active` | 10.0 |
+
 ### Contact and via
 
 | ID | Rule | Value |
@@ -152,5 +175,6 @@ These rules are warnings. The layout is legal, but the simulation is not reliabl
 - **Metal3 and metal4.** The process has four metals, but the inverter needs only one. The rules cover metal1 and metal2.
 - **Current density.** The deck does not check if a wire is wide enough for its current.
 - **Metal density.** There are no fill rules yet.
-- **Other devices.** The layer map reserves numbers for field plates, resistors, capacitors, the Schottky diode, the RDL, and the bond pads. They have no rules.
+- **Other devices.** The layer map reserves numbers for field plates, the thin-film resistor, the Schottky diode, and the RDL. They have no rules.
+- **Voltages on the resistor and the capacitor.** The rules do not know the voltage of a net. LVS reports a resistor or a capacitor on the drain net of a `hemt_p`.
 - **Higher voltages.** The HV rules find the drain metal only through its contact. They do not follow the net through more than one via. LVS follows it, and reports a logic transistor on this net. The rules do not check the oxide between metal1 and metal2. There is no rule above 100 V.

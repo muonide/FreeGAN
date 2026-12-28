@@ -1,4 +1,6 @@
-"""KLayout Pcells of the FreeGaN HEMTs: hemt_e and hemt_d for logic, and hemt_p for 100 V.
+"""KLayout Pcells of FreeGaN: the HEMTs, a 2DEG resistor, a MIM capacitor, and a bond pad.
+
+hemt_e and hemt_d are for logic, and hemt_p is for 100 V.
 
 Open them in the KLayout window:
 
@@ -265,13 +267,122 @@ class HemtP(Hemt):
     power = True
 
 
+# The range of the resistor, the capacitor, and the pad. The upper limits are a choice.
+RESISTOR_LIMITS = {"w": (RULES["AA.1"], 100.0), "l": (2.0, 1000.0)}
+CAPACITOR_LIMITS = {"w": (RULES["MI.1"], 200.0), "l": (RULES["MI.1"], 200.0)}
+PAD_LIMITS = {"size": (RULES["PD.1"], 200.0)}
+
+
+def resistor_bars(w, l):  # noqa: E741
+    """Return the metal1 bars of a resistor as {"p": DBox, "n": DBox}. It is horizontal."""
+    end = RULES["OH.1"]
+    return {"p": pya.DBox(0, 0, end, w), "n": pya.DBox(end + l, 0, 2 * end + l, w)}
+
+
+def draw_resistor(cell, w, l):  # noqa: E741
+    """Draw a strip of 2DEG between two ohmic contacts."""
+    paint = Painter(cell)
+    past_active = RULES["OH.3"]
+    right = snap(2 * RULES["OH.1"] + l)
+    paint.box("active", 0, 0, right, w)
+    paint.box("resistor_mark", -past_active, -past_active, right + past_active, w + past_active)
+    for bar in resistor_bars(w, l).values():
+        outer_left = bar.left - (past_active if bar.left == 0 else 0)
+        outer_right = bar.right + (past_active if bar.left > 0 else 0)
+        paint.box("ohmic", outer_left, -past_active, outer_right, w + past_active)
+        paint.box("metal1", bar.left, bar.bottom, bar.right, bar.top)
+        paint.holes("contact", bar.left + MARGIN, MARGIN, bar.right - MARGIN, w - MARGIN)
+
+
+def capacitor_bars(w, l):  # noqa: E741
+    """Return the terminals of a capacitor: "p" is on metal2, and "n" is on metal1, at the right."""
+    edge = 2 * RULES["MI.3"]
+    return {"p": pya.DBox(0, 0, w, l), "n": pya.DBox(w + edge, -edge, w + edge + 2, l + edge)}
+
+
+def draw_capacitor(cell, w, l):  # noqa: E741
+    """Draw the top plate, the metal2 above it, and the larger metal1 plate below it."""
+    paint = Painter(cell)
+    bars = capacitor_bars(w, l)
+    edge, inside = 2 * RULES["MI.3"], RULES["MI.4"]
+    paint.box("metal1", -edge, -edge, bars["n"].right, l + edge)
+    paint.box("mim_top", 0, 0, w, l)
+    paint.box("metal2", 0, 0, w, l)
+    paint.holes("via1", inside, inside, w - inside, l - inside)
+
+
+def draw_pad(cell, size):
+    """Draw a bond pad. Its lower left corner is at (0, 0), and it is larger than the opening."""
+    paint = Painter(cell)
+    edge = RULES["PD.2"]
+    outside = snap(size + 2 * edge)
+    paint.box("metal1", 0, 0, outside, outside)
+    paint.box("metal2", 0, 0, outside, outside)
+    paint.box("pad_opening", edge, edge, edge + size, edge + size)
+    # The vias are beside the opening, so that they are not under the bond.
+    paint.holes("via1", 1, edge, edge - 1, edge + size)
+    paint.holes("via1", edge + size + 1, edge, outside - 1, edge + size)
+
+
+class Passive(pya.PCellDeclarationHelper):
+    """A Pcell with sizes in micrometers. The subclasses set the rest."""
+
+    device = ""
+    limits = {}
+    sizes = {}  # {name: (text, default)}
+    draw = None
+
+    def __init__(self):
+        super().__init__()
+        for name, (text, default) in self.sizes.items():
+            self.param(name, self.TypeDouble, text, unit="um", default=default)
+
+    def display_text_impl(self):
+        sizes = " ".join(f"{name}={getattr(self, name):g}u" for name in self.sizes)
+        return f"{self.device} {sizes}"
+
+    def coerce_parameters_impl(self):
+        for name, (low, high) in self.limits.items():
+            setattr(self, name, snap(min(max(getattr(self, name), low), high)))
+
+    def produce_impl(self):
+        type(self).draw(self.cell, *(getattr(self, name) for name in self.sizes))
+
+
+class Res2deg(Passive):
+    """A resistor from the 2DEG."""
+
+    device = "res_2deg"
+    limits = RESISTOR_LIMITS
+    sizes = {"w": ("Width", 5.0), "l": ("Length between the contacts", 50.0)}
+    draw = staticmethod(draw_resistor)
+
+
+class CapMim(Passive):
+    """A capacitor between metal1 and a plate below metal2."""
+
+    device = "cap_mim"
+    limits = CAPACITOR_LIMITS
+    sizes = {"w": ("Width of the top plate", 20.0), "l": ("Height of the top plate", 20.0)}
+    draw = staticmethod(draw_capacitor)
+
+
+class Pad(Passive):
+    """A bond pad on metal2 and metal1. It is not a device, so LVS sees only its metal."""
+
+    device = "pad"
+    limits = PAD_LIMITS
+    sizes = {"size": ("Width of the opening", RULES["PD.1"])}
+    draw = staticmethod(draw_pad)
+
+
 class FreeGaN(pya.Library):
     """The KLayout library with all Pcells."""
 
     def __init__(self):
         super().__init__()
         self.description = "FreeGaN devices"
-        for declaration in (HemtE, HemtD, HemtP):
+        for declaration in (HemtE, HemtD, HemtP, Res2deg, CapMim, Pad):
             self.layout().register_pcell(declaration.device, declaration())
         self.register("FreeGaN")
 

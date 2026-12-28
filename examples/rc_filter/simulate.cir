@@ -1,0 +1,24 @@
+* AC simulation of the low-pass filter at 25 and 150 degrees Celsius
+* Run it from the top of the repository:
+*   ngspice -b examples/rc_filter/simulate.cir
+.include ../../models/cards/ngspice/passives.lib
+.include rc_filter.cir
+
+Vin in 0 dc 5 ac 1
+X1 in out 0 0 rc_filter
+* The bond pad of the output, 90 um x 90 um, has this capacitance to the substrate.
+Cpad out 0 0.14p
+* Warn if a voltage is above the limit of the resistor or the capacitor.
+.option warn=1
+
+.control
+echo Frequency in hertz, where the output is 3 dB lower:
+set temp=25
+op
+ac dec 200 1e5 1e9
+meas ac corner_25c when vdb(out)=-3.0103
+set temp=150
+ac dec 200 1e5 1e9
+meas ac corner_150c when vdb(out)=-3.0103
+.endc
+.end

@@ -6,6 +6,8 @@
   layouts give none. Each rule has at least one error layout.
 - LVS: correct netlists match, and each wrong netlist or layout does not match.
 - Pcells: 64 sizes of each Pcell pass DRC and LVS.
+- Filter: the example with the resistor, the capacitor, and the pads passes DRC and LVS. A netlist
+  with a wrong size, or with the plates of the capacitor exchanged, does not match.
 - Inverter: the GDS file in examples/ is up to date, and passes DRC and LVS.
 
 Run it in the tool container.
@@ -171,7 +173,7 @@ def lvs_tests(folder):
 
 def pcell_tests(folder):
     tests = {}
-    for device in ("hemt_e", "hemt_d", "hemt_p"):
+    for device in ("hemt_e", "hemt_d", "hemt_p", "res_2deg", "cap_mim"):
         layout = folder / f"{device}.gds"
         # A size outside the fitted range is legal, so ignore the FIT warnings.
         tests[f"pcell: {device} drc"] = lambda layout=layout: expect(
@@ -198,6 +200,33 @@ def inverter_tests(folder):
     }
 
 
+def filter_tests(folder):
+    """The low-pass filter in examples/ has a resistor, a capacitor, and three pads."""
+    source = REPO / "examples" / "rc_filter"
+    layout, netlist = folder / "rc_filter.gds", source / "rc_filter.cir"
+    klayout(source / "rc_filter.py", output=layout)
+    tests = {
+        "filter: drc": lambda: expect(sorted(drc(layout, folder)[1]), []),
+        "filter: lvs": lambda: expect(lvs(layout, netlist, folder, "filter"), True),
+    }
+    for name, old, new, match in (
+        ("ends of the resistor exchanged", "Xr in out", "Xr out in", True),
+        ("sides of the capacitor exchanged", "w=57.5u l=58u", "w=58u l=57.5u", True),
+        ("plates of the capacitor exchanged", "Xc out gnd", "Xc gnd out", False),
+        ("wrong length of the resistor", "l=106.7u", "l=106.6u", False),
+        ("wrong side of the capacitor", "l=58u", "l=58.1u", False),
+        ("missing resistor", "Xr", "* Xr", False),
+    ):
+        text = netlist.read_text(encoding="utf-8")
+        assert text.count(old) == 1, f"{old!r} must be in the netlist once"
+        changed = folder / f"{name.replace(' ', '_')}.cir"
+        changed.write_text(text.replace(old, new), encoding="utf-8")
+        tests[f"filter: {name}"] = lambda changed=changed, match=match: expect(
+            lvs(layout, changed, folder, changed.stem), match
+        )
+    return tests
+
+
 def main():
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
@@ -207,7 +236,7 @@ def main():
     parser.add_argument("--jobs", type=int, default=os.cpu_count(), help="parallel KLayout runs")
     args = parser.parse_args()
     out = (args.out or Path(tempfile.mkdtemp(prefix="layout_"))).resolve()
-    folders = {name: out / name for name in ("rules", "drc", "lvs", "pcells", "inverter")}
+    folders = {name: out / name for name in ("rules", "drc", "lvs", "pcells", "filter", "inverter")}
     for folder in folders.values():
         folder.mkdir(parents=True, exist_ok=True)
 
@@ -225,6 +254,7 @@ def main():
             **drc_tests(folders["drc"], cases),
             **lvs_tests(folders["lvs"]),
             **pcell_tests(folders["pcells"]),
+            **filter_tests(folders["filter"]),
             **inverter_tests(folders["inverter"]),
         }
         tests = {name: test for name, test in tests.items() if args.only in name}

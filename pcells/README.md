@@ -1,6 +1,6 @@
 # Pcells
 
-`freegan_pcells.py` holds the parameterized layouts of the two logic HEMTs, `hemt_e` and `hemt_d`, and of the 100 V power HEMT, `hemt_p`. Phase 4 adds the other devices.
+`freegan_pcells.py` holds the parameterized layouts of the two logic HEMTs, `hemt_e` and `hemt_d`, of the 100 V power HEMT, `hemt_p`, of the resistor `res_2deg`, of the capacitor `cap_mim`, and of a bond pad, `pad`. Phase 4 adds the other devices.
 
 A script can place them, as in [your own cell](../examples/follower/README.md). You can also place them in the KLayout window.
 
@@ -26,15 +26,15 @@ We tested the second command with a virtual X11 screen, not yet on a desktop.
 klayout -e -l tech/freegan.lyp -rm pcells/freegan_pcells.py
 ```
 
-To place a transistor:
+To place a device:
 
 1. Use File > New Layout, and give the top cell the name of your subcircuit.
 2. Use Edit > Instance, and choose the library `FreeGaN`.
-3. Choose `hemt_e`, `hemt_d`, or `hemt_p`, and set its sizes.
+3. Choose a device, and set its sizes.
 
 If you see only empty boxes, use Display > Full Hierarchy. Save the layout as a GDS file in `build/`, and then [check it](../tech/README.md#check-a-layout) in the container.
 
-## Sizes
+## Sizes of the transistors
 
 | Parameter | Meaning | Range for logic | Range of `hemt_p` |
 |---|---|---|---|
@@ -46,6 +46,17 @@ If you see only empty boxes, use Display > Full Hierarchy. Save the layout as a 
 | `wbar` | Width of the metal bars for the source and the drain | 0.5 µm to 20 µm | 0.5 µm to 100 µm |
 
 The Pcell rounds each size to the 0.05 µm grid and moves it into its range. The lower limits are design rules. The upper limits are a choice, not a physical limit.
+
+## Sizes of the resistor, the capacitor, and the pad
+
+| Pcell | Parameter | Meaning | Range |
+|---|---|---|---|
+| `res_2deg` | `w` | Width | 2 µm to 100 µm |
+| | `l` | Length between the contacts | 2 µm to 1000 µm |
+| `cap_mim` | `w` and `l` | Sides of the top plate | 5 µm to 200 µm |
+| `pad` | `size` | Side of the opening. The metal is 10 µm larger. | 80 µm to 200 µm |
+
+In a script, `resistor_bars` and `capacitor_bars` give the place of each terminal. [passives.md](../docs/passives.md) says how to choose the sizes.
 
 ## The range of the models
 
