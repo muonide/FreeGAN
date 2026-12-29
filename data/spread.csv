@@ -43,6 +43,8 @@ stack.eps_oxide,Relative permittivity of the oxide between two metals,dimensionl
 stack.eps_gan,Static relative permittivity of GaN along the layers,dimensionless,1,9.5,9.5,9.5,This is a constant of the material.
 stack.eps_gan_c,Static relative permittivity of GaN across the layers,dimensionless,1,10.4,10.4,10.4,This is a constant of the material.
 stack.sheet_metal2,"Sheet resistance of a Ti/Au wire, 20 nm and 200 nm",ohm/sq,1,0.21,0.21,0.21,This is the measured metal of the chosen process. The value scales with the thickness of the gold.
+stack.gold_298k,Sheet resistance of 200 nm of pure gold at 298 K,ohm/sq,1,0.1128,0.1128,0.1128,This is a constant of the material.
+stack.gold_400k,Sheet resistance of 200 nm of pure gold at 400 K,ohm/sq,1,0.1554,0.1554,0.1554,This is a constant of the material.
 mim.density,Capacitance per area of a MIM capacitor with 400 nm of silicon nitride,fF/um2,1,0.15,0.15,0.15,The search found one open paper with a MIM capacitor of a GaN process.
 mim.thickness,Thickness of the silicon nitride of a MIM capacitor,nm,1,400,400,400,This is the nitride of the one published capacitor.
 mim.voltage,Operating voltage of a MIM capacitor with 400 nm of silicon nitride,V,1,48,48,48,This is the design voltage of the one published capacitor.

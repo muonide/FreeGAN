@@ -218,9 +218,10 @@ def start(args):
         "* Lab E: start",
         *(line for line in boost.power_path(boost.Case(), load, vin) if line[:5] != "Lloop"),
         "Rloop loop vout 1m",
-        # The switch has the on-resistance and the largest current of hemt_p at 6.5 V and 25 C.
+        # The switch has the on-resistance and the largest current of hemt_p
+        # with its metal, at 6.5 V and 25 C.
         f"Vpwm pwm 0 PULSE(0 1 0.1u 5n 5n {boost.PERIOD / 2 - 5}n {boost.PERIOD}n)",
-        "Bswitch switch 0 I = V(pwm) * 0.24 * tanh(V(switch) / 1.3)",
+        "Bswitch switch 0 I = V(pwm) * 0.24 * tanh(V(switch) / 1.55)",
         "Cswitch switch 0 1.5p",
         f".ic V(vout)={47.3 if args.no_load else 0}",
         ".options method=gear reltol=1e-3",

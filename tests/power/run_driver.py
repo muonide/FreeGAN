@@ -3,6 +3,8 @@
 
 - Layout: the stored files are up to date. The power stage passes DRC and LVS.
 - Wires: the stored netlist with wires has the transistors of the schematic.
+- Metal: hemt_p_wires.cir is up to date. Its two resistors give the same current as a transistor
+  in 60 parts, within 2 %.
 - Simulation, only with a directory that has mvsg.osdi and mvsg.so: three cases are inside the
   limits in ngspice and Xyce, and agree with results.csv. The three cases are the typical one, and
   two with extreme results.
@@ -23,6 +25,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 POWER = REPO / "libs" / "power"
 sys.path[:0] = [str(POWER), str(REPO / "tests" / "layout")]
+import metal  # noqa: E402
 from run_layout_tests import drc, klayout, lvs  # noqa: E402
 from simulate import Case, check, problems  # noqa: E402
 
@@ -60,6 +63,20 @@ def wires():
     return "" if same else "gate_driver_wires.cir is out of date. Run extract.py."
 
 
+def resistors():
+    same = metal.OUTPUT.read_text(encoding="utf-8") == metal.subcircuit()
+    return "" if same else "hemt_p_wires.cir is out of date. Run metal.py."
+
+
+def network(build):
+    wrong = [
+        f"{vgs} V, {vds} V: {lumped:.1f} mA, {parts:.1f} mA in 60 parts"
+        for vgs, vds, (parts, lumped, _) in metal.compare(build)
+        if abs(lumped / parts - 1) > 0.02
+    ]
+    return "; ".join(wrong)
+
+
 def simulation(simulator, build, case):
     with open(POWER / "results.csv", encoding="utf-8", newline="") as file:
         stored = next(
@@ -90,7 +107,10 @@ def main():
         "layout: DRC": lambda: design_rules(folder),
         "layout: LVS": lambda: schematic(folder),
         "wires: transistors": wires,
+        "metal: files": resistors,
     }
+    if args.build:
+        tests["metal: 60 parts"] = lambda: network(args.build)
     for case in CASES if args.build else ():
         for simulator in ("ngspice", "xyce"):
             name = f"{simulator}: {case.corner}, {case.temp} C, threshold {case.shift:+g} V"

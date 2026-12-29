@@ -37,6 +37,7 @@ It has one path from end to end: published device curves, fitted models, and an 
 - Add the transistor and inverter curves of `lee2023mishemt` and `wang2025trigate`.
 - Add `hemt_p`, a draft model card of a 100 V e-mode power HEMT, with its public data, its fit, and a switching test in ngspice and Xyce.
 - Correct `hemt_p`. The first card had the threshold voltage of an untypical transistor, 3.8 V. The new card has 2.3 V, from curves of a power transistor, and its current is within 5 % from 25 °C to 150 °C. The gate driver, the boost converter, and Labs D and E have new results.
+- Add the resistance of the metal in the 100 V transistor to the gate driver, the boost converter, and Labs D and E. It adds 19 % to the on-resistance of the 1 mm transistor.
 - Add a repeatable model fit, and draft model cards for the e-mode and d-mode logic HEMTs.
 
 ### Layout and circuits

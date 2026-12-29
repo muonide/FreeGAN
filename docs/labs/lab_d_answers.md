@@ -26,15 +26,15 @@ The gate of `hemt_p` has a limit of 7 V, for a life of 10 years at 150 °C. Abov
 
 ## Step 4, the estimate
 
-The peak is about 2.8 W high, and its foot is about 4.5 ns wide. ½ × 2.8 W × 4.5 ns = 6.3 nJ. The simulation gives 5.86 nJ, because the right side of the peak falls faster than a triangle.
+The peak is about 2.8 W high, and its foot is about 4.5 ns wide. ½ × 2.8 W × 4.5 ns = 6.3 nJ. The simulation gives 5.97 nJ, because the right side of the peak falls faster than a triangle.
 
 ## Question 5
 
 | Load of stage 2 | Edges + driver at 1 MHz | Edges + driver at 10 MHz |
 |---|---|---|
-| 18 µm | 11.5 + 10.0 = **21.5 mW** | 115 + 10 = 125 mW |
-| 36 µm | 7.7 + 16.7 = 24.4 mW | 77 + 17 = 94 mW |
-| 72 µm | 5.7 + 30.2 = 35.9 mW | 57 + 30 = **87 mW** |
+| 18 µm | 11.6 + 10.0 = **21.6 mW** | 116 + 10 = 126 mW |
+| 36 µm | 7.8 + 16.7 = 24.5 mW | 78 + 17 = 95 mW |
+| 72 µm | 5.8 + 30.2 = 36.0 mW | 58 + 30 = **88 mW** |
 
 At 1 MHz, the narrow load is the best one. At 10 MHz, the wide load is the best one, but only by a little. The best size of a driver depends on the frequency.
 
@@ -42,7 +42,7 @@ The kit uses 36 µm. This is not the best value at 1 MHz in the typical case. It
 
 ## Question 6
 
-Use a wider `hemt_p`. Its on-resistance is lower then. But a wider transistor has larger capacitances, so the edges cost more energy, and the driver must also be stronger. This is the same trade as in question 5.
+Use a wider `hemt_p`. Its on-resistance is lower then. But a wider transistor has larger capacitances, so the edges cost more energy, and the driver must also be stronger. This is the same trade as in question 5. A wider transistor also needs thicker metal, because the thin metal of this kit already adds about 20 % to the on-resistance.
 
 ## Question 7
 
@@ -50,9 +50,9 @@ The capacitance between the gate and the drain. When the drain voltage rises by 
 
 ## Question 8
 
-No. The lowest threshold voltage is 2.3 V − 0.28 V = 2.0 V, and the typical threshold voltage is 2.3 V. The gate reaches 3.31 V on the slowest chip. Even its threshold voltage of 2.9 V is lower than that. The power transistor then turns on for a moment, although it must be off. In many power circuits, this makes a short circuit between the supply and the ground, and the large current can destroy the transistors.
+No. The lowest threshold voltage is 2.3 V − 0.28 V = 2.0 V, and the typical threshold voltage is 2.3 V. The gate reaches 3.30 V on the slowest chip. Even its threshold voltage of 2.9 V is lower than that. The power transistor then turns on for a moment, although it must be off. In many power circuits, this makes a short circuit between the supply and the ground, and the large current can destroy the transistors.
 
-The kit uses a limit of 2.5 V in this test. The driver with 288 µm stays below it in all 61 cases, with at most 2.24 V. This is a little above the lowest threshold voltage of 2.0 V. But the pulse lasts only about 1 ns, so the transistor lets through less than 2 % more charge than its capacitances alone. With 108 µm, it is up to 58 % more.
+The kit uses a limit of 2.5 V in this test. The driver with 288 µm stays below it in all 61 cases, with at most 2.21 V. This is a little above the lowest threshold voltage of 2.0 V. But the pulse lasts only about 1 ns, so the transistor lets through less than 2 % more charge than its capacitances alone. With 108 µm, it is up to 58 % more.
 
 The simple test in step 5 does not show this problem, because there the driver only has to switch the transistor, and not to hold it off.
 

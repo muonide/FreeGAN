@@ -75,7 +75,7 @@ There is one power device, `hemt_p` for 100 V. It has a model card and a layout 
 - **It has no trapping.** The losses of a converter are too low.
 - **The [gate driver](../libs/power/README.md) has little margin.** Its highest gate voltage is 0.17 V below the limit, and it works only up to 50 mA for a 1 mm transistor. It needs the 5 V supply before the 6.5 V supply.
 - **The [boost converter](../examples/boost/README.md) has no control loop and no protection.** It needs a slow start and a load. Without a load, its output rises above the limit of the transistor. Its simulation leaves out the losses in the core of the inductor.
-- **The metal is too thin for a large transistor.** Metal1 adds 8 % to 30 % to the on-resistance of a 1 mm transistor, and the simulation does not include it.
+- **The metal is too thin for a large transistor.** Metal1 adds 9 % to 29 % to the on-resistance of a 1 mm transistor. The gate driver and the boost converter include 19 %, for their layout. The model card alone does not include it.
 
 At 400 V, with placeholder values, one of 18 switching tests of MVSG still fails in ngspice. All 18 tests pass in Xyce. [The model decision](model_decision.md) has the details.
 

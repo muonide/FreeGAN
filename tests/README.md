@@ -17,7 +17,7 @@
 - `docs/run_docs.py` runs the commands of the quick start, Labs A to E, the inverter example, the filter example, and the guide to your own cell, and compares the output with the text. `--only lab_d` runs the quick start and one lab. Run it in the tool container.
 - `models/run_cards.py` runs the fitted cards in ngspice and Xyce, with an inverter and a ring oscillator. With `--corners`, it runs the corners. CI does not run it yet.
 - `models/run_power.py` switches 50 V and 100 V with the card of the power transistor, in ngspice and Xyce. CI does not run it yet.
-- `power/run_driver.py` tests the layout of the gate driver and the power stage, and simulates three cases in ngspice and Xyce. Run it in the tool container.
+- `power/run_driver.py` tests the layout of the gate driver and the power stage, checks the metal resistance of the power transistor, and simulates three cases in ngspice and Xyce. Run it in the tool container.
 - `power/run_boost.py` tests the layout of the boost converter, and simulates its steady state: the typical case in ngspice and Xyce, and two extreme cases in ngspice. Run it in the tool container.
 - `models/run_passives.py` compares the cards of the resistor and the capacitor with `params/`, in ngspice and Xyce, and tests their voltage warnings. Run it in the tool container.
 - `models/run_mvsg.py` runs MVSG in ngspice and Xyce and compares the results. See `models/mvsg/README.md`.
