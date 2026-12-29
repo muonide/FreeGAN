@@ -14,7 +14,7 @@ from pathlib import Path
 
 SOURCE = Path(__file__).resolve().parent / "mvsg_cmc_3.2.0.va"
 NOTE = """\
-// MODIFIED FILE. FreeGaN changed this copy of mvsg_cmc_3.2.0.va.
+// MODIFIED FILE. FreeGAN changed this copy of mvsg_cmc_3.2.0.va.
 // models/mvsg/make_variants.py makes this file and lists every change.
 """
 

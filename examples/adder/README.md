@@ -1,6 +1,6 @@
 # 8-bit adder
 
-An adder with 216 transistors. It is the largest circuit of FreeGaN, and it shows how the voltage drop in the supply lines and the temperature affect a real block.
+An adder with 216 transistors. It is the largest circuit of FreeGAN, and it shows how the voltage drop in the supply lines and the temperature affect a real block.
 
 ![Layout of the adder](adder.png)
 

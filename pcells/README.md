@@ -29,7 +29,7 @@ klayout -e -l tech/freegan.lyp -rm pcells/freegan_pcells.py
 To place a device:
 
 1. Use File > New Layout, and give the top cell the name of your subcircuit.
-2. Use Edit > Instance, and choose the library `FreeGaN`.
+2. Use Edit > Instance, and choose the library `FreeGAN`.
 3. Choose a device, and set its sizes.
 
 If you see only empty boxes, use Display > Full Hierarchy. Save the layout as a GDS file in `build/`, and then [check it](../tech/README.md#check-a-layout) in the container.

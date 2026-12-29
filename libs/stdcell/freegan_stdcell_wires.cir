@@ -1,5 +1,5 @@
 * area inv_x1 553.0 um2
-* Extracted by the FreeGaN LVS deck
+* Extracted by the FreeGAN LVS deck
 
 * cell inv_x1
 * pin SUB
@@ -24,7 +24,7 @@ C8 vdd y 0.8734f
 .ENDS inv_x1
 
 * area inv_x2 918.6 um2
-* Extracted by the FreeGaN LVS deck
+* Extracted by the FreeGAN LVS deck
 
 * cell inv_x2
 * pin SUB
@@ -49,7 +49,7 @@ C8 vdd y 1.575f
 .ENDS inv_x2
 
 * area buf_x2 1549.1 um2
-* Extracted by the FreeGaN LVS deck
+* Extracted by the FreeGAN LVS deck
 
 * cell buf_x2
 * pin SUB
@@ -82,7 +82,7 @@ C12 vdd y 1.502f
 .ENDS buf_x2
 
 * area nor2_x1 1105.9 um2
-* Extracted by the FreeGaN LVS deck
+* Extracted by the FreeGAN LVS deck
 
 * cell nor2_x1
 * pin SUB
@@ -113,7 +113,7 @@ C11 vdd y 0.9332f
 .ENDS nor2_x1
 
 * area nor3_x1 1658.9 um2
-* Extracted by the FreeGaN LVS deck
+* Extracted by the FreeGAN LVS deck
 
 * cell nor3_x1
 * pin SUB
@@ -150,7 +150,7 @@ C14 vdd y 0.976f
 .ENDS nor3_x1
 
 * area nand2_x1 1837.1 um2
-* Extracted by the FreeGaN LVS deck
+* Extracted by the FreeGAN LVS deck
 
 * cell nand2_x1
 * pin SUB
@@ -187,7 +187,7 @@ C17 vdd y 0.9605f
 .ENDS nand2_x1
 
 * area latn_x1 7572.7 um2
-* Extracted by the FreeGaN LVS deck
+* Extracted by the FreeGAN LVS deck
 
 * cell latn_x1
 * pin SUB
@@ -270,7 +270,7 @@ C43 q vdd 0.8546f
 .ENDS latn_x1
 
 * area dff_x1 12392.0 um2
-* Extracted by the FreeGaN LVS deck
+* Extracted by the FreeGAN LVS deck
 
 * cell dff_x1
 * pin SUB

@@ -24,7 +24,7 @@ Run each command in the container, from the top of the repository. Open the plot
 
 ## Background
 
-A silicon chip has two kinds of transistors, NMOS and PMOS. In a CMOS inverter, one of them is always off, so almost no current flows when nothing changes. GaN has no good PMOS partner. FreeGaN uses two n-type transistors instead:
+A silicon chip has two kinds of transistors, NMOS and PMOS. In a CMOS inverter, one of them is always off, so almost no current flows when nothing changes. GaN has no good PMOS partner. FreeGAN uses two n-type transistors instead:
 
 | Transistor | Job | Width |
 |---|---|---|

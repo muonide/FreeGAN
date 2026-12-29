@@ -25,7 +25,7 @@
   derivation: null
   added_by: claude
   added_on: 2026-12-26
-  notes: "From GaAs production. FreeGaN assumes the same limit for GaN-on-Si."
+  notes: "From GaAs production. FreeGAN assumes the same limit for GaN-on-Si."
 
 - id: isolation.voltage.lo2010isolation
   quantity: Blocking voltage of an implanted gap at 1 uA/mm

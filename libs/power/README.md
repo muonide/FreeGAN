@@ -88,7 +88,7 @@ All 61 cases are inside the limits.
 
 ## Run it
 
-Run these commands in the [FreeGaN container](../../docker/README.md), from the top of the repository:
+Run these commands in the [FreeGAN container](../../docker/README.md), from the top of the repository:
 
 ```bash
 models/mvsg/build.sh build/mvsg

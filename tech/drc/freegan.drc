@@ -1,4 +1,4 @@
-# FreeGaN design rule check for KLayout.
+# FreeGAN design rule check for KLayout.
 #
 #   klayout -b -r tech/drc/freegan.drc -rd input=chip.gds -rd report=chip.lyrdb
 #
@@ -10,7 +10,7 @@ require 'yaml'
 
 source($input) if $input
 # KLayout looks for a relative path beside the layout, so make the path absolute.
-$report ? report("FreeGaN DRC", File.expand_path($report)) : report("FreeGaN DRC")
+$report ? report("FreeGAN DRC", File.expand_path($report)) : report("FreeGAN DRC")
 
 tech_dir = File.expand_path("..", File.dirname(__FILE__))
 # %include ../load.rb

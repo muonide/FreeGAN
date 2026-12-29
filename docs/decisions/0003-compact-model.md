@@ -6,7 +6,7 @@ Accepted, 2026-12-26.
 
 ## Context
 
-FreeGaN needs one transistor model for the e-mode p-GaN HEMT and the d-mode HEMT. The model must have an open license and must run in ngspice and Xyce. The candidates are ASM-HEMT and MVSG_CMC. [The comparison](../model_decision.md) has the test results.
+FreeGAN needs one transistor model for the e-mode p-GaN HEMT and the d-mode HEMT. The model must have an open license and must run in ngspice and Xyce. The candidates are ASM-HEMT and MVSG_CMC. [The comparison](../model_decision.md) has the test results.
 
 | Question | MVSG_CMC 3.2.0 | ASM-HEMT 101.4.0 |
 |---|---|---|

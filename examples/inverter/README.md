@@ -1,6 +1,6 @@
 # Inverter
 
-The first circuit of FreeGaN: an inverter for 5 V logic. It has an e-mode switch of 36 µm and a d-mode load of 12 µm. These are the sizes of the published ring oscillator in `yuan2022thesis`.
+The first circuit of FreeGAN: an inverter for 5 V logic. It has an e-mode switch of 36 µm and a d-mode load of 12 µm. These are the sizes of the published ring oscillator in `yuan2022thesis`.
 
 ![Layout of the inverter](inverter.png)
 

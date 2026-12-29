@@ -26,7 +26,7 @@ Run each command in the container, from the top of the repository. Open the plot
 
 In GaN transistors, a thin layer of electrons forms where the AlGaN barrier meets the GaN channel. This layer is the two-dimensional electron gas, or 2DEG. It exists without a gate voltage. A transistor that uses it is a high-electron-mobility transistor, or HEMT.
 
-FreeGaN has two of them:
+FreeGAN has two of them:
 
 | Device | Type | At 0 V on the gate |
 |---|---|---|
@@ -183,7 +183,7 @@ The thesis gives −1 V for this device.
 
 **Question 6.** Which of the four methods gives the value nearest to the text for the d-mode device? Does the same method work for the e-mode device?
 
-**Question 7.** In a FreeGaN inverter, the d-mode transistor is the load, with its gate connected to its source. Find its curve in the output plot. Above which VDS is the current almost constant?
+**Question 7.** In a FreeGAN inverter, the d-mode transistor is the load, with its gate connected to its source. Find its curve in the output plot. Above which VDS is the current almost constant?
 
 ## Step 6: Where the model stops
 

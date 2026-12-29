@@ -1,4 +1,4 @@
-"""Draw the FreeGaN inverter and write it as a GDS file.
+"""Draw the FreeGAN inverter and write it as a GDS file.
 
     klayout -b -r examples/inverter/inverter.py -rd output=inverter.gds
 
@@ -35,7 +35,7 @@ def draw_inverter(layout, name="inverter"):
         ("hemt_e", SWITCH, pya.DTrans()),
         ("hemt_d", LOAD, pya.DTrans(x, y)),
     ):
-        variant = layout.create_cell(device, "FreeGaN", sizes)
+        variant = layout.create_cell(device, "FreeGAN", sizes)
         cell.insert(pya.DCellInstArray(variant.cell_index(), place))
 
     # Connect the gate of the load to its source.

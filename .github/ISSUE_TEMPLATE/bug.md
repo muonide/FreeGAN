@@ -15,5 +15,5 @@ Give the exact commands and files.
 
 ## Versions
 
-- FreeGaN version or commit:
+- FreeGAN version or commit:
 - Tool container tag, or your own tool versions:

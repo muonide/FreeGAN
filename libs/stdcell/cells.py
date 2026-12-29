@@ -1,4 +1,4 @@
-"""The standard cells of FreeGaN: gates, pins, and sizes.
+"""The standard cells of FreeGAN: gates, pins, and sizes.
 
 A gate has a d-mode load at the top, and stacks of e-mode switches between its output and the
 ground. The output goes low if all switches of one stack are on. So one switch makes an inverter,

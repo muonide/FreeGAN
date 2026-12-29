@@ -6,7 +6,7 @@ Accepted, 2026-12-25.
 
 ## Context
 
-FreeGaN will take many choices over its phases. Students and new contributors must be able to find out why the kit is the way it is.
+FreeGAN will take many choices over its phases. Students and new contributors must be able to find out why the kit is the way it is.
 
 ## Decision
 

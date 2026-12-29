@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lab B: study the FreeGaN inverter and the 7-stage ring oscillator.
+"""Lab B: study the FreeGAN inverter and the 7-stage ring oscillator.
 
   loadline  find the output levels from the published transistor curves, without a model
   inverter  simulate the transfer curve, and extract the levels, the gain, and the noise margins

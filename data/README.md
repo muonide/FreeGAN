@@ -1,6 +1,6 @@
 # Data
 
-This directory holds public data on the transistors that FreeGaN models. `docs/power_device.md` explains the data of the 100 V power transistor. v0.1 covers two transistors for 5 V logic: an enhancement-mode (e-mode) HEMT, which is off at 0 V on the gate, and a depletion-mode (d-mode) HEMT, which is on at 0 V.
+This directory holds public data on the transistors that FreeGAN models. `docs/power_device.md` explains the data of the 100 V power transistor. v0.1 covers two transistors for 5 V logic: an enhancement-mode (e-mode) HEMT, which is off at 0 V on the gate, and a depletion-mode (d-mode) HEMT, which is on at 0 V.
 
 | Path | Content |
 |---|---|
@@ -48,7 +48,7 @@ The points in `curves/`, in `review/curves.csv`, and in the circuit files of `va
 
 - **Our files:** the readings, the tables, and the scripts have the license of this repository.
 - **The publications:** their text and figures keep the copyright and the terms of their owners. Some are open access, and others are not. The license of this repository gives you no rights to them.
-- **If you use a curve,** cite the publication that it comes from, and not only FreeGaN.
+- **If you use a curve,** cite the publication that it comes from, and not only FreeGAN.
 
 This repository has no copies of papers or of their figures.
 

@@ -6,19 +6,19 @@ Accepted, 2026-12-25.
 
 ## Context
 
-FreeGaN needs ngspice, Xyce, OpenVAF, KLayout, Magic, Netgen, Yosys, OpenROAD, and OpenSTA in one container, each at an exact version. The Phase 0 specification prefers an official upstream image.
+FreeGAN needs ngspice, Xyce, OpenVAF, KLayout, Magic, Netgen, Yosys, OpenROAD, and OpenSTA in one container, each at an exact version. The Phase 0 specification prefers an official upstream image.
 
 We looked at three options:
 
 | Option | For | Against |
 |---|---|---|
 | OpenROAD-flow-scripts image, `openroad/orfs` | Official OpenROAD image, about 1.1 GB compressed | Made for the digital flow. We would have to add ngspice, Xyce, and OpenVAF, and probably more. We did not test this image. |
-| [IIC-OSIC-TOOLS](https://github.com/iic-jku/IIC-OSIC-TOOLS), `hpretl/iic-osic-tools` | Has every tool. Monthly release tags. Its build records the exact release or commit of each tool. | 4.3 GB compressed and 17 GB on disk. Most of it is tools and PDKs that FreeGaN does not use. |
+| [IIC-OSIC-TOOLS](https://github.com/iic-jku/IIC-OSIC-TOOLS), `hpretl/iic-osic-tools` | Has every tool. Monthly release tags. Its build records the exact release or commit of each tool. | 4.3 GB compressed and 17 GB on disk. Most of it is tools and PDKs that FreeGAN does not use. |
 | Build every tool from source | Full control | Hours of build time, and a lot of build code to maintain |
 
 ## Decision
 
-We take the tools from IIC-OSIC-TOOLS release 2026.12, pinned by digest. The final image starts from Ubuntu 24.04, the release that IIC-OSIC-TOOLS uses. It copies only the tool directories that FreeGaN needs, and installs the system libraries that the tools link to.
+We take the tools from IIC-OSIC-TOOLS release 2026.12, pinned by digest. The final image starts from Ubuntu 24.04, the release that IIC-OSIC-TOOLS uses. It copies only the tool directories that FreeGAN needs, and installs the system libraries that the tools link to.
 
 The tag of our image is a hash of the files that define it. A changed image always gets a new tag.
 

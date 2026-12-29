@@ -1,4 +1,4 @@
-* Resistor and capacitor of FreeGaN, typical. For xyce.
+* Resistor and capacitor of FreeGAN, typical. For xyce.
 * The values are in params/passives.yaml, params/logic_hemt.yaml, and params/metal_stack.yaml.
 * tests/models/run_passives.py checks that they agree.
 

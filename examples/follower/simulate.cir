@@ -1,4 +1,4 @@
-* DC simulation of the FreeGaN source follower at 5 V
+* DC simulation of the FreeGAN source follower at 5 V
 * Run it from the top of the repository, after models/mvsg/build.sh build/mvsg:
 *   ngspice -b examples/follower/simulate.cir
 .include ../../models/cards/ngspice/hemt_e.lib

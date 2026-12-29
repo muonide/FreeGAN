@@ -1,9 +1,9 @@
-# Settings of Xschem for FreeGaN. Start Xschem from the top of the repository:
+# Settings of Xschem for FreeGAN. Start Xschem from the top of the repository:
 #   xschem --rcfile tech/xschem/xschemrc examples/follower/follower.sch
 set freegan_xschem [file dirname [file normalize [info script]]]
 if {![file isdirectory "$freegan_xschem/freegan"]} { set freegan_xschem "[pwd]/tech/xschem" }
 
-# The FreeGaN symbols come first, and then the symbols of Xschem, such as devices/ipin.sym.
+# The FreeGAN symbols come first, and then the symbols of Xschem, such as devices/ipin.sym.
 set XSCHEM_LIBRARY_PATH "$freegan_xschem:${XSCHEM_SHAREDIR}/xschem_library"
 
 # Write each schematic as a subcircuit, because LVS and the simulations need one.

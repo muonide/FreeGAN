@@ -82,7 +82,7 @@ Xyce 7.10 also has MVSG 1.1.0 built in (MOSFET level 2002). That version has no 
 
 ## License
 
-Both models use the Educational Community License 2.0 (ECL-2.0). This is Apache-2.0 with a narrower patent grant. It permits changes and redistribution. FreeGaN can include the files. This is a reading of the license text, not legal advice.
+Both models use the Educational Community License 2.0 (ECL-2.0). This is Apache-2.0 with a narrower patent grant. It permits changes and redistribution. FreeGAN can include the files. This is a reading of the license text, not legal advice.
 
 - The model files stay under ECL-2.0. Do not relabel them as Apache-2.0.
 - `models/mvsg/` has the license text and the NOTICE file. The build script marks the files that it changes.
