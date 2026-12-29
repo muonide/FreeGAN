@@ -15,7 +15,7 @@ LAYERS = ("access", "ohmic", "gate_e", "gate_d", "contact", "metal1", "via1", "m
 
 
 def boxes(region, dbu):
-    """Split a region into boxes, in micrometers. FreeGaN layouts have only right angles."""
+    """Split a region into boxes, in micrometers. FreeGAN layouts have only right angles."""
     result = []
     for polygon in region.merged().decompose_trapezoids_to_region().each():
         if not polygon.is_box():

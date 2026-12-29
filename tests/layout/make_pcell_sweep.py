@@ -55,7 +55,7 @@ def make(device, folder):
     pins, lines = [], []
     y = 0.0
     for i, one in enumerate(sizes(default, limits)):
-        cell = layout.create_cell(device, "FreeGaN", one)
+        cell = layout.create_cell(device, "FreeGAN", one)
         # Use all eight rotations and mirrored forms. Stack the devices without overlap.
         turn = pya.DTrans(i % 8, False, 0, 0) if i % 8 < 4 else pya.DTrans(i % 4, True, 0, 0)
         outline = cell.dbbox().transformed(turn)
@@ -90,7 +90,7 @@ def make_passive(device, limits, bars, folder):
     pins, lines = [], []
     y = 0.0
     for i, one in enumerate(sizes):
-        cell = layout.create_cell(device, "FreeGaN", one)
+        cell = layout.create_cell(device, "FreeGAN", one)
         turn = pya.DTrans(i % 8, False, 0, 0) if i % 8 < 4 else pya.DTrans(i % 4, True, 0, 0)
         outline = cell.dbbox().transformed(turn)
         place = pya.DTrans(0, pcells.snap(y - outline.bottom)) * turn

@@ -1,6 +1,6 @@
 # Non-goals
 
-FreeGaN does not do these things:
+FreeGAN does not do these things:
 
 - No RF GaN-on-SiC process in v1.
 - No SOI or deep trench isolation in v1.

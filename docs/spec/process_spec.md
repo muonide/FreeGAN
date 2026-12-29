@@ -1,4 +1,4 @@
-# FreeGaN process specification
+# FreeGAN process specification
 
 **Status:** Draft template. The owner completes it before Gate 0.
 

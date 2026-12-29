@@ -32,7 +32,7 @@ The test is not fully blind, because we chose the sources and read them.
 | Cases | Four width ratios, three supply voltages, and four temperatures |
 | Published values | `published_inverters.csv` |
 
-## Test B: circuits of the FreeGaN process
+## Test B: circuits of the FreeGAN process
 
 These circuits use `hemt_e` and `hemt_d`, 36/2 µm and 12/2 µm. We commit the predictions before we read the figures.
 
@@ -42,11 +42,11 @@ These circuits use `hemt_e` and `hemt_d`, 36/2 µm and 12/2 µm. We commit the p
 | Delay of one stage against temperature, 5 V, up to 150 °C | 3-8 and 4-3(d) |
 | Transfer curve of the inverter, 5 V, 25 °C | 3-7(a) |
 
-The prediction of the ring oscillator includes the wires of a FreeGaN layout. The layout of the published circuit is not public, so its wires can differ.
+The prediction of the ring oscillator includes the wires of a FreeGAN layout. The layout of the published circuit is not public, so its wires can differ.
 
 ## Test C: flip-flop, latch, and logic gates
 
-[sequential.md](sequential.md) has the rules and the results of a third test, for larger circuits of the FreeGaN process. It failed: only 9 of 28 values are inside the limits.
+[sequential.md](sequential.md) has the rules and the results of a third test, for larger circuits of the FreeGAN process. It failed: only 9 of 28 values are inside the limits.
 
 ## Round 2: temperature
 

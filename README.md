@@ -1,6 +1,6 @@
-# FreeGaN
+# FreeGAN
 
-FreeGaN is an open, predictive process design kit (PDK) for gallium nitride on silicon (GaN-on-Si). It is for education, research, and open-source EDA. FreeGaN is not a real fab process. You cannot manufacture a chip with it.
+FreeGAN is an open, predictive process design kit (PDK) for gallium nitride on silicon (GaN-on-Si). It is for education, research, and open-source EDA. FreeGAN is not a real fab process. You cannot manufacture a chip with it.
 
 [![CI](https://github.com/muonide/freegan/actions/workflows/ci.yml/badge.svg)](https://github.com/muonide/freegan/actions/workflows/ci.yml)
 
@@ -11,7 +11,7 @@ FreeGaN is an open, predictive process design kit (PDK) for gallium nitride on s
 | [Test](validation/README.md) | Values inside the limits |
 |---|---|
 | A, inverters of another process, 25 °C to 200 °C | 33 of 45 |
-| B, inverter and ring oscillators of the FreeGaN process | 11 of 13 |
+| B, inverter and ring oscillators of the FreeGAN process | 11 of 13 |
 | C, flip-flop, latch, and logic gates | 9 of 28 |
 | D, inverters at 300 °C | 8 of 23 |
 | E, inverters of two other processes | 9 of 50 |
@@ -117,7 +117,7 @@ The drawing cuts through one e-mode HEMT and one d-mode HEMT. S is the source, a
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/layer_stack_dark.svg">
-  <img src="docs/layer_stack_light.svg" width="720" alt="Cross-section of the FreeGaN layers, not to scale. From the bottom: silicon, AlN, GaN, the 2DEG, and AlGaN. On the AlGaN are the ohmic source and drain contacts, an e-mode gate with p-GaN under its metal, and a d-mode gate without p-GaN. Contacts, metal1, via1, and metal2 are above them in oxide. Dashed outlines show the planned layers: via2, metal3, via3, metal4, via_rdl, and rdl.">
+  <img src="docs/layer_stack_light.svg" width="720" alt="Cross-section of the FreeGAN layers, not to scale. From the bottom: silicon, AlN, GaN, the 2DEG, and AlGaN. On the AlGaN are the ohmic source and drain contacts, an e-mode gate with p-GaN under its metal, and a d-mode gate without p-GaN. Contacts, metal1, via1, and metal2 are above them in oxide. Dashed outlines show the planned layers: via2, metal3, via3, metal4, via_rdl, and rdl.">
 </picture>
 
 The drawing is not to scale: the GaN is some micrometers thick, and the AlGaN on it is some nanometers thick. This is not the stack of a real foundry, and nobody has made a chip with it. The thicknesses are draft values. They come from public sources, except where a table says "assumed".
@@ -209,7 +209,7 @@ The tools in the container keep their own licenses. [docker/README.md](docker/RE
 
 ## The no-NDA rule
 
-> FreeGaN contains only public information. Do not contribute material that came from a non-disclosure agreement, a foundry PDK, a confidential document, or an internal company source. This includes numbers, rules, layouts, and model parameters. If you are not sure, ask before you submit.
+> FreeGAN contains only public information. Do not contribute material that came from a non-disclosure agreement, a foundry PDK, a confidential document, or an internal company source. This includes numbers, rules, layouts, and model parameters. If you are not sure, ask before you submit.
 
 [CONTRIBUTING.md](CONTRIBUTING.md) has the other rules.
 

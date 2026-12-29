@@ -31,7 +31,7 @@ The order of the nets is drain, gate, source, and substrate. LVS needs all five 
 
 ### Or draw it
 
-[Xschem](../../tech/xschem/README.md) draws the schematic with the symbols of FreeGaN, and makes the netlist for you:
+[Xschem](../../tech/xschem/README.md) draws the schematic with the symbols of FreeGAN, and makes the netlist for you:
 
 ![Schematic of the source follower](schematic.png)
 

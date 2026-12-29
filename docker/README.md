@@ -1,6 +1,6 @@
 # Tool container
 
-This directory defines the container with every EDA tool that FreeGaN needs. The [quick start](../README.md#quick-start) shows how to run it. [ADR 0002](../docs/decisions/0002-container-base.md) explains the choice of the base images.
+This directory defines the container with every EDA tool that FreeGAN needs. The [quick start](../README.md#quick-start) shows how to run it. [ADR 0002](../docs/decisions/0002-container-base.md) explains the choice of the base images.
 
 - `Dockerfile` defines the image.
 - `write_tool_versions.sh` prints `TOOL_VERSIONS.md`. The build runs it.

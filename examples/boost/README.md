@@ -1,6 +1,6 @@
 # Boost converter
 
-A small power converter that makes about 47 V from 24 V, for a load of 0.8 W. The switch, its [gate driver](../../libs/power/README.md), and the logic that controls it are on one FreeGaN chip. All numbers on this page come from simulations. Nobody has made this chip.
+A small power converter that makes about 47 V from 24 V, for a load of 0.8 W. The switch, its [gate driver](../../libs/power/README.md), and the logic that controls it are on one FreeGAN chip. All numbers on this page come from simulations. Nobody has made this chip.
 
 ![Circuit of the boost converter](circuit.svg)
 
@@ -136,7 +136,7 @@ To switch the converter off, lower the input first.
 
 ## Run it
 
-Run these commands in the [FreeGaN container](../../docker/README.md), from the top of the repository:
+Run these commands in the [FreeGAN container](../../docker/README.md), from the top of the repository:
 
 ```bash
 models/mvsg/build.sh build/mvsg

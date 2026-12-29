@@ -1,8 +1,8 @@
 # Limitations
 
-**This is a preview, not a release.** This page says what FreeGaN 0.1.0-preview.1 does not model, and where its results can be wrong.
+**This is a preview, not a release.** This page says what FreeGAN 0.1.0-preview.1 does not model, and where its results can be wrong.
 
-FreeGaN is a predictive kit for education and research. You cannot manufacture a chip with it, and it does not match a real foundry process.
+FreeGAN is a predictive kit for education and research. You cannot manufacture a chip with it, and it does not match a real foundry process.
 
 ## No gate has passed
 
@@ -106,4 +106,4 @@ These gaps need something that is not in the kit:
 - one device expert and one EDA expert, to review the [process specification](spec/process_spec.md).
 - people who do a lab and tell us where they get stuck.
 
-Read [CONTRIBUTING.md](../CONTRIBUTING.md) first. FreeGaN accepts only public information.
+Read [CONTRIBUTING.md](../CONTRIBUTING.md) first. FreeGAN accepts only public information.

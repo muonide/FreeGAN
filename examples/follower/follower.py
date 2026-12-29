@@ -28,7 +28,7 @@ def draw_follower(layout):
     follow = pcells.metal_bars(**FOLLOW)
     sink = {name: bar.moved(SINK_X, 0.0) for name, bar in pcells.metal_bars(**SINK).items()}
     for device, sizes, x in (("hemt_e", FOLLOW, 0.0), ("hemt_d", SINK, SINK_X)):
-        variant = layout.create_cell(device, "FreeGaN", sizes)
+        variant = layout.create_cell(device, "FreeGAN", sizes)
         cell.insert(pya.DCellInstArray(variant.cell_index(), pya.DTrans(x, 0.0)))
 
     # 3. Draw the wires: left, bottom, right, top.

@@ -1,4 +1,4 @@
-# Design rules of the FreeGaN layout. docs/design_rules.md explains each rule.
+# Design rules of the FreeGAN layout. docs/design_rules.md explains each rule.
 # The DRC deck and the Pcells read the values from this file.
 # The rule ID is the name without "drc.", in capital letters: drc.ge.1 is rule GE.1.
 - name: drc.gr.1

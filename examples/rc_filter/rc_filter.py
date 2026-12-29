@@ -23,7 +23,7 @@ def draw_rc_filter(layout):
     cell = layout.create_cell("rc_filter")
 
     def place(name, sizes, x, y):
-        variant = layout.create_cell(name, "FreeGaN", sizes)
+        variant = layout.create_cell(name, "FreeGAN", sizes)
         cell.insert(pya.DCellInstArray(variant.cell_index(), pya.DTrans(x, y)))
 
     for x in PADS.values():

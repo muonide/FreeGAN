@@ -13,7 +13,7 @@ We wrote the rules on this page before we changed a card, and before we looked a
 
 ## Circuits that we held back
 
-All circuits come from the FreeGaN process. The switch is 36/2 µm, and the load is 12/2 µm.
+All circuits come from the FreeGAN process. The switch is 36/2 µm, and the load is 12/2 µm.
 
 | Figure in `yuan2022thesis` | Content |
 |---|---|
@@ -70,7 +70,7 @@ Round 2, 2026-12-27. `compare_temperature.py` compares the saved predictions wit
 
 - **The inverter type of the kit improves in every quantity.** The E/D inverter, with a d-mode load, has 4 of 11 values inside the limits, and had 1 of 11. The errors of its output low and its swing are six times smaller.
 - **Its switching point is still wrong.** At 5 V, the model gives 2.51 V, and the figure shows 2.13 V. This one error also puts both noise margins outside the limits.
-- **The E/E inverter gets worse.** Its load turns off slowly near the threshold voltage, and the output high depends on this. The model gives 4.5 V, and the measurement gives 3.95 V. FreeGaN has no cell of this type.
+- **The E/E inverter gets worse.** Its load turns off slowly near the threshold voltage, and the output high depends on this. The model gives 4.5 V, and the measurement gives 3.95 V. FreeGAN has no cell of this type.
 
 The values that we knew before the test do not count. For the E/D inverter at 5 V, the output low is 0.32 V in the model and 0.28 V in the measurement.
 

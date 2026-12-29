@@ -41,7 +41,7 @@ The scale also divides the contact and sheet resistances. `make_corners.py` find
 
 ## Make the corners again
 
-Run these commands in the [FreeGaN container](../../docker/README.md), after a new fit:
+Run these commands in the [FreeGAN container](../../docker/README.md), after a new fit:
 
 ```bash
 models/mvsg/build.sh /tmp/mvsg

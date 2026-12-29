@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "FreeGaN provenance entries and parameters",
+  "title": "FreeGAN provenance entries and parameters",
   "description": "The root schema validates a file in provenance/entries/. The definition parameterFile validates a file in params/.",
   "$ref": "#/$defs/entryFile",
   "$defs": {

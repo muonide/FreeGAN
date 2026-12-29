@@ -1,4 +1,4 @@
-"""KLayout Pcells of FreeGaN: the HEMTs, a 2DEG resistor, a MIM capacitor, and a bond pad.
+"""KLayout Pcells of FreeGAN: the HEMTs, a 2DEG resistor, a MIM capacitor, and a bond pad.
 
 hemt_e and hemt_d are for logic, and hemt_p is for 100 V.
 
@@ -6,7 +6,7 @@ Open them in the KLayout window:
 
     klayout -e -l tech/freegan.lyp -rm pcells/freegan_pcells.py
 
-Then use Edit > Instance, and choose the library "FreeGaN".
+Then use Edit > Instance, and choose the library "FreeGAN".
 
 The layout of a transistor with two fingers, seen from above:
 
@@ -376,15 +376,15 @@ class Pad(Passive):
     draw = staticmethod(draw_pad)
 
 
-class FreeGaN(pya.Library):
+class FreeGAN(pya.Library):
     """The KLayout library with all Pcells."""
 
     def __init__(self):
         super().__init__()
-        self.description = "FreeGaN devices"
+        self.description = "FreeGAN devices"
         for declaration in (HemtE, HemtD, HemtP, Res2deg, CapMim, Pad):
             self.layout().register_pcell(declaration.device, declaration())
-        self.register("FreeGaN")
+        self.register("FreeGAN")
 
 
-FreeGaN()
+FreeGAN()

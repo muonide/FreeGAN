@@ -2,13 +2,13 @@
 
 **Status:** Draft. The logic search ended on 2026-12-27, and the power search ended on 2026-12-28.
 
-This page compares FreeGaN with earlier work, and says what a paper about FreeGaN can claim.
+This page compares FreeGAN with earlier work, and says what a paper about FreeGAN can claim.
 
 ## Result
 
 Two searches, one for logic and one for power, found no openly licensed PDK for GaN transistor circuits that has transistor models, layout cells, DRC, and LVS. A paper can make this claim:
 
-> To our knowledge, FreeGaN is the first openly licensed process design kit for GaN HEMT integrated circuits that has transistor models, layout cells, DRC, and LVS. It covers 5 V logic and, as a draft, a 100 V power transistor.
+> To our knowledge, FreeGAN is the first openly licensed process design kit for GaN HEMT integrated circuits that has transistor models, layout cells, DRC, and LVS. It covers 5 V logic and, as a draft, a 100 V power transistor.
 
 Keep all three limits in the claim:
 
@@ -22,12 +22,12 @@ The claim holds only when the repository is public.
 
 | Term | Meaning | Example |
 |---|---|---|
-| Openly licensed | Anyone can use, change, and share the files. A license file says so. | FreeGaN, when it is public |
+| Openly licensed | Anyone can use, change, and share the files. A license file says so. | FreeGAN, when it is public |
 | Public, no license | Anyone can read the files, but nobody has permission to change or share them. | GaN-PDK on GitHub |
 | Free download, restricted | The files cost nothing, but the terms limit their use. | Wolfspeed's models of silicon carbide parts |
 | Under an agreement | The user must sign a license agreement or an NDA first. | imec GaN-IC |
 
-## What FreeGaN cannot claim
+## What FreeGAN cannot claim
 
 | Claim | Why not |
 |---|---|
@@ -48,7 +48,7 @@ The claim holds only when the repository is public.
 
 | Work | Device | Open to all | Transistor models | DRC and LVS | Extraction | Corners | Tools |
 |---|---|---|---|---|---|---|---|
-| FreeGaN 0.1 preview | GaN HEMT logic, and a draft 100 V transistor | Planned | Yes. The logic models and the power model are checked against circuits. Many of their predictions fail. | Yes | Wire capacitance | Logic only | Open source |
+| FreeGAN 0.1 preview | GaN HEMT logic, and a draft 100 V transistor | Planned | Yes. The logic models and the power model are checked against circuits. Many of their predictions fail. | Yes | Wire capacitance | Logic only | Open source |
 | MIT framework, `xie2023dtco` | GaN HEMT logic | No files mentioned. It prints 12 parameters for each device. | Yes, checked against circuits | Not mentioned | Named as a need, not done | Not mentioned | Cadence Virtuoso |
 | `mahim2026rules` | GaN HEMT circuits | Code only. The PDK is under an NDA. | Not released | Not stated | Not stated | Not stated | Open source |
 | imec GaN-IC, `li2019ganonsoi` | GaN HEMT power ICs | No, it needs a [license agreement](https://europractice-ic.com/wp-content/uploads/2022/09/imec-GaN-EUROPRACTICE-v3-2023-09-08.pdf) | Yes | Yes ("verification") | Not stated | Not stated | Not stated |
@@ -63,7 +63,7 @@ The claim holds only when the repository is public.
 ## Notes on the closest work
 
 - **MIT framework.** This is the closest technical work. It uses the technology of our two transistors, and the same model, MVSG. Its simulated voltage swings are within 0.1 V of the measurement, and its ring oscillator delay is about 10 % off, up to 500 °C. The authors fitted the model to their own transistors. For the flip-flop, the simulated setup time is much too short, and they say that accurate parasitic extraction is needed. We must cite this paper first, and we must not suggest that our circuit results are better.
-- **The kit behind the MIT circuits.** In `yuan2022thesis`, the author thanks a colleague for help to "create our own process design kit". We found no public release of it. The same thesis says that a complete PDK with DRC, LVS, and parasitic extraction "is needed". A paper can cite that sentence as the reason for FreeGaN.
+- **The kit behind the MIT circuits.** In `yuan2022thesis`, the author thanks a colleague for help to "create our own process design kit". We found no public release of it. The same thesis says that a complete PDK with DRC, LVS, and parasitic extraction "is needed". A paper can cite that sentence as the reason for FreeGAN.
 - **What we add to the MIT framework.** Our models use only published curves, all files are for open tools, and the rules and predictions of our [test](../validation/README.md) were saved before the comparison. We also extract the wires, and we give corners.
 - **GaN-PDK.** This repository calculates properties of a GaN chip from physical equations. It has no layout and no checks. It uses the name "GaN PDK" in public, so our claim must say what our kit contains.
 - **OpenPDK.** This work makes synthetic PDKs so that people can publish circuits. The idea is close to ours, but it covers only silicon and needs commercial tools.
@@ -71,12 +71,12 @@ The claim holds only when the repository is public.
 
 ## Power circuits
 
-We searched for power kits on 2026-12-28, after FreeGaN got its 100 V transistor, gate driver, and boost converter.
+We searched for power kits on 2026-12-28, after FreeGAN got its 100 V transistor, gate driver, and boost converter.
 
 - **Published GaN power circuits use closed kits.** The papers that we checked use a kit from imec ([comparators](https://hal.science/hal-04186145v1), [gate drivers](https://hal.science/hal-05384938v1)) or from [Fraunhofer IAF](https://doi.org/10.1109/OJPEL.2023.3290190). The last one is an open-access design guide for GaN gate drivers. We found no netlists, models, or layouts with it.
-- **A closed kit is not always hard to get.** EUROPRACTICE offers the imec kit to those who sign its license agreement. With FreeGaN, a student could start without a signature, and could change and share every file.
+- **A closed kit is not always hard to get.** EUROPRACTICE offers the imec kit to those who sign its license agreement. With FreeGAN, a student could start without a signature, and could change and share every file.
 - **GaN-PDK is about power.** Its target is a GaN and CMOS chip for power delivery in data centers. Its specification plans DRC and LVS files. Our search of the code found no layout and no rule files. It can change, so check it again before a submission.
-- **Vendor models are not a kit.** A vendor's SPICE model describes one finished part. It has no layout, no width to choose, and no design rules. EPC lets anyone download its models, and we found no license on the download page. Model terms that we read from two other vendors, both for silicon carbide parts, are strict. [Wolfspeed](https://go.wolfspeed.com/all-models) forbids distribution outside the user's organization, and [Infineon](https://forum.qorvo.com/uploads/short-url/8kuZLcuYVVZMWkk1a0kiazbCoQo.txt) asks users to keep the model confidential. Do not copy a vendor model into FreeGaN.
+- **Vendor models are not a kit.** A vendor's SPICE model describes one finished part. It has no layout, no width to choose, and no design rules. EPC lets anyone download its models, and we found no license on the download page. Model terms that we read from two other vendors, both for silicon carbide parts, are strict. [Wolfspeed](https://go.wolfspeed.com/all-models) forbids distribution outside the user's organization, and [Infineon](https://forum.qorvo.com/uploads/short-url/8kuZLcuYVVZMWkk1a0kiazbCoQo.txt) asks users to keep the model confidential. Do not copy a vendor model into FreeGAN.
 - **Silicon carbide.** We found PDKs for silicon carbide chips, but no openly licensed one. This search was short, so do not claim anything about silicon carbide.
 
 ## Teaching material
@@ -99,7 +99,7 @@ The gap is at the chip level: open lessons exist for GaN converters, and at leas
 
 A new open kit is a contribution, but the first claim alone is thin for a journal. Earlier papers about PDKs also show that the kit works. `ma2021igzo` has a standard cell library and a 32-bit adder. ASAP7 has cell libraries.
 
-FreeGaN has no wafer, so it needs another kind of evidence. This question would make the paper stronger:
+FreeGAN has no wafer, so it needs another kind of evidence. This question would make the paper stronger:
 
 > How well can a PDK from public data predict circuits that it did not use?
 
@@ -120,7 +120,7 @@ These steps answer it:
 - **Summaries:** we read most of the web pages in the two new sections through a tool that summarizes them. Read each page again before a paper quotes it.
 - **EE561 and GaN-PDK:** we read parts of their files through GitHub's code search, not the whole repositories.
 - **Terms not read:** the header of the EPC model files, and the terms for GaN models from Infineon, Navitas, and Nexperia.
-- **GitHub:** the logic search covers names, descriptions, and README files. The power search also looked for GaN layer and rule files for KLayout, and found only FreeGaN and a layer list without a kit. GitHub's code search does not cover every repository.
+- **GitHub:** the logic search covers names, descriptions, and README files. The power search also looked for GaN layer and rule files for KLayout, and found only FreeGAN and a layer list without a kit. GitHub's code search does not cover every repository.
 - **Time:** repeat the search in the week before a submission. OpenPDK and `mahim2026rules` are both from the last months of 2026.
 
 Search terms: "GaN PDK", "gallium nitride PDK", "GaN process design kit", "GaN design kit logic", "HEMT design kit", "GaN standard cell library", "GaN parasitic extraction", "GaN process variation logic", "open-source process design kit", "predictive process design kit", "MVSG", "GaN HEMT ngspice", and "GaN HEMT KLayout".

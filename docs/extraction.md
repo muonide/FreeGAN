@@ -4,7 +4,7 @@ The transistor models describe the transistors only. In a real circuit, the wire
 
 ## Run it
 
-Start with the layout and the schematic of a cell. Run the commands from the top of the repository, in the [FreeGaN container](../docker/README.md).
+Start with the layout and the schematic of a cell. Run the commands from the top of the repository, in the [FreeGAN container](../docker/README.md).
 
 ```bash
 cell=examples/inverter/inverter

@@ -13,7 +13,7 @@
 
 ## Run the fit
 
-Run these commands in the [FreeGaN container](../../docker/README.md). They replace the cards.
+Run these commands in the [FreeGAN container](../../docker/README.md). They replace the cards.
 
 ```bash
 models/mvsg/build.sh /tmp/mvsg
@@ -23,7 +23,7 @@ tests/models/run_cards.py /tmp/mvsg
 
 The fit takes about 10 minutes on 4 cores.
 
-The cards in this repository come from the container `hpretl/iic-osic-tools:2026.12`, where a second run gave the same cards, byte for byte. The FreeGaN container has other versions of NumPy and SciPy, so its cards are not identical. The errors of the drain current change by less than 0.1 percentage points, and the threshold voltages change by less than 5 mV. Some parameters of the gate current change much more, because the curves do not fix them well.
+The cards in this repository come from the container `hpretl/iic-osic-tools:2026.12`, where a second run gave the same cards, byte for byte. The FreeGAN container has other versions of NumPy and SciPy, so its cards are not identical. The errors of the drain current change by less than 0.1 percentage points, and the threshold voltages change by less than 5 mV. Some parameters of the gate current change much more, because the curves do not fix them well.
 
 ## Results
 

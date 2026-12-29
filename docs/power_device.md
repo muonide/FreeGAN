@@ -104,7 +104,7 @@ The Pcell draws no field plates. The capacitances of the model come from a trans
 
 ## It does not come from the process of the logic pair
 
-The logic HEMTs come from another laboratory, with a threshold voltage of 1.4 V and a gate length of 2 µm. A chip that has `hemt_p` beside `hemt_e` and `hemt_d` is therefore an assumption of FreeGaN. No public source shows this combination. [The gate driver](../libs/power/README.md) in `libs/power/` uses the logic transistors with a supply of 6.5 V, because 5 V is not enough for `hemt_p`. [The boost converter](../examples/boost/README.md) adds the control logic.
+The logic HEMTs come from another laboratory, with a threshold voltage of 1.4 V and a gate length of 2 µm. A chip that has `hemt_p` beside `hemt_e` and `hemt_d` is therefore an assumption of FreeGAN. No public source shows this combination. [The gate driver](../libs/power/README.md) in `libs/power/` uses the logic transistors with a supply of 6.5 V, because 5 V is not enough for `hemt_p`. [The boost converter](../examples/boost/README.md) adds the control logic.
 
 ## Test against published circuits
 

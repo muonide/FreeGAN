@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Run each tool once. Prove that a Verilog-A model runs in ngspice (through OSDI)
 # and in Xyce (through a plugin).
-# Run this script inside the FreeGaN tool container.
+# Run this script inside the FreeGAN tool container.
 set -uo pipefail
 
 if [ "${1:-}" = "--help" ]; then

@@ -1,6 +1,6 @@
 # Review: do published GaN circuits agree with their own transistors?
 
-2026-12-27. This review asks how often the numbers inside one open paper agree with each other, and which data FreeGaN can use. [protocol.md](protocol.md) has the rules. We wrote them before the search, and Section 9 lists every change.
+2026-12-27. This review asks how often the numbers inside one open paper agree with each other, and which data FreeGAN can use. [protocol.md](protocol.md) has the rules. We wrote them before the search, and Section 9 lists every change.
 
 **A mismatch does not prove that a result is wrong.** A paper often shows its best or its typical transistor, and the inverter has two others. Two transistors of one design on one wafer can differ by 0.1 V to 0.2 V in threshold voltage. Heat, trapped charge, and the speed of the measurement also change a curve.
 
@@ -10,7 +10,7 @@
 2. **No new paper agrees with itself in every check, and most checks agree.** Each of the five has at least one pair of numbers that differ. In `zhu2023nand`, it is a close call: 11 %, with a limit of 10 %.
 3. **Load transistors are the weak point.** In the new papers, the output and transfer curves agree for all four n-channel switches that we could check, and differ for all three loads. The difference is 28 %, a factor of 10, and a factor of 70. In two of the papers, the inverter fits the output curves.
 4. **At 25 °C, the switching point agrees in four of seven papers** (two of three new ones), inside 0.19 V.
-5. **Two sources are sound at 25 °C, and FreeGaN already uses both:** `yuan2022thesis` (MIT) and `jia2021inverter`.
+5. **Two sources are sound at 25 °C, and FreeGAN already uses both:** `yuan2022thesis` (MIT) and `jia2021inverter`.
 
 Five new papers are too few for a rate that describes the whole field. They are only the papers that we could open.
 

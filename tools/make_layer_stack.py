@@ -163,7 +163,7 @@ def draw_stack(theme, layers):
     d.label("silicon", 500, 657)
     d.text(534, 722, "Not to scale", weight="bold")
 
-    title = "Cross-section of the FreeGaN layer stack, not to scale"
+    title = "Cross-section of the FreeGAN layer stack, not to scale"
     return "\n".join([
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 764" role="img"'
         ' font-family="Helvetica, Arial, sans-serif">',

@@ -1,6 +1,6 @@
 # MVSG_CMC 3.2.0
 
-MVSG is the transistor model of FreeGaN. [docs/model_decision.md](../../docs/model_decision.md) gives the reasons.
+MVSG is the transistor model of FreeGAN. [docs/model_decision.md](../../docs/model_decision.md) gives the reasons.
 
 | File | Content |
 |---|---|
@@ -13,7 +13,7 @@ The released source comes from the [VA-Models](https://github.com/dwarning/VA-Mo
 
 ## Build and test
 
-Run these commands in the [FreeGaN container](../../docker/README.md). CI runs them for every change.
+Run these commands in the [FreeGAN container](../../docker/README.md). CI runs them for every change.
 
 ```bash
 models/mvsg/build.sh /tmp/mvsg

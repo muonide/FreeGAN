@@ -8,7 +8,7 @@ The rules 1 to 4 of the [prediction test](README.md#rules) apply. The cards and 
 
 ## Published circuits
 
-All circuits come from the FreeGaN process, and have a supply of 5 V.
+All circuits come from the FreeGAN process, and have a supply of 5 V.
 
 | Circuit | Transistors | Source | What we use from the source for the simulation |
 |---|---|---|---|
@@ -39,7 +39,7 @@ We read the text of the sources before we wrote the rules, but we did not look a
 | Output high of each output | 300 °C | 0.25 V | 5 % of the supply |
 
 - **The setup time** is the shortest time from the rising edge of D to the rising edge of CLK for which Q still goes to 1. Both edges count at 2.5 V, and take 1 ns from 0 V to 5 V.
-- **The wires** come from a FreeGaN layout. The published layout is larger, and has pads.
+- **The wires** come from a FreeGAN layout. The published layout is larger, and has pads.
 - **300 °C is outside the range of the kit.** The specification ends at 150 °C. We make the prediction anyway, because the published levels exist only there. The results at 150 °C and below count more.
 
 We expect that the setup time at 25 °C fails. Four gate delays of 0.2 ns are much less than 9 ns.

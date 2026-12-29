@@ -21,9 +21,9 @@ The steps follow the published process of the two transistors, `yuan2022thesis`,
 | 7 | `via1`, `metal2` | An oxide, vias, and the second metal. |
 | 8 | `pad_opening` | An oxide on top, with holes for the bond wires. |
 
-FreeGaN differs from the published process in two points:
+FreeGAN differs from the published process in two points:
 
-- **The mesa etch comes first.** The published process etches the mesa after the ohmic metal. FreeGaN etches it first, so that a gate line can cross the edge of the mesa.
+- **The mesa etch comes first.** The published process etches the mesa after the ohmic metal. FreeGAN etches it first, so that a gate line can cross the edge of the mesa.
 - **The d-mode gate has its own layer.** In the published process, one metal is both the d-mode gate and the first wiring layer. A separate layer keeps metal1 off the AlGaN, so wires can cross a transistor.
 
 The gate layer makes the difference between the two transistors. A `gate_e` line on `active` is an e-mode HEMT. A `gate_d` line on `active` is a d-mode HEMT. No other marker is necessary for logic. The marker `voltage_class` makes an e-mode HEMT a power HEMT, `hemt_p`. The published power HEMT also has another threshold voltage. The layers do not show how a process makes both on one chip.
@@ -32,7 +32,7 @@ A resistor needs the marker `resistor_mark`, because it is an `active` area with
 
 ## Where the values come from
 
-No public source gives a complete set of design rules for GaN logic. FreeGaN derives the values from a few public numbers and rounds them.
+No public source gives a complete set of design rules for GaN logic. FreeGAN derives the values from a few public numbers and rounds them.
 
 | Input | Value | Source |
 |---|---|---|

@@ -75,7 +75,7 @@ def logic_on_high_voltage():
         ("hemt_e", logic, 0.0, {"d": "d", "g": "g1", "s": "s1"}),
         ("hemt_p", power, 60.0, {"g": "g2", "s": "s2"}),
     ):
-        variant = layout.create_cell(device, "FreeGaN", sizes)
+        variant = layout.create_cell(device, "FreeGAN", sizes)
         cell.insert(pya.DCellInstArray(variant, pya.DTrans(x, 0.0)))
         bars = pcells.metal_bars(**sizes, power=device == "hemt_p")
         bars = {terminal: bar.moved(x, 0.0) for terminal, bar in bars.items()}
@@ -98,7 +98,7 @@ def metal2_drain():
     cell = layout.create_cell("metal2_drain")
     paint = pcells.Painter(cell)
     sizes = {"wf": 8.0, "nf": 4, "l": 2.0, "lgs": 2.0, "lgd": 3.0, "wbar": 2.0}
-    cell.insert(pya.DCellInstArray(layout.create_cell("hemt_d", "FreeGaN", sizes), pya.DTrans()))
+    cell.insert(pya.DCellInstArray(layout.create_cell("hemt_d", "FreeGAN", sizes), pya.DTrans()))
     bars = pcells.metal_bars(**sizes)
     drain = bars["d"]
     paint.box("metal2", drain.left, drain.bottom, drain.right, drain.top + 5)
@@ -117,7 +117,7 @@ def power():
     layout = new_layout()
     cell = layout.create_cell("power")
     sizes = {"wf": 20.0, "nf": 4, "l": 1.3, "lgs": 0.75, "lgd": 4.0, "wbar": 5.0}
-    cell.insert(pya.DCellInstArray(layout.create_cell("hemt_p", "FreeGaN", sizes), pya.DTrans()))
+    cell.insert(pya.DCellInstArray(layout.create_cell("hemt_p", "FreeGAN", sizes), pya.DTrans()))
     labels = cell.shapes(layout.layer(pcells.LAYERS["metal1_label"]))
     for text, box in pcells.metal_bars(**sizes, power=True).items():
         labels.insert(pya.DText(text, pya.DTrans(box.center().x, box.center().y)))

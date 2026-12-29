@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lab A: simulate a FreeGaN transistor, and extract its parameters.
+"""Lab A: simulate a FreeGAN transistor, and extract its parameters.
 
 Each analysis runs ngspice on one model card, and compares the result with the published curves:
 

@@ -78,5 +78,5 @@ A d-mode load with its gate tied to its source saturates when its drain voltage 
 - For a d-mode threshold voltage near −1 V, no source gives a transfer curve above room temperature. `xie2023dtco` gives only the current at a gate voltage of 0 V.
 - The published inverter and the published transistors of `yuan2022thesis` do not agree at 300 °C. The switching point differs by 0.4 V. [Test D](../validation/temperature.md) explains it.
 - The gate current of the e-mode device at 5 V ranges from 0.0002 mA/mm to 1.5 mA/mm between processes. A high value loads the stage before it.
-- No source gives the gate-to-drain and drain-to-source capacitance of a small logic device. The EPC2040 data sheet gives them for a large part. FreeGaN does not scale them, because the gate width of that part is not public.
+- No source gives the gate-to-drain and drain-to-source capacitance of a small logic device. The EPC2040 data sheet gives them for a large part. FreeGAN does not scale them, because the gate width of that part is not public.
 - `zhai2025lowvoltage` does not state the gate length of its DC curves. The 0.8 µm in `data/devices.csv` is inferred from the other figures.

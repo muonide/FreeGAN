@@ -52,7 +52,7 @@ class Drawing:
 
     def transistor(self, device, sizes, x, y):
         """Place one transistor, and return its metal bars."""
-        variant = self.layout.create_cell(device, "FreeGaN", sizes)
+        variant = self.layout.create_cell(device, "FreeGAN", sizes)
         self.cell.insert(pya.DCellInstArray(variant.cell_index(), pya.DTrans(x, y)))
         bars = pcells.metal_bars(**sizes, power=device == "hemt_p")
         return {name: box.moved(x, y) for name, box in bars.items()}

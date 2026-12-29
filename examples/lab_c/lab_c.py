@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lab C: study the NOR gate and the NAND gate of FreeGaN, and connect gates to a circuit.
+"""Lab C: study the NOR gate and the NAND gate of FreeGAN, and connect gates to a circuit.
 
   table    simulate a cell for all values of its inputs, and print the output and the power
   margins  sweep each input of a gate, and extract the levels and the noise margins

@@ -1,4 +1,4 @@
-# FreeGaN layout versus schematic check for KLayout.
+# FreeGAN layout versus schematic check for KLayout.
 #
 #   klayout -b -r tech/lvs/freegan.lvs -rd input=cell.gds -rd schematic=cell.cir \
 #     -rd report=cell.lvsdb -rd netlist=cell_extracted.cir
@@ -282,7 +282,7 @@ deep
 source($input) if $input
 # KLayout looks for a relative path beside the layout, so make each path absolute.
 $report ? report_lvs(File.expand_path($report)) : report_lvs
-target_netlist(File.expand_path($netlist), write_spice(DeviceWriter.new, true), "Extracted by the FreeGaN LVS deck") if $netlist
+target_netlist(File.expand_path($netlist), write_spice(DeviceWriter.new, true), "Extracted by the FreeGAN LVS deck") if $netlist
 schematic(File.expand_path($schematic), RBA::NetlistSpiceReader.new(DeviceReader.new))
 
 tech_dir = File.expand_path("..", File.dirname(__FILE__))

@@ -1,10 +1,10 @@
-# Contributing to FreeGaN
+# Contributing to FreeGAN
 
 Thank you for your help. Read these rules before you open a pull request.
 
 ## The no-NDA rule
 
-> FreeGaN contains only public information. Do not contribute material that came from a non-disclosure agreement, a foundry PDK, a confidential document, or an internal company source. This includes numbers, rules, layouts, and model parameters. If you are not sure, ask before you submit.
+> FreeGAN contains only public information. Do not contribute material that came from a non-disclosure agreement, a foundry PDK, a confidential document, or an internal company source. This includes numbers, rules, layouts, and model parameters. If you are not sure, ask before you submit.
 
 ## Provenance
 
@@ -19,7 +19,7 @@ Every number in the kit must trace back to a public source.
 
 ## Sign your commits off
 
-FreeGaN uses the [Developer Certificate of Origin](https://developercertificate.org/) (DCO). With a sign-off you state that you have the right to submit the change.
+FreeGAN uses the [Developer Certificate of Origin](https://developercertificate.org/) (DCO). With a sign-off you state that you have the right to submit the change.
 
 Add the `Signed-off-by:` line with this command:
 
