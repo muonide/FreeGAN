@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw the layer stack, and write the layer tables of the main README.
+"""Draw the layer stack and a top view of a HEMT, and write the layer tables of the main README.
 
 The names, GDS numbers, colors, and purposes come from tech/layermap.csv. The thicknesses come from
 metal_stack.yaml, logic_hemt.yaml, and passives.yaml in params/. Change a value there, and then run
@@ -94,6 +94,80 @@ class Drawing:
         self.text(534, label_y + 8, name)
 
 
+# The top view: the Pcell hemt_e with one finger of 12 µm, in micrometers. If draw_hemt() in
+# pcells/freegan_pcells.py changes, change these shapes too. y goes up.
+TOP_VIEW = {
+    "active": [[(0, 0), (10, 0), (10, 12), (0, 12)]],
+    "ohmic": [
+        [(-0.3, -0.3), (2, -0.3), (2, 12.3), (-0.3, 12.3)],
+        [(8, -0.3), (10.3, -0.3), (10.3, 12.3), (8, 12.3)],
+    ],
+    "gate_e": [[(4, -4.1), (6, -4.1), (6, 12.5), (4, 12.5)]],
+    "metal1": [
+        [(0, -2.5), (10, -2.5), (10, -0.5), (2, -0.5), (2, 12), (0, 12)],
+        [(8, 0), (10, 0), (10, 14.5), (0, 14.5), (0, 12.5), (8, 12.5)],
+        [(4, -4.1), (6, -4.1), (6, -3), (4, -3)],
+    ],
+    "contact": [
+        [(x, y), (x + 0.5, y), (x + 0.5, y + 0.5), (x, y + 0.5)]
+        for x, y in [(4.75, -3.8), *((x, i + 0.75) for x in (0.75, 8.75) for i in range(11))]
+    ],
+}
+
+
+def draw_top_view(theme, layers):
+    """Return the SVG text of an e-mode HEMT from above, with the contact of its gate."""
+    d = Drawing(theme, layers)
+    scale = 36
+
+    def place(x, y):
+        return round(24 + scale * x, 1), round(474 - scale * y, 1)
+
+    for name, polygons in TOP_VIEW.items():
+        style = f'fill="{layers[name]["color"]}"'
+        if name == "metal1":  # The layers under the metal stay visible.
+            style += f' fill-opacity="0.45" stroke="{theme["text"]}" stroke-width="1.5"'
+        for points in polygons:
+            corners = " ".join(f"{x},{y}" for x, y in (place(*point) for point in points))
+            d.shapes.append(f'<polygon points="{corners}" {style}/>')
+
+    for name, x, y in (("drain", 2, 13.5), ("source", 2, -1.5)):
+        x, y = place(x, y)
+        d.text(x, y + 8, name, anchor="middle", weight="bold")
+    x, y = place(5, -3.55)
+    ring = f'fill="none" stroke="{theme["text"]}" stroke-width="3"'
+    d.shapes.append(f'<circle cx="{x}" cy="{y}" r="30" {ring}/>')
+    d.line(x + 30, y, 424, y, "text", 'stroke-width="2"')
+    d.text(432, y + 8, "gate contact", weight="bold")
+
+    left, y = place(-0.6, 6)
+    d.line(left, y, 424, y, "text", 'stroke-width="3" stroke-dasharray="12 7"')
+    d.text(432, y + 8, "cross-section")
+    for name, x, y in (
+        ("metal1", 10, 13.5), ("ohmic", 10.15, 11), ("active", 7, 8.5), ("gate_e", 5, 3.5),
+        ("metal1", 10, -1.5),
+    ):  # fmt: skip
+        x, y = place(x, y)
+        d.line(x, y, 424, y, "text")
+        d.text(432, y + 8, name)
+    middle = place(5, 0)[0]
+    d.text(middle, 722, "E-mode HEMT from above", anchor="middle", weight="bold")
+    d.text(middle, 750, "D-mode: the same, with gate_d", "muted", 22, "middle")
+    return svg("A HEMT from above, with the contact at the end of its gate", 590, d.shapes)
+
+
+def svg(title, width, shapes):
+    """Return an SVG file. Both drawings have the same height, so that they fit side by side."""
+    return "\n".join([
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -84 {width} 848" role="img"'
+        ' font-family="Helvetica, Arial, sans-serif">',
+        f"<title>{title}</title>",
+        *shapes,
+        "</svg>",
+        "",
+    ])  # fmt: skip
+
+
 def draw_stack(theme, layers):
     """Return the SVG text of a section through an e-mode HEMT and a d-mode HEMT."""
     d = Drawing(theme, layers)
@@ -166,15 +240,7 @@ def draw_stack(theme, layers):
     d.label("silicon", 500, 657)
     d.text(534, 722, "Not to scale", weight="bold")
 
-    title = "Cross-section of the FreeGAN layer stack, not to scale"
-    return "\n".join([
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -84 720 848" role="img"'
-        ' font-family="Helvetica, Arial, sans-serif">',
-        f"<title>{title}</title>",
-        *d.shapes,
-        "</svg>",
-        "",
-    ])  # fmt: skip
+    return svg("Cross-section of the FreeGAN layer stack, not to scale", 720, d.shapes)
 
 
 # --- The tables
@@ -289,6 +355,7 @@ def main():
     outputs = {README: f"{before}{START}\n\n{make_tables(layers)}\n\n{END}{after}"}
     for name, theme in THEMES.items():
         outputs[REPO / "docs" / f"layer_stack_{name}.svg"] = draw_stack(theme, layers)
+        outputs[REPO / "docs" / f"hemt_top_view_{name}.svg"] = draw_top_view(theme, layers)
 
     outdated = 0
     for path, text in outputs.items():

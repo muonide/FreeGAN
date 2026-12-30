@@ -20,6 +20,7 @@ It has one path from end to end: published device curves, fitted models, and an 
 - Add a guide to [your own cell](examples/follower/README.md), and explain how to open the KLayout window.
 - Show the results of the prediction tests in the main README.
 - Add a drawing of the layer stack and the layer tables to the main README.
+- Add a drawing of a HEMT from above, which shows how a gate connects to metal1.
 - Extend the prior-art check to GaN power kits and to teaching material.
 
 ### Devices and data
