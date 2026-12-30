@@ -1,0 +1,26 @@
+diff --git a/openroad/odb/src/def/def/def_keywords.cpp b/openroad/odb/src/def/def/def_keywords.cpp
+index 0bda0ba..fbd9f74 100644
+--- a/openroad/odb/src/def/def/def_keywords.cpp
++++ b/openroad/odb/src/def/def/def_keywords.cpp
+@@ -528,7 +528,7 @@ int defrData::defyylex(YYSTYPE* pYylval)
+ 
+ int defrData::sublex(YYSTYPE* pYylval)
+ {
+-  char fc;
++  int fc;
+   double numVal;
+   char* outMsg;
+ 
+diff --git a/openroad/odb/src/lef/lef/lef_keywords.cpp b/openroad/odb/src/lef/lef/lef_keywords.cpp
+index ef34a89..231edc1 100644
+--- a/openroad/odb/src/lef/lef/lef_keywords.cpp
++++ b/openroad/odb/src/lef/lef/lef_keywords.cpp
+@@ -688,7 +688,7 @@ int yylex()
+ 
+ int lefsublex()
+ {
+-  char fc;
++  int fc;
+   char* outStr;
+ 
+   strcpy(lefData->pv_token, lefData->current_token);  // save the previous token

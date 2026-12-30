@@ -18,7 +18,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550  # v4.8.0
@@ -28,7 +28,7 @@ jobs:
           password: ${{ github.token }}
       - name: Find the image name
         run: |
-          image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/freegan-tools:$(docker/image_tag.sh)"
+          image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/freegan-eda:$(docker/image_tag.sh)"
           echo "IMAGE=$image" >> "$GITHUB_ENV"
           if docker manifest inspect "$image" > /dev/null 2>&1; then
             echo "$image is already published"
@@ -44,8 +44,12 @@ jobs:
         # GitHub Container Registry refuses the push if the image has a build attestation.
         if: env.PUBLISHED != 'true'
         run: |
-          docker build -f docker/Dockerfile -t "$IMAGE" --provenance=false --sbom=false \
-            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" .
+          options=(-f docker/Dockerfile --provenance=false --sbom=false
+            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY")
+          docker build "${options[@]}" -t "$IMAGE" .
+          docker build "${options[@]}" -t "$IMAGE-sources" --target sources .
+          docker image ls
+          df -h /
       - name: Show TOOL_VERSIONS.md
         if: env.PUBLISHED != 'true'
         run: docker run --rm "$IMAGE" cat /foss/TOOL_VERSIONS.md
@@ -54,10 +58,15 @@ jobs:
         run: docker run --rm -v "$PWD:/work:ro" "$IMAGE" tests/smoke/run_smoke.sh
       - name: Publish
         if: env.PUBLISHED != 'true'
-        # A push normally takes less than a minute, but it can hang. Then stop it and try again.
+        # Publish the source code first, so that no tool image is ever without it.
+        # A push normally takes some minutes at most, but it can hang. Then stop it and try again.
         run: |
-          for _ in 1 2 3; do
-            timeout 300 docker push --quiet "$IMAGE" && exit
-          done
-          echo "::error::Cannot publish $IMAGE"
-          exit 1
+          push() {
+            for _ in 1 2 3; do
+              timeout 600 docker push --quiet "$1" && return
+            done
+            echo "::error::Cannot publish $1"
+            return 1
+          }
+          push "$IMAGE-sources"
+          push "$IMAGE"

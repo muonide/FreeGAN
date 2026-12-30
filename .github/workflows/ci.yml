@@ -52,7 +52,7 @@ jobs:
   # GitHub would skip this job, and GitHub counts a skipped required check as a pass.
   smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     permissions:
       contents: read
       packages: read
@@ -66,9 +66,9 @@ jobs:
       - name: Pull the tool container
         # After a change to the image, container.yml needs some minutes to publish it.
         run: |
-          image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/freegan-tools:$(docker/image_tag.sh)"
+          image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/freegan-eda:$(docker/image_tag.sh)"
           echo "IMAGE=$image" >> "$GITHUB_ENV"
-          for _ in $(seq 60); do
+          for _ in $(seq 100); do
             if docker manifest inspect "$image" > /dev/null 2>&1; then
               docker pull --quiet "$image"
               exit

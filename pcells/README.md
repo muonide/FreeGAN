@@ -14,7 +14,7 @@ The tool container has no screen. If you start the window in the container of th
 xhost "+si:localuser:$(id -un)"
 docker run --rm -it --user "$(id -u):$(id -g)" -v "$PWD:/work" \
   -e DISPLAY -e QT_QPA_PLATFORM=xcb -v /tmp/.X11-unix:/tmp/.X11-unix \
-  "ghcr.io/muonide/freegan-tools:$(docker/image_tag.sh)" \
+  "ghcr.io/muonide/freegan-eda:$(docker/image_tag.sh)" \
   klayout -e -l tech/freegan.lyp -rm pcells/freegan_pcells.py
 ```
 

@@ -42,7 +42,7 @@ The container holds every tool at a fixed version. The download is about 0.8 GB,
 git clone https://github.com/muonide/freegan.git
 cd freegan
 docker run --rm -it --user "$(id -u):$(id -g)" -v "$PWD:/work" \
-  "ghcr.io/muonide/freegan-tools:$(docker/image_tag.sh)"
+  "ghcr.io/muonide/freegan-eda:$(docker/image_tag.sh)"
 ```
 
 If Docker answers `unauthorized` or `denied`, the image is still private. [Build it yourself](docker/README.md#build-the-image), and then run the last command again.

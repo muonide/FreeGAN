@@ -10,7 +10,7 @@ The tool container has no screen of its own. On Linux, give it your screen. Run 
 xhost "+si:localuser:$(id -un)"
 docker run --rm -it --user "$(id -u):$(id -g)" -v "$PWD:/work" \
   -e DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix \
-  "ghcr.io/muonide/freegan-tools:$(docker/image_tag.sh)" \
+  "ghcr.io/muonide/freegan-eda:$(docker/image_tag.sh)" \
   xschem --rcfile tech/xschem/xschemrc examples/follower/follower.sch
 ```
 
