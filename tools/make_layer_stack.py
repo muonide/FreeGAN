@@ -19,8 +19,11 @@ START, END = "<!-- layer tables: start -->", "<!-- layer tables: end -->"
 
 # The status that draw_stack() expects. The reserved layers are above the line in the drawing.
 DRAWN = {
-    "used": ("active", "gate_e", "gate_d", "ohmic", "contact", "metal1", "via1", "metal2"),
-    "reserved": ("via2", "metal3", "via3", "metal4", "via_rdl", "rdl"),
+    "used": (
+        *("active", "gate_e", "gate_d", "ohmic", "contact"),
+        *("metal1", "via1", "metal2", "via2", "metal3", "via3", "metal4"),
+    ),
+    "reserved": ("via_rdl", "rdl"),
 }
 
 THEMES = {
@@ -101,16 +104,16 @@ def draw_stack(theme, layers):
                 raise SystemExit(f"The status of {name} changed. Move it in draw_stack().")
 
     # The upper metals are above the line, and the usable layers are below it.
-    d.layer("rdl", 155, 14, 355, 62)
-    d.layer("via_rdl", 240, 62, 270, 90)
-    d.layer("metal4", 155, 90, 355, 122)
-    d.layer("via3", 240, 122, 270, 150)
-    d.layer("metal3", 155, 150, 355, 182)
-    d.film("oxide", 10, 258, 500, 540)
-    d.layer("via2", 240, 182, 270, 288)
-    d.text(10, 44, "Planned", weight="bold")
-    d.line(10, 208, 710, 208, style='stroke-width="2"')
-    d.text(10, 242, "Usable today", weight="bold")
+    d.layer("rdl", 155, -70, 355, -22)
+    d.film("oxide", 10, 86, 500, 540)
+    d.layer("via_rdl", 240, -22, 270, 104)
+    d.layer("metal4", 130, 104, 380, 152)
+    d.layer("via3", 240, 152, 270, 186)
+    d.layer("metal3", 130, 186, 380, 220)
+    d.layer("via2", 240, 220, 270, 288)
+    d.text(10, -40, "Planned", weight="bold")
+    d.line(10, 36, 710, 36, style='stroke-width="2"')
+    d.text(10, 70, "Usable today", weight="bold")
 
     # The wafer. The etch removes the AlGaN and some GaN between the two transistors.
     d.film("GaN", 10, 540, 500, 600)
@@ -150,8 +153,8 @@ def draw_stack(theme, layers):
     d.text(20, 313, "oxide")
 
     for name, x, y in (
-        ("rdl", 355, 38), ("via_rdl", 270, 76), ("metal4", 355, 106), ("via3", 270, 136),
-        ("metal3", 355, 166), ("via2", 270, 196), ("metal2", 380, 305), ("via1", 270, 339),
+        ("rdl", 355, -46), ("via_rdl", 270, 8), ("metal4", 380, 128), ("via3", 270, 169),
+        ("metal3", 380, 203), ("via2", 270, 254), ("metal2", 380, 305), ("via1", 270, 339),
         ("metal1", 500, 373), ("contact", 489, 420),
     ):  # fmt: skip
         d.label(name, x, y)
@@ -165,7 +168,7 @@ def draw_stack(theme, layers):
 
     title = "Cross-section of the FreeGAN layer stack, not to scale"
     return "\n".join([
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 764" role="img"'
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -84 720 848" role="img"'
         ' font-family="Helvetica, Arial, sans-serif">',
         f"<title>{title}</title>",
         *d.shapes,
@@ -225,11 +228,17 @@ def make_tables(layers):
         "metal1": t["stack.metal1"],
         "via1": "Metal, through the oxide",
         "metal2": t["stack.metal2"],
+        "via2": "Metal, through the oxide",
+        "metal3": f"{t['stack.metal3']}, the same metal as metal2",
+        "via3": "Metal, through the oxide",
+        "metal4": f"{t['stack.metal4']}, mostly gold",
         "mim_top": f"Metal, on {t['cap_mim.nitride']} of silicon nitride",
-        "pad_opening": "Hole in the oxide above metal2",
+        "pad_opening": "Hole in the oxide above the top metal",
     }
     films = [
-        ("Oxide above metal2", t["stack.passivation"], "Protects the chip"),
+        ("Oxide above the top metal", t["stack.passivation"], "Protects the chip"),
+        ("Oxide between metal3 and metal4", t["stack.oxide4"], "Insulates the wires"),
+        ("Oxide between metal2 and metal3", t["stack.oxide3"], "Insulates the wires"),
         ("Oxide between metal1 and metal2", t["stack.oxide2"], "Insulates the wires"),
         ("Silicon nitride of a capacitor", t["cap_mim.nitride"],
          "Lies only between metal1 and mim_top"),

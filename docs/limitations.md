@@ -42,7 +42,7 @@ The [development plan](plan/freegan_plan.pdf) has a gate at the end of each phas
 
 - **The capacitances are not measured.** No public source gives C-V data for the logic pair. The gate capacitance comes from the layer thicknesses, and the fringing capacitances are assumptions.
 - **The delay is uncertain.** The 7-stage ring oscillator with its wires gives 0.19 ns for each stage at 25 °C. The best published ring has 0.21 ns, and another ring of the same design has 0.31 ns. Thus the model is probably too fast for a typical chip. Other fringing capacitances, two or three times larger, give 0.22 ns and 0.24 ns.
-- **The wire extraction is small.** It finds the capacitance of the wires, but not their resistance. It covers only metal1 and metal2, and it is too slow for more than about 20 transistors. It does not support the resistor and the capacitor. [extraction.md](extraction.md) has the details.
+- **The wire extraction is small.** It finds the capacitance of the wires, but not their resistance. It is too slow for more than about 20 transistors. It does not support the resistor and the capacitor. [extraction.md](extraction.md) has the details.
 
 ### Logic cells
 
@@ -84,7 +84,8 @@ At 400 V, with placeholder values, one of 18 switching tests of MVSG still fails
 ## Layout
 
 - **The design rules are estimates.** They come from a few public numbers, not from a fab. [design_rules.md](design_rules.md) gives the reason for each one.
-- **Not all devices are covered.** There are rules for the two logic HEMTs, the 100 V HEMT, the resistor, the capacitor, the bond pad, metal1, via1, and metal2. Metal3, metal4, the RDL, and the other devices have only layer numbers.
+- **Not all devices are covered.** There are rules for the two logic HEMTs, the 100 V HEMT, the resistor, the capacitor, the bond pad, and the four metals. The RDL and the other devices have only layer numbers.
+- **Metal3 and metal4 are assumptions.** The published process has two metals. [Decision 0007](decisions/0007-metal3-and-metal4.md) gives the reasons for their values.
 - **Some checks do not exist.** LVS finds a logic transistor on the drain net of a 100 V transistor, but no check follows a high voltage through a transistor that is on. The DRC deck does not check the current density, the metal density, or the oxide between two metals at a high voltage.
 
 ## Threshold voltages

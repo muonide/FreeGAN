@@ -137,6 +137,10 @@ def lvs_tests(folder):
         tests[f"lvs: power transistor as {device}"] = lambda device=device, match=match: expect(
             lvs(power, folder / f"power_{device}.cir", folder, f"power_{device}"), match
         )
+    for name, match in (("four_metals", True), ("four_metals_with_open", False)):
+        tests[f"lvs: {name}"] = lambda name=name, match=match: expect(
+            lvs(folder / f"{name}.gds", folder / "four_metals.cir", folder, name), match
+        )
     for name in ("inverter_with_short", "inverter_with_open"):
         tests[f"lvs: {name}"] = lambda name=name: expect(
             lvs(folder / f"{name}.gds", NETLIST, folder, name), False

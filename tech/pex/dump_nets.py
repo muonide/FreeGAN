@@ -11,7 +11,8 @@ from pathlib import Path
 
 import pya
 
-LAYERS = ("access", "ohmic", "gate_e", "gate_d", "contact", "metal1", "via1", "metal2")
+LAYERS = ("access", "ohmic", "gate_e", "gate_d", "contact", "metal1", "via1", "metal2",
+          "via2", "metal3", "via3", "metal4")  # fmt: skip
 
 
 def boxes(region, dbu):

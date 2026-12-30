@@ -1,5 +1,6 @@
 # Heights and permittivities for the wire extraction in tech/pex/. The height 0 is the surface of
-# the AlGaN barrier. Only metal1 and metal2 are here, because the other metals have no rules yet.
+# the AlGaN barrier. A chip has two metals or four.
+# docs/decisions/0007-metal3-and-metal4.md has the reasons.
 - name: stack.gan
   value: 4.0
   unit: um
@@ -48,12 +49,42 @@
   provenance: [stack.metal2.yuan2022thesis]
   status: draft
 
+- name: stack.oxide3
+  value: 0.5
+  unit: um
+  provenance: [stack.oxide.yuan2022thesis]
+  status: draft
+  notes: "Assumed. From the top of metal2 to the bottom of metal3, the same as oxide2."
+
+- name: stack.metal3
+  value: 0.32
+  unit: um
+  provenance: [stack.metal2.yuan2022thesis]
+  status: draft
+  notes: "Assumed. The same metal as metal2. The published process has only two metals."
+
+- name: stack.oxide4
+  value: 0.5
+  unit: um
+  provenance: [stack.oxide.yuan2022thesis]
+  status: draft
+  notes: "Assumed. From the top of metal3 to the bottom of metal4, the same as oxide2."
+
+- name: stack.metal4
+  value: 1.0
+  unit: um
+  provenance: [stack.metal2.yuan2022thesis]
+  status: draft
+  notes: >-
+    Assumed. About three times the published metal2, for the supply lines. A gate without a p-type
+    transistor draws current all the time.
+
 - name: stack.passivation
   value: 0.5
   unit: um
   provenance: [stack.oxide.yuan2022thesis]
   status: draft
-  notes: "Oxide above metal2. The published process does not show one."
+  notes: "Oxide above the top metal. The published process does not show one."
 
 - name: stack.eps_gan
   value: 10.0
@@ -92,3 +123,19 @@
   provenance: [stack.sheet_metal2.yuan2022thesis]
   status: draft
   conversion: "0.21 ohm/sq x 200 nm / 300 nm of gold = 0.14 ohm/sq"
+
+- name: stack.sheet_metal3
+  value: 0.14
+  unit: ohm/sq
+  provenance: [stack.sheet_metal2.yuan2022thesis]
+  status: draft
+  conversion: "0.21 ohm/sq x 200 nm / 300 nm of gold = 0.14 ohm/sq"
+  notes: "Assumed. The same metal as metal2."
+
+- name: stack.sheet_metal4
+  value: 0.042
+  unit: ohm/sq
+  provenance: [stack.sheet_metal2.yuan2022thesis]
+  status: draft
+  conversion: "0.21 ohm/sq x 200 nm / 1000 nm of gold = 0.042 ohm/sq"
+  notes: "Assumed. The same resistivity as the measured film of 200 nm."

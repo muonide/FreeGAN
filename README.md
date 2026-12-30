@@ -24,7 +24,7 @@ These are the first results of each test. Later models do better in test C, but 
 | One e-mode and one d-mode HEMT for 5 V logic | 650 V devices |
 | A draft of a [100 V power HEMT](docs/power_device.md) | Its corners, trapping, and thick metal |
 | Model cards and five process corners for ngspice and Xyce | Trapping, mismatch, and the resistance of wires |
-| DRC, LVS, and Pcells for the three HEMTs | Rules for metal3, metal4, and the Schottky diode |
+| DRC, LVS, and Pcells for the three HEMTs | Rules for the RDL and the Schottky diode |
 | A [resistor, a capacitor, and a bond pad](docs/passives.md), mostly with assumed values | Measured values, their corners, and protection against static discharge |
 | Eight logic cells with timing files, a ring oscillator, and an 8-bit adder | Place and route |
 | A draft of a [gate driver](libs/power/README.md) with the 100 V HEMT on one chip, and a [boost converter](examples/boost/README.md) from 24 V to 47 V | A closed control loop, and protection circuits |
@@ -117,7 +117,7 @@ The drawing cuts through one e-mode HEMT and one d-mode HEMT. S is the source, a
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/layer_stack_dark.svg">
-  <img src="docs/layer_stack_light.svg" width="720" alt="Cross-section of the FreeGAN layers, not to scale. From the bottom: silicon, AlN, GaN, the 2DEG, and AlGaN. On the AlGaN are the ohmic source and drain contacts, an e-mode gate with p-GaN under its metal, and a d-mode gate without p-GaN. Contacts, metal1, via1, and metal2 are above them in oxide. Dashed outlines show the planned layers: via2, metal3, via3, metal4, via_rdl, and rdl.">
+  <img src="docs/layer_stack_light.svg" width="720" alt="Cross-section of the FreeGAN layers, not to scale. From the bottom: silicon, AlN, GaN, the 2DEG, and AlGaN. On the AlGaN are the ohmic source and drain contacts, an e-mode gate with p-GaN under its metal, and a d-mode gate without p-GaN. Contacts and the four metals with their vias are above them in oxide. Dashed outlines show the planned layers: via_rdl and rdl.">
 </picture>
 
 The drawing is not to scale: the GaN is some micrometers thick, and the AlGaN on it is some nanometers thick. This is not the stack of a real foundry, and nobody has made a chip with it. The thicknesses are draft values. They come from public sources, except where a table says "assumed".
@@ -139,7 +139,13 @@ The drawing is not to scale: the GaN is some micrometers thick, and the AlGaN on
 | `via1` | 52 | Via from metal1 to metal2 | Metal, through the oxide |
 | `metal2` | 53 | Second metal | 0.32 µm: 20 nm of Ti and 300 nm of Au |
 | `metal2_label` | 53/10 | Net names on metal2 | — |
-| `pad_opening` | 62 | Opening in the top passivation | Hole in the oxide above metal2 |
+| `via2` | 54 | Via from metal2 to metal3 | Metal, through the oxide |
+| `metal3` | 55 | Third metal | 0.32 µm (assumed), the same metal as metal2 |
+| `metal3_label` | 55/10 | Net names on metal3 | — |
+| `via3` | 56 | Via from metal3 to metal4 | Metal, through the oxide |
+| `metal4` | 57 | Fourth metal, thick | 1 µm (assumed), mostly gold |
+| `metal4_label` | 57/10 | Net names on metal4 | — |
+| `pad_opening` | 62 | Opening in the top passivation | Hole in the oxide above the top metal |
 | `drain_mark` | 90 | Marker: this ohmic contact is a drain | — |
 | `voltage_class` | 91 | Marker: the transistors here are for 100 V | — |
 | `resistor_mark` | 94 | Marker: this active area is a resistor | — |
@@ -151,7 +157,9 @@ The table goes from the top to the bottom. The mesa etch removes the AlGaN outsi
 
 | Film | Thickness | What it does |
 | --- | --- | --- |
-| Oxide above metal2 | 0.5 µm (assumed) | Protects the chip |
+| Oxide above the top metal | 0.5 µm (assumed) | Protects the chip |
+| Oxide between metal3 and metal4 | 0.5 µm (assumed) | Insulates the wires |
+| Oxide between metal2 and metal3 | 0.5 µm (assumed) | Insulates the wires |
 | Oxide between metal1 and metal2 | 0.5 µm (assumed) | Insulates the wires |
 | Silicon nitride of a capacitor | 200 nm (assumed) | Lies only between metal1 and mim_top |
 | Oxide below metal1 | 0.5 µm (assumed) | Insulates the wires from the transistors |
@@ -171,10 +179,6 @@ These layers have a GDS number, but no design rules. DRC reports an error if you
 | `field_plate_2` | 41 | Second field plate |
 | `field_plate_3` | 42 | Third field plate |
 | `thin_film_resistor` | 45 | Thin-film resistor |
-| `via2` | 54 | Via from metal2 to metal3 |
-| `metal3` | 55 | Third metal |
-| `via3` | 56 | Via from metal3 to metal4 |
-| `metal4` | 57 | Fourth metal |
 | `via_rdl` | 60 | Via from the top metal to the RDL |
 | `rdl` | 61 | Thick redistribution layer |
 | `bond_pad` | 63 | Pad for 3D bonding |

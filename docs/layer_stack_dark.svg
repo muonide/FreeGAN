@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 764" role="img" font-family="Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -84 720 848" role="img" font-family="Helvetica, Arial, sans-serif">
 <title>Cross-section of the FreeGAN layer stack, not to scale</title>
-<rect x="155" y="14" width="200" height="48" fill="none" stroke="#9da7b3" stroke-width="2.5" stroke-dasharray="7 5"/>
-<rect x="240" y="62" width="30" height="28" fill="none" stroke="#9da7b3" stroke-width="2.5" stroke-dasharray="7 5"/>
-<rect x="155" y="90" width="200" height="32" fill="none" stroke="#9da7b3" stroke-width="2.5" stroke-dasharray="7 5"/>
-<rect x="240" y="122" width="30" height="28" fill="none" stroke="#9da7b3" stroke-width="2.5" stroke-dasharray="7 5"/>
-<rect x="155" y="150" width="200" height="32" fill="none" stroke="#9da7b3" stroke-width="2.5" stroke-dasharray="7 5"/>
-<rect x="10" y="258" width="490" height="282" fill="#26313f"/>
-<rect x="240" y="182" width="30" height="106" fill="none" stroke="#9da7b3" stroke-width="2.5" stroke-dasharray="7 5"/>
-<text x="10" y="44" font-size="24" font-weight="bold" text-anchor="start" fill="#f0f6fc">Planned</text>
-<line x1="10" y1="208" x2="710" y2="208" stroke="#9da7b3" stroke-width="2"/>
-<text x="10" y="242" font-size="24" font-weight="bold" text-anchor="start" fill="#f0f6fc">Usable today</text>
+<rect x="155" y="-70" width="200" height="48" fill="none" stroke="#9da7b3" stroke-width="2.5" stroke-dasharray="7 5"/>
+<rect x="10" y="86" width="490" height="454" fill="#26313f"/>
+<rect x="240" y="-22" width="30" height="126" fill="none" stroke="#9da7b3" stroke-width="2.5" stroke-dasharray="7 5"/>
+<rect x="130" y="104" width="250" height="48" fill="#2ca02c" stroke="#f0f6fc" stroke-width="1.5"/>
+<rect x="240" y="152" width="30" height="34" fill="#bfbfbf" stroke="#f0f6fc" stroke-width="1.5"/>
+<rect x="130" y="186" width="250" height="34" fill="#17becf" stroke="#f0f6fc" stroke-width="1.5"/>
+<rect x="240" y="220" width="30" height="68" fill="#a6a6a6" stroke="#f0f6fc" stroke-width="1.5"/>
+<text x="10" y="-40" font-size="24" font-weight="bold" text-anchor="start" fill="#f0f6fc">Planned</text>
+<line x1="10" y1="36" x2="710" y2="36" stroke="#9da7b3" stroke-width="2"/>
+<text x="10" y="70" font-size="24" font-weight="bold" text-anchor="start" fill="#f0f6fc">Usable today</text>
 <rect x="10" y="540" width="490" height="60" fill="#275d3a"/>
 <rect x="10" y="600" width="490" height="24" fill="#5a4a85"/>
 <rect x="10" y="624" width="490" height="66" fill="#4a515c"/>
@@ -50,18 +50,18 @@
 <rect x="240" y="322" width="30" height="34" fill="#7f7f7f" stroke="#f0f6fc" stroke-width="1.5"/>
 <rect x="130" y="288" width="250" height="34" fill="#9467bd" stroke="#f0f6fc" stroke-width="1.5"/>
 <text x="20" y="313" font-size="24" font-weight="normal" text-anchor="start" fill="#f0f6fc">oxide</text>
-<line x1="355" y1="38" x2="526" y2="38" stroke="#9da7b3" stroke-width="1.5"/>
-<text x="534" y="46" font-size="24" font-weight="normal" text-anchor="start" fill="#f0f6fc">rdl</text>
-<line x1="270" y1="76" x2="526" y2="76" stroke="#9da7b3" stroke-width="1.5"/>
-<text x="534" y="84" font-size="24" font-weight="normal" text-anchor="start" fill="#f0f6fc">via_rdl</text>
-<line x1="355" y1="106" x2="526" y2="106" stroke="#9da7b3" stroke-width="1.5"/>
-<text x="534" y="114" font-size="24" font-weight="normal" text-anchor="start" fill="#f0f6fc">metal4</text>
-<line x1="270" y1="136" x2="526" y2="136" stroke="#9da7b3" stroke-width="1.5"/>
-<text x="534" y="144" font-size="24" font-weight="normal" text-anchor="start" fill="#f0f6fc">via3</text>
-<line x1="355" y1="166" x2="526" y2="166" stroke="#9da7b3" stroke-width="1.5"/>
-<text x="534" y="174" font-size="24" font-weight="normal" text-anchor="start" fill="#f0f6fc">metal3</text>
-<line x1="270" y1="196" x2="526" y2="196" stroke="#9da7b3" stroke-width="1.5"/>
-<text x="534" y="204" font-size="24" font-weight="normal" text-anchor="start" fill="#f0f6fc">via2</text>
+<line x1="355" y1="-46" x2="526" y2="-46" stroke="#9da7b3" stroke-width="1.5"/>
+<text x="534" y="-38" font-size="24" font-weight="normal" text-anchor="start" fill="#f0f6fc">rdl</text>
+<line x1="270" y1="8" x2="526" y2="8" stroke="#9da7b3" stroke-width="1.5"/>
+<text x="534" y="16" font-size="24" font-weight="normal" text-anchor="start" fill="#f0f6fc">via_rdl</text>
+<line x1="380" y1="128" x2="526" y2="128" stroke="#9da7b3" stroke-width="1.5"/>
+<text x="534" y="136" font-size="24" font-weight="normal" text-anchor="start" fill="#f0f6fc">metal4</text>
+<line x1="270" y1="169" x2="526" y2="169" stroke="#9da7b3" stroke-width="1.5"/>
+<text x="534" y="177" font-size="24" font-weight="normal" text-anchor="start" fill="#f0f6fc">via3</text>
+<line x1="380" y1="203" x2="526" y2="203" stroke="#9da7b3" stroke-width="1.5"/>
+<text x="534" y="211" font-size="24" font-weight="normal" text-anchor="start" fill="#f0f6fc">metal3</text>
+<line x1="270" y1="254" x2="526" y2="254" stroke="#9da7b3" stroke-width="1.5"/>
+<text x="534" y="262" font-size="24" font-weight="normal" text-anchor="start" fill="#f0f6fc">via2</text>
 <line x1="380" y1="305" x2="526" y2="305" stroke="#9da7b3" stroke-width="1.5"/>
 <text x="534" y="313" font-size="24" font-weight="normal" text-anchor="start" fill="#f0f6fc">metal2</text>
 <line x1="270" y1="339" x2="526" y2="339" stroke="#9da7b3" stroke-width="1.5"/>

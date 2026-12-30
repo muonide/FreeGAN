@@ -31,7 +31,7 @@ The inverter takes about 15 seconds, and the 7-stage ring oscillator takes about
 
 `tests/pex/run_pex.py` checks the solver.
 
-- For a large plate, the capacitance per area agrees with the formula within 1 %.
+- For a large plate on metal1 or on metal4, the capacitance per area agrees with the formula within 1 %.
 - For the inverter, a grid of 0.25 µm instead of 0.5 µm changes the total by 2 %.
 
 The input is less certain than the solver. The published process does not give the thickness of its oxides. `--set` changes a value of the stack:
@@ -59,5 +59,6 @@ The wires make the ring 16 % slower. The oxides matter little, because most of t
 - **No wire resistance.** The wires of these cells are short and wide. For example, 40 µm of metal1 at a width of 2 µm has about 2 Ω, and the on-resistance of the switch is about 190 Ω. Long wires need a resistance. The [adder](../examples/adder/README.md) adds it for its supply lines, in its own script.
 - **The oxide thickness is an assumption.** The cross-section in `xie2023dtco`, Fig. 1(b), shows about 0.4 µm to 0.5 µm of oxide between the ohmic metal and the metal above it. We read this by eye after we made the prediction, and it agrees with our 0.5 µm.
 - **The substrate is an ideal ground.** Real silicon has a resistance.
-- **Only metal1 and metal2.** The other metals have no design rules yet.
+- **Metal3 and metal4 are assumptions.** The published process has two metals. The script adds the oxide of the upper metals only if the layout uses them. So it treats a single cell without metal3 and metal4 as a chip with two metals.
+- **Vias have no resistance.** We found no public value.
 - **Rectangles only.** The scripts stop at a shape with another angle.

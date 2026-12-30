@@ -2,7 +2,7 @@
 
 **Status:** Draft for the v0.1 logic slice.
 
-These rules are for the two logic HEMTs, the 100 V power HEMT, the resistor, the capacitor, the bond pad, metal1, via1, and metal2. They belong to a predictive process. They are not the rules of a real fab.
+These rules are for the two logic HEMTs, the 100 V power HEMT, the resistor, the capacitor, the bond pad, and the four metals with their vias. They belong to a predictive process. They are not the rules of a real fab.
 
 `tech/drc/freegan.drc` checks the rules. `params/design_rules.yaml` holds the values, with the source and the reason of each one. A test checks that the deck, this page, and the parameter file agree.
 
@@ -19,7 +19,11 @@ The steps follow the published process of the two transistors, `yuan2022thesis`,
 | 5 | `contact`, `metal1` | An oxide, contacts to the ohmic metal and the gates, and the first metal. |
 | 6 | `mim_top` | For capacitors only: a thin silicon nitride and a top plate on `metal1`. This step is an assumption. |
 | 7 | `via1`, `metal2` | An oxide, vias, and the second metal. |
-| 8 | `pad_opening` | An oxide on top, with holes for the bond wires. |
+| 8 | `via2`, `metal3` | An oxide, vias, and the third metal. Only for a chip with four metals. |
+| 9 | `via3`, `metal4` | An oxide, vias, and the fourth metal, which is thick. Only for a chip with four metals. |
+| 10 | `pad_opening` | An oxide on top, with holes for the bond wires. |
+
+A chip has two metals or four. The published process has two, so metal3 and metal4 are assumptions. [Decision 0007](decisions/0007-metal3-and-metal4.md) explains them.
 
 FreeGAN differs from the published process in two points:
 
@@ -128,7 +132,7 @@ No public source gives these rules. Most of the values are assumptions. `params/
 | MI.5 | Smallest space from a `via1` that is not on `mim_top` to `mim_top` | 0.5 |
 | MI.6 | `mim_top` is a rectangle. | — |
 | PD.1 | Smallest width of `pad_opening` | 80.0 |
-| PD.2 | Smallest enclosure of `pad_opening` by `metal2` | 5.0 |
+| PD.2 | Smallest enclosure of `pad_opening` by the top metal: `metal4`, or `metal2` in a chip with two metals | 5.0 |
 | PD.3 | Smallest space between `pad_opening` shapes | 40.0 |
 | PD.4 | Smallest space from `pad_opening` to `active` | 10.0 |
 
@@ -145,6 +149,14 @@ No public source gives these rules. Most of the values are assumptions. `params/
 | V1.1 | Width and length of each `via1` | 0.5 |
 | V1.2 | Smallest space between `via1` holes | 0.5 |
 | V1.3 | Smallest enclosure of `via1` by `metal1` | 0.3 |
+| V2.1 | Width and length of each `via2` | 0.5 |
+| V2.2 | Smallest space between `via2` holes | 0.5 |
+| V2.3 | Smallest enclosure of `via2` by `metal2` | 0.3 |
+| V3.1 | Width and length of each `via3` | 0.5 |
+| V3.2 | Smallest space between `via3` holes | 0.5 |
+| V3.3 | Smallest enclosure of `via3` by `metal3` | 0.3 |
+
+A via can stand on another via, or on a contact.
 
 ### Metal
 
@@ -156,6 +168,12 @@ No public source gives these rules. Most of the values are assumptions. `params/
 | M2.1 | Smallest width of `metal2` | 0.5 |
 | M2.2 | Smallest space between `metal2` shapes | 0.5 |
 | M2.3 | Smallest enclosure of `via1` by `metal2` | 0.3 |
+| M3.1 | Smallest width of `metal3` | 0.5 |
+| M3.2 | Smallest space between `metal3` shapes | 0.5 |
+| M3.3 | Smallest enclosure of `via2` by `metal3` | 0.3 |
+| M4.1 | Smallest width of `metal4` | 1.0 |
+| M4.2 | Smallest space between `metal4` shapes | 1.0 |
+| M4.3 | Smallest enclosure of `via3` by `metal4` | 0.3 |
 
 ### Range of the model fit
 
@@ -172,9 +190,8 @@ These rules are warnings. The layout is legal, but the simulation is not reliabl
 
 ## Not covered yet
 
-- **Metal3 and metal4.** The process has four metals, but the inverter needs only one. The rules cover metal1 and metal2.
 - **Current density.** The deck does not check if a wire is wide enough for its current.
 - **Metal density.** There are no fill rules yet.
 - **Other devices.** The layer map reserves numbers for field plates, the thin-film resistor, the Schottky diode, and the RDL. They have no rules.
 - **Voltages on the resistor and the capacitor.** The rules do not know the voltage of a net. LVS reports a resistor or a capacitor on the drain net of a `hemt_p`.
-- **Higher voltages.** The HV rules find the drain metal only through its contact. They do not follow the net through more than one via. LVS follows it, and reports a logic transistor on this net. The rules do not check the oxide between metal1 and metal2. There is no rule above 100 V.
+- **Higher voltages.** The HV rules find the drain metal only through its contact. They follow the net straight up through the vias, but not from one transistor to the next. LVS follows it, and reports a logic transistor on this net. The rules do not check the oxide between two metals. There is no rule above 100 V.

@@ -87,14 +87,18 @@ near_active = power_active.separation(active - power_active, values["HV.5"]).pol
 near_active.output("HV.5", "Active area is too close to a power transistor")
 drain_metal1 = metal1.interacting(contact & drain_ohmic & voltage_class)
 drain_metal2 = metal2.interacting(via1 & drain_metal1)
-near_metal = drain_metal1.separation(metal1 - drain_metal1, values["HV.6"]).polygons + drain_metal1.isolated(values["HV.6"]).polygons
-near_metal += drain_metal2.separation(metal2 - drain_metal2, values["HV.6"]).polygons + drain_metal2.isolated(values["HV.6"]).polygons
+drain_metal3 = metal3.interacting(via2 & drain_metal2)
+drain_metal4 = metal4.interacting(via3 & drain_metal3)
+near_metal = polygon_layer
+[[drain_metal1, metal1], [drain_metal2, metal2], [drain_metal3, metal3], [drain_metal4, metal4]].each do |drain, metal|
+  near_metal += drain.separation(metal - drain, values["HV.6"]).polygons + drain.isolated(values["HV.6"]).polygons
+end
 near_metal += drain_metal1.separation(gates, values["HV.6"]).polygons + (drain_metal1 & gates)
 near_metal.output("HV.6", "Drain metal of a power transistor is too close to other metal or to a gate")
 
-# --- Contact and via. Both have one size, so that each hole etches and fills in the same way.
+# --- Contact and vias. All have one size, so that each hole etches and fills in the same way.
 
-{ "CO" => contact, "V1" => via1 }.each do |id, hole|
+{ "CO" => contact, "V1" => via1, "V2" => via2, "V3" => via3 }.each do |id, hole|
   size = values["#{id}.1"]
   squares = hole.rectangles.with_bbox_width(size).with_bbox_height(size)
   (hole - squares).output("#{id}.1", "Hole has the wrong size")
@@ -134,7 +138,10 @@ too_close_to_edge(via1_on_mim, mim_top, values["MI.4"]).output("MI.4", "Top plat
 # --- Bond pad
 
 pad_opening.width(values["PD.1"]).output("PD.1", "Pad opening is too small")
-too_close_to_edge(pad_opening, metal2, values["PD.2"]).output("PD.2", "Metal2 does not enclose the pad opening")
+# The opening is in the oxide above the top metal. A chip has two metals or four.
+four_metals = !(via2 + metal3 + via3 + metal4).is_empty?
+top_metal = four_metals ? metal4 : metal2
+too_close_to_edge(pad_opening, top_metal, values["PD.2"]).output("PD.2", "Top metal does not enclose the pad opening")
 pad_opening.space(values["PD.3"]).output("PD.3", "Pad openings are too close")
 (pad_opening.separation(active, values["PD.4"]).polygons + (pad_opening & active)).output("PD.4", "Pad opening is too close to an active area")
 
@@ -143,10 +150,16 @@ pad_opening.space(values["PD.3"]).output("PD.3", "Pad openings are too close")
 metal1.width(values["M1.1"]).output("M1.1", "Metal1 is too narrow")
 metal1.space(values["M1.2"]).output("M1.2", "Metal1 shapes are too close")
 too_close_to_edge(contact, metal1, values["M1.3"]).output("M1.3", "Metal1 does not enclose the contact")
-too_close_to_edge(via1, metal1, values["V1.3"]).output("V1.3", "Metal1 does not enclose the via")
-metal2.width(values["M2.1"]).output("M2.1", "Metal2 is too narrow")
-metal2.space(values["M2.2"]).output("M2.2", "Metal2 shapes are too close")
-too_close_to_edge(via1, metal2, values["M2.3"]).output("M2.3", "Metal2 does not enclose the via")
+# Each upper metal has the same set of rules, for itself and for the via below it.
+uppers = [metal1, metal2, metal3, metal4]
+[via1, via2, via3].each_with_index do |hole, i|
+  below, above = uppers[i], uppers[i + 1]
+  id, name = i + 2, "Metal#{i + 2}"
+  above.width(values["M#{id}.1"]).output("M#{id}.1", "#{name} is too narrow")
+  above.space(values["M#{id}.2"]).output("M#{id}.2", "#{name} shapes are too close")
+  too_close_to_edge(hole, above, values["M#{id}.3"]).output("M#{id}.3", "#{name} does not enclose the via below it")
+  too_close_to_edge(hole, below, values["V#{i + 1}.3"]).output("V#{i + 1}.3", "Metal#{i + 1} does not enclose the via above it")
+end
 
 # --- Range of the model fit (warnings)
 # The active edges cut across each gate, so their length under a gate is the gate length.
