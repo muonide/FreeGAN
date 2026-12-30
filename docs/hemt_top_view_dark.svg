@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -84 590 848" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>A HEMT from above, with the contact at the end of its gate</title>
+<polygon points="24,474 384,474 384,42 24,42" fill="#8fbc8f"/>
+<polygon points="13.2,484.8 96,484.8 96,31.2 13.2,31.2" fill="#e6b800"/>
+<polygon points="312,484.8 394.8,484.8 394.8,31.2 312,31.2" fill="#e6b800"/>
+<polygon points="168,621.6 240,621.6 240,24.0 168,24.0" fill="#d62728"/>
+<polygon points="24,564.0 384,564.0 384,492.0 96,492.0 96,42 24,42" fill="#4c72b0" fill-opacity="0.45" stroke="#f0f6fc" stroke-width="1.5"/>
+<polygon points="312,474 384,474 384,-48.0 24,-48.0 24,24.0 312,24.0" fill="#4c72b0" fill-opacity="0.45" stroke="#f0f6fc" stroke-width="1.5"/>
+<polygon points="168,621.6 240,621.6 240,582 168,582" fill="#4c72b0" fill-opacity="0.45" stroke="#f0f6fc" stroke-width="1.5"/>
+<polygon points="195.0,610.8 213.0,610.8 213.0,592.8 195.0,592.8" fill="#333333"/>
+<polygon points="51.0,447.0 69.0,447.0 69.0,429.0 51.0,429.0" fill="#333333"/>
+<polygon points="51.0,411.0 69.0,411.0 69.0,393.0 51.0,393.0" fill="#333333"/>
+<polygon points="51.0,375.0 69.0,375.0 69.0,357.0 51.0,357.0" fill="#333333"/>
+<polygon points="51.0,339.0 69.0,339.0 69.0,321.0 51.0,321.0" fill="#333333"/>
+<polygon points="51.0,303.0 69.0,303.0 69.0,285.0 51.0,285.0" fill="#333333"/>
+<polygon points="51.0,267.0 69.0,267.0 69.0,249.0 51.0,249.0" fill="#333333"/>
+<polygon points="51.0,231.0 69.0,231.0 69.0,213.0 51.0,213.0" fill="#333333"/>
+<polygon points="51.0,195.0 69.0,195.0 69.0,177.0 51.0,177.0" fill="#333333"/>
+<polygon points="51.0,159.0 69.0,159.0 69.0,141.0 51.0,141.0" fill="#333333"/>
+<polygon points="51.0,123.0 69.0,123.0 69.0,105.0 51.0,105.0" fill="#333333"/>
+<polygon points="51.0,87.0 69.0,87.0 69.0,69.0 51.0,69.0" fill="#333333"/>
+<polygon points="339.0,447.0 357.0,447.0 357.0,429.0 339.0,429.0" fill="#333333"/>
+<polygon points="339.0,411.0 357.0,411.0 357.0,393.0 339.0,393.0" fill="#333333"/>
+<polygon points="339.0,375.0 357.0,375.0 357.0,357.0 339.0,357.0" fill="#333333"/>
+<polygon points="339.0,339.0 357.0,339.0 357.0,321.0 339.0,321.0" fill="#333333"/>
+<polygon points="339.0,303.0 357.0,303.0 357.0,285.0 339.0,285.0" fill="#333333"/>
+<polygon points="339.0,267.0 357.0,267.0 357.0,249.0 339.0,249.0" fill="#333333"/>
+<polygon points="339.0,231.0 357.0,231.0 357.0,213.0 339.0,213.0" fill="#333333"/>
+<polygon points="339.0,195.0 357.0,195.0 357.0,177.0 339.0,177.0" fill="#333333"/>
+<polygon points="339.0,159.0 357.0,159.0 357.0,141.0 339.0,141.0" fill="#333333"/>
+<polygon points="339.0,123.0 357.0,123.0 357.0,105.0 339.0,105.0" fill="#333333"/>
+<polygon points="339.0,87.0 357.0,87.0 357.0,69.0 339.0,69.0" fill="#333333"/>
+<text x="96" y="-4.0" font-size="24" font-weight="bold" text-anchor="middle" fill="#f0f6fc">drain</text>
+<text x="96" y="536.0" font-size="24" font-weight="bold" text-anchor="middle" fill="#f0f6fc">source</text>
+<circle cx="204" cy="601.8" r="30" fill="none" stroke="#f0f6fc" stroke-width="3"/>
+<line x1="234" y1="601.8" x2="424" y2="601.8" stroke="#f0f6fc" stroke-width="2"/>
+<text x="432" y="609.8" font-size="24" font-weight="bold" text-anchor="start" fill="#f0f6fc">gate contact</text>
+<line x1="2.4" y1="258" x2="424" y2="258" stroke="#f0f6fc" stroke-width="3" stroke-dasharray="12 7"/>
+<text x="432" y="266" font-size="24" font-weight="normal" text-anchor="start" fill="#f0f6fc">cross-section</text>
+<line x1="384" y1="-12.0" x2="424" y2="-12.0" stroke="#f0f6fc" stroke-width="1.5"/>
+<text x="432" y="-4.0" font-size="24" font-weight="normal" text-anchor="start" fill="#f0f6fc">metal1</text>
+<line x1="389.4" y1="78" x2="424" y2="78" stroke="#f0f6fc" stroke-width="1.5"/>
+<text x="432" y="86" font-size="24" font-weight="normal" text-anchor="start" fill="#f0f6fc">ohmic</text>
+<line x1="276" y1="168.0" x2="424" y2="168.0" stroke="#f0f6fc" stroke-width="1.5"/>
+<text x="432" y="176.0" font-size="24" font-weight="normal" text-anchor="start" fill="#f0f6fc">active</text>
+<line x1="204" y1="348.0" x2="424" y2="348.0" stroke="#f0f6fc" stroke-width="1.5"/>
+<text x="432" y="356.0" font-size="24" font-weight="normal" text-anchor="start" fill="#f0f6fc">gate_e</text>
+<line x1="384" y1="528.0" x2="424" y2="528.0" stroke="#f0f6fc" stroke-width="1.5"/>
+<text x="432" y="536.0" font-size="24" font-weight="normal" text-anchor="start" fill="#f0f6fc">metal1</text>
+<text x="204" y="722" font-size="24" font-weight="bold" text-anchor="middle" fill="#f0f6fc">E-mode HEMT from above</text>
+<text x="204" y="750" font-size="22" font-weight="normal" text-anchor="middle" fill="#9da7b3">D-mode: the same, with gate_d</text>
+</svg>

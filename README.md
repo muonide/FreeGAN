@@ -114,14 +114,20 @@ LVS: match
 
 ## Layer stack
 
-The drawing cuts through one e-mode HEMT and one d-mode HEMT. S is the source, and D is the drain. The dashed blue line is the 2DEG, a thin sheet of electrons that carries the current. The e-mode gate interrupts the 2DEG at 0 V, and the d-mode gate does not.
+The first drawing cuts through one e-mode HEMT and one d-mode HEMT. S is the source, and D is the drain. The dashed blue line is the 2DEG, a thin sheet of electrons that carries the current. The e-mode gate interrupts the 2DEG at 0 V, and the d-mode gate does not.
+
+The gates look unconnected there, because the cut misses their contacts. The second drawing shows a transistor from above. The gate continues past the active area, and a contact connects its end to metal1. From there, vias go up to the higher metals, as for the source and the drain.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/layer_stack_dark.svg">
-  <img src="docs/layer_stack_light.svg" width="720" alt="Cross-section of the FreeGAN layers, not to scale. From the bottom: silicon, AlN, GaN, the 2DEG, and AlGaN. On the AlGaN are the ohmic source and drain contacts, an e-mode gate with p-GaN under its metal, and a d-mode gate without p-GaN. Contacts and the four metals with their vias are above them in oxide. Dashed outlines show the planned layers: via_rdl and rdl.">
+  <img src="docs/layer_stack_light.svg" width="450" alt="Cross-section of the FreeGAN layers, not to scale. From the bottom: silicon, AlN, GaN, the 2DEG, and AlGaN. On the AlGaN are the ohmic source and drain contacts, an e-mode gate with p-GaN under its metal, and a d-mode gate without p-GaN. Contacts and the four metals with their vias are above them in oxide. Dashed outlines show the planned layers: via_rdl and rdl.">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/hemt_top_view_dark.svg">
+  <img src="docs/hemt_top_view_light.svg" width="368" alt="An e-mode HEMT from above. The gate is a long strip between the source and the drain. It continues past the active area and under the source metal. At its end, a circle marks the gate contact, which connects the gate to its own piece of metal1. A dashed line across the middle of the transistor shows where the cross-section cuts. It does not touch the gate contact.">
 </picture>
 
-The drawing is not to scale: the GaN is some micrometers thick, and the AlGaN on it is some nanometers thick. This is not the stack of a real foundry, and nobody has made a chip with it. The thicknesses are draft values. They come from public sources, except where a table says "assumed".
+The cross-section is not to scale: the GaN is some micrometers thick, and the AlGaN on it is some nanometers thick. This is not the stack of a real foundry, and nobody has made a chip with it. The thicknesses are draft values. They come from public sources, except where a table says "assumed".
 
 <!-- layer tables: start -->
 
@@ -190,7 +196,7 @@ These layers have a GDS number, but no design rules. DRC reports an error if you
 
 The [process specification](docs/spec/process_spec.md) also lists a SiN film on the AlGaN. The process steps and the wire extraction do not have it yet, so it is not in the drawing or the tables.
 
-The [design rules](docs/design_rules.md) give the process steps, and the smallest size and spacing on each layer. `tools/make_layer_stack.py` makes the drawing and the tables from the [layer map](tech/layermap.csv) and the [parameter files](params/README.md).
+The [design rules](docs/design_rules.md) give the process steps, and the smallest size and spacing on each layer. `tools/make_layer_stack.py` makes the drawings and the tables from the [layer map](tech/layermap.csv) and the [parameter files](params/README.md).
 
 ## Next steps
 
