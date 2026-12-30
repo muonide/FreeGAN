@@ -24,7 +24,7 @@ REPO = Path(__file__).resolve().parents[2]
 DOCUMENTS = [("README.md", "## Run the tests"), ("docs/labs/lab_a.md", None)]
 DOCUMENTS += [(f"docs/labs/lab_{letter}.md", None) for letter in "bcde"]
 DOCUMENTS += [("examples/inverter/README.md", None), ("examples/follower/README.md", None)]
-DOCUMENTS += [("examples/rc_filter/README.md", None)]
+DOCUMENTS += [("examples/rc_filter/README.md", None), ("examples/routed_adder/README.md", None)]
 OUTSIDE = ("docker ", "git clone")
 NUMBER = re.compile(r"[-+−]?\d+(?:\.\d+)?(?:e[-+]\d+)?")
 

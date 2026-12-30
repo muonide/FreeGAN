@@ -1,4 +1,4 @@
-* area inv_x1 553.0 um2
+* area inv_x1 593.9 um2
 * Extracted by the FreeGAN LVS deck
 
 * cell inv_x1
@@ -8,22 +8,22 @@
 * pin vdd
 * pin y
 .SUBCKT inv_x1 SUB a gnd vdd y
-* device instance net_1 r0 *1 0,24.6 HEMT_D
+* device instance net_1 r0 *1 0.6,34.55 HEMT_D
 X$1 vdd y y SUB hemt_d w=6u l=2u lgs=2u lgd=2u nf=1
-* device instance net_2 r0 *1 0,0 HEMT_E
+* device instance net_2 r0 *1 0.6,9.95 HEMT_E
 X$2 y a gnd SUB hemt_e w=18u l=2u lgs=2u lgd=2u nf=1
 * Wire capacitance from tech/pex/solve_capacitance.py
-C1 a SUB 0.412f
-C2 gnd SUB 6.483f
-C3 a gnd 1.101f
-C4 vdd SUB 3.016f
-C5 y SUB 5.753f
-C6 a y 0.07938f
-C7 gnd y 0.6478f
-C8 vdd y 0.8734f
+C1 a SUB 0.4762f
+C2 gnd SUB 6.749f
+C3 a gnd 1.565f
+C4 vdd SUB 3.483f
+C5 y SUB 6.072f
+C6 a y 0.155f
+C7 gnd y 0.6772f
+C8 vdd y 0.9563f
 .ENDS inv_x1
 
-* area inv_x2 918.6 um2
+* area inv_x2 965.1 um2
 * Extracted by the FreeGAN LVS deck
 
 * cell inv_x2
@@ -33,22 +33,22 @@ C8 vdd y 0.8734f
 * pin vdd
 * pin y
 .SUBCKT inv_x2 SUB a gnd vdd y
-* device instance net_1 r0 *1 0,24.6 HEMT_D
+* device instance net_1 r0 *1 0.6,34.55 HEMT_D
 X$1 vdd y y SUB hemt_d w=12u l=2u lgs=2u lgd=2u nf=2
-* device instance net_3 r0 *1 0,0 HEMT_E
+* device instance net_3 r0 *1 0.6,9.95 HEMT_E
 X$3 y a gnd SUB hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
 * Wire capacitance from tech/pex/solve_capacitance.py
-C1 a SUB 1.019f
-C2 gnd SUB 11.4f
-C3 a gnd 2.893f
-C4 vdd SUB 3.812f
-C5 y SUB 7.68f
-C6 a y 0.2365f
-C7 gnd y 1.077f
-C8 vdd y 1.575f
+C1 a SUB 1.072f
+C2 gnd SUB 11.68f
+C3 a gnd 3.33f
+C4 vdd SUB 4.381f
+C5 y SUB 8.116f
+C6 a y 0.6954f
+C7 gnd y 1.333f
+C8 vdd y 1.741f
 .ENDS inv_x2
 
-* area buf_x2 1549.1 um2
+* area buf_x2 1559.0 um2
 * Extracted by the FreeGAN LVS deck
 
 * cell buf_x2
@@ -58,30 +58,63 @@ C8 vdd y 1.575f
 * pin vdd
 * pin y
 .SUBCKT buf_x2 SUB a gnd vdd y
-* device instance net_1 r0 *1 12.1,24.6 HEMT_D
+* device instance net_1 r0 *1 13.4,34.55 HEMT_D
 X$1 vdd y y SUB hemt_d w=12u l=2u lgs=2u lgd=2u nf=2
-* device instance net_3 r0 *1 12.1,0 HEMT_E
+* device instance net_3 r0 *1 13.4,9.95 HEMT_E
 X$3 y net_2 gnd SUB hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
-* device instance net_5 r0 *1 0,24.6 HEMT_D
+* device instance net_5 r0 *1 0.6,34.55 HEMT_D
 X$5 vdd net_2 net_2 SUB hemt_d w=6u l=2u lgs=2u lgd=2u nf=1
-* device instance net_6 r0 *1 0,0 HEMT_E
+* device instance net_6 r0 *1 0.6,9.95 HEMT_E
 X$6 net_2 a gnd SUB hemt_e w=18u l=2u lgs=2u lgd=2u nf=1
 * Wire capacitance from tech/pex/solve_capacitance.py
-C1 net_2 SUB 6.715f
-C2 a SUB 0.5532f
-C3 net_2 a 0.1081f
-C4 gnd SUB 15.19f
-C5 net_2 gnd 6.725f
-C6 a gnd 2.013f
-C7 vdd SUB 6.163f
-C8 net_2 vdd 0.8414f
-C9 y SUB 8.347f
-C10 net_2 y 0.5332f
-C11 gnd y 2.985f
-C12 vdd y 1.502f
+C1 net_2 SUB 6.203f
+C2 a SUB 0.4357f
+C3 net_2 a 0.1744f
+C4 gnd SUB 16.76f
+C5 net_2 gnd 5.063f
+C6 a gnd 1.54f
+C7 vdd SUB 6.933f
+C8 net_2 vdd 0.9327f
+C9 y SUB 7.722f
+C10 net_2 y 0.8129f
+C11 gnd y 1.298f
+C12 vdd y 1.766f
 .ENDS buf_x2
 
-* area nor2_x1 1105.9 um2
+* area buf_x4 2672.6 um2
+* Extracted by the FreeGAN LVS deck
+
+* cell buf_x4
+* pin SUB
+* pin a
+* pin gnd
+* pin vdd
+* pin y
+.SUBCKT buf_x4 SUB a gnd vdd y
+* device instance net_1 r0 *1 21.4,34.55 HEMT_D
+X$1 vdd y y SUB hemt_d w=24u l=2u lgs=2u lgd=2u nf=4
+* device instance net_5 r0 *1 21.4,9.95 HEMT_E
+X$5 y net_2 gnd SUB hemt_e w=72u l=2u lgs=2u lgd=2u nf=4
+* device instance net_9 r0 *1 0.6,34.55 HEMT_D
+X$9 vdd net_2 net_2 SUB hemt_d w=12u l=2u lgs=2u lgd=2u nf=2
+* device instance net_11 r0 *1 0.6,9.95 HEMT_E
+X$11 net_2 a gnd SUB hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
+* Wire capacitance from tech/pex/solve_capacitance.py
+C1 net_2 SUB 9.805f
+C2 a SUB 1.032f
+C3 net_2 a 0.7212f
+C4 gnd SUB 27.73f
+C5 net_2 gnd 10.5f
+C6 a gnd 3.295f
+C7 vdd SUB 11.1f
+C8 net_2 vdd 1.713f
+C9 y SUB 13.66f
+C10 net_2 y 1.018f
+C11 gnd y 2.178f
+C12 vdd y 3.104f
+.ENDS buf_x4
+
+* area nor2_x1 1187.8 um2
 * Extracted by the FreeGAN LVS deck
 
 * cell nor2_x1
@@ -92,27 +125,27 @@ C12 vdd y 1.502f
 * pin vdd
 * pin y
 .SUBCKT nor2_x1 SUB a b gnd vdd y
-* device instance net_1 r0 *1 0,24.6 HEMT_D
+* device instance net_1 r0 *1 0.6,34.55 HEMT_D
 X$1 vdd y y SUB hemt_d w=6u l=2u lgs=2u lgd=2u nf=1
-* device instance net_2 r0 *1 0,0 HEMT_E
+* device instance net_2 r0 *1 0.6,9.95 HEMT_E
 X$2 y a gnd SUB hemt_e w=18u l=2u lgs=2u lgd=2u nf=1
-* device instance net_3 r0 *1 12.1,0 HEMT_E
+* device instance net_3 r0 *1 13.4,9.95 HEMT_E
 X$3 y b gnd SUB hemt_e w=18u l=2u lgs=2u lgd=2u nf=1
 * Wire capacitance from tech/pex/solve_capacitance.py
-C1 a SUB 0.3942f
-C2 b SUB 0.406f
-C3 gnd SUB 11.39f
-C4 a gnd 1.094f
-C5 b gnd 1.11f
-C6 vdd SUB 4.836f
-C7 y SUB 8.684f
-C8 a y 0.08222f
-C9 b y 0.09285f
-C10 gnd y 1.456f
-C11 vdd y 0.9332f
+C1 a SUB 0.4414f
+C2 b SUB 0.4554f
+C3 gnd SUB 12.16f
+C4 a gnd 1.558f
+C5 b gnd 1.562f
+C6 vdd SUB 5.61f
+C7 y SUB 8.851f
+C8 a y 0.1563f
+C9 b y 0.1817f
+C10 gnd y 1.622f
+C11 vdd y 1.041f
 .ENDS nor2_x1
 
-* area nor3_x1 1658.9 um2
+* area nor3_x1 1781.8 um2
 * Extracted by the FreeGAN LVS deck
 
 * cell nor3_x1
@@ -124,32 +157,32 @@ C11 vdd y 0.9332f
 * pin vdd
 * pin y
 .SUBCKT nor3_x1 SUB a b c gnd vdd y
-* device instance net_1 r0 *1 0,24.6 HEMT_D
+* device instance net_1 r0 *1 0.6,34.55 HEMT_D
 X$1 vdd y y SUB hemt_d w=6u l=2u lgs=2u lgd=2u nf=1
-* device instance net_2 r0 *1 0,0 HEMT_E
+* device instance net_2 r0 *1 0.6,9.95 HEMT_E
 X$2 y a gnd SUB hemt_e w=18u l=2u lgs=2u lgd=2u nf=1
-* device instance net_3 r0 *1 24.2,0 HEMT_E
+* device instance net_3 r0 *1 26.2,9.95 HEMT_E
 X$3 y c gnd SUB hemt_e w=18u l=2u lgs=2u lgd=2u nf=1
-* device instance net_4 r0 *1 12.1,0 HEMT_E
+* device instance net_4 r0 *1 13.4,9.95 HEMT_E
 X$4 y b gnd SUB hemt_e w=18u l=2u lgs=2u lgd=2u nf=1
 * Wire capacitance from tech/pex/solve_capacitance.py
-C1 a SUB 0.3929f
-C2 b SUB 0.3875f
-C3 c SUB 0.4055f
-C4 gnd SUB 16.37f
-C5 a gnd 1.093f
-C6 b gnd 1.102f
-C7 c gnd 1.111f
-C8 vdd SUB 6.841f
-C9 y SUB 11.66f
-C10 a y 0.08238f
-C11 b y 0.09613f
-C12 c y 0.09291f
-C13 gnd y 2.272f
-C14 vdd y 0.976f
+C1 a SUB 0.4394f
+C2 b SUB 0.4109f
+C3 c SUB 0.4521f
+C4 gnd SUB 17.48f
+C5 a gnd 1.558f
+C6 b gnd 1.559f
+C7 c gnd 1.572f
+C8 vdd SUB 7.892f
+C9 y SUB 12.07f
+C10 a y 0.1565f
+C11 b y 0.1834f
+C12 c y 0.1709f
+C13 gnd y 2.488f
+C14 vdd y 1.113f
 .ENDS nor3_x1
 
-* area nand2_x1 1837.1 um2
+* area nand2_x1 1930.2 um2
 * Extracted by the FreeGAN LVS deck
 
 * cell nand2_x1
@@ -160,33 +193,33 @@ C14 vdd y 0.976f
 * pin vdd
 * pin y
 .SUBCKT nand2_x1 SUB a b gnd vdd y
-* device instance net_1 r0 *1 20.1,24.6 HEMT_D
+* device instance net_1 r0 *1 21.4,34.55 HEMT_D
 X$1 vdd y y SUB hemt_d w=6u l=2u lgs=2u lgd=2u nf=1
-* device instance net_2 r0 *1 0,0 HEMT_E
+* device instance net_2 r0 *1 0.6,9.95 HEMT_E
 X$2 net_2 a gnd SUB hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
-* device instance net_4 r0 *1 20.1,0 HEMT_E
+* device instance net_4 r0 *1 21.4,9.95 HEMT_E
 X$4 y b net_2 SUB hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
 * Wire capacitance from tech/pex/solve_capacitance.py
-C1 net_2 SUB 11.28f
-C2 a SUB 1.021f
-C3 net_2 a 0.2788f
-C4 b SUB 1.013f
-C5 net_2 b 2.025f
-C6 gnd SUB 13.16f
-C7 net_2 gnd 2.432f
-C8 a gnd 2.885f
-C9 b gnd 0.8635f
-C10 vdd SUB 7.405f
-C11 net_2 vdd 0.05208f
-C12 gnd vdd 0.01287f
-C13 y SUB 5.532f
-C14 net_2 y 1.22f
-C15 b y 0.2398f
-C16 gnd y 0.02188f
-C17 vdd y 0.9605f
+C1 net_2 SUB 11.44f
+C2 a SUB 1.068f
+C3 net_2 a 0.7418f
+C4 b SUB 1.046f
+C5 net_2 b 2.359f
+C6 gnd SUB 13.94f
+C7 net_2 gnd 2.293f
+C8 a gnd 3.318f
+C9 b gnd 0.971f
+C10 vdd SUB 8.305f
+C11 net_2 vdd 0.09036f
+C12 gnd vdd 0.0217f
+C13 y SUB 6.162f
+C14 net_2 y 1.537f
+C15 b y 0.7028f
+C16 gnd y 0.02261f
+C17 vdd y 1.157f
 .ENDS nand2_x1
 
-* area latn_x1 7572.7 um2
+* area latn_x1 6978.6 um2
 * Extracted by the FreeGAN LVS deck
 
 * cell latn_x1
@@ -197,79 +230,80 @@ C17 vdd y 0.9605f
 * pin q
 * pin vdd
 .SUBCKT latn_x1 SUB clk d gnd q vdd
-* device instance net_1 r0 *1 116.7,24.6 HEMT_D
-X$1 vdd net_8 net_8 SUB hemt_d w=18u l=2u lgs=2u lgd=2u nf=3
-* device instance net_4 r0 *1 116.7,0 HEMT_E
-X$4 net_8 clk gnd SUB hemt_e w=54u l=2u lgs=2u lgd=2u nf=3
-* device instance net_7 r0 *1 72.4,0 HEMT_E
-X$7 net_10 net_1 gnd SUB hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
-* device instance net_9 r0 *1 52.3,0 HEMT_E
-X$9 net_3 clk net_10 SUB hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
-* device instance net_11 r0 *1 32.2,0 HEMT_E
-X$11 net_3 net_8 net_9 SUB hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
-* device instance net_13 r0 *1 12.1,0 HEMT_E
-X$13 net_9 net_7 gnd SUB hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
-* device instance net_15 r0 *1 92.5,24.6 HEMT_D
-X$15 vdd net_1 net_1 SUB hemt_d w=6u l=2u lgs=2u lgd=2u nf=1
-* device instance net_16 r0 *1 32.2,24.6 HEMT_D
-X$16 vdd net_3 net_3 SUB hemt_d w=6u l=2u lgs=2u lgd=2u nf=1
-* device instance net_17 r0 *1 104.6,24.6 HEMT_D
-X$17 vdd q q SUB hemt_d w=6u l=2u lgs=2u lgd=2u nf=1
-* device instance net_18 r0 *1 0,24.6 HEMT_D
-X$18 vdd net_7 net_7 SUB hemt_d w=6u l=2u lgs=2u lgd=2u nf=1
-* device instance net_19 r0 *1 104.6,0 HEMT_E
-X$19 q net_1 gnd SUB hemt_e w=18u l=2u lgs=2u lgd=2u nf=1
-* device instance net_20 r0 *1 92.5,0 HEMT_E
-X$20 net_1 net_3 gnd SUB hemt_e w=18u l=2u lgs=2u lgd=2u nf=1
-* device instance net_21 r0 *1 0,0 HEMT_E
-X$21 net_7 d gnd SUB hemt_e w=18u l=2u lgs=2u lgd=2u nf=1
+* device instance net_1 r0 *1 122.2,34.55 HEMT_D
+X$1 vdd net_7 net_7 SUB hemt_d w=18u l=2u lgs=2u lgd=2u nf=3
+* device instance net_4 r0 *1 122.2,9.95 HEMT_E
+X$4 net_7 clk gnd SUB hemt_e w=54u l=2u lgs=2u lgd=2u nf=3
+* device instance net_7 r0 *1 13.4,9.95 HEMT_E
+X$7 net_6 net_5 gnd SUB hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
+* device instance net_9 r0 *1 75.8,9.95 HEMT_E
+X$9 net_8 net_3 gnd SUB hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
+* device instance net_11 r0 *1 55,9.95 HEMT_E
+X$11 net_9 clk net_8 SUB hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
+* device instance net_13 r0 *1 34.2,9.95 HEMT_E
+X$13 net_9 net_7 net_6 SUB hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
+* device instance net_15 r0 *1 96.6,34.55 HEMT_D
+X$15 vdd net_3 net_3 SUB hemt_d w=6u l=2u lgs=2u lgd=2u nf=1
+* device instance net_16 r0 *1 0.6,34.55 HEMT_D
+X$16 vdd net_5 net_5 SUB hemt_d w=6u l=2u lgs=2u lgd=2u nf=1
+* device instance net_17 r0 *1 34.2,34.55 HEMT_D
+X$17 vdd net_9 net_9 SUB hemt_d w=6u l=2u lgs=2u lgd=2u nf=1
+* device instance net_18 r0 *1 109.4,34.55 HEMT_D
+X$18 vdd q q SUB hemt_d w=6u l=2u lgs=2u lgd=2u nf=1
+* device instance net_19 r0 *1 0.6,9.95 HEMT_E
+X$19 net_5 d gnd SUB hemt_e w=18u l=2u lgs=2u lgd=2u nf=1
+* device instance net_20 r0 *1 109.4,9.95 HEMT_E
+X$20 q net_3 gnd SUB hemt_e w=18u l=2u lgs=2u lgd=2u nf=1
+* device instance net_21 r0 *1 96.6,9.95 HEMT_E
+X$21 net_3 net_9 gnd SUB hemt_e w=18u l=2u lgs=2u lgd=2u nf=1
 * Wire capacitance from tech/pex/solve_capacitance.py
-C1 net_1 SUB 7.929f
-C2 net_10 SUB 10.39f
-C3 net_1 net_10 0.3689f
-C4 net_3 SUB 12f
-C5 net_1 net_3 0.5535f
-C6 net_10 net_3 2.499f
-C7 net_7 SUB 6.76f
-C8 net_8 SUB 16.51f
-C9 net_1 net_8 0.8049f
-C10 net_3 net_8 3.011f
-C11 net_9 SUB 10.31f
-C12 net_3 net_9 2.502f
-C13 net_7 net_9 0.4634f
-C14 net_8 net_9 2.035f
-C15 clk SUB 5.972f
-C16 net_1 clk 2.156f
-C17 net_10 clk 2.023f
-C18 net_3 clk 2.519f
-C19 net_8 clk 1.463f
-C20 d SUB 0.5566f
-C21 net_7 d 0.1029f
-C22 gnd SUB 47f
-C23 net_1 gnd 8.058f
-C24 net_10 gnd 2.434f
-C25 net_3 gnd 3.56f
-C26 net_7 gnd 6.766f
-C27 net_8 gnd 9.7f
-C28 net_9 gnd 2.364f
-C29 clk gnd 7.567f
-C30 d gnd 2.002f
-C31 q SUB 4.613f
-C32 net_1 q 0.3525f
-C33 net_8 q 0.5405f
-C34 clk q 0.1568f
-C35 gnd q 2.407f
-C36 vdd SUB 26.15f
-C37 net_1 vdd 0.9573f
-C38 net_10 vdd 0.07127f
-C39 net_3 vdd 1.035f
-C40 net_7 vdd 0.8906f
-C41 net_8 vdd 2.053f
-C42 net_9 vdd 0.06813f
-C43 q vdd 0.8546f
+C1 net_3 SUB 6.295f
+C2 net_5 SUB 6.266f
+C3 net_6 SUB 10.66f
+C4 net_5 net_6 0.804f
+C5 net_7 SUB 13.01f
+C6 net_3 net_7 1.012f
+C7 net_6 net_7 2.767f
+C8 net_8 SUB 10.88f
+C9 net_3 net_8 0.9807f
+C10 net_7 net_8 1.05f
+C11 net_9 SUB 9.997f
+C12 net_3 net_9 0.5744f
+C13 net_6 net_9 1.954f
+C14 net_7 net_9 3.616f
+C15 net_8 net_9 2.538f
+C16 clk SUB 2.672f
+C17 net_3 clk 2.602f
+C18 net_7 clk 2.486f
+C19 net_8 clk 2.788f
+C20 net_9 clk 3.323f
+C21 d SUB 0.4367f
+C22 net_5 d 0.1743f
+C23 gnd SUB 54.09f
+C24 net_3 gnd 6.124f
+C25 net_5 gnd 5.048f
+C26 net_6 gnd 2.413f
+C27 net_7 gnd 5.639f
+C28 net_8 gnd 1.893f
+C29 net_9 gnd 1.99f
+C30 clk gnd 7.185f
+C31 d gnd 1.539f
+C32 q SUB 4.563f
+C33 net_3 q 0.3253f
+C34 net_7 q 0.4742f
+C35 clk q 0.3213f
+C36 gnd q 0.784f
+C37 vdd SUB 29.38f
+C38 net_3 vdd 1.063f
+C39 net_5 vdd 0.9741f
+C40 net_6 vdd 0.1115f
+C41 net_7 vdd 2.34f
+C42 net_8 vdd 0.1223f
+C43 net_9 vdd 1.234f
+C44 q vdd 1.006f
 .ENDS latn_x1
 
-* area dff_x1 12392.0 um2
+* area dff_x1 11433.0 um2
 * Extracted by the FreeGAN LVS deck
 
 * cell dff_x1
@@ -280,111 +314,150 @@ C43 q vdd 0.8546f
 * pin q
 * pin vdd
 .SUBCKT dff_x1 SUB clk d gnd q vdd
-* device instance net_1 r0 *1 209.2,24.6 HEMT_D
-X$1 vdd net_10 net_10 SUB hemt_d w=18u l=2u lgs=2u lgd=2u nf=3
-* device instance net_4 r0 *1 209.2,0 HEMT_E
-X$4 net_10 clk gnd SUB hemt_e w=54u l=2u lgs=2u lgd=2u nf=3
-* device instance net_7 r0 *1 72.4,0 HEMT_E
-X$7 net_12 net_1 gnd SUB hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
-* device instance net_9 r0 *1 104.6,0 HEMT_E
-X$9 net_13 net_1 gnd SUB hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
-* device instance net_11 r0 *1 164.9,0 HEMT_E
-X$11 net_14 net_2 gnd SUB hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
-* device instance net_13 r0 *1 52.3,0 HEMT_E
-X$13 net_4 clk net_12 SUB hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
-* device instance net_15 r0 *1 124.7,0 HEMT_E
-X$15 net_5 clk net_13 SUB hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
-* device instance net_17 r0 *1 32.2,0 HEMT_E
-X$17 net_4 net_10 net_11 SUB hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
-* device instance net_19 r0 *1 144.8,0 HEMT_E
-X$19 net_5 net_10 net_14 SUB hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
-* device instance net_21 r0 *1 12.1,0 HEMT_E
-X$21 net_11 net_9 gnd SUB hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
-* device instance net_23 r0 *1 92.5,24.6 HEMT_D
-X$23 vdd net_1 net_1 SUB hemt_d w=6u l=2u lgs=2u lgd=2u nf=1
-* device instance net_24 r0 *1 185,24.6 HEMT_D
-X$24 vdd net_2 net_2 SUB hemt_d w=6u l=2u lgs=2u lgd=2u nf=1
-* device instance net_25 r0 *1 32.2,24.6 HEMT_D
-X$25 vdd net_4 net_4 SUB hemt_d w=6u l=2u lgs=2u lgd=2u nf=1
-* device instance net_26 r0 *1 124.7,24.6 HEMT_D
-X$26 vdd net_5 net_5 SUB hemt_d w=6u l=2u lgs=2u lgd=2u nf=1
-* device instance net_27 r0 *1 197.1,24.6 HEMT_D
-X$27 vdd q q SUB hemt_d w=6u l=2u lgs=2u lgd=2u nf=1
-* device instance net_28 r0 *1 0,24.6 HEMT_D
-X$28 vdd net_9 net_9 SUB hemt_d w=6u l=2u lgs=2u lgd=2u nf=1
-* device instance net_29 r0 *1 92.5,0 HEMT_E
-X$29 net_1 net_4 gnd SUB hemt_e w=18u l=2u lgs=2u lgd=2u nf=1
-* device instance net_30 r0 *1 197.1,0 HEMT_E
-X$30 q net_2 gnd SUB hemt_e w=18u l=2u lgs=2u lgd=2u nf=1
-* device instance net_31 r0 *1 185,0 HEMT_E
-X$31 net_2 net_5 gnd SUB hemt_e w=18u l=2u lgs=2u lgd=2u nf=1
-* device instance net_32 r0 *1 0,0 HEMT_E
-X$32 net_9 d gnd SUB hemt_e w=18u l=2u lgs=2u lgd=2u nf=1
+* device instance net_1 r0 *1 218.2,34.55 HEMT_D
+X$1 vdd net_7 net_7 SUB hemt_d w=18u l=2u lgs=2u lgd=2u nf=3
+* device instance net_4 r0 *1 218.2,9.95 HEMT_E
+X$4 net_7 clk gnd SUB hemt_e w=54u l=2u lgs=2u lgd=2u nf=3
+* device instance net_7 r0 *1 13.4,9.95 HEMT_E
+X$7 net_6 net_5 gnd SUB hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
+* device instance net_9 r0 *1 75.8,9.95 HEMT_E
+X$9 net_8 net_9 gnd SUB hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
+* device instance net_11 r0 *1 109.4,9.95 HEMT_E
+X$11 net_10 net_9 gnd SUB hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
+* device instance net_13 r0 *1 171.8,9.95 HEMT_E
+X$13 net_11 net_3 gnd SUB hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
+* device instance net_15 r0 *1 55,9.95 HEMT_E
+X$15 net_12 clk net_8 SUB hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
+* device instance net_17 r0 *1 130.2,9.95 HEMT_E
+X$17 net_13 clk net_10 SUB hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
+* device instance net_19 r0 *1 34.2,9.95 HEMT_E
+X$19 net_12 net_7 net_6 SUB hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
+* device instance net_21 r0 *1 151,9.95 HEMT_E
+X$21 net_13 net_7 net_11 SUB hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
+* device instance net_23 r0 *1 192.6,34.55 HEMT_D
+X$23 vdd net_3 net_3 SUB hemt_d w=6u l=2u lgs=2u lgd=2u nf=1
+* device instance net_24 r0 *1 0.6,34.55 HEMT_D
+X$24 vdd net_5 net_5 SUB hemt_d w=6u l=2u lgs=2u lgd=2u nf=1
+* device instance net_25 r0 *1 96.6,34.55 HEMT_D
+X$25 vdd net_9 net_9 SUB hemt_d w=6u l=2u lgs=2u lgd=2u nf=1
+* device instance net_26 r0 *1 34.2,34.55 HEMT_D
+X$26 vdd net_12 net_12 SUB hemt_d w=6u l=2u lgs=2u lgd=2u nf=1
+* device instance net_27 r0 *1 130.2,34.55 HEMT_D
+X$27 vdd net_13 net_13 SUB hemt_d w=6u l=2u lgs=2u lgd=2u nf=1
+* device instance net_28 r0 *1 205.4,34.55 HEMT_D
+X$28 vdd q q SUB hemt_d w=6u l=2u lgs=2u lgd=2u nf=1
+* device instance net_29 r0 *1 0.6,9.95 HEMT_E
+X$29 net_5 d gnd SUB hemt_e w=18u l=2u lgs=2u lgd=2u nf=1
+* device instance net_30 r0 *1 96.6,9.95 HEMT_E
+X$30 net_9 net_12 gnd SUB hemt_e w=18u l=2u lgs=2u lgd=2u nf=1
+* device instance net_31 r0 *1 192.6,9.95 HEMT_E
+X$31 net_3 net_13 gnd SUB hemt_e w=18u l=2u lgs=2u lgd=2u nf=1
+* device instance net_32 r0 *1 205.4,9.95 HEMT_E
+X$32 q net_3 gnd SUB hemt_e w=18u l=2u lgs=2u lgd=2u nf=1
 * Wire capacitance from tech/pex/solve_capacitance.py
-C1 net_1 SUB 8.82f
-C2 net_10 SUB 20.31f
-C3 net_1 net_10 0.8348f
-C4 net_11 SUB 10.31f
-C5 net_10 net_11 2.036f
-C6 net_12 SUB 10.39f
-C7 net_1 net_12 0.3689f
-C8 net_13 SUB 10.29f
-C9 net_1 net_13 0.4637f
-C10 net_14 SUB 10.39f
-C11 net_10 net_14 2.028f
-C12 net_2 SUB 7.929f
-C13 net_10 net_2 0.8009f
-C14 net_14 net_2 0.3689f
-C15 net_4 SUB 12f
-C16 net_1 net_4 0.5536f
-C17 net_10 net_4 3.012f
-C18 net_11 net_4 2.502f
-C19 net_12 net_4 2.499f
-C20 net_5 SUB 11.75f
-C21 net_10 net_5 3.096f
-C22 net_13 net_5 2.501f
-C23 net_14 net_5 2.499f
-C24 net_2 net_5 0.5534f
-C25 net_9 SUB 6.76f
-C26 net_11 net_9 0.4634f
-C27 clk SUB 11.45f
-C28 net_1 clk 2.374f
-C29 net_10 clk 2.607f
-C30 net_12 clk 2.023f
-C31 net_13 clk 2.04f
-C32 net_2 clk 2.16f
-C33 net_4 clk 2.52f
-C34 net_5 clk 2.831f
-C35 d SUB 0.5566f
-C36 net_9 d 0.1029f
-C37 gnd SUB 72.31f
-C38 net_1 gnd 9.835f
-C39 net_10 gnd 16.21f
-C40 net_11 gnd 2.364f
-C41 net_12 gnd 2.434f
-C42 net_13 gnd 2.359f
-C43 net_14 gnd 2.433f
-C44 net_2 gnd 8.057f
-C45 net_4 gnd 3.561f
-C46 net_5 gnd 3.546f
-C47 net_9 gnd 6.766f
-C48 clk gnd 9.768f
-C49 d gnd 2.002f
-C50 q SUB 4.613f
-C51 net_10 q 0.5405f
-C52 net_2 q 0.3525f
-C53 clk q 0.1568f
-C54 gnd q 2.407f
-C55 vdd SUB 41.84f
-C56 net_1 vdd 0.9835f
-C57 net_10 vdd 2.058f
-C58 net_11 vdd 0.06812f
-C59 net_12 vdd 0.07147f
-C60 net_13 vdd 0.06868f
-C61 net_14 vdd 0.07127f
-C62 net_2 vdd 0.9573f
-C63 net_4 vdd 1.035f
-C64 net_5 vdd 1.035f
-C65 net_9 vdd 0.8906f
-C66 q vdd 0.8546f
+C1 net_10 SUB 10.64f
+C2 net_11 SUB 10.88f
+C3 net_12 SUB 9.998f
+C4 net_13 SUB 9.989f
+C5 net_10 net_13 1.802f
+C6 net_11 net_13 2.405f
+C7 net_3 SUB 6.295f
+C8 net_11 net_3 0.9807f
+C9 net_13 net_3 0.5743f
+C10 net_5 SUB 6.266f
+C11 net_6 SUB 10.66f
+C12 net_12 net_6 1.954f
+C13 net_5 net_6 0.804f
+C14 net_7 SUB 14.18f
+C15 net_10 net_7 1.284f
+C16 net_11 net_7 3.193f
+C17 net_12 net_7 3.617f
+C18 net_13 net_7 3.671f
+C19 net_3 net_7 1.004f
+C20 net_6 net_7 2.767f
+C21 net_8 SUB 10.88f
+C22 net_12 net_8 2.538f
+C23 net_7 net_8 1.05f
+C24 net_9 SUB 7f
+C25 net_10 net_9 0.9757f
+C26 net_12 net_9 0.5743f
+C27 net_7 net_9 1.184f
+C28 net_8 net_9 0.9808f
+C29 clk SUB 3.727f
+C30 net_10 clk 3.341f
+C31 net_11 clk 0.9358f
+C32 net_12 clk 3.324f
+C33 net_13 clk 4.201f
+C34 net_3 clk 2.611f
+C35 net_7 clk 4.322f
+C36 net_8 clk 2.788f
+C37 net_9 clk 2.948f
+C38 d SUB 0.4367f
+C39 net_5 d 0.1743f
+C40 gnd SUB 84.29f
+C41 net_10 gnd 2.109f
+C42 net_11 gnd 1.886f
+C43 net_12 gnd 1.99f
+C44 net_13 gnd 1.967f
+C45 net_3 gnd 6.124f
+C46 net_5 gnd 5.048f
+C47 net_6 gnd 2.413f
+C48 net_7 gnd 9.064f
+C49 net_8 gnd 1.893f
+C50 net_9 gnd 7.788f
+C51 clk gnd 9.425f
+C52 d gnd 1.539f
+C53 q SUB 4.563f
+C54 net_3 q 0.3253f
+C55 net_7 q 0.4742f
+C56 clk q 0.3214f
+C57 gnd q 0.7839f
+C58 vdd SUB 47.11f
+C59 net_10 vdd 0.1102f
+C60 net_11 vdd 0.1221f
+C61 net_12 vdd 1.234f
+C62 net_13 vdd 1.233f
+C63 net_3 vdd 1.063f
+C64 net_5 vdd 0.9741f
+C65 net_6 vdd 0.1114f
+C66 net_7 vdd 2.352f
+C67 net_8 vdd 0.1226f
+C68 net_9 vdd 1.097f
+C69 q vdd 1.006f
 .ENDS dff_x1
+
+* area tieh_x1 593.9 um2
+* Extracted by the FreeGAN LVS deck
+
+* cell tieh_x1
+* pin SUB
+* pin vdd
+* pin y
+.SUBCKT tieh_x1 SUB vdd y
+* device instance net_1 r0 *1 0.6,34.55 HEMT_D
+X$1 vdd y y SUB hemt_d w=6u l=2u lgs=2u lgd=2u nf=1
+* Wire capacitance from tech/pex/solve_capacitance.py
+C1 vdd SUB 3.498f
+C2 y SUB 3.194f
+C3 vdd y 0.9667f
+.ENDS tieh_x1
+
+* area tiel_x1 593.9 um2
+* Extracted by the FreeGAN LVS deck
+
+* cell tiel_x1
+* pin SUB
+* pin gnd
+* pin vdd
+* pin y
+.SUBCKT tiel_x1 SUB gnd vdd y
+* device instance net_1 r0 *1 0.6,9.95 HEMT_E
+X$1 y vdd gnd SUB hemt_e w=18u l=2u lgs=2u lgd=2u nf=1
+* Wire capacitance from tech/pex/solve_capacitance.py
+C1 gnd SUB 6.773f
+C2 vdd SUB 3.921f
+C3 gnd vdd 1.792f
+C4 y SUB 4.072f
+C5 gnd y 0.6175f
+C6 vdd y 0.9147f
+.ENDS tiel_x1

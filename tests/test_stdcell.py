@@ -19,7 +19,7 @@ BITS = 8
 
 def evaluate(cell, nets):
     """Return all nets of a cell without a loop. The values are arrays of True and False."""
-    nets = dict(nets)
+    nets = {"vdd": True, **nets}
     for _ in cell.gates:
         for gate in cell.gates:
             if all(name in nets for stack in gate.stacks for name in stack):

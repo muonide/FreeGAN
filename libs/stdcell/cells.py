@@ -19,7 +19,7 @@ class Gate:
     out: str
     stacks: tuple  # Each stack lists its gate nets, from the ground to the output.
     switch: tuple = (18.0, 1)  # width of one finger, and number of fingers
-    load: tuple = (6.0, 1)
+    load: tuple | None = (6.0, 1)
 
 
 @dataclass(frozen=True)
@@ -81,15 +81,23 @@ def latch(series, stage, clock):
 ONE = (18.0, 1), (6.0, 1)
 THREE = (18.0, 3), (6.0, 3)
 
+# The outputs of these two cells never change. A router connects constant inputs to them. The first
+# one is a load without a switch, and the second one is a switch that is always on.
+TIES = (
+    Cell("tieh_x1", (), ("y",), (Gate("y", ()),), {"y": "1"}),
+    Cell("tiel_x1", (), ("y",), (Gate("y", (("vdd",),), load=None),), {"y": "0"}),
+)
 CELLS = (
     Cell("inv_x1", ("a",), ("y",), (inv("y", "a"),), {"y": "!a"}),
     Cell("inv_x2", ("a",), ("y",), (inv("y", "a", 2),), {"y": "!a"}),
     Cell("buf_x2", ("a",), ("y",), (inv("n", "a"), inv("y", "n", 2)), {"y": "a"}),
+    Cell("buf_x4", ("a",), ("y",), (inv("n", "a", 2), inv("y", "n", 4)), {"y": "a"}),
     Cell("nor2_x1", ("a", "b"), ("y",), (nor("y", "a", "b"),), {"y": "!(a+b)"}),
     Cell("nor3_x1", ("a", "b", "c"), ("y",), (nor("y", "a", "b", "c"),), {"y": "!(a+b+c)"}),
     Cell("nand2_x1", ("a", "b"), ("y",), (nand("y", "a", "b"),), {"y": "!(a*b)"}),
     Cell("latn_x1", ("d", "clk"), ("q",), latch(SERIES, ONE, THREE)),
     Cell("dff_x1", ("d", "clk"), ("q",), flip_flop(SERIES, ONE, THREE)),
+    *TIES,
 )
 
 # The published circuits for the prediction test, with the sizes of Section 4.3: 36 um and 12 um.
@@ -122,7 +130,8 @@ def transistors(gate):
             above = gate.out if j == len(stack) - 1 else f"{gate.out}_s{i}"
             yield f"e{i}{j}_{gate.out}", above, name, below, "hemt_e", *gate.switch
             below = above
-    yield f"d_{gate.out}", "vdd", gate.out, gate.out, "hemt_d", *gate.load
+    if gate.load:
+        yield f"d_{gate.out}", "vdd", gate.out, gate.out, "hemt_d", *gate.load
 
 
 def netlist(cell):

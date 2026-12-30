@@ -56,7 +56,9 @@ def check_cell(name, folder):
 
 def check_files(script, stored, folder):
     klayout(script, output=folder / stored.name)
-    for path in (stored, stored.with_suffix(".cir")):
+    for path in (stored, *(stored.with_suffix(x) for x in (".cir", ".lef"))):
+        if not path.exists():  # The adder has no LEF file.
+            continue
         if (folder / path.name).read_bytes() != path.read_bytes():
             return f"{path.name} is out of date. Run {script.name}."
     return ""

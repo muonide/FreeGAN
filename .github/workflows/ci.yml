@@ -98,6 +98,10 @@ jobs:
         run: |
           docker run --rm -v "$PWD:/work:ro" "$IMAGE" \
             bash -c "models/mvsg/build.sh /tmp/mvsg && tests/stdcell/run_stdcell.py /tmp/mvsg"
+      - name: Test place and route
+        run: |
+          docker run --rm -v "$PWD:/work:ro" "$IMAGE" \
+            bash -c "models/mvsg/build.sh /tmp/mvsg && tests/platform/run_platform.py /tmp/mvsg"
       - name: Test the gate driver
         run: |
           docker run --rm -v "$PWD:/work:ro" "$IMAGE" \

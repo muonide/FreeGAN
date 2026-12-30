@@ -55,6 +55,9 @@ It has one path from end to end: published device curves, fitted models, and an 
 - Add a gate driver for the 100 V HEMT, with both on one layout, and a check in 61 cases.
 - Add a boost converter from 24 V to 47 V for a load of 0.8 W, with its logic, the gate driver, and the 100 V HEMT on one layout. It has a check in 64 cases, and simulations of its start.
 - Add metal3 and metal4, with their design rules, LVS, and wire capacitance. Their values are assumptions, because the published process has two metals.
+- Add place and route with OpenROAD. [One command](platform/README.md) takes a small block from Verilog to a layout that passes DRC and LVS.
+- Draw the logic cells again, with one height and with their pins on a grid. Add a large buffer, two cells for constant values, and fillers. The timing files have new values, and they cover slower edges.
+- Add an [8-bit adder that the tools placed and routed](examples/routed_adder/README.md), and compare it with the adder that we drew by hand.
 - The DRC deck prints its result. Both decks accept a relative path for the report.
 
 ### Foundation

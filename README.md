@@ -26,7 +26,8 @@ These are the first results of each test. Later models do better in test C, but 
 | Model cards and five process corners for ngspice and Xyce | Trapping, mismatch, and the resistance of wires |
 | DRC, LVS, and Pcells for the three HEMTs | Rules for the RDL and the Schottky diode |
 | A [resistor, a capacitor, and a bond pad](docs/passives.md), mostly with assumed values | Measured values, their corners, and protection against static discharge |
-| Eight logic cells with timing files, a ring oscillator, and an 8-bit adder | Place and route |
+| Logic cells with timing files, a ring oscillator, and an 8-bit adder | Measured cells |
+| [Place and route](platform/README.md) with OpenROAD, from Verilog to a checked layout | Checks of the heat and the current density |
 | A draft of a [gate driver](libs/power/README.md) with the 100 V HEMT on one chip, and a [boost converter](examples/boost/README.md) from 24 V to 47 V | A closed control loop, and protection circuits |
 
 ## Quick start

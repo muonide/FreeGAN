@@ -65,10 +65,10 @@ OpenSTA adds the delays of the gates from the [timing file](../../libs/stdcell/R
 
 | Path, typical, 25 °C | OpenSTA | Simulation |
 |---|---|---|
-| Carry input to the last output, `s[7]` or `co` | 10.5 ns | 8.1 ns |
+| Carry input to the last output, `s[7]` or `co` | 10.6 ns | 8.1 ns |
 | Longest path, from `b[0]` to `s[7]` | 11.6 ns | Not simulated |
 
-OpenSTA gives a delay that is 30 % longer. In the slow corner at 150 °C, it is 39 % longer, and in the fast corner at −40 °C 28 % longer. This is on the safe side. The input capacitance in the timing file is an average over a complete edge, and this causes at least a part of the difference.
+OpenSTA gives a delay that is 30 % longer. In the slow corner at 150 °C, it is 35 % longer, and in the fast corner at −40 °C 28 % longer. This is on the safe side. The input capacitance in the timing file is an average over a complete edge, and this causes at least a part of the difference.
 
 ## Limits
 

@@ -54,14 +54,15 @@ def heights(stack):
     }  # fmt: skip
 
 
-def used_levels(stack, conductors):
+def used_levels(stack, conductors, four_metals=False):
     """Return the heights without metal3 and metal4 if the layout does not use them.
 
-    A chip has two metals or four, so the oxide on top is above metal2 or above metal4.
+    A chip has two metals or four, so the oxide on top is above metal2 or above metal4. four_metals
+    says that a cell without the upper metals is for a chip with four.
     """
     levels = heights(stack)
     upper = ("via2", "metal3", "via3", "metal4")
-    if any(c[1] in upper for c in conductors):
+    if four_metals or any(c[1] in upper for c in conductors):
         return levels
     return {name: level for name, level in levels.items() if name not in upper}
 
@@ -82,12 +83,12 @@ def z_grid(stack, levels, step):
 class Grid:
     """The boxes of the grid, their permittivity, and the Laplace equation."""
 
-    def __init__(self, conductors, stack, step, margin):
+    def __init__(self, conductors, stack, step, margin, four_metals=False):
         boxes = np.array([c[2:] for c in conductors])
         self.step = step
         self.origin = boxes[:, :2].min(axis=0) - margin
         size = boxes[:, 2:].max(axis=0) + margin - self.origin
-        self.levels = used_levels(stack, conductors)
+        self.levels = used_levels(stack, conductors, four_metals)
         self.z = z_grid(stack, self.levels, min(step, 0.2))
         self.shape = (*np.ceil(size / step).astype(int), len(self.z) - 1)
         middle = (self.z[1:] + self.z[:-1]) / 2
@@ -166,10 +167,10 @@ class Grid:
         return (charge + charge.T) / 2
 
 
-def wires(conductors, stack, step, margin):
+def wires(conductors, stack, step, margin, four_metals=False):
     """Return {(net, net): farads} for the capacitance that the transistor models do not have."""
     nets = sorted({c[0] for c in conductors})
-    grid = Grid(conductors, stack, step, margin)
+    grid = Grid(conductors, stack, step, margin, four_metals)
     full = grid.solve(conductors, nets)
     device = grid.solve(
         [c for c in conductors if c[1] in DEVICE_LAYERS and on_device(c, conductors)], nets
@@ -206,13 +207,17 @@ def main():
     parser.add_argument("--step", type=float, default=0.5, help="grid in x and y, in um")
     parser.add_argument("--margin", type=float, default=8.0, help="space around the layout, in um")
     parser.add_argument(
+        "--four-metals", action="store_true",
+        help="the cell is for a chip with four metals, also if it does not use the upper ones",
+    )  # fmt: skip
+    parser.add_argument(
         "--smallest", type=float, default=0.01, help="leave out less than this, in fF"
     )
     args = parser.parse_args()
     changes = {k: float(v) for k, v in (text.split("=") for text in args.set)}
     stack = read_stack(args.stack, changes)
     conductors = json.loads(args.nets.read_text(encoding="utf-8"))
-    found = wires(conductors, stack, args.step, args.margin)
+    found = wires(conductors, stack, args.step, args.margin, args.four_metals)
 
     lines = ["* Wire capacitance from tech/pex/solve_capacitance.py"]
     for (a, b), value in found.items():

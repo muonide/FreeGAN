@@ -12,6 +12,7 @@
 - `test_compare_sequential.py` checks the same for prediction test C.
 - `test_stdcell.py` checks the logic of the cells and of the adder, without a circuit simulator.
 - `stdcell/run_stdcell.py` tests the layouts, the noise margins, and the timing files of the cells, and the layout and the simulation of the adder. Run it in the tool container.
+- `platform/run_platform.py` takes the routed adder, a counter, and a very small block from Verilog to a layout, with DRC and LVS. It proves that the gates of the adder have the right function, and simulates it. Run it in the tool container.
 - `pex/run_pex.py` tests the wire extraction and the ring oscillator layout. Run it in the tool container.
 - `schematic/run_schematic.py` tests the Xschem symbols, and the voltage warnings of the ngspice cards. Run it in the tool container, after `models/mvsg/build.sh`.
 - `docs/run_docs.py` runs the commands of the quick start, Labs A to E, the inverter example, the filter example, and the guide to your own cell, and compares the output with the text. `--only lab_d` runs the quick start and one lab. Run it in the tool container.

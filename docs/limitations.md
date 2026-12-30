@@ -47,7 +47,7 @@ The [development plan](plan/freegan_plan.pdf) has a gate at the end of each phas
 ### Logic cells
 
 - **Nobody has made these cells.** Their timing files have the errors of the models. In [test C](../validation/sequential.md), only 9 of 28 predictions for a published flip-flop, latch, and logic gates were inside the limits. Newer cards give 17 of 28, but that is not a blind test.
-- **There is no place and route.** The cells have timing files for synthesis and timing analysis, but no LEF file.
+- **Place and route is for small blocks.** Each gate draws current all the time, so some hundred gates use about 1 W. The flow does not check the heat, the current density, or the dynamic power. [platform/README.md](../platform/README.md#limits) lists its limits.
 - **The flip-flop time is not confirmed.** The model gives a setup time of 1 ns for the published flip-flop, and two measurements give 9 ns and 21 ns. We think that the pads and the wires of the test cause most of this.
 
 ### Effects that are missing
