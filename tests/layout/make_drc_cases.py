@@ -52,10 +52,11 @@ def stack(paint, below, x=20.0, size=0.5, margin_below=0.5, margin_metal=0.5):
     paint.box("metal1", x - margin_metal, -0.5, x + size + 0.5, size + 0.5)
 
 
-def via(paint, size=0.5, margin1=0.5, margin2=0.5):
-    paint.box("metal1", -margin1, -0.5, size + 0.5, size + 0.5)
-    paint.box("via1", 0, 0, size, size)
-    paint.box("metal2", -margin2, -0.5, size + 0.5, size + 0.5)
+def via(paint, size=0.5, margin1=0.5, margin2=0.5, level=1):
+    """Draw one via from metal<level> to the metal above it."""
+    paint.box(f"metal{level}", -margin1, -0.5, size + 0.5, size + 0.5)
+    paint.box(f"via{level}", 0, 0, size, size)
+    paint.box(f"metal{level + 1}", -margin2, -0.5, size + 0.5, size + 0.5)
 
 
 # --- Correct layouts
@@ -83,12 +84,18 @@ def clean_via(paint):
     via(paint)
 
 
+@breaks()
+def clean_stacked_vias(paint):
+    for level in (1, 2, 3):
+        via(paint, level=level)
+
+
 # --- Layers and grid
 
 
 @breaks("LM.1")
 def reserved_layer(paint):
-    paint.cell.shapes(paint.cell.layout().layer(55, 0)).insert(pya.Box(0, 0, 5000, 5000))
+    paint.cell.shapes(paint.cell.layout().layer(61, 0)).insert(pya.Box(0, 0, 5000, 5000))
 
 
 @breaks("LM.1")
@@ -328,6 +335,16 @@ def metal2_near_power_drain(paint):
 
 
 @breaks("HV.6")
+def metal4_near_power_drain(paint):
+    power_transistor(paint)
+    drain_wire(paint)
+    for level in (1, 2, 3):
+        paint.box(f"via{level}", 8.8, 5, 9.3, 5.5)
+        paint.box(f"metal{level + 1}", 8.05, 4, 10.05, 6)
+    paint.box("metal4", 14, 4, 16, 6)
+
+
+@breaks("HV.6")
 def drain_metal_over_power_gate(paint):
     power_transistor(paint)
     drain_wire(paint)
@@ -502,6 +519,17 @@ def pad_near_metal2_edge(paint):
     pad(paint, enclosure=4.95)
 
 
+@breaks()
+def clean_pad_of_four_metals(paint):
+    pcells.draw_pad(paint.cell, 80, metals=4)
+
+
+@breaks("PD.2")
+def pad_on_metal2_of_four_metals(paint):
+    pad(paint)
+    paint.box("metal3", 200, 0, 205, 5)
+
+
 @breaks("PD.3")
 def close_pads(paint):
     pad(paint)
@@ -577,6 +605,48 @@ def close_metal2(paint):
 @breaks("M2.3")
 def via_near_metal2_edge(paint):
     via(paint, margin2=0.25)
+
+
+def upper_metal(level, width, space):
+    """Register one error layout for each rule of a via and of the metal above it."""
+    hole, metal = f"V{level}", f"M{level + 1}"
+    name = f"metal{level + 1}"
+
+    def two_boxes(paint, right, left):
+        paint.box(name, 0, 0, right, 5)
+        paint.box(name, left, 0, left + 3, 5)
+
+    def close_holes(paint):
+        via(paint, level=level)
+        paint.box(f"via{level}", 0.95, 0, 1.45, 0.5)
+        for number in (level, level + 1):
+            paint.box(f"metal{number}", 0, -0.5, 2, 1)
+
+    layouts = {
+        f"narrow_{name}": (f"{metal}.1", lambda p: two_boxes(p, width - 0.05, 10)),
+        f"close_{name}": (f"{metal}.2", lambda p: two_boxes(p, 2, 1.95 + space)),
+        f"via{level}_near_{name}_edge": (
+            f"{metal}.3",
+            lambda p: via(p, margin2=0.25, level=level),
+        ),
+        f"large_via{level}": (f"{hole}.1", lambda p: via(p, size=0.55, level=level)),
+        f"close_via{level}": (f"{hole}.2", close_holes),
+        f"via{level}_near_metal{level}_edge": (
+            f"{hole}.3",
+            lambda p: via(p, margin1=0.25, level=level),
+        ),
+        f"via{level}_without_{name}": (
+            f"{metal}.3",
+            lambda p: (p.box(f"metal{level}", 0, 0, 3, 3), p.box(f"via{level}", 1, 1, 1.5, 1.5)),
+        ),
+    }
+    for title, (rule, function) in layouts.items():
+        function.__name__ = title
+        breaks(rule)(function)
+
+
+upper_metal(2, width=0.5, space=0.5)
+upper_metal(3, width=1.0, space=1.0)
 
 
 # --- Range of the model fit

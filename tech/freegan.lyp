@@ -89,6 +89,54 @@
   <source>53/10@1</source>
  </properties>
  <properties>
+  <frame-color>#a6a6a6</frame-color>
+  <fill-color>#a6a6a6</fill-color>
+  <dither-pattern>I0</dither-pattern>
+  <visible>true</visible>
+  <name>via2</name>
+  <source>54/0@1</source>
+ </properties>
+ <properties>
+  <frame-color>#17becf</frame-color>
+  <fill-color>#17becf</fill-color>
+  <dither-pattern>I5</dither-pattern>
+  <visible>true</visible>
+  <name>metal3</name>
+  <source>55/0@1</source>
+ </properties>
+ <properties>
+  <frame-color>#17becf</frame-color>
+  <fill-color>#17becf</fill-color>
+  <dither-pattern>I5</dither-pattern>
+  <visible>true</visible>
+  <name>metal3_label</name>
+  <source>55/10@1</source>
+ </properties>
+ <properties>
+  <frame-color>#bfbfbf</frame-color>
+  <fill-color>#bfbfbf</fill-color>
+  <dither-pattern>I0</dither-pattern>
+  <visible>true</visible>
+  <name>via3</name>
+  <source>56/0@1</source>
+ </properties>
+ <properties>
+  <frame-color>#2ca02c</frame-color>
+  <fill-color>#2ca02c</fill-color>
+  <dither-pattern>I5</dither-pattern>
+  <visible>true</visible>
+  <name>metal4</name>
+  <source>57/0@1</source>
+ </properties>
+ <properties>
+  <frame-color>#2ca02c</frame-color>
+  <fill-color>#2ca02c</fill-color>
+  <dither-pattern>I5</dither-pattern>
+  <visible>true</visible>
+  <name>metal4_label</name>
+  <source>57/10@1</source>
+ </properties>
+ <properties>
   <frame-color>#ffbb78</frame-color>
   <fill-color>#ffbb78</fill-color>
   <dither-pattern>I5</dither-pattern>
@@ -167,38 +215,6 @@
   <visible>false</visible>
   <name>thin_film_resistor</name>
   <source>45/0@1</source>
- </properties>
- <properties>
-  <frame-color>#a6a6a6</frame-color>
-  <fill-color>#a6a6a6</fill-color>
-  <dither-pattern>I0</dither-pattern>
-  <visible>false</visible>
-  <name>via2</name>
-  <source>54/0@1</source>
- </properties>
- <properties>
-  <frame-color>#17becf</frame-color>
-  <fill-color>#17becf</fill-color>
-  <dither-pattern>I5</dither-pattern>
-  <visible>false</visible>
-  <name>metal3</name>
-  <source>55/0@1</source>
- </properties>
- <properties>
-  <frame-color>#bfbfbf</frame-color>
-  <fill-color>#bfbfbf</fill-color>
-  <dither-pattern>I0</dither-pattern>
-  <visible>false</visible>
-  <name>via3</name>
-  <source>56/0@1</source>
- </properties>
- <properties>
-  <frame-color>#2ca02c</frame-color>
-  <fill-color>#2ca02c</fill-color>
-  <dither-pattern>I5</dither-pattern>
-  <visible>false</visible>
-  <name>metal4</name>
-  <source>57/0@1</source>
  </properties>
  <properties>
   <frame-color>#d9d9d9</frame-color>

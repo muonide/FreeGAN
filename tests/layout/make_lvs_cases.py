@@ -112,6 +112,52 @@ def metal2_drain():
     return layout
 
 
+def four_metals(right=None):
+    """Two HEMTs in series. All four metals connect them, and the labels are on metal3 and metal4.
+
+    right is the end of the wire on metal4. If it is too short, the wire is open.
+    """
+    layout = new_layout()
+    cell = layout.create_cell("four_metals")
+    paint = pcells.Painter(cell)
+    sizes = {"wf": 18.0, "nf": 1, "l": 2.0, "lgs": 2.0, "lgd": 2.0, "wbar": 2.0}
+    variant = layout.create_cell("hemt_e", "FreeGAN", sizes)
+    bars = []
+    for x in (0.0, 40.0):
+        cell.insert(pya.DCellInstArray(variant, pya.DTrans(x, 0.0)))
+        moved = {name: bar.moved(x, 0.0) for name, bar in pcells.metal_bars(**sizes).items()}
+        bars.append(moved)
+
+    def pile(box, top):
+        """Stack vias on a metal1 bar, up to one metal."""
+        for level in range(1, top):
+            paint.holes(f"via{level}", box.left + 0.5, box.bottom + 0.5,
+                        box.right - 0.5, box.top - 0.5)  # fmt: skip
+            paint.box(f"metal{level + 1}", box.left, box.bottom, box.right, box.top)
+
+    def label(text, layer, box):
+        center = pya.DTrans(box.center().x, box.center().y)
+        cell.shapes(layout.layer(pcells.LAYERS[layer])).insert(pya.DText(text, center))
+
+    # The drain of the left transistor goes over the right one to its source.
+    drain, source = bars[0]["d"], bars[1]["s"]
+    pile(drain, 4)
+    pile(source, 4)
+    paint.box("metal4", drain.left, drain.bottom, 35, drain.top)
+    paint.box("metal4", 33, source.bottom, 35, drain.top)
+    paint.box("metal4", 33, source.bottom, right or source.right, source.top)
+    pile(bars[1]["d"], 3)
+    label("middle", "metal4_label", drain)
+    label("d", "metal3_label", bars[1]["d"])
+    for text, box in (("s", bars[0]["s"]), ("g1", bars[0]["g"]), ("g2", bars[1]["g"])):
+        label(text, "metal1_label", box)
+    return layout
+
+
+def four_metals_with_open():
+    return four_metals(right=38)
+
+
 def power():
     """A power HEMT with four fingers. A logic HEMT without the marker has the same gate layer."""
     layout = new_layout()
@@ -130,6 +176,7 @@ def main(folder):
     for function in (
         inverter_with_short, inverter_with_open, inverter_with_exchanged_labels,
         inverter_without_a_label, logic_on_high_voltage, metal2_drain, power,
+        four_metals, four_metals_with_open,
     ):  # fmt: skip
         function().write(str(folder / f"{function.__name__}.gds"))
     (folder / "metal2_drain.cir").write_text(
@@ -144,6 +191,14 @@ def main(folder):
         ".subckt logic_on_high_voltage d g1 s1 g2 s2 sub\n"
         "X1 d g1 s1 sub hemt_e w=36u l=2u lgs=2u lgd=2u nf=2\n"
         "X2 d g2 s2 sub hemt_p w=40u l=1.3u lgs=0.75u lgd=4u nf=2\n"
+        ".ends\n",
+        encoding="utf-8",
+    )
+    (folder / "four_metals.cir").write_text(
+        "* Two transistors in series\n"
+        ".subckt four_metals d g1 g2 middle s sub\n"
+        "X1 middle g1 s sub hemt_e w=18u l=2u lgs=2u lgd=2u nf=1\n"
+        "X2 d g2 middle sub hemt_e w=18u l=2u lgs=2u lgd=2u nf=1\n"
         ".ends\n",
         encoding="utf-8",
     )

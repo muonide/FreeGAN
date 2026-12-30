@@ -41,20 +41,35 @@ def heights(stack):
     sheet = (-0.05, 0.0)
     metal1 = stack["oxide1"], stack["oxide1"] + stack["metal1"]
     metal2 = metal1[1] + stack["oxide2"], metal1[1] + stack["oxide2"] + stack["metal2"]
+    metal3 = metal2[1] + stack["oxide3"], metal2[1] + stack["oxide3"] + stack["metal3"]
+    metal4 = metal3[1] + stack["oxide4"], metal3[1] + stack["oxide4"] + stack["metal4"]
     return {
         "access": sheet, "channel": sheet,
         "ohmic": (0.0, stack["ohmic"]),
         "gate_e": (0.0, stack["gate"]), "gate_d": (0.0, stack["gate"]),
         "contact": (0.0, metal1[0]), "metal1": metal1,
         "via1": (metal1[1], metal2[0]), "metal2": metal2,
+        "via2": (metal2[1], metal3[0]), "metal3": metal3,
+        "via3": (metal3[1], metal4[0]), "metal4": metal4,
     }  # fmt: skip
 
 
-def z_grid(stack, step):
-    """Return the z positions of the grid lines. They are fine near the metals."""
+def used_levels(stack, conductors):
+    """Return the heights without metal3 and metal4 if the layout does not use them.
+
+    A chip has two metals or four, so the oxide on top is above metal2 or above metal4.
+    """
     levels = heights(stack)
+    upper = ("via2", "metal3", "via3", "metal4")
+    if any(c[1] in upper for c in conductors):
+        return levels
+    return {name: level for name, level in levels.items() if name not in upper}
+
+
+def z_grid(stack, levels, step):
+    """Return the z positions of the grid lines. They are fine near the metals."""
     fixed = {-stack["gan"], *(v for pair in levels.values() for v in pair)}
-    top = levels["metal2"][1]
+    top = max(high for _, high in levels.values())
     fixed |= {top + stack["passivation"], top + stack["passivation"] + 10.0}
     lines = []
     fixed = sorted(fixed)
@@ -72,14 +87,14 @@ class Grid:
         self.step = step
         self.origin = boxes[:, :2].min(axis=0) - margin
         size = boxes[:, 2:].max(axis=0) + margin - self.origin
-        self.z = z_grid(stack, min(step, 0.2))
+        self.levels = used_levels(stack, conductors)
+        self.z = z_grid(stack, self.levels, min(step, 0.2))
         self.shape = (*np.ceil(size / step).astype(int), len(self.z) - 1)
         middle = (self.z[1:] + self.z[:-1]) / 2
-        oxide_top = heights(stack)["metal2"][1] + stack["passivation"]
+        oxide_top = max(high for _, high in self.levels.values()) + stack["passivation"]
         self.eps = np.where(
             middle < 0, stack["eps_gan"], np.where(middle < oxide_top, stack["eps_oxide"], 1.0)
         )
-        self.levels = heights(stack)
 
     def make_matrix(self, owner):
         """Return the matrix in farads. The substrate below the grid has the potential 0.

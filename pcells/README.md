@@ -55,6 +55,7 @@ The Pcell rounds each size to the 0.05 µm grid and moves it into its range. The
 | | `l` | Length between the contacts | 2 µm to 1000 µm |
 | `cap_mim` | `w` and `l` | Sides of the top plate | 5 µm to 200 µm |
 | `pad` | `size` | Side of the opening. The metal is 10 µm larger. | 80 µm to 200 µm |
+| | `four` | The chip has four metals. Turn it on if the chip uses metal3 or metal4. | Off or on |
 
 In a script, `resistor_bars` and `capacitor_bars` give the place of each terminal. [passives.md](../docs/passives.md) says how to choose the sizes.
 

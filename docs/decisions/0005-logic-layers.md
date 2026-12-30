@@ -17,7 +17,7 @@ Later parts of the kit need more layers: field plates, resistors, capacitors, th
 - **The gate layer tells the transistors apart.** LVS needs no marker for e-mode or d-mode.
 - **A marker for the drain.** Without `drain_mark`, LVS cannot tell the gate-to-source spacing from the gate-to-drain spacing. Power devices need this difference.
 - **Mesa isolation as the first step.** Then a gate line can cross the edge of the mesa. The process specification allows a mesa or an implant. An implant needs another order, because `lo2010isolation` shows that it loses resistance above 600 °C, and the ohmic contact needs 800 °C.
-- **Four metals and a 0.5 µm minimum feature.** The owner chose these on 2026-12-26. Only metal1 and metal2 have rules now. Metal3, metal4, and their vias have reserved numbers.
+- **Four metals and a 0.5 µm minimum feature.** The owner chose these on 2026-12-26. Only metal1 and metal2 had rules at first. [Decision 0007](0007-metal3-and-metal4.md) adds metal3 and metal4.
 - **GDS numbers in groups of ten.** Isolation is 10, gates are 20, ohmic metal is 30, field plates and passive devices are 40, contacts and wires are 50, the RDL and pads are 60, and markers are 90. Labels use datatype 10. Reserved layers already have numbers.
 - **Legal and fitted are different.** The design rules set what the Pcells allow. The `FIT` warnings show what the models cover.
 

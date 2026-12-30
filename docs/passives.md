@@ -6,7 +6,7 @@
 |---|---|---|---|
 | `res_2deg` | A strip of 2DEG between two ohmic contacts | 460 Ω/sq at 25 °C | 0.1 V for each µm of length |
 | `cap_mim` | Metal1, a thin silicon nitride, and a top plate | 0.3 fF/µm² | 24 V |
-| `pad` | Metal1 and metal2 under a hole in the top oxide | Not a device | Not set |
+| `pad` | All metals of the chip under a hole in the top oxide | Not a device | Not set |
 
 The [low-pass filter](../examples/rc_filter/README.md) uses all three.
 

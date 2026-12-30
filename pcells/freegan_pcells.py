@@ -311,17 +311,21 @@ def draw_capacitor(cell, w, l):  # noqa: E741
     paint.holes("via1", inside, inside, w - inside, l - inside)
 
 
-def draw_pad(cell, size):
-    """Draw a bond pad. Its lower left corner is at (0, 0), and it is larger than the opening."""
+def draw_pad(cell, size, metals=2):
+    """Draw a bond pad. Its lower left corner is at (0, 0), and it is larger than the opening.
+
+    metals is the number of metals of the chip: 2 or 4.
+    """
     paint = Painter(cell)
     edge = RULES["PD.2"]
     outside = snap(size + 2 * edge)
-    paint.box("metal1", 0, 0, outside, outside)
-    paint.box("metal2", 0, 0, outside, outside)
+    for i in range(1, metals + 1):
+        paint.box(f"metal{i}", 0, 0, outside, outside)
     paint.box("pad_opening", edge, edge, edge + size, edge + size)
     # The vias are beside the opening, so that they are not under the bond.
-    paint.holes("via1", 1, edge, edge - 1, edge + size)
-    paint.holes("via1", edge + size + 1, edge, outside - 1, edge + size)
+    for i in range(1, metals):
+        paint.holes(f"via{i}", 1, edge, edge - 1, edge + size)
+        paint.holes(f"via{i}", edge + size + 1, edge, outside - 1, edge + size)
 
 
 class Passive(pya.PCellDeclarationHelper):
@@ -368,12 +372,19 @@ class CapMim(Passive):
 
 
 class Pad(Passive):
-    """A bond pad on metal2 and metal1. It is not a device, so LVS sees only its metal."""
+    """A bond pad on all metals of the chip. It is not a device, so LVS sees only its metal."""
 
     device = "pad"
     limits = PAD_LIMITS
     sizes = {"size": ("Width of the opening", RULES["PD.1"])}
     draw = staticmethod(draw_pad)
+
+    def __init__(self):
+        super().__init__()
+        self.param("four", self.TypeBoolean, "The chip has four metals", default=False)
+
+    def produce_impl(self):
+        draw_pad(self.cell, self.size, 4 if self.four else 2)
 
 
 class FreeGAN(pya.Library):

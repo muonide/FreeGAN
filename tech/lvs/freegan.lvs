@@ -295,7 +295,8 @@ via1 -= via1_on_mim
 
 # The wire extraction in tech/pex/ finds the shapes of each net by these names.
 { "access" => access, "ohmic" => ohmic, "gate_e" => gate_e, "gate_d" => gate_d, "contact" => contact,
-  "metal1" => layers["metal1"], "via1" => via1, "metal2" => metal2 }.each { |text, layer| name(layer, text) }
+  "metal1" => layers["metal1"], "via1" => via1, "metal2" => metal2,
+  "via2" => via2, "metal3" => metal3, "via3" => via3, "metal4" => metal4 }.each { |text, layer| name(layer, text) }
 
 bulk = polygon_layer
 drain_ohmic = ohmic_on_active & drain_mark
@@ -324,6 +325,12 @@ connect(via1, metal2)
 connect(mim_top, via1_on_mim)
 connect(via1_on_mim, metal2)
 connect(metal2, layers["metal2_label"])
+connect(metal2, via2)
+connect(via2, metal3)
+connect(metal3, layers["metal3_label"])
+connect(metal3, via3)
+connect(via3, metal4)
+connect(metal4, layers["metal4_label"])
 connect_global(bulk, "SUB")
 
 # KLayout compares the connections, not the names of the ports. So without this check, a layout

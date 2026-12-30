@@ -2,6 +2,8 @@
 """Test the wire extraction in tech/pex/.
 
 - Plates: three squares of metal1 give the capacitance per area of the formula for two layers.
+  Three squares of metal4 do the same.
+- Four metals: a metal4 plate above a metal3 plate has the capacitance of the oxide between them.
 - Inverter: the extraction finds the expected nets, and a finer grid changes little.
 - Ring oscillator: the layout is up to date, passes DRC and LVS, and the stored netlists have the
   transistors of the layout.
@@ -27,18 +29,29 @@ INVERTER = REPO / "examples" / "inverter"
 RING = REPO / "examples" / "ring_oscillator"
 
 
-def plates():
+def plates(metal):
     """The area, the perimeter, and the corners of a plate give three unknowns."""
     stack = pex.read_stack(REPO / "params" / "metal_stack.yaml", {})
     sizes = np.array([40.0, 60.0, 80.0])
     found = []
     for size in sizes:
-        plate = [["a", "metal1", 0, 0, size, size]]
+        plate = [["a", metal, 0, 0, size, size]]
         found.append(pex.Grid(plate, stack, 1.0, 8.0).solve(plate, ["a"])[0, 0])
     per_area = np.linalg.solve(np.stack([sizes**2, 4 * sizes, sizes**0], axis=1), found)[0] * 1e12
-    gaps = stack["oxide1"] / stack["eps_oxide"] + stack["gan"] / stack["eps_gan"]
+    oxide = pex.heights(stack)[metal][0]
+    gaps = oxide / stack["eps_oxide"] + stack["gan"] / stack["eps_gan"]
     error = per_area / (pex.EPS0 / (gaps * 1e-6)) - 1
     return "" if abs(error) < 0.01 else f"the capacitance per area is wrong by {100 * error:.1f} %"
+
+
+def metal3_to_metal4():
+    """Two plates of 40 um. The field at the edges adds a little to the plate capacitance."""
+    stack = pex.read_stack(REPO / "params" / "metal_stack.yaml", {})
+    plates = [["a", "metal3", 0, 0, 40, 40], ["b", "metal4", 0, 0, 40, 40]]
+    found = -pex.Grid(plates, stack, 1.0, 8.0).solve(plates, ["a", "b"])[0, 1]
+    ideal = pex.EPS0 * stack["eps_oxide"] * 1600e-12 / (stack["oxide4"] * 1e-6)
+    ratio = found / ideal
+    return "" if 1.0 < ratio < 1.1 else f"found {ratio:.2f} times the plate capacitance"
 
 
 def extract(cell, folder, step):
@@ -100,8 +113,14 @@ def main():
     ).parse_args()
     folder = Path(tempfile.mkdtemp(prefix="pex_"))
     failures = 0
-    for name, test in (("plates", plates), ("inverter", lambda: inverter(folder)),
-                       ("ring oscillator", lambda: ring(folder))):  # fmt: skip
+    tests = {
+        "plates of metal1": lambda: plates("metal1"),
+        "plates of metal4": lambda: plates("metal4"),
+        "metal3 to metal4": metal3_to_metal4,
+        "inverter": lambda: inverter(folder),
+        "ring oscillator": lambda: ring(folder),
+    }
+    for name, test in tests.items():
         try:
             message = test()
         except (RuntimeError, subprocess.SubprocessError) as error:

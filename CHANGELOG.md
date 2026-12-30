@@ -54,6 +54,7 @@ It has one path from end to end: published device curves, fitted models, and an 
 - Add an 8-bit adder of 216 transistors, with the resistance of its supply lines.
 - Add a gate driver for the 100 V HEMT, with both on one layout, and a check in 61 cases.
 - Add a boost converter from 24 V to 47 V for a load of 0.8 W, with its logic, the gate driver, and the 100 V HEMT on one layout. It has a check in 64 cases, and simulations of its start.
+- Add metal3 and metal4, with their design rules, LVS, and wire capacitance. Their values are assumptions, because the published process has two metals.
 - The DRC deck prints its result. Both decks accept a relative path for the report.
 
 ### Foundation
