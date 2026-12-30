@@ -139,3 +139,13 @@
   status: draft
   conversion: "0.21 ohm/sq x 200 nm / 1000 nm of gold = 0.042 ohm/sq"
   notes: "Assumed. The same resistivity as the measured film of 200 nm."
+
+- name: stack.via_resistance
+  value: 1.0
+  unit: ohm
+  provenance: [stack.sheet_metal2.yuan2022thesis, stack.oxide.yuan2022thesis]
+  status: draft
+  conversion: >-
+    The gold in a via has 0.21 ohm/sq x 200 nm x 0.5 um / (0.5 um)^2 = 0.08 ohm. We take a value
+    about ten times larger, for the interface between the two metals.
+  notes: "Assumed, for one via of 0.5 um. We found no public value."

@@ -16,6 +16,13 @@ Xe00_y y n gnd sub hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
 Xd_y vdd y y sub hemt_d w=12u l=2u lgs=2u lgd=2u nf=2
 .ends
 
+.subckt buf_x4 a y vdd gnd sub
+Xe00_n n a gnd sub hemt_e w=36u l=2u lgs=2u lgd=2u nf=2
+Xd_n vdd n n sub hemt_d w=12u l=2u lgs=2u lgd=2u nf=2
+Xe00_y y n gnd sub hemt_e w=72u l=2u lgs=2u lgd=2u nf=4
+Xd_y vdd y y sub hemt_d w=24u l=2u lgs=2u lgd=2u nf=4
+.ends
+
 .subckt nor2_x1 a b y vdd gnd sub
 Xe00_y y a gnd sub hemt_e w=18u l=2u lgs=2u lgd=2u nf=1
 Xe10_y y b gnd sub hemt_e w=18u l=2u lgs=2u lgd=2u nf=1
@@ -72,4 +79,12 @@ Xe00_q q q2 gnd sub hemt_e w=18u l=2u lgs=2u lgd=2u nf=1
 Xd_q vdd q q sub hemt_d w=6u l=2u lgs=2u lgd=2u nf=1
 Xe00_clkn clkn clk gnd sub hemt_e w=54u l=2u lgs=2u lgd=2u nf=3
 Xd_clkn vdd clkn clkn sub hemt_d w=18u l=2u lgs=2u lgd=2u nf=3
+.ends
+
+.subckt tieh_x1 y vdd gnd sub
+Xd_y vdd y y sub hemt_d w=6u l=2u lgs=2u lgd=2u nf=1
+.ends
+
+.subckt tiel_x1 y vdd gnd sub
+Xe00_y y vdd gnd sub hemt_e w=18u l=2u lgs=2u lgd=2u nf=1
 .ends

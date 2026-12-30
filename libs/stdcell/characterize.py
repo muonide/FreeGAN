@@ -34,7 +34,7 @@ HALF = VDD / 2
 LOW, HIGH = 0.3 * VDD, 0.7 * VDD
 CORNERS = ("tt", "ff", "ss", "fs", "sf")
 TEMPERATURES = (-40, 25, 150)
-SLEWS = (0.1, 0.4, 1.6)  # ns, from 30 % to 70 %
+SLEWS = (0.1, 0.4, 1.6, 4.0)  # ns, from 30 % to 70 %
 LOADS = (0.02, 0.1, 0.3, 0.9)  # pF. One input of a gate has about 0.1 pF.
 LIBRARIES = {"tt_25C": ("tt", 25), "ss_150C": ("ss", 150), "ff_m40C": ("ff", -40)}
 # With these other inputs, one input alone controls the output of the gate.
@@ -158,6 +158,7 @@ def noise(bench, cell, pin):
 def delay(bench, cell, pin, slew, load):
     """Return {quantity: value} in ns and pF for both edges of one input."""
     side, k = SIDE[cell.name[:3]], bench.stretch
+    before = 1 + slew  # ns. A gate can switch before the middle of a slow input edge.
     first, second, end = 6 * k, 26 * k, 60 * k
     lines = [bench.call(cell.name, {"y": "y"} | {a: "in" if a == pin else a for a in cell.inputs})]
     lines += [f"Vin in 0 {edges([(first, 5), (second, 0)], slew)}", f"Cload y 0 {load}p"]
@@ -166,8 +167,8 @@ def delay(bench, cell, pin, slew, load):
     t, y, i = rows[:, 0] * 1e9, rows[:, 1], -rows[:, 2]
     same = cell.name.startswith("buf")
     up, down = (first, second) if same else (second, first)
-    rise, rise_time = edge(t, y, up - 3, True)
-    fall, fall_time = edge(t, y, down - 3, False)
+    rise, rise_time = edge(t, y, up - before, True)
+    fall, fall_time = edge(t, y, down - before, False)
     return {
         "cell_rise": rise - up, "rise_transition": rise_time,
         "cell_fall": fall - down, "fall_transition": fall_time,
@@ -246,7 +247,8 @@ def latch_setup_hold(bench, name, rising, clk_slew, d_slew):
 
 def storage_delay(bench, name, source, slew, load):
     """Return the delays and transitions from the clock or from D to Q, for both values."""
-    flip_flop, k = name.startswith("dff"), bench.stretch
+    flip_flop = name.startswith("dff")
+    k = bench.stretch * (2 if slew > 2 else 1)  # Slow edges need more time between them.
     clock = [(8, 5), (16, 0), (24, 5), (32, 0), (40, 5)]
     data = [(12, 5), (28, 0)]
     if source == "d":  # The latch is open all the time.
@@ -261,8 +263,8 @@ def storage_delay(bench, name, source, slew, load):
     lines += [f"Vd d 0 {edges(data, slew)}", f"Vclk clk 0 {edges(clock, slew)}"]
     rows = bench.run(lines, f"tran 10p {55 * k}n 0 {100 * k}p", "v(q)")
     t, q = rows[:, 0] * 1e9, rows[:, 1]
-    rise, rise_time = edge(t, q, events[0] - 1, True)
-    fall, fall_time = edge(t, q, events[1] - 1, False)
+    rise, rise_time = edge(t, q, events[0] - 1 - slew, True)
+    fall, fall_time = edge(t, q, events[1] - 1 - slew, False)
     return {"cell_rise": rise - events[0], "rise_transition": rise_time,
             "cell_fall": fall - events[1], "fall_transition": fall_time}  # fmt: skip
 
@@ -357,6 +359,7 @@ def liberty(pool, make_bench, library, corner, temp, areas):
           for e in ("rise", "fall")),
         *(f"  slew_{side}_threshold_pct_{e} : {v}.0;" for side, v in (("lower", 30), ("upper", 70))
           for e in ("rise", "fall")),
+        f"  default_max_transition : {SLEWS[-1]};",
         "  lu_table_template (delay_table) {",
         "    variable_1 : input_net_transition;", "    variable_2 : total_output_net_capacitance;",
         f"    index_1 ({axis(SLEWS)});", f"    index_2 ({axis(LOADS)});", "  }",
@@ -369,7 +372,8 @@ def liberty(pool, make_bench, library, corner, temp, areas):
         for levels, value in power.result():
             pairs = zip(cell.inputs, levels, strict=True)
             when = "&".join(a if v else f"!{a}" for a, v in pairs)
-            lines.append(f'    leakage_power () {{ when : "{when}"; value : {value:.4f}; }}')
+            when = f'when : "{when}"; ' if when else ""
+            lines.append(f"    leakage_power () {{ {when}value : {value:.4f}; }}")
         flip_flop = cell.name.startswith("dff")
         if checks and flip_flop:
             lines.append('    ff (IQ, IQN) { next_state : "d"; clocked_on : "clk"; }')
@@ -380,7 +384,8 @@ def liberty(pool, make_bench, library, corner, temp, areas):
             if caps:
                 cap = caps[pin].result()
             else:
-                cap = np.mean([p["cap"] for row in tables[pin] for p in row])
+                # During the slowest edge, the DC current of the gate is a part of the charge.
+                cap = np.mean([p["cap"] for row in tables[pin][:-1] for p in row])
             lines += [f"    pin ({pin}) {{", "      direction : input;"]
             lines += [f"      capacitance : {cap:.4f};"]
             if checks and pin == "clk":
@@ -437,7 +442,7 @@ def main():
         if args.only in (None, "noise"):
             jobs = [
                 (cell, pin, corner, temp)
-                for cell in CELLS if cell.function
+                for cell in CELLS if cell.function and cell.inputs
                 for pin in cell.inputs for corner in CORNERS for temp in TEMPERATURES
             ]  # fmt: skip
             found = list(pool.map(lambda j: noise(make_bench(j[0].name, *j[2:]), *j[:2]), jobs))

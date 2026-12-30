@@ -17,7 +17,7 @@ tech/pex/solve_capacitance.py build/cell.json build/cell.cir build/cell_wires.ci
 
 The result is the extracted netlist with a capacitor between each pair of nets. The net `SUB` is the silicon substrate. Connect it to ground.
 
-The inverter takes about 15 seconds, and the 7-stage ring oscillator takes about 5 minutes. A flip-flop with 20 transistors takes about 20 minutes. A larger circuit needs a faster method, or you can extract one part and use it many times, as in [the adder](../examples/adder/README.md).
+The inverter takes about 15 seconds, and the 7-stage ring oscillator takes about 5 minutes. A flip-flop with 20 transistors takes about 20 minutes. For a larger circuit, you can extract one part and use it many times, as in [the adder](../examples/adder/README.md). [Place and route](../platform/README.md) uses a faster method, with a table that this solver makes.
 
 ## How it works
 

@@ -1,23 +1,26 @@
 # Standard cells
 
-Eight logic cells for 5 V, with their layouts, their wires, and timing files for a digital design flow.
+Logic cells for 5 V, with their layouts, their wires, and timing files for a digital design flow. [Place and route](../../platform/README.md) makes a layout from Verilog with them.
 
 | Cell | Function | Transistors | Area |
 |---|---|---|---|
-| `inv_x1`, `inv_x2` | Inverter | 2 and 2 | 553 µm² and 919 µm² |
-| `buf_x2` | Buffer | 4 | 1549 µm² |
-| `nor2_x1`, `nor3_x1` | NOR | 3 and 4 | 1106 µm² and 1659 µm² |
-| `nand2_x1` | NAND | 3 | 1837 µm² |
-| `latn_x1` | Latch, open when the clock is low | 13 | 7573 µm² |
-| `dff_x1` | Flip-flop, rising clock edge | 20 | 12392 µm² |
+| `inv_x1`, `inv_x2` | Inverter | 2 and 2 | 594 µm² and 965 µm² |
+| `buf_x2`, `buf_x4` | Buffer | 4 and 4 | 1559 µm² and 2673 µm² |
+| `nor2_x1`, `nor3_x1` | NOR | 3 and 4 | 1188 µm² and 1782 µm² |
+| `nand2_x1` | NAND | 3 | 1930 µm² |
+| `latn_x1` | Latch, open when the clock is low | 13 | 6979 µm² |
+| `dff_x1` | Flip-flop, rising clock edge | 20 | 11433 µm² |
+| `tieh_x1`, `tiel_x1` | Constant 1 and constant 0 | 1 and 1 | 594 µm² each |
+| `fill_x1`, `fill_x2`, `fill_x4`, `fill_x8` | Empty cells that close the gaps in a row | 0 | 74 µm² to 594 µm² |
 
-All cells pass DRC and LVS.
+All cells are 46.4 µm high, and their pins are on metal2 on a grid of 1.6 µm. All cells pass DRC and LVS.
 
 | File | Content |
 |---|---|
 | `cells.py` | The gates and the transistor sizes of each cell |
 | `draw_cells.py` | The script that draws the layouts and writes the schematics |
 | `freegan_stdcell.gds`, `freegan_stdcell.cir` | The layouts and the schematics |
+| `freegan_stdcell.lef` | The outline and the pins of each cell, for a router |
 | `extract.py` | The script that finds the wire capacitance. It takes about 30 minutes. |
 | `freegan_stdcell_wires.cir` | The netlists with the wire capacitance |
 | `characterize.py` | The script that simulates the cells |
@@ -62,8 +65,7 @@ yosys -p "read_liberty -lib libs/stdcell/freegan_stdcell_tt_25C.lib
 
 ## Limits
 
-- **There is no place and route.** The cells have no LEF file and no technology file for a router. The adder has a script that places its gates.
 - **The delays are predictions.** They have the errors of the transistor models. The [prediction tests](../../validation/README.md) show that the model is probably too fast at 25 °C, and that the delay grows a little too fast with temperature.
 - **The timing files have static power only.** The dynamic power is not in them.
-- **The input capacitance is an average over a complete edge.** It makes the timing analysis of the adder 26 % to 40 % slower than a simulation, so it is on the safe side. With the charge up to 3.5 V only, the analysis was 7 % too fast in the typical corner, so we did not use it.
+- **The input capacitance is an average over a complete edge.** It makes the timing analysis of the adder 28 % to 35 % slower than a simulation, so it is on the safe side. With the charge up to 3.5 V only, the analysis was 7 % too fast in the typical corner, so we did not use it.
 - **Hold times stop at −4 ns.** The search ends there. In the slow file, some values are at this limit, and the real value is more negative. This is on the safe side.
