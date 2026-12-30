@@ -61,5 +61,6 @@ It has one path from end to end: published device curves, fitted models, and an 
 - Add the repository layout, the licenses, and the contribution rules.
 - Add the provenance format and its checker.
 - Add the tool container, the smoke tests, and CI.
+- Publish the tool container as `freegan-eda`, with the license texts of every tool and of the libraries in it. A second image holds their source code.
 - Add the templates for the process specification, the gate records, and the decision records.
 - Add Matplotlib and SciPy to the container. It can now run the labs and the model fit, and it works for any user.
